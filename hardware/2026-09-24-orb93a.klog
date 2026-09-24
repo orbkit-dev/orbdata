@@ -1,0 +1,119 @@
+17:01:56.571 <118>stamp    commit 17d3958   package g1smoke-ORBS00007-orb93   title ORBS00007
+17:01:56.571 <118>stamp    firmware 11.008.001 (0x11008001), rc 0   <- 0 of 40 bytes still 0xAA; the 0x28 layout is the predecessor's claim, not a measurement
+17:01:58.770 <118>sce.usinit  sceUserServiceInitialize rc 0x00000000   <- want 0x00000000, or 0x80960003 (ALREADY_INITIALIZED, which is fine); 0x80960002 is NOT_INITIALIZED and means this call itself failed
+17:01:58.770 <118>sce.users     rc 0/0, wrote [0, 16) = 16 bytes; 0 hole(s) totalling 0 bytes; 0 byte(s) in the 0xAA run only, 0 in the 0x55 run only   <- want rc 0/0 and 16 bytes = 4 x int32; anything else and the rest of this section is suspect
+17:01:58.770 <118>sce.users     0000: <user> ff ff ff ff  ff ff ff ff ff ff ff ff  aa aa aa aa aa aa aa aa  aa aa aa aa aa aa aa aa
+17:01:58.770 <118>sce.pad     scePadInit rc 0x00000000, user id <user>, handle 63571200   <- want rc 0, a real user id (not -1), and a handle > 0
+17:01:58.770 <118>sce.padstate  rc 0/0, wrote [0, 120) = 120 bytes; 0 hole(s) totalling 0 bytes; 0 byte(s) in the 0xAA run only, 0 in the 0x55 run only   <- the write extent is this structure's size; compare it with what <orbis/pad.h> claims
+17:01:58.770 <118>sce.padstate  0000: 00 00 00 00 80 80 80 80  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  00 00 80 3f 00 00 00 00
+17:01:58.770 <118>sce.padstate  0020: 00 00 80 3f 00 00 00 00  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00
+17:01:58.770 <118>sce.padstate  0040: 00 00 00 00 00 00 00 00  00 00 00 00 01 00 00 00  ed 6d 3c 00 00 00 00 00  00 00 00 00 00 00 00 00
+17:01:58.770 <118>sce.padstate  0060: 00 00 00 00 00 00 00 00  01 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  aa aa aa aa aa aa aa aa
+17:01:58.772 <118>sce.appinfo   rc 0/0, wrote [0, 72) = 72 bytes; 0 hole(s) totalling 0 bytes; 0 byte(s) in the 0xAA run only, 0 in the 0x55 run only   <- sceKernelGetAppInfo: extent is the size of what it fills for this process
+17:01:58.772 <118>sce.appinfo   0000: 0c 18 01 60 01 00 00 00  00 00 00 00 00 00 00 00  4f 52 42 53 30 30 30 30  37 00 00 00 00 00 00 00
+17:01:58.772 <118>sce.appinfo   0020: 00 00 00 00 00 00 00 00  00 00 00 00 01 00 00 00  4a 00 00 00 00 00 00 00  00 00 20 00 00 00 00 00
+17:01:58.772 <118>sce.appinfo   0040: 00 00 00 00 00 00 00 00  aa aa aa aa aa aa aa aa  aa aa aa aa aa aa aa aa  aa aa aa aa aa aa aa aa
+17:01:58.772 <118>sce.swver     rc 0/0, wrote [8, 40) = 32 bytes; 0 hole(s) totalling 0 bytes; 0 byte(s) in the 0xAA run only, 0 in the 0x55 run only   <- sceKernelGetSystemSwVersion at size 0x28: bytes 0..7 are OURS and excluded, so a report of [8, L) measures no start and is not a structure size
+17:01:58.772 <118>sce.swver     0000: 28 00 00 00 00 00 00 00  31 31 2e 30 30 38 2e 30  30 31 00 00 00 00 00 00  00 00 00 00 00 00 00 00
+17:01:58.772 <118>sce.swver     0020: 00 00 00 00 01 80 00 11  aa aa aa aa aa aa aa aa  aa aa aa aa aa aa aa aa  aa aa aa aa aa aa aa aa
+17:01:58.772 <118>sce.swversz   size in 0x28, size out 0x28 after the 0x55 run   <- unchanged: either untouched or written with the same value; this cannot tell those apart and records no write
+17:01:58.772 <118>sce.swverbig  rc 0/0, wrote [8, 40) = 32 bytes; 0 hole(s) totalling 0 bytes; 0 byte(s) in the 0xAA run only, 0 in the 0x55 run only   <- the same call told it has 0x40 bytes: an extent ending at 0x28 means the call stops there, a larger one means 0x28 was only what it was asked for, and a nonzero rc means it refused
+17:01:58.772 <118>sce.swverbig  0000: 40 00 00 00 00 00 00 00  31 31 2e 30 30 38 2e 30  30 31 00 00 00 00 00 00  00 00 00 00 00 00 00 00
+17:01:58.772 <118>sce.swverbig  0020: 00 00 00 00 01 80 00 11  aa aa aa aa aa aa aa aa  aa aa aa aa aa aa aa aa  aa aa aa aa aa aa aa aa
+17:01:58.772 <118>sce.vquery0   rc 0/0, wrote [0, 72) = 72 bytes; 0 hole(s) totalling 0 bytes; 0 byte(s) in the 0xAA run only, 0 in the 0x55 run only   <- sceKernelVirtualQuery over a page that is mapped by construction
+17:01:58.772 <118>sce.vquery0   0000: 00 c0 58 00 00 00 00 00  00 40 63 00 00 00 00 00  00 00 00 00 00 00 00 00  03 00 00 00 00 00 00 00
+17:01:58.772 <118>sce.vquery0   0020: 11 65 78 65 63 75 74 61  62 6c 65 00 00 00 00 00  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00
+17:01:58.772 <118>sce.vquery0   0040: 00 00 00 00 00 00 00 00  aa aa aa aa aa aa aa aa  aa aa aa aa aa aa aa aa  aa aa aa aa aa aa aa aa
+17:01:58.772 <118>sce.vquery1   rc 0/0, wrote [0, 72) = 72 bytes; 0 hole(s) totalling 0 bytes; 0 byte(s) in the 0xAA run only, 0 in the 0x55 run only   <- sceKernelVirtualQuery over a page that is mapped by construction
+17:01:58.772 <118>sce.vquery1   0000: 00 c0 58 00 00 00 00 00  00 40 63 00 00 00 00 00  00 00 00 00 00 00 00 00  03 00 00 00 00 00 00 00
+17:01:58.772 <118>sce.vquery1   0020: 11 65 78 65 63 75 74 61  62 6c 65 00 00 00 00 00  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00
+17:01:58.772 <118>sce.vquery1   0040: 00 00 00 00 00 00 00 00  aa aa aa aa aa aa aa aa  aa aa aa aa aa aa aa aa  aa aa aa aa aa aa aa aa
+17:01:58.772 <118>sce.vout     sceVideoOutOpen rc/handle 1309737216   <- want > 0; a negative value is an error code and the flip-status probe below is then skipped
+17:01:58.772 <118>sce.flipstat  rc 0/0, wrote [0, 60) = 60 bytes; 1 hole(s) totalling 8 bytes; 0 byte(s) in the 0xAA run only, 0 in the 0x55 run only   <- sceVideoOutGetFlipStatus with no flip submitted: counters should be zero
+17:01:58.772 <118>sce.flipstat  0000: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  ff ff ff ff ff ff ff ff
+17:01:58.772 <118>sce.flipstat  0020: 00 00 00 00 00 00 00 00  aa aa aa aa aa aa aa aa  00 00 00 00 00 00 00 00  ff ff ff ff aa aa aa aa
+17:01:58.772 <118>sce.kbdmod  sceSysmoduleIsLoaded(0x0106) 0, load rc 0x00000000   <- 0 means loaded; anything else and every keyboard call below is skipped, because sceKeyboardInit on an unloaded module ends the process silently
+17:01:58.772 <118>sce.kbd     sceKeyboardInit rc 0x00000000, sceKeyboardOpen rc/handle 30082304
+17:01:58.772 <118>sce.kbdstate  rc 0/0, wrote [0, 96) = 96 bytes; 0 hole(s) totalling 0 bytes; 0 byte(s) in the 0xAA run only, 0 in the 0x55 run only   <- sceKeyboardReadState with no key held
+17:01:58.772 <118>sce.kbdstate  0000: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  01 00 00 00 01 00 00 00  00 00 00 00 00 00 00 00
+17:01:58.772 <118>sce.kbdstate  0020: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00
+17:01:58.772 <118>sce.kbdstate  0040: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00
+17:01:58.772 <118>sce.abi9    --- the page-boundary searches begin here; every probe below faults on purpose and is caught. Each logs N, whether it faulted, and its rc (ABI-9)
+17:01:58.772 <118>sce.lightbar  fill 0x00 N=4096: returned rc 0x80920006   <- control: at the maximum a fault is NOT about the page boundary
+17:01:58.772 <118>sce.lightbar  fill 0x00 N=1: FAULTED rc 0x7fffffff
+17:01:58.772 <118>sce.lightbar  fill 0x00 N=2048: returned rc 0x8002000b
+17:01:58.772 <118>sce.lightbar  fill 0x00 N=1024: returned rc 0x8002000b
+17:01:58.772 <118>sce.lightbar  fill 0x00 N=512: returned rc 0x8002000b
+17:01:58.772 <118>sce.lightbar  fill 0x00 N=256: returned rc 0x8002000b
+17:01:58.772 <118>sce.lightbar  fill 0x00 N=128: returned rc 0x8002000b
+17:01:58.772 <118>sce.lightbar  fill 0x00 N=64: returned rc 0x8002000b
+17:01:58.772 <118>sce.lightbar  fill 0x00 N=32: returned rc 0x8002000b
+17:01:58.772 <118>sce.lightbar  fill 0x00 N=16: returned rc 0x8002000b
+17:01:58.772 <118>sce.lightbar  fill 0x00 N=8: returned rc 0x8002000b
+17:01:58.772 <118>sce.lightbar  fill 0x00 N=4: returned rc 0x8002000b
+17:01:58.772 <118>sce.lightbar  fill 0x00 N=2: returned rc 0x8002000b
+17:01:58.772 <118>sce.lightbar  fill 0x00: ⚠ VOID — the post-control at N=4096 answered rc 0x8002000b but the pre-control answered 0x80920006. The search corrupted this module's state (a fault unwound through it with a lock held), so the floor of 2 is an artefact and NOT a measurement
+17:01:58.772 <118>sce.lightbar  fill 0xff N=4096: returned rc 0x8002000b   <- control: at the maximum a fault is NOT about the page boundary
+17:01:58.772 <118>sce.lightbar  fill 0xff N=1: returned rc 0x8002000b
+17:01:58.772 <118>sce.lightbar  fill 0xff: no fault with 1 readable byte and the SAME rc 0x8002000b as the control — this call read at most 1 byte of the structure on this path
+17:01:58.772 <118>sce.lightbar  fill 0x01 N=4096: returned rc 0x8002000b   <- control: at the maximum a fault is NOT about the page boundary
+17:01:58.772 <118>sce.lightbar  fill 0x01 N=1: returned rc 0x8002000b
+17:01:58.772 <118>sce.lightbar  fill 0x01: no fault with 1 readable byte and the SAME rc 0x8002000b as the control — this call read at most 1 byte of the structure on this path
+17:01:58.772 <118>sce.vibrate   fill 0x00 N=4096: returned rc 0x8002000b   <- control: at the maximum a fault is NOT about the page boundary
+17:01:58.772 <118>sce.vibrate   fill 0x00 N=1: returned rc 0x8002000b
+17:01:58.772 <118>sce.vibrate   fill 0x00: no fault with 1 readable byte and the SAME rc 0x8002000b as the control — this call read at most 1 byte of the structure on this path
+17:01:58.772 <118>sce.vibrate   fill 0xff N=4096: returned rc 0x8002000b   <- control: at the maximum a fault is NOT about the page boundary
+17:01:58.772 <118>sce.vibrate   fill 0xff N=1: returned rc 0x8002000b
+17:01:58.772 <118>sce.vibrate   fill 0xff: no fault with 1 readable byte and the SAME rc 0x8002000b as the control — this call read at most 1 byte of the structure on this path
+17:01:58.772 <118>sce.vibrate   fill 0x01 N=4096: returned rc 0x8002000b   <- control: at the maximum a fault is NOT about the page boundary
+17:01:58.772 <118>sce.vibrate   fill 0x01 N=1: returned rc 0x8002000b
+17:01:58.772 <118>sce.vibrate   fill 0x01: no fault with 1 readable byte and the SAME rc 0x8002000b as the control — this call read at most 1 byte of the structure on this path
+17:01:58.772 <118>sce.imemod  sceSysmoduleIsLoaded(0x0096) 0, load rc 0x00000000   <- 0 means loaded. Anything else and BOTH IME probes are skipped: an unresolved import is not catchable and ends the run (measured 2026-09-24)
+17:01:58.772 <118>sce.imeresult rc -2135162617/-2135162617, NOTHING written in 4096 bytes   <- sceImeDialogGetResult with NO dialog open: an early rejection fills less than a real result would, so treat the extent as a floor for this path only
+17:01:58.772 <118>sce.imeinit   fill 0x00 N=4096: returned rc 0x80bc0017   <- control: at the maximum a fault is NOT about the page boundary
+17:01:58.773 <118>sce.imeinit   fill 0x00 N=1: FAULTED rc 0x7fffffff
+17:01:58.773 <118>sce.imeinit   fill 0x00 N=2048: returned rc 0x80bc0017
+17:01:58.773 <118>sce.imeinit   fill 0x00 N=1024: returned rc 0x80bc0017
+17:01:58.773 <118>sce.imeinit   fill 0x00 N=512: returned rc 0x80bc0017
+17:01:58.773 <118>sce.imeinit   fill 0x00 N=256: returned rc 0x80bc0017
+17:01:58.773 <118>sce.imeinit   fill 0x00 N=128: returned rc 0x80bc0017
+17:01:58.773 <118>sce.imeinit   fill 0x00 N=64: FAULTED rc 0x7fffffff
+17:01:58.773 <118>sce.imeinit   fill 0x00 N=96: returned rc 0x80bc0017
+17:01:58.773 <118>sce.imeinit   fill 0x00 N=80: FAULTED rc 0x7fffffff
+17:01:58.773 <118>sce.imeinit   fill 0x00 N=88: FAULTED rc 0x7fffffff
+17:01:58.773 <118>sce.imeinit   fill 0x00 N=92: FAULTED rc 0x7fffffff
+17:01:58.774 <118>sce.imeinit   fill 0x00 N=94: FAULTED rc 0x7fffffff
+17:01:58.774 <118>sce.imeinit   fill 0x00 N=95: FAULTED rc 0x7fffffff
+17:01:58.774 <118>sce.imeinit   fill 0x00: READ EXTENT FLOOR 96 bytes (faults at 95, returns at 96), and the post-control still answers 0x80bc0017   <- a floor on this path with these values, not the structure's size
+17:01:58.774 <118>sce.imeinit   fill 0xff N=4096: returned rc 0x80bc0011   <- control: at the maximum a fault is NOT about the page boundary
+17:01:58.774 <118>sce.imeinit   fill 0xff N=1: FAULTED rc 0x7fffffff
+17:01:58.774 <118>sce.imeinit   fill 0xff N=2048: returned rc 0x80bc0011
+17:01:58.774 <118>sce.imeinit   fill 0xff N=1024: returned rc 0x80bc0011
+17:01:58.774 <118>sce.imeinit   fill 0xff N=512: returned rc 0x80bc0011
+17:01:58.774 <118>sce.imeinit   fill 0xff N=256: returned rc 0x80bc0011
+17:01:58.774 <118>sce.imeinit   fill 0xff N=128: returned rc 0x80bc0011
+17:01:58.774 <118>sce.imeinit   fill 0xff N=64: FAULTED rc 0x7fffffff
+17:01:58.775 <118>sce.imeinit   fill 0xff N=96: returned rc 0x80bc0011
+17:01:58.775 <118>sce.imeinit   fill 0xff N=80: FAULTED rc 0x7fffffff
+17:01:58.775 <118>sce.imeinit   fill 0xff N=88: FAULTED rc 0x7fffffff
+17:01:58.775 <118>sce.imeinit   fill 0xff N=92: FAULTED rc 0x7fffffff
+17:01:58.775 <118>sce.imeinit   fill 0xff N=94: FAULTED rc 0x7fffffff
+17:01:58.775 <118>sce.imeinit   fill 0xff N=95: FAULTED rc 0x7fffffff
+17:01:58.775 <118>sce.imeinit   fill 0xff: READ EXTENT FLOOR 96 bytes (faults at 95, returns at 96), and the post-control still answers 0x80bc0011   <- a floor on this path with these values, not the structure's size
+17:01:58.775 <118>sce.imeinit   fill 0x01 N=4096: returned rc 0x80bc0011   <- control: at the maximum a fault is NOT about the page boundary
+17:01:58.775 <118>sce.imeinit   fill 0x01 N=1: FAULTED rc 0x7fffffff
+17:01:58.775 <118>sce.imeinit   fill 0x01 N=2048: returned rc 0x80bc0011
+17:01:58.775 <118>sce.imeinit   fill 0x01 N=1024: returned rc 0x80bc0011
+17:01:58.775 <118>sce.imeinit   fill 0x01 N=512: returned rc 0x80bc0011
+17:01:58.775 <118>sce.imeinit   fill 0x01 N=256: returned rc 0x80bc0011
+17:01:58.775 <118>sce.imeinit   fill 0x01 N=128: returned rc 0x80bc0011
+17:01:58.775 <118>sce.imeinit   fill 0x01 N=64: FAULTED rc 0x7fffffff
+17:01:58.775 <118>sce.imeinit   fill 0x01 N=96: returned rc 0x80bc0011
+17:01:58.775 <118>sce.imeinit   fill 0x01 N=80: FAULTED rc 0x7fffffff
+17:01:58.775 <118>sce.imeinit   fill 0x01 N=88: FAULTED rc 0x7fffffff
+17:01:58.775 <118>sce.imeinit   fill 0x01 N=92: FAULTED rc 0x7fffffff
+17:01:58.775 <118>sce.imeinit   fill 0x01 N=94: FAULTED rc 0x7fffffff
+17:01:58.775 <118>sce.imeinit   fill 0x01 N=95: FAULTED rc 0x7fffffff
+17:01:58.775 <118>sce.imeinit   fill 0x01: READ EXTENT FLOOR 96 bytes (faults at 95, returns at 96), and the post-control still answers 0x80bc0011   <- a floor on this path with these values, not the structure's size
+17:01:58.775 <118>sce.abi9    imeinit: ⚠ if every fill gives the same small N, that is where a size or version check refused, not where reading stops for a parameter block this call accepts
+17:01:58.775 <118>sce.fault   scePadReadState over a buffer 4 bytes short of a PROT_NONE page FAULTED at 0x200370000   <- the write is unchecked; an input probe must catch the signal every time, and a sweep that does not will end the process (doc-4)

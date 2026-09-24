@@ -1,0 +1,31 @@
+10:23:48.250 <118>sce.usinit  sceUserServiceInitialize rc 0x00000000   <- want 0x00000000, or 0x80960003 (ALREADY_INITIALIZED, which is fine); 0x80960002 is NOT_INITIALIZED and means this call itself failed
+10:23:48.250 <118>sce.users     rc 0/0, wrote [0, 16) = 16 bytes; 0 hole(s) totalling 0 bytes; 0 byte(s) in the 0xAA run only, 0 in the 0x55 run only   <- want rc 0/0 and 16 bytes = 4 x int32; anything else and the rest of this section is suspect
+10:23:48.250 <118>sce.users     0000: <user> ff ff ff ff  ff ff ff ff ff ff ff ff  aa aa aa aa aa aa aa aa  aa aa aa aa aa aa aa aa
+10:23:48.250 <118>sce.pad     scePadInit rc 0x00000000, user id <user>, handle 62915840   <- want rc 0, a real user id (not -1), and a handle > 0
+10:23:48.250 <118>sce.padstate  rc 0/0, wrote [0, 120) = 120 bytes; 0 hole(s) totalling 0 bytes; 0 byte(s) in the 0xAA run only, 0 in the 0x55 run only   <- the write extent is this structure's size; compare it with what <orbis/pad.h> claims
+10:23:48.250 <118>sce.padstate  0000: 00 00 00 00 80 80 80 80  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  00 00 80 3f 00 00 00 00
+10:23:48.250 <118>sce.padstate  0020: 00 00 80 3f 00 00 00 00  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00
+10:23:48.250 <118>sce.padstate  0040: 00 00 00 00 00 00 00 00  00 00 00 00 01 00 00 00  c0 bf 3c 00 00 00 00 00  00 00 00 00 00 00 00 00
+10:23:48.250 <118>sce.padstate  0060: 00 00 00 00 00 00 00 00  01 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  aa aa aa aa aa aa aa aa
+10:23:48.250 <118>sce.appinfo   rc 0/0, wrote [0, 72) = 72 bytes; 0 hole(s) totalling 0 bytes; 0 byte(s) in the 0xAA run only, 0 in the 0x55 run only   <- sceKernelGetAppInfo: extent is the size of what it fills for this process
+10:23:48.250 <118>sce.appinfo   0000: 0c 12 01 60 01 00 00 00  00 00 00 00 00 00 00 00  4f 52 42 53 30 30 30 30  37 00 00 00 00 00 00 00
+10:23:48.250 <118>sce.appinfo   0020: 00 00 00 00 00 00 00 00  00 00 00 00 01 00 00 00  4a 00 00 00 00 00 00 00  00 00 20 00 00 00 00 00
+10:23:48.250 <118>sce.appinfo   0040: 00 00 00 00 00 00 00 00  aa aa aa aa aa aa aa aa  aa aa aa aa aa aa aa aa  aa aa aa aa aa aa aa aa
+10:23:48.250 <118>sce.vquery0   rc 0/0, wrote [0, 72) = 72 bytes; 0 hole(s) totalling 0 bytes; 0 byte(s) in the 0xAA run only, 0 in the 0x55 run only   <- sceKernelVirtualQuery over a page that is mapped by construction
+10:23:48.251 <118>sce.vquery0   0000: 00 80 58 00 00 00 00 00  00 00 63 00 00 00 00 00  00 00 00 00 00 00 00 00  03 00 00 00 00 00 00 00
+10:23:48.251 <118>sce.vquery0   0020: 11 65 78 65 63 75 74 61  62 6c 65 00 00 00 00 00  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00
+10:23:48.251 <118>sce.vquery0   0040: 00 00 00 00 00 00 00 00  aa aa aa aa aa aa aa aa  aa aa aa aa aa aa aa aa  aa aa aa aa aa aa aa aa
+10:23:48.251 <118>sce.vquery1   rc 0/0, wrote [0, 72) = 72 bytes; 0 hole(s) totalling 0 bytes; 0 byte(s) in the 0xAA run only, 0 in the 0x55 run only   <- sceKernelVirtualQuery over a page that is mapped by construction
+10:23:48.251 <118>sce.vquery1   0000: 00 80 58 00 00 00 00 00  00 00 63 00 00 00 00 00  00 00 00 00 00 00 00 00  03 00 00 00 00 00 00 00
+10:23:48.251 <118>sce.vquery1   0020: 11 65 78 65 63 75 74 61  62 6c 65 00 00 00 00 00  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00
+10:23:48.251 <118>sce.vquery1   0040: 00 00 00 00 00 00 00 00  aa aa aa aa aa aa aa aa  aa aa aa aa aa aa aa aa  aa aa aa aa aa aa aa aa
+10:23:48.251 <118>sce.vout     sceVideoOutOpen rc/handle 1309737216   <- want > 0; a negative value is an error code and the flip-status probe below is then skipped
+10:23:48.251 <118>sce.flipstat  rc 0/0, wrote [0, 60) = 60 bytes; 1 hole(s) totalling 8 bytes; 0 byte(s) in the 0xAA run only, 0 in the 0x55 run only   <- sceVideoOutGetFlipStatus with no flip submitted: counters should be zero
+10:23:48.251 <118>sce.flipstat  0000: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  ff ff ff ff ff ff ff ff
+10:23:48.251 <118>sce.flipstat  0020: 00 00 00 00 00 00 00 00  aa aa aa aa aa aa aa aa  00 00 00 00 00 00 00 00  ff ff ff ff aa aa aa aa
+10:23:48.251 <118>sce.kbdmod  sceSysmoduleIsLoaded(0x0106) 0, load rc 0x00000000   <- 0 means loaded; anything else and every keyboard call below is skipped, because sceKeyboardInit on an unloaded module ends the process silently
+10:23:48.251 <118>sce.kbd     sceKeyboardInit rc 0x00000000, sceKeyboardOpen rc/handle 29426944
+10:23:48.251 <118>sce.kbdstate  rc 0/0, wrote [0, 96) = 96 bytes; 0 hole(s) totalling 0 bytes; 0 byte(s) in the 0xAA run only, 0 in the 0x55 run only   <- sceKeyboardReadState with no key held
+10:23:48.252 <118>sce.kbdstate  0000: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  01 00 00 00 01 00 00 00  00 00 00 00 00 00 00 00
+10:23:48.253 <118>sce.kbdstate  0020: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00
+10:23:48.253 <118>sce.kbdstate  0040: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00

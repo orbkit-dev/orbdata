@@ -1,0 +1,237 @@
+{
+  "schema": "ps4-abi-hw-run/1",
+  "run": "2026-09-24-orb93b",
+  "log": "2026-09-24-orb93b.klog",
+  "firmware": "11.00",
+  "title": "ORBS00007",
+  "package": "g1smoke-ORBS00007-orb93",
+  "harness": {
+    "repository": "orbsdk",
+    "branch": "ORB-93, landed on main as 1e4231f",
+    "commit": "17d3958",
+    "source": "tests/g1-smoke/measure_sce.cpp"
+  },
+  "custody": "The console's klog, saved by the owner's klog client. The run prints its own provenance stamp (orbsdk ORB-91), which ingest-klog checks against this record. This file is the capture's lines in the stated range that contain \"<118>sce.\" or \"<118>stamp \", byte for byte, checked by ingest-klog --raw. ⚠ The capture was still being written when it was copied, so the pinned sha256 is that of a prefix, frozen in ~/.cache/ps4-abi-hw under its own name. This is the second of two runs of one build on this capture (18:11, relaunched by the owner), which the stamp alone cannot tell apart; the line range and the appId the system logged for each launch do. Whether the package was redeployed in between is recorded nowhere, so the package is its stamped stem",
+  "raw_capture": {
+    "file": "ps4-klog-20260924-143138.to-18h12.log",
+    "sha256": "5391db5fa3892336be1bb4fc35c9e16aee0a53a87689424e3d67eed5c88de140",
+    "lines": [
+      4195,
+      4406
+    ]
+  },
+  "control": {
+    "tag": "users",
+    "bytes": 16,
+    "why": "sceUserServiceGetLoginUserIdList fills the list of login user ids and this console supports four logins, so a correct measurement says 16 bytes, four int32. A run whose control says anything else yields nothing"
+  },
+  "targets": {
+    "users": {
+      "function": "sceUserServiceGetLoginUserIdList",
+      "library": "libSceUserService",
+      "module": "/system/common/lib/libSceUserService.sprx",
+      "arg": 0,
+      "method": "two-fills",
+      "call": "sceUserServiceGetLoginUserIdList(buf)",
+      "task": "ABI-8"
+    },
+    "padstate": {
+      "function": "scePadReadState",
+      "library": "libScePad",
+      "module": "/system/common/lib/libScePad.sprx",
+      "arg": 1,
+      "method": "two-fills",
+      "call": "scePadReadState(handle, buf)",
+      "task": "ABI-8"
+    },
+    "appinfo": {
+      "function": "sceKernelGetAppInfo",
+      "library": "libkernel",
+      "module": "/system/common/lib/libkernel.sprx",
+      "arg": 1,
+      "method": "two-fills",
+      "call": "sceKernelGetAppInfo(getpid(), buf)",
+      "task": "ABI-8"
+    },
+    "vquery0": {
+      "function": "sceKernelVirtualQuery",
+      "library": "libkernel",
+      "module": "/system/common/lib/libkernel.sprx",
+      "arg": 2,
+      "method": "two-fills",
+      "call": "sceKernelVirtualQuery(buf, 0, buf, 4096), over the harness's own static buffer",
+      "task": "ABI-8"
+    },
+    "vquery1": {
+      "function": "sceKernelVirtualQuery",
+      "library": "libkernel",
+      "module": "/system/common/lib/libkernel.sprx",
+      "arg": 2,
+      "method": "two-fills",
+      "call": "sceKernelVirtualQuery(buf, 1, buf, 4096), over the harness's own static buffer",
+      "task": "ABI-8"
+    },
+    "flipstat": {
+      "function": "sceVideoOutGetFlipStatus",
+      "library": "libSceVideoOut",
+      "module": "/system/common/lib/libSceVideoOut.sprx",
+      "arg": 1,
+      "method": "two-fills",
+      "call": "sceVideoOutGetFlipStatus(handle, buf), with no flip submitted",
+      "task": "ABI-8"
+    },
+    "kbdstate": {
+      "function": "sceKeyboardReadState",
+      "library": "libSceKeyboard",
+      "module": "/system/common/lib/libSceKeyboard.sprx",
+      "arg": 1,
+      "method": "two-fills",
+      "call": "sceKeyboardReadState(handle, buf), with no key held",
+      "task": "ABI-8"
+    },
+    "imeresult": {
+      "function": "sceImeDialogGetResult",
+      "library": "libSceImeDialog",
+      "module": "/system/common/lib/libSceImeDialog.sprx",
+      "arg": 0,
+      "method": "two-fills",
+      "call": "sceImeDialogGetResult(buf), with no dialog ever opened",
+      "task": "ABI-8"
+    },
+    "imeinit": {
+      "function": "sceImeDialogInit",
+      "library": "libSceImeDialog",
+      "module": "/system/common/lib/libSceImeDialog.sprx",
+      "arg": 0,
+      "method": "read-extent-search",
+      "call": "sceImeDialogInit(p, NULL), p placed so that N bytes are readable before a PROT_NONE page",
+      "task": "ABI-9"
+    },
+    "lightbar": {
+      "function": "scePadSetLightBar",
+      "library": "libScePad",
+      "module": "/system/common/lib/libScePad.sprx",
+      "arg": 1,
+      "method": "read-extent-search",
+      "call": "scePadSetLightBar(handle, p), p placed so that N bytes are readable before a PROT_NONE page",
+      "task": "ABI-9"
+    },
+    "vibrate": {
+      "function": "scePadSetVibration",
+      "library": "libScePad",
+      "module": "/system/common/lib/libScePad.sprx",
+      "arg": 1,
+      "method": "read-extent-search",
+      "call": "scePadSetVibration(handle, p), p placed so that N bytes are readable before a PROT_NONE page",
+      "task": "ABI-9"
+    },
+    "swver": {
+      "function": "sceKernelGetSystemSwVersion",
+      "library": "libkernel",
+      "module": "/system/common/lib/libkernel.sprx",
+      "arg": 0,
+      "method": "two-fills",
+      "call": "sceKernelGetSystemSwVersion(buf), with buf's first 8 bytes set to the size 0x28 and excluded from the fills",
+      "task": "ABI-27",
+      "input": {
+        "offset": 0,
+        "bytes": 8,
+        "why": "the size field, an in-parameter the harness sets before the call and leaves out of the fills"
+      }
+    },
+    "swverbig": {
+      "function": "sceKernelGetSystemSwVersion",
+      "library": "libkernel",
+      "module": "/system/common/lib/libkernel.sprx",
+      "arg": 0,
+      "method": "two-fills",
+      "call": "sceKernelGetSystemSwVersion(buf) over 4096 bytes, told the size is 0x40, with the size field excluded from the fills",
+      "task": "ABI-27",
+      "input": {
+        "offset": 0,
+        "bytes": 8,
+        "why": "the size field, an in-parameter the harness sets before the call and leaves out of the fills"
+      }
+    }
+  },
+  "void": {
+    "lightbar": "The harness itself printed VOID for fill 0x00: the control at N=4096 answered 0x80920006 before the search and 0x8002000b (EDEADLK) after it, because a fault unwound through libScePad with its lock held. The later fills returned 0x8002000b at N=1, as the control did, so nothing here was read by the structure's own path",
+    "vibrate": "Every rc is 0x8002000b (EDEADLK), because the lightbar searches before it had already left libScePad's lock held. Nothing here was read by the structure's own path"
+  },
+  "context": [
+    "usinit",
+    "pad",
+    "vout",
+    "kbdmod",
+    "kbd",
+    "abi9",
+    "imemod",
+    "fault",
+    "swversz"
+  ],
+  "corroboration": [
+    {
+      "tag": "users",
+      "offset": 0,
+      "bytes": "<user>",
+      "reads_as": "user id <user>",
+      "matches": "the user the console's shell reported active in the same capture",
+      "source": {
+        "raw_line": 4128,
+        "text": "18:11:54.866 <118>[Theme/I] : ActiveUserChanged : From : [BLUE(userId = <user>)]"
+      }
+    },
+    {
+      "tag": "appinfo",
+      "offset": 0,
+      "bytes": "0c 1a 01 60",
+      "reads_as": "0x60011a0c",
+      "matches": "the appId the system logged when it created this launch",
+      "source": {
+        "raw_line": 4178,
+        "text": "18:11:57.112 <118>[AppMgr Trace]: New App, appId=0x60011a0c, created"
+      }
+    },
+    {
+      "tag": "appinfo",
+      "offset": 16,
+      "bytes": "4f 52 42 53 30 30 30 30 37 00",
+      "reads_as": "\"ORBS00007\", NUL-terminated",
+      "matches": "the title id the system launched",
+      "source": {
+        "raw_line": 4113,
+        "text": "18:11:54.666 <118>[SceLncService] launchApp(ORBS00007)"
+      }
+    },
+    {
+      "tag": "vquery0",
+      "offset": 33,
+      "bytes": "65 78 65 63 75 74 61 62 6c 65 00",
+      "reads_as": "\"executable\", NUL-terminated",
+      "matches": "the queried address is the harness's own static buffer, which lies in the executable's mapping",
+      "source": {
+        "harness": "measure_sce.cpp passes `buf`, a function-local static, as the address to query"
+      }
+    },
+    {
+      "tag": "vquery1",
+      "offset": 33,
+      "bytes": "65 78 65 63 75 74 61 62 6c 65 00",
+      "reads_as": "\"executable\", NUL-terminated",
+      "matches": "the queried address is the harness's own static buffer, which lies in the executable's mapping",
+      "source": {
+        "harness": "measure_sce.cpp passes `buf`, a function-local static, as the address to query"
+      }
+    },
+    {
+      "tag": "swverbig",
+      "offset": 0,
+      "bytes": "40 00 00 00 00 00 00 00",
+      "reads_as": "the size field still 0x40 after the call",
+      "matches": "the 0x40 the harness passed: a call writing its true size back would have left 0x28, so the field is not written back",
+      "source": {
+        "harness": "measure_sce.cpp sets the size field to 0x40 before the call for the sce.swverbig probe"
+      }
+    }
+  ]
+}

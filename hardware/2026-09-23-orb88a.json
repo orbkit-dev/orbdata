@@ -1,0 +1,53 @@
+{
+  "schema": "ps4-abi-hw-run/1",
+  "run": "2026-09-23-orb88a",
+  "log": "2026-09-23-orb88a.klog",
+  "firmware": "11.00",
+  "title": "ORBS00007",
+  "package": null,
+  "harness": {
+    "repository": "orbsdk",
+    "branch": "research/orb-88",
+    "commit": "7c90376",
+    "source": "tests/g1-smoke/measure_sce.cpp"
+  },
+  "custody": "The console's klog, streamed over the network and saved by the owner's klog client as the raw capture below, which runs from 07:49 on 2026-09-23 to 14:31 on 2026-09-24 and holds four sce.* runs. This file is the raw capture's lines in the stated range that contain \"<118>sce.\", byte for byte, which `ps4-abi ingest-klog --raw` checks. Kept because its control FAILED and that is the result: sceUserServiceGetLoginUserIdList answered 0x80960002 (NOT_INITIALIZED) and wrote nothing, because this harness never called sceUserServiceInitialize, and the run yields no number. ⚠ The package file name is recorded nowhere and is unattributed. The tie to the commit rests on the orbsdk session's attribution: the commit minute (23:06, the run 23:09), and the probe set, where only this commit has no sce.usinit",
+  "raw_capture": {
+    "file": "ps4-klog-20260923-074919.log",
+    "sha256": "9760bc9aedc0803655fc0bb066129d2caaafc2869f2d5cc54743b1c6d75b4448",
+    "lines": [
+      27354,
+      27358
+    ]
+  },
+  "control": {
+    "tag": "users",
+    "bytes": 16,
+    "why": "sceUserServiceGetLoginUserIdList fills the list of login user ids and this console supports four logins, so a correct measurement says 16 bytes, four int32. A run whose control says anything else yields nothing"
+  },
+  "targets": {
+    "users": {
+      "function": "sceUserServiceGetLoginUserIdList",
+      "library": "libSceUserService",
+      "module": "/system/common/lib/libSceUserService.sprx",
+      "arg": 0,
+      "method": "two-fills",
+      "call": "sceUserServiceGetLoginUserIdList(buf)",
+      "task": "ABI-8"
+    },
+    "padstate": {
+      "function": "scePadReadState",
+      "library": "libScePad",
+      "module": "/system/common/lib/libScePad.sprx",
+      "arg": 1,
+      "method": "two-fills",
+      "call": "scePadReadState(handle, buf)",
+      "task": "ABI-8"
+    }
+  },
+  "context": [
+    "pad",
+    "fault"
+  ],
+  "corroboration": []
+}

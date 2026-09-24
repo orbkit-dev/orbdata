@@ -1,0 +1,58 @@
+# Hardware runs, as received
+
+Text a console printed, kept as the input `ps4-abi ingest-klog` reads into `measured/hardware/`
+(decision-9, `docs/hardware-schema.md`). ⚠ Never a console binary: only what a measurement program
+logged.
+
+Each run is two files:
+
+- **`<run>.klog`**: the run's `<118>sce.*` lines, cut byte for byte from the raw capture the record
+  names. `ps4-abi klog-extract` cuts it and `ingest-klog --raw` checks it. The raw captures stay
+  outside the repository, in `~/.cache/ps4-abi-hw/`, because they are the console's whole system log.
+- **`<run>.json`**: written by a person. It records the harness commit, the chain of custody, which tag
+  called which function, void results with their reasons, and values that match something the console
+  logged elsewhere. It holds no number the ingest reads; every checkable claim in it is checked
+  against the klog.
+
+| run | harness (orbsdk) | package | what it gives |
+|---|---|---|---|
+| `2026-09-23-orb88a` | `research/orb-88` @ `7c90376` | unattributed | **nothing**: its control failed (`NOT_INITIALIZED`, no `sceUserServiceInitialize`), which is the control working |
+| `2026-09-23-orb88b` | `research/orb-88` @ `b5e7dd9` | unattributed | users 16, padstate 120 |
+| `2026-09-24-abi89a` | `research/abi-8-9` @ `3884b0c` | unattributed | the ABI-8 five and the calibrations. It then died on the unloaded libSceImeDialog (`PRX_NOT_RESOLVED_FUNCTION`) |
+| `2026-09-24-abi89b` | `research/abi-8-9` @ `85220cd` | `g1smoke-ORBS00007-abi89b-1027-20260924.pkg` | everything: ABI-8, ABI-9, and the pad searches, which are void |
+| `2026-09-24-orb91` | ORB-91 @ `5e9cebc` (**stamped**) | stem `g1smoke-ORBS00007-orb91` | the same probes on another build, repeating every extent and the 96-byte floor; its own stamp ties it to its build (ABI-27) |
+| `2026-09-24-orb93a` | ORB-93 @ `17d3958` (**stamped**) | `g1smoke-ORBS00007-orb93-1701-20260924.pkg` | adds `sceKernelGetSystemSwVersion`: it writes [8, 40) whether told 0x28 or 0x40, and does not write back the size field, which is an input; so no size (ABI-27) |
+| `2026-09-24-orb93b` | ORB-93 @ `17d3958` (**stamped**) | stem `g1smoke-ORBS00007-orb93` | the same build relaunched at 18:11; one stamp for both runs, told apart by line range and appId |
+
+The first four come from one raw capture, `ps4-klog-20260923-074919.log` (sha256 `9760bc9a…`). The owner's
+klog client saved it on the host from 07:49 on 2026-09-23 to 14:31 on 2026-09-24. `orb91` comes from
+`ps4-klog-20260924-143138.log`, copied while the capture was still being written: its pinned sha256
+(`920d1ada…`) is that of a prefix, frozen in `~/.cache/ps4-abi-hw`.
+
+⚠ **The first four logs carry no build stamp of their own.** Each run's tie to its commit is the orbsdk session's
+attribution, and it rests on two lines of evidence:
+
+- the commit minute, which comes before the run's;
+- the probe set, including the probes each run did **not** print.
+
+⚠ The probe set identifies a commit only because the probes **changed** between these builds. Two runs
+from one commit, or two commits with the same probe set, would be indistinguishable. Commit-minute
+bracketing alone is circumstantial: it assumes every build ran promptly and in order, which held here.
+
+The HHMM in a package name is the minute of the deploy (orbsdk `tests/g1-smoke/build.sh`), not a build or
+commit time. Three package names are recorded nowhere: the operator's tag text existed only on the command line. They are unattributed rather than guessed. decision-9
+requires every future run to print its own stamp.
+
+Since orbsdk ORB-91 a run prints `stamp commit … package … title …` and `stamp firmware …` before
+anything else. `ingest-klog` checks them against the run's record: commit and title must be equal,
+the record's firmware must begin the stamp's, and the record's package must **begin with** the stamped
+stem, because the file on the console adds the deploy minute and date.
+
+## What may and may not be read from these
+
+- ⚠ `lightbar` and `vibrate` in `abi89b` are **void**. After the first fault every rc is `0x8002000b`
+  (EDEADLK): the fault's `siglongjmp` left libScePad's lock held. The line `READ EXTENT FLOOR 2 bytes`
+  is an artefact of that.
+- ⚠ The `sce.abi9 imeinit` line after the searches is the harness author's prediction, and the data
+  refuted it. It is not a conclusion.
+- Everything after `   <- ` on a line is the author's prose, not data. The parser discards it.

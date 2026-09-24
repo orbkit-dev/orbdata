@@ -1,0 +1,10 @@
+23:12:10.185 <118>sce.usinit  sceUserServiceInitialize rc 0x00000000   <- want 0x00000000, or 0x80960003 (ALREADY_INITIALIZED, which is fine); 0x80960002 is NOT_INITIALIZED and means this call itself failed
+23:12:10.185 <118>sce.users     rc 0/0, wrote [0, 16) = 16 bytes; 0 hole(s) totalling 0 bytes; 0 byte(s) in the 0xAA run only, 0 in the 0x55 run only   <- want rc 0/0 and 16 bytes = 4 x int32; anything else and the rest of this section is suspect
+23:12:10.185 <118>sce.users     0000: <user> ff ff ff ff  ff ff ff ff ff ff ff ff  aa aa aa aa aa aa aa aa  aa aa aa aa aa aa aa aa
+23:12:10.185 <118>sce.pad     scePadInit rc 0x00000000, user id <user>, handle 62784768   <- want rc 0, a real user id (not -1), and a handle > 0
+23:12:10.185 <118>sce.padstate  rc 0/0, wrote [0, 120) = 120 bytes; 0 hole(s) totalling 0 bytes; 0 byte(s) in the 0xAA run only, 0 in the 0x55 run only   <- the write extent is this structure's size; compare it with what <orbis/pad.h> claims
+23:12:10.185 <118>sce.padstate  0000: 00 00 00 00 80 80 80 80  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  00 00 80 3f 00 00 00 00
+23:12:10.185 <118>sce.padstate  0020: 00 00 80 3f 00 00 00 00  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00
+23:12:10.185 <118>sce.padstate  0040: 00 00 00 00 00 00 00 00  00 00 00 00 01 00 00 00  5c 31 3d 00 00 00 00 00  00 00 00 00 00 00 00 00
+23:12:10.185 <118>sce.padstate  0060: 00 00 00 00 00 00 00 00  01 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  aa aa aa aa aa aa aa aa
+23:12:10.185 <118>sce.fault   scePadReadState over a buffer 4 bytes short of a PROT_NONE page FAULTED at 0x200368000   <- the write is unchecked; an input probe must catch the signal every time, and a sweep that does not will end the process (doc-4)

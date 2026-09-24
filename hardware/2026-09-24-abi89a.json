@@ -1,0 +1,155 @@
+{
+  "schema": "ps4-abi-hw-run/1",
+  "run": "2026-09-24-abi89a",
+  "log": "2026-09-24-abi89a.klog",
+  "firmware": "11.00",
+  "title": "ORBS00007",
+  "package": null,
+  "harness": {
+    "repository": "orbsdk",
+    "branch": "research/abi-8-9",
+    "commit": "3884b0c",
+    "source": "tests/g1-smoke/measure_sce.cpp"
+  },
+  "custody": "The console's klog, streamed over the network and saved by the owner's klog client as the raw capture below, which runs from 07:49 on 2026-09-23 to 14:31 on 2026-09-24 and holds four sce.* runs. This file is the raw capture's lines in the stated range that contain \"<118>sce.\", byte for byte, which `ps4-abi ingest-klog --raw` checks. The run ended at the IME step with exception 0xa0020101 (PRX_NOT_RESOLVED_FUNCTION): libSceImeDialog was never loaded, so its first call could not resolve, and nothing after kbdstate was printed. ⚠ The package file name is recorded nowhere and is unattributed. The tie to the commit rests on the orbsdk session's attribution: the commit minute (10:21, the run 10:23), and the probe set, where only this commit has imeresult straight after kbdstate with no module load before it, which is what an unresolved import at that point needs",
+  "raw_capture": {
+    "file": "ps4-klog-20260923-074919.log",
+    "sha256": "9760bc9aedc0803655fc0bb066129d2caaafc2869f2d5cc54743b1c6d75b4448",
+    "lines": [
+      34293,
+      34324
+    ]
+  },
+  "control": {
+    "tag": "users",
+    "bytes": 16,
+    "why": "sceUserServiceGetLoginUserIdList fills the list of login user ids and this console supports four logins, so a correct measurement says 16 bytes, four int32. A run whose control says anything else yields nothing"
+  },
+  "targets": {
+    "users": {
+      "function": "sceUserServiceGetLoginUserIdList",
+      "library": "libSceUserService",
+      "module": "/system/common/lib/libSceUserService.sprx",
+      "arg": 0,
+      "method": "two-fills",
+      "call": "sceUserServiceGetLoginUserIdList(buf)",
+      "task": "ABI-8"
+    },
+    "padstate": {
+      "function": "scePadReadState",
+      "library": "libScePad",
+      "module": "/system/common/lib/libScePad.sprx",
+      "arg": 1,
+      "method": "two-fills",
+      "call": "scePadReadState(handle, buf)",
+      "task": "ABI-8"
+    },
+    "appinfo": {
+      "function": "sceKernelGetAppInfo",
+      "library": "libkernel",
+      "module": "/system/common/lib/libkernel.sprx",
+      "arg": 1,
+      "method": "two-fills",
+      "call": "sceKernelGetAppInfo(getpid(), buf)",
+      "task": "ABI-8"
+    },
+    "vquery0": {
+      "function": "sceKernelVirtualQuery",
+      "library": "libkernel",
+      "module": "/system/common/lib/libkernel.sprx",
+      "arg": 2,
+      "method": "two-fills",
+      "call": "sceKernelVirtualQuery(buf, 0, buf, 4096), over the harness's own static buffer",
+      "task": "ABI-8"
+    },
+    "vquery1": {
+      "function": "sceKernelVirtualQuery",
+      "library": "libkernel",
+      "module": "/system/common/lib/libkernel.sprx",
+      "arg": 2,
+      "method": "two-fills",
+      "call": "sceKernelVirtualQuery(buf, 1, buf, 4096), over the harness's own static buffer",
+      "task": "ABI-8"
+    },
+    "flipstat": {
+      "function": "sceVideoOutGetFlipStatus",
+      "library": "libSceVideoOut",
+      "module": "/system/common/lib/libSceVideoOut.sprx",
+      "arg": 1,
+      "method": "two-fills",
+      "call": "sceVideoOutGetFlipStatus(handle, buf), with no flip submitted",
+      "task": "ABI-8"
+    },
+    "kbdstate": {
+      "function": "sceKeyboardReadState",
+      "library": "libSceKeyboard",
+      "module": "/system/common/lib/libSceKeyboard.sprx",
+      "arg": 1,
+      "method": "two-fills",
+      "call": "sceKeyboardReadState(handle, buf), with no key held",
+      "task": "ABI-8"
+    }
+  },
+  "context": [
+    "usinit",
+    "pad",
+    "vout",
+    "kbdmod",
+    "kbd"
+  ],
+  "corroboration": [
+    {
+      "tag": "users",
+      "offset": 0,
+      "bytes": "<user>",
+      "reads_as": "user id <user>",
+      "matches": "the user the console's shell reported active in the same capture",
+      "source": {
+        "raw_line": 34117,
+        "text": "10:23:42.250 <118>[Theme/I] : ActiveUserChanged : From : [BLUE(userId = <user>)]"
+      }
+    },
+    {
+      "tag": "appinfo",
+      "offset": 0,
+      "bytes": "0c 12 01 60",
+      "reads_as": "0x6001120c",
+      "matches": "the appId the system logged when it created this launch",
+      "source": {
+        "raw_line": 34189,
+        "text": "10:23:44.850 <118>[AppMgr Trace]: New App, appId=0x6001120c, created"
+      }
+    },
+    {
+      "tag": "appinfo",
+      "offset": 16,
+      "bytes": "4f 52 42 53 30 30 30 30 37 00",
+      "reads_as": "\"ORBS00007\", NUL-terminated",
+      "matches": "the title id the system launched",
+      "source": {
+        "raw_line": 34102,
+        "text": "10:23:42.050 <118>[SceLncService] launchApp(ORBS00007)"
+      }
+    },
+    {
+      "tag": "vquery0",
+      "offset": 33,
+      "bytes": "65 78 65 63 75 74 61 62 6c 65 00",
+      "reads_as": "\"executable\", NUL-terminated",
+      "matches": "the queried address is the harness's own static buffer, which lies in the executable's mapping",
+      "source": {
+        "harness": "measure_sce.cpp passes `buf`, a function-local static, as the address to query"
+      }
+    },
+    {
+      "tag": "vquery1",
+      "offset": 33,
+      "bytes": "65 78 65 63 75 74 61 62 6c 65 00",
+      "reads_as": "\"executable\", NUL-terminated",
+      "matches": "the queried address is the harness's own static buffer, which lies in the executable's mapping",
+      "source": {
+        "harness": "measure_sce.cpp passes `buf`, a function-local static, as the address to query"
+      }
+    }
+  ]
+}
