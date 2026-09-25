@@ -12,7 +12,8 @@
         "arity": "the run returned without a use of any integer argument register, so nothing was established in either direction: arity unknown, which is a result, and not arity zero",
         "ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00): nothing bounds the arity from above",
         "fields": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
-        "float_arguments": "no argument was seen arriving in a vector register on this path; the run poisons the integer registers, so this is silence about the float registers rather than a finding",
+        "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
+        "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
         "int_registers_unseen": [
           "rdi",
@@ -23,6 +24,8 @@
           "r9"
         ],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
+        "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
+        "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
@@ -36,7 +39,8 @@
           "method": "sigprobe run of the callee: at the ret that left the function, who last wrote rax, eax, ax or al on the path the run took — an instruction of the function's own code and the width of the register it wrote, or nothing since entry, or a call or syscall whose value was passed through (see reproduce[])",
           "ret_at": "0x675",
           "source_bits": null,
-          "task": "ABI-18"
+          "task": "ABI-18",
+          "thread_value": false
         }
       ],
       "variadic": {
@@ -57,7 +61,8 @@
         "arity": "the run returned without a use of any integer argument register, so nothing was established in either direction: arity unknown, which is a result, and not arity zero",
         "ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00): nothing bounds the arity from above",
         "fields": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
-        "float_arguments": "no argument was seen arriving in a vector register on this path; the run poisons the integer registers, so this is silence about the float registers rather than a finding",
+        "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
+        "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
         "int_registers_unseen": [
           "rdi",
@@ -68,6 +73,8 @@
           "r9"
         ],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
+        "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
+        "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
@@ -81,7 +88,8 @@
           "method": "sigprobe run of the callee: at the ret that left the function, who last wrote rax, eax, ax or al on the path the run took — an instruction of the function's own code and the width of the register it wrote, or nothing since entry, or a call or syscall whose value was passed through (see reproduce[])",
           "ret_at": "0x153f",
           "source_bits": null,
-          "task": "ABI-18"
+          "task": "ABI-18",
+          "thread_value": false
         }
       ],
       "variadic": {
@@ -113,12 +121,50 @@
           "task": "ABI-1"
         }
       ],
+      "flows": {
+        "assumes": "the run followed one path, and another may pass an argument elsewhere. A value arriving whole is the caller's argument unchanged; what the callee does with it, and whether the role is the same at both ends, is not measured. ⚠ moved: false is a value still in its own register, which this function may never have touched: it shows the callee could read it, not that it was passed",
+        "edges": [
+          {
+            "at": "0x96e",
+            "bits": 64,
+            "callee_position": 0,
+            "moved": false,
+            "nids": [],
+            "position": 0,
+            "target": "0xa30",
+            "to": "internal"
+          },
+          {
+            "at": "0x96e",
+            "bits": 64,
+            "callee_position": 1,
+            "moved": false,
+            "nids": [],
+            "position": 1,
+            "target": "0xa30",
+            "to": "internal"
+          },
+          {
+            "at": "0x96e",
+            "bits": 64,
+            "callee_position": 5,
+            "moved": false,
+            "nids": [],
+            "position": 5,
+            "target": "0xa30",
+            "to": "internal"
+          }
+        ],
+        "method": "sigprobe run of the callee: at each call and syscall the run reached, which planted argument arrived in which of the callee's argument registers, and at what width; a call's target read from the instruction, and named by the PLT entry it is (an import) or the export at that address (an internal call)",
+        "task": "ABI-53"
+      },
       "library": "libSceKeyboard",
       "nid": "6HpE68bzX6M",
       "not_established": {
         "ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00): nothing bounds the arity from above",
         "fields": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
-        "float_arguments": "no argument was seen arriving in a vector register on this path; the run poisons the integer registers, so this is silence about the float registers rather than a finding",
+        "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
+        "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
         "int_registers_unseen": [
           "rdx",
@@ -128,8 +174,41 @@
         ],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "returns": "the run returned by the ret at 0x999, outside the export's st_size of 0x7 bytes: the function reached it by a tail call, and the value is the tail callee's",
+        "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
+        "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
+      },
+      "uses": {
+        "assumes": "the run followed one path, so an instruction it never reached is silence, not absence. ⚠ The probe's report keeps no order between these, so which of them came first is not recorded here: the sites are sorted by address, which is not the order they ran in. A value arriving at a syscall unmoved is counted only where FreeBSD's table says the syscall reads that position, and even then the function itself may never have touched it",
+        "method": "sigprobe run of the callee: every instruction the run tied to an argument register's planted value. A read or a write through it as a pointer (the field's instruction), a move of it into another argument register before a call (the call), its arrival at a syscall (the syscall), and for a vector register the instruction that read it before anything wrote it",
+        "sites": [
+          {
+            "at": "0x959",
+            "how": "written through",
+            "position": 1,
+            "register": "rsi"
+          },
+          {
+            "at": "0x95d",
+            "how": "written through",
+            "position": 1,
+            "register": "rsi"
+          },
+          {
+            "at": "0x962",
+            "how": "written through",
+            "position": 1,
+            "register": "rsi"
+          },
+          {
+            "at": "0x967",
+            "how": "written through",
+            "position": 1,
+            "register": "rsi"
+          }
+        ],
+        "task": "ABI-46"
       },
       "variadic": {
         "method": "prologue read with probe-core's disassembler: `test al,al` present AND all eight of xmm0..xmm7 spilled distinctly by movaps/vmovaps within the first 2 instruction(s) / 7 byte(s) of the function. ⚠ The naive form — an %al test plus any movaps — calls creat and nanosleep variadic and is not this rule",
@@ -151,13 +230,75 @@
         "ceiling_from_first_call": null,
         "import_call_returns": "placeholder"
       },
+      "flows": {
+        "assumes": "the run followed one path, and another may pass an argument elsewhere. A value arriving whole is the caller's argument unchanged; what the callee does with it, and whether the role is the same at both ends, is not measured. ⚠ moved: false is a value still in its own register, which this function may never have touched: it shows the callee could read it, not that it was passed",
+        "edges": [
+          {
+            "at": "0x15c8",
+            "bits": 64,
+            "callee_position": 2,
+            "library": "libkernel",
+            "moved": false,
+            "nid": "wuCroIGjt2g",
+            "position": 2,
+            "target": "0x108",
+            "to": "import"
+          },
+          {
+            "at": "0x15c8",
+            "bits": 64,
+            "callee_position": 3,
+            "library": "libkernel",
+            "moved": false,
+            "nid": "wuCroIGjt2g",
+            "position": 3,
+            "target": "0x108",
+            "to": "import"
+          },
+          {
+            "at": "0x15c8",
+            "bits": 64,
+            "callee_position": 4,
+            "library": "libkernel",
+            "moved": false,
+            "nid": "wuCroIGjt2g",
+            "position": 4,
+            "target": "0x108",
+            "to": "import"
+          },
+          {
+            "at": "0x15c8",
+            "bits": 64,
+            "callee_position": 5,
+            "library": "libkernel",
+            "moved": false,
+            "nid": "wuCroIGjt2g",
+            "position": 5,
+            "target": "0x108",
+            "to": "import"
+          }
+        ],
+        "method": "sigprobe run of the callee: at each call and syscall the run reached, which planted argument arrived in which of the callee's argument registers, and at what width; a call's target read from the instruction, and named by the PLT entry it is (an import) or the export at that address (an internal call)",
+        "task": "ABI-53"
+      },
       "library": "libSceKeyboard",
       "nid": "6zKouhabgjM",
       "not_established": {
         "arity": "the run returned without a use of any integer argument register, so nothing was established in either direction: arity unknown, which is a result, and not arity zero",
         "ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00): nothing bounds the arity from above",
         "fields": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
-        "float_arguments": "no argument was seen arriving in a vector register on this path; the run poisons the integer registers, so this is silence about the float registers rather than a finding",
+        "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
+        "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
+        "float_registers_forwarded": [
+          "xmm0",
+          "xmm1",
+          "xmm2",
+          "xmm3",
+          "xmm4",
+          "xmm5",
+          "xmm6",
+          "xmm7"
+        ],
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
         "int_registers_unseen": [
           "rdi",
@@ -167,7 +308,10 @@
           "r8",
           "r9"
         ],
+        "note_float_forwarded": "these vector argument registers were still untouched when control passed to something the probe does not run, an import or a tail call, which may read them: silence about them, not absence",
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
+        "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
+        "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
@@ -181,7 +325,8 @@
           "method": "sigprobe run of the callee: at the ret that left the function, who last wrote rax, eax, ax or al on the path the run took — an instruction of the function's own code and the width of the register it wrote, or nothing since entry, or a call or syscall whose value was passed through (see reproduce[])",
           "ret_at": "0x15da",
           "source_bits": null,
-          "task": "ABI-18"
+          "task": "ABI-18",
+          "thread_value": false
         }
       ],
       "variadic": {
@@ -202,7 +347,8 @@
         "arity": "the run returned without a use of any integer argument register, so nothing was established in either direction: arity unknown, which is a result, and not arity zero",
         "ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00): nothing bounds the arity from above",
         "fields": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
-        "float_arguments": "no argument was seen arriving in a vector register on this path; the run poisons the integer registers, so this is silence about the float registers rather than a finding",
+        "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
+        "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
         "int_registers_unseen": [
           "rdi",
@@ -213,6 +359,8 @@
           "r9"
         ],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
+        "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
+        "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
@@ -226,7 +374,8 @@
           "method": "sigprobe run of the callee: at the ret that left the function, who last wrote rax, eax, ax or al on the path the run took — an instruction of the function's own code and the width of the register it wrote, or nothing since entry, or a call or syscall whose value was passed through (see reproduce[])",
           "ret_at": "0x175c",
           "source_bits": null,
-          "task": "ABI-18"
+          "task": "ABI-18",
+          "thread_value": false
         }
       ],
       "variadic": {
@@ -247,7 +396,8 @@
         "arity": "the run returned without a use of any integer argument register, so nothing was established in either direction: arity unknown, which is a result, and not arity zero",
         "ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00): nothing bounds the arity from above",
         "fields": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
-        "float_arguments": "no argument was seen arriving in a vector register on this path; the run poisons the integer registers, so this is silence about the float registers rather than a finding",
+        "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
+        "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
         "int_registers_unseen": [
           "rdi",
@@ -258,6 +408,8 @@
           "r9"
         ],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
+        "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
+        "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
@@ -271,7 +423,8 @@
           "method": "sigprobe run of the callee: at the ret that left the function, who last wrote rax, eax, ax or al on the path the run took — an instruction of the function's own code and the width of the register it wrote, or nothing since entry, or a call or syscall whose value was passed through (see reproduce[])",
           "ret_at": "0x16ec",
           "source_bits": null,
-          "task": "ABI-18"
+          "task": "ABI-18",
+          "thread_value": false
         }
       ],
       "variadic": {
@@ -292,7 +445,8 @@
         "arity": "the run returned without a use of any integer argument register, so nothing was established in either direction: arity unknown, which is a result, and not arity zero",
         "ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00): nothing bounds the arity from above",
         "fields": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
-        "float_arguments": "no argument was seen arriving in a vector register on this path; the run poisons the integer registers, so this is silence about the float registers rather than a finding",
+        "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
+        "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
         "int_registers_unseen": [
           "rdi",
@@ -303,6 +457,8 @@
           "r9"
         ],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
+        "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
+        "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
@@ -316,7 +472,8 @@
           "method": "sigprobe run of the callee: at the ret that left the function, who last wrote rax, eax, ax or al on the path the run took — an instruction of the function's own code and the width of the register it wrote, or nothing since entry, or a call or syscall whose value was passed through (see reproduce[])",
           "ret_at": "0x381",
           "source_bits": null,
-          "task": "ABI-18"
+          "task": "ABI-18",
+          "thread_value": false
         }
       ],
       "variadic": {
@@ -337,7 +494,8 @@
         "arity": "the run returned without a use of any integer argument register, so nothing was established in either direction: arity unknown, which is a result, and not arity zero",
         "ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00): nothing bounds the arity from above",
         "fields": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
-        "float_arguments": "no argument was seen arriving in a vector register on this path; the run poisons the integer registers, so this is silence about the float registers rather than a finding",
+        "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
+        "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
         "int_registers_unseen": [
           "rdi",
@@ -348,6 +506,8 @@
           "r9"
         ],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
+        "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
+        "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
@@ -361,7 +521,8 @@
           "method": "sigprobe run of the callee: at the ret that left the function, who last wrote rax, eax, ax or al on the path the run took — an instruction of the function's own code and the width of the register it wrote, or nothing since entry, or a call or syscall whose value was passed through (see reproduce[])",
           "ret_at": "0x168f",
           "source_bits": null,
-          "task": "ABI-18"
+          "task": "ABI-18",
+          "thread_value": false
         }
       ],
       "variadic": {
@@ -382,7 +543,8 @@
         "arity": "the run returned without a use of any integer argument register, so nothing was established in either direction: arity unknown, which is a result, and not arity zero",
         "ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00): nothing bounds the arity from above",
         "fields": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
-        "float_arguments": "no argument was seen arriving in a vector register on this path; the run poisons the integer registers, so this is silence about the float registers rather than a finding",
+        "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
+        "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
         "int_registers_unseen": [
           "rdi",
@@ -393,6 +555,8 @@
           "r9"
         ],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
+        "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
+        "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
@@ -406,7 +570,8 @@
           "method": "sigprobe run of the callee: at the ret that left the function, who last wrote rax, eax, ax or al on the path the run took — an instruction of the function's own code and the width of the register it wrote, or nothing since entry, or a call or syscall whose value was passed through (see reproduce[])",
           "ret_at": "0x15a6",
           "source_bits": null,
-          "task": "ABI-18"
+          "task": "ABI-18",
+          "thread_value": false
         }
       ],
       "variadic": {
@@ -427,7 +592,8 @@
         "arity": "the run returned without a use of any integer argument register, so nothing was established in either direction: arity unknown, which is a result, and not arity zero",
         "ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00): nothing bounds the arity from above",
         "fields": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
-        "float_arguments": "no argument was seen arriving in a vector register on this path; the run poisons the integer registers, so this is silence about the float registers rather than a finding",
+        "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
+        "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
         "int_registers_unseen": [
           "rdi",
@@ -438,6 +604,8 @@
           "r9"
         ],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
+        "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
+        "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
@@ -451,7 +619,8 @@
           "method": "sigprobe run of the callee: at the ret that left the function, who last wrote rax, eax, ax or al on the path the run took — an instruction of the function's own code and the width of the register it wrote, or nothing since entry, or a call or syscall whose value was passed through (see reproduce[])",
           "ret_at": "0x1963",
           "source_bits": null,
-          "task": "ABI-18"
+          "task": "ABI-18",
+          "thread_value": false
         }
       ],
       "variadic": {
@@ -472,7 +641,8 @@
         "arity": "the run returned without a use of any integer argument register, so nothing was established in either direction: arity unknown, which is a result, and not arity zero",
         "ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00): nothing bounds the arity from above",
         "fields": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
-        "float_arguments": "no argument was seen arriving in a vector register on this path; the run poisons the integer registers, so this is silence about the float registers rather than a finding",
+        "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
+        "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
         "int_registers_unseen": [
           "rdi",
@@ -483,6 +653,8 @@
           "r9"
         ],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
+        "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
+        "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
@@ -496,7 +668,8 @@
           "method": "sigprobe run of the callee: at the ret that left the function, who last wrote rax, eax, ax or al on the path the run took — an instruction of the function's own code and the width of the register it wrote, or nothing since entry, or a call or syscall whose value was passed through (see reproduce[])",
           "ret_at": "0x183a",
           "source_bits": null,
-          "task": "ABI-18"
+          "task": "ABI-18",
+          "thread_value": false
         }
       ],
       "variadic": {
@@ -517,7 +690,8 @@
         "arity": "the run returned without a use of any integer argument register, so nothing was established in either direction: arity unknown, which is a result, and not arity zero",
         "ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00): nothing bounds the arity from above",
         "fields": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
-        "float_arguments": "no argument was seen arriving in a vector register on this path; the run poisons the integer registers, so this is silence about the float registers rather than a finding",
+        "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
+        "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
         "int_registers_unseen": [
           "rdi",
@@ -528,6 +702,8 @@
           "r9"
         ],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
+        "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
+        "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
@@ -541,7 +717,8 @@
           "method": "sigprobe run of the callee: at the ret that left the function, who last wrote rax, eax, ax or al on the path the run took — an instruction of the function's own code and the width of the register it wrote, or nothing since entry, or a call or syscall whose value was passed through (see reproduce[])",
           "ret_at": "0x18fc",
           "source_bits": null,
-          "task": "ABI-18"
+          "task": "ABI-18",
+          "thread_value": false
         }
       ],
       "variadic": {
@@ -562,7 +739,8 @@
         "arity": "the run returned without a use of any integer argument register, so nothing was established in either direction: arity unknown, which is a result, and not arity zero",
         "ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00): nothing bounds the arity from above",
         "fields": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
-        "float_arguments": "no argument was seen arriving in a vector register on this path; the run poisons the integer registers, so this is silence about the float registers rather than a finding",
+        "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
+        "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
         "int_registers_unseen": [
           "rdi",
@@ -573,6 +751,8 @@
           "r9"
         ],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
+        "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
+        "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
@@ -586,7 +766,8 @@
           "method": "sigprobe run of the callee: at the ret that left the function, who last wrote rax, eax, ax or al on the path the run took — an instruction of the function's own code and the width of the register it wrote, or nothing since entry, or a call or syscall whose value was passed through (see reproduce[])",
           "ret_at": "0x1179",
           "source_bits": null,
-          "task": "ABI-18"
+          "task": "ABI-18",
+          "thread_value": false
         }
       ],
       "variadic": {
@@ -607,7 +788,8 @@
         "arity": "the run returned without a use of any integer argument register, so nothing was established in either direction: arity unknown, which is a result, and not arity zero",
         "ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00): nothing bounds the arity from above",
         "fields": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
-        "float_arguments": "no argument was seen arriving in a vector register on this path; the run poisons the integer registers, so this is silence about the float registers rather than a finding",
+        "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
+        "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
         "int_registers_unseen": [
           "rdi",
@@ -618,6 +800,8 @@
           "r9"
         ],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
+        "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
+        "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
@@ -631,7 +815,8 @@
           "method": "sigprobe run of the callee: at the ret that left the function, who last wrote rax, eax, ax or al on the path the run took — an instruction of the function's own code and the width of the register it wrote, or nothing since entry, or a call or syscall whose value was passed through (see reproduce[])",
           "ret_at": "0x162f",
           "source_bits": null,
-          "task": "ABI-18"
+          "task": "ABI-18",
+          "thread_value": false
         }
       ],
       "variadic": {
@@ -652,7 +837,8 @@
         "arity": "the run returned without a use of any integer argument register, so nothing was established in either direction: arity unknown, which is a result, and not arity zero",
         "ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00): nothing bounds the arity from above",
         "fields": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
-        "float_arguments": "no argument was seen arriving in a vector register on this path; the run poisons the integer registers, so this is silence about the float registers rather than a finding",
+        "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
+        "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
         "int_registers_unseen": [
           "rdi",
@@ -663,6 +849,8 @@
           "r9"
         ],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
+        "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
+        "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
@@ -676,7 +864,8 @@
           "method": "sigprobe run of the callee: at the ret that left the function, who last wrote rax, eax, ax or al on the path the run took — an instruction of the function's own code and the width of the register it wrote, or nothing since entry, or a call or syscall whose value was passed through (see reproduce[])",
           "ret_at": "0x17d1",
           "source_bits": null,
-          "task": "ABI-18"
+          "task": "ABI-18",
+          "thread_value": false
         }
       ],
       "variadic": {
@@ -697,7 +886,8 @@
         "arity": "the run returned without a use of any integer argument register, so nothing was established in either direction: arity unknown, which is a result, and not arity zero",
         "ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00): nothing bounds the arity from above",
         "fields": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
-        "float_arguments": "no argument was seen arriving in a vector register on this path; the run poisons the integer registers, so this is silence about the float registers rather than a finding",
+        "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
+        "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
         "int_registers_unseen": [
           "rdi",
@@ -708,6 +898,8 @@
           "r9"
         ],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
+        "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
+        "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
@@ -721,7 +913,8 @@
           "method": "sigprobe run of the callee: at the ret that left the function, who last wrote rax, eax, ax or al on the path the run took — an instruction of the function's own code and the width of the register it wrote, or nothing since entry, or a call or syscall whose value was passed through (see reproduce[])",
           "ret_at": "0x12b4",
           "source_bits": null,
-          "task": "ABI-18"
+          "task": "ABI-18",
+          "thread_value": false
         }
       ],
       "variadic": {
@@ -742,7 +935,8 @@
         "arity": "the run returned without a use of any integer argument register, so nothing was established in either direction: arity unknown, which is a result, and not arity zero",
         "ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00): nothing bounds the arity from above",
         "fields": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
-        "float_arguments": "no argument was seen arriving in a vector register on this path; the run poisons the integer registers, so this is silence about the float registers rather than a finding",
+        "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
+        "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
         "int_registers_unseen": [
           "rdi",
@@ -753,6 +947,8 @@
           "r9"
         ],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
+        "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
+        "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
@@ -766,7 +962,8 @@
           "method": "sigprobe run of the callee: at the ret that left the function, who last wrote rax, eax, ax or al on the path the run took — an instruction of the function's own code and the width of the register it wrote, or nothing since entry, or a call or syscall whose value was passed through (see reproduce[])",
           "ret_at": "0x1b81",
           "source_bits": null,
-          "task": "ABI-18"
+          "task": "ABI-18",
+          "thread_value": false
         }
       ],
       "variadic": {
@@ -787,7 +984,8 @@
         "arity": "the run returned without a use of any integer argument register, so nothing was established in either direction: arity unknown, which is a result, and not arity zero",
         "ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00): nothing bounds the arity from above",
         "fields": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
-        "float_arguments": "no argument was seen arriving in a vector register on this path; the run poisons the integer registers, so this is silence about the float registers rather than a finding",
+        "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
+        "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
         "int_registers_unseen": [
           "rdi",
@@ -798,6 +996,8 @@
           "r9"
         ],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
+        "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
+        "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
@@ -811,7 +1011,8 @@
           "method": "sigprobe run of the callee: at the ret that left the function, who last wrote rax, eax, ax or al on the path the run took — an instruction of the function's own code and the width of the register it wrote, or nothing since entry, or a call or syscall whose value was passed through (see reproduce[])",
           "ret_at": "0x853",
           "source_bits": null,
-          "task": "ABI-18"
+          "task": "ABI-18",
+          "thread_value": false
         }
       ],
       "variadic": {
@@ -832,7 +1033,8 @@
         "arity": "the run returned without a use of any integer argument register, so nothing was established in either direction: arity unknown, which is a result, and not arity zero",
         "ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00): nothing bounds the arity from above",
         "fields": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
-        "float_arguments": "no argument was seen arriving in a vector register on this path; the run poisons the integer registers, so this is silence about the float registers rather than a finding",
+        "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
+        "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
         "int_registers_unseen": [
           "rdi",
@@ -843,6 +1045,8 @@
           "r9"
         ],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
+        "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
+        "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
@@ -856,7 +1060,8 @@
           "method": "sigprobe run of the callee: at the ret that left the function, who last wrote rax, eax, ax or al on the path the run took — an instruction of the function's own code and the width of the register it wrote, or nothing since entry, or a call or syscall whose value was passed through (see reproduce[])",
           "ret_at": "0x1b23",
           "source_bits": null,
-          "task": "ABI-18"
+          "task": "ABI-18",
+          "thread_value": false
         }
       ],
       "variadic": {
@@ -871,13 +1076,64 @@
         "ceiling_from_first_call": null,
         "import_call_returns": "placeholder"
       },
+      "flows": {
+        "assumes": "the run followed one path, and another may pass an argument elsewhere. A value arriving whole is the caller's argument unchanged; what the callee does with it, and whether the role is the same at both ends, is not measured. ⚠ moved: false is a value still in its own register, which this function may never have touched: it shows the callee could read it, not that it was passed",
+        "edges": [
+          {
+            "at": "0x1a1",
+            "bits": 64,
+            "callee_position": 3,
+            "library": "libkernel",
+            "moved": false,
+            "nid": "cmo1RIYva9o",
+            "position": 3,
+            "target": "0xc8",
+            "to": "import"
+          },
+          {
+            "at": "0x1a1",
+            "bits": 64,
+            "callee_position": 4,
+            "library": "libkernel",
+            "moved": false,
+            "nid": "cmo1RIYva9o",
+            "position": 4,
+            "target": "0xc8",
+            "to": "import"
+          },
+          {
+            "at": "0x1a1",
+            "bits": 64,
+            "callee_position": 5,
+            "library": "libkernel",
+            "moved": false,
+            "nid": "cmo1RIYva9o",
+            "position": 5,
+            "target": "0xc8",
+            "to": "import"
+          }
+        ],
+        "method": "sigprobe run of the callee: at each call and syscall the run reached, which planted argument arrived in which of the callee's argument registers, and at what width; a call's target read from the instruction, and named by the PLT entry it is (an import) or the export at that address (an internal call)",
+        "task": "ABI-53"
+      },
       "library": "libSceKeyboard",
       "nid": "wadT3QBCGY0",
       "not_established": {
         "arity": "the run returned without a use of any integer argument register, so nothing was established in either direction: arity unknown, which is a result, and not arity zero",
         "ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00): nothing bounds the arity from above",
         "fields": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
-        "float_arguments": "no argument was seen arriving in a vector register on this path; the run poisons the integer registers, so this is silence about the float registers rather than a finding",
+        "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
+        "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
+        "float_registers_forwarded": [
+          "xmm0",
+          "xmm1",
+          "xmm2",
+          "xmm3",
+          "xmm4",
+          "xmm5",
+          "xmm6",
+          "xmm7"
+        ],
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
         "int_registers_unseen": [
           "rdi",
@@ -887,7 +1143,10 @@
           "r8",
           "r9"
         ],
+        "note_float_forwarded": "these vector argument registers were still untouched when control passed to something the probe does not run, an import or a tail call, which may read them: silence about them, not absence",
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
+        "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
+        "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
@@ -901,7 +1160,8 @@
           "method": "sigprobe run of the callee: at the ret that left the function, who last wrote rax, eax, ax or al on the path the run took — an instruction of the function's own code and the width of the register it wrote, or nothing since entry, or a call or syscall whose value was passed through (see reproduce[])",
           "ret_at": "0x1dd",
           "source_bits": null,
-          "task": "ABI-18"
+          "task": "ABI-18",
+          "thread_value": false
         }
       ],
       "variadic": {
@@ -922,7 +1182,8 @@
         "arity": "the run returned without a use of any integer argument register, so nothing was established in either direction: arity unknown, which is a result, and not arity zero",
         "ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00): nothing bounds the arity from above",
         "fields": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
-        "float_arguments": "no argument was seen arriving in a vector register on this path; the run poisons the integer registers, so this is silence about the float registers rather than a finding",
+        "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
+        "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
         "int_registers_unseen": [
           "rdi",
@@ -934,6 +1195,8 @@
         ],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "returns": "the run returned by the ret at 0xb58, outside the export's st_size of 0xa bytes: the function reached it by a tail call, and the value is the tail callee's",
+        "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
+        "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
@@ -955,7 +1218,8 @@
         "arity": "the run returned without a use of any integer argument register, so nothing was established in either direction: arity unknown, which is a result, and not arity zero",
         "ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00): nothing bounds the arity from above",
         "fields": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
-        "float_arguments": "no argument was seen arriving in a vector register on this path; the run poisons the integer registers, so this is silence about the float registers rather than a finding",
+        "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
+        "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
         "int_registers_unseen": [
           "rdi",
@@ -966,6 +1230,8 @@
           "r9"
         ],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
+        "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
+        "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
@@ -979,7 +1245,8 @@
           "method": "sigprobe run of the callee: at the ret that left the function, who last wrote rax, eax, ax or al on the path the run took — an instruction of the function's own code and the width of the register it wrote, or nothing since entry, or a call or syscall whose value was passed through (see reproduce[])",
           "ret_at": "0xf98",
           "source_bits": null,
-          "task": "ABI-18"
+          "task": "ABI-18",
+          "thread_value": false
         }
       ],
       "variadic": {
@@ -999,9 +1266,9 @@
   "module": "libSceKeyboard",
   "pins": [
     {
-      "name": "orbsdk/nids/libSceKeyboard.yaml",
-      "note": "NID -> name -> module, and the firmware and console path of the image. ⚠ No name from it enters this file: a name is a choice and lives in names/ (decision-1)",
-      "revision": "sha256:0cb7fefe1ce40314d31674cd4695715e8a4b4ef7c4beeb39fa87734460aab660"
+      "name": "module cache",
+      "note": "the firmware and the console path of the image, from where it lies in the module cache: ps4-abi-modules/<firmware>/<console path>",
+      "revision": "11.00/system/common/lib/libSceKeyboard.sprx"
     },
     {
       "name": "caller corpus",
@@ -1089,8 +1356,8 @@
     {
       "name": "ps4-abi",
       "note": "every number in this file: probe-core runs each function, abi-core reads the SCE tables for the exports and their addresses, loops, aggregates and writes. The revision is the digest of those sources (abi-core/build.rs), not of a git tree",
-      "report_schema": "ps4-abi-probe/11",
-      "revision": "sha256:517553c9434008139d2d0393f666e613e0805e1c50151ae0a3439a760261dfa1"
+      "report_schema": "ps4-abi-probe/16",
+      "revision": "sha256:3a6a429758dd64a1aed49721868a0a1ca03a5e59e04eeebd7d693b95d866adce"
     },
     {
       "name": "x86jit",
