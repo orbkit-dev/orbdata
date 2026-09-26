@@ -14,6 +14,11 @@ Each run is two files:
   logged elsewhere. It holds no number the ingest reads; every checkable claim in it is checked
   against the klog.
 
+Since ABI-83 a run recorded by `ps4-abi record` (or `ps4-abi run`, ABI-56) is a directory,
+`hardware/<run>/`, holding `run.klog`, a generated `run.json` (`ps4-abi-hw-run/2`) and the experiment's
+source; `docs/hardware-schema.md`, "Recording a run". The experiments themselves are in
+`hardware/experiments/`. The flat runs below stay as they were received.
+
 | run | harness (orbsdk) | package | what it gives |
 |---|---|---|---|
 | `2026-09-23-orb88a` | `research/orb-88` @ `7c90376` | unattributed | **nothing**: its control failed (`NOT_INITIALIZED`, no `sceUserServiceInitialize`), which is the control working |
@@ -23,6 +28,14 @@ Each run is two files:
 | `2026-09-24-orb91` | ORB-91 @ `5e9cebc` (**stamped**) | stem `g1smoke-ORBS00007-orb91` | the same probes on another build, repeating every extent and the 96-byte floor; its own stamp ties it to its build (ABI-27) |
 | `2026-09-24-orb93a` | ORB-93 @ `17d3958` (**stamped**) | `g1smoke-ORBS00007-orb93-1701-20260924.pkg` | adds `sceKernelGetSystemSwVersion`: it writes [8, 40) whether told 0x28 or 0x40, and does not write back the size field, which is an input; so no size (ABI-27) |
 | `2026-09-24-orb93b` | ORB-93 @ `17d3958` (**stamped**) | stem `g1smoke-ORBS00007-orb93` | the same build relaunched at 18:11; one stamp for both runs, told apart by line range and appId |
+
+| run (directory) | harness (ps4-abi) | what it gives |
+|---|---|---|
+| `2026-09-25-hello-9` | `hello.c` @ `d7a7667-dirty` | built and sent by `ps4-abi run`: its stamp, firmware `11.008.001`, and `sceKernelGetSystemSwVersion` called with rc 0; measures nothing |
+| `2026-09-25-dlsym-2` | `dlsym.c` @ `d7a7667-dirty` | syscall 591 with handle 0 resolves nothing (rc 0x3, carry set) before and after syscalls 659 (count 1) and 592 (count 33); no firmware stamp; measures nothing |
+
+⚠ `d7a7667` was a commit on the ABI-56 branch before it was rebased and squashed into `9801726`, and the build was
+`-dirty` besides: neither run's binary sha256 can be reproduced from a commit on `main`.
 
 The first four come from one raw capture, `ps4-klog-20260923-074919.log` (sha256 `9760bc9a…`). The owner's
 klog client saved it on the host from 07:49 on 2026-09-23 to 14:31 on 2026-09-24. `orb91` comes from

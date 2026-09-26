@@ -300,6 +300,7 @@
       "callers": [
         {
           "accepted": false,
+          "after": [],
           "arg_address": [
             false,
             false,
@@ -337,6 +338,9 @@
             false
           ],
           "at": "0x7c7a",
+          "before": [
+            "KR6QDasuKco"
+          ],
           "first_call": false,
           "float_sound_ceiling": 0,
           "function": "fn_7b90",
@@ -411,6 +415,26 @@
           "thread_value": false
         }
       ],
+      "usage": {
+        "after": [],
+        "assumes": "the run takes one path through each caller, the one the probe's emulated returns and any plant led it down, so an import on another path is missing and one the probe's values alone led to may be present. A window counts imports the caller and what it called in its own image did, by NID; a call through a pointer the probe could not follow is not in it. A neighbour is order in one run, not a dependency between the two functions",
+        "before": [
+          {
+            "count": 1,
+            "nid": "KR6QDasuKco",
+            "sample": "libSceInjectedBundle.sprx:fn_7b90:0x7c7a"
+          }
+        ],
+        "distinct": {
+          "after": 0,
+          "before": 1
+        },
+        "method": "each caller run to its call site, every call through one of the caller's imports recorded in run order; per site, the imports its run called just before and just after it, within the window. Aggregated over the corpus's call sites: per NID, how many sites had it in their window, and the first such site",
+        "sites": 1,
+        "source": "1 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware 11.00",
+        "task": "ABI-54",
+        "window": 3
+      },
       "variadic": {
         "method": "prologue read with probe-core's disassembler: `test al,al` present AND all eight of xmm0..xmm7 spilled distinctly by movaps/vmovaps within the first 64 instruction(s) / 748 byte(s) of the function. ⚠ The naive form — an %al test plus any movaps — calls creat and nanosleep variadic and is not this rule",
         "task": "ABI-6",
@@ -754,6 +778,7 @@
       "callers": [
         {
           "accepted": true,
+          "after": [],
           "arg_address": [
             true,
             false,
@@ -799,6 +824,7 @@
             false
           ],
           "at": "0x7c5c",
+          "before": [],
           "first_call": true,
           "float_sound_ceiling": 8,
           "function": "fn_7b90",
@@ -956,6 +982,20 @@
           "task": "ABI-31",
           "value": 16
         }
+      },
+      "usage": {
+        "after": [],
+        "assumes": "the run takes one path through each caller, the one the probe's emulated returns and any plant led it down, so an import on another path is missing and one the probe's values alone led to may be present. A window counts imports the caller and what it called in its own image did, by NID; a call through a pointer the probe could not follow is not in it. A neighbour is order in one run, not a dependency between the two functions",
+        "before": [],
+        "distinct": {
+          "after": 0,
+          "before": 0
+        },
+        "method": "each caller run to its call site, every call through one of the caller's imports recorded in run order; per site, the imports its run called just before and just after it, within the window. Aggregated over the corpus's call sites: per NID, how many sites had it in their window, and the first such site",
+        "sites": 1,
+        "source": "1 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware 11.00",
+        "task": "ABI-54",
+        "window": 3
       },
       "uses": {
         "assumes": "the run followed one path, so an instruction it never reached is silence, not absence. ⚠ The probe's report keeps no order between these, so which of them came first is not recorded here: the sites are sorted by address, which is not the order they ran in. A value arriving at a syscall unmoved is counted only where FreeBSD's table says the syscall reads that position, and even then the function itself may never have touched it",
@@ -2404,6 +2444,24 @@
           "zero": null
         }
       ],
+      "field_flows": {
+        "assumes": "the run followed one path, and read every field as 0, so a path taken only for another value is not seen. A value that went through the stack, or through arithmetic, is not followed: an absent edge is silence. What the callee does with the value is its own measurement, not this one",
+        "edges": [
+          {
+            "at": "0x7f9",
+            "bits": 32,
+            "callee_position": 3,
+            "nids": [],
+            "offset": 0,
+            "read_at": "0x7f5",
+            "target": "0x2c70",
+            "to": "internal",
+            "width": 4
+          }
+        ],
+        "method": "sigprobe run of the callee: at each call and syscall the run reached, which argument register held what a load through this pointer argument read, carried there by moves alone, and at what width; the call's target named as for flows (ABI-53)",
+        "task": "ABI-77"
+      },
       "from": {
         "arg": 0,
         "function_nid": "CRD+jSErEJQ"
@@ -3841,8 +3899,8 @@
     {
       "name": "ps4-abi",
       "note": "every number in this file: probe-core runs each function, abi-core reads the SCE tables for the exports and their addresses, loops, aggregates and writes. The revision is the digest of those sources (abi-core/build.rs), not of a git tree",
-      "report_schema": "ps4-abi-probe/16",
-      "revision": "sha256:3a6a429758dd64a1aed49721868a0a1ca03a5e59e04eeebd7d693b95d866adce"
+      "report_schema": "ps4-abi-probe/17",
+      "revision": "sha256:4851b9fe294c3c81ac00d9cfbad665bacd7e9238d28bcecfdc296e1d2c5f5138"
     },
     {
       "name": "x86jit",
