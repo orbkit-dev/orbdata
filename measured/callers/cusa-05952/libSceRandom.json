@@ -10,18 +10,63 @@
     "id": "cusa-05952",
     "images": 9,
     "name": "retail title CUSA05952, decrypted, eboot.bin and sce_module",
-    "unreadable": [
-      "sce_sys/about/right.sprx: no string table"
-    ]
+    "relocations": {
+      "images": [
+        {
+          "applied_nowhere": 0,
+          "excluded_sites": [],
+          "image": "sce_module/libSceFios2.prx",
+          "image_sha256": "d7bd1129f719e20e2add4f9792e72389dc3fb44b79dc13c1c4da0239fe808750",
+          "not_applied_by_type": {
+            "16": 3
+          },
+          "refused": false
+        },
+        {
+          "applied_nowhere": 0,
+          "excluded_sites": [],
+          "image": "sce_module/libSceJobManager.prx",
+          "image_sha256": "5a1d79eb7dc2fe6c0baba5b4270fb60fab74b1ac10731fd93d8337f2d2404bef",
+          "not_applied_by_type": {
+            "16": 1
+          },
+          "refused": false
+        },
+        {
+          "applied_nowhere": 0,
+          "excluded_sites": [],
+          "image": "sce_module/libSceNpToolkit.prx",
+          "image_sha256": "ac57585f2b8bac3289e12a29191c423f27ff844ee641b79fc5f2df55aaef6407",
+          "not_applied_by_type": {
+            "16": 1
+          },
+          "refused": false
+        },
+        {
+          "applied_nowhere": 0,
+          "excluded_sites": [],
+          "image": "sce_module/libc.prx",
+          "image_sha256": "55b3d660d9ed9470aad013154c394ca9f4f72ac4a784846903058231f59bcd45",
+          "not_applied_by_type": {
+            "16": 13
+          },
+          "refused": false
+        }
+      ],
+      "method": "each caller image's relocations applied as probe-core applies them; a relocation of a type it does not apply, or of one it applies that lands nowhere (a symbol past its import region, or a target nothing maps), leaves the file's bytes where a loader would have written a word, and every run watches reads of those words",
+      "rule": "an image with a relocation applied nowhere is not run; in one whose other relocations are all applied, a call site is left out when a run its readings come from read an unapplied relocation's word, and every other site counts",
+      "task": "ABI-95"
+    },
+    "unreadable": ["sce_sys/about/right.sprx: no string table"]
   },
   "functions": {},
   "library": "libSceRandom",
-  "schema": "ps4-abi-callers/1",
+  "schema": "ps4-abi-callers/2",
   "structures": {},
   "tools": [
     {
       "name": "ps4-abi",
-      "revision": "sha256:998bf7cb0fa1aed3cb089f59b0efb164310cc023afad2e476dde8cec21c4de96"
+      "revision": "sha256:fca2fee880757d335531d3170555f178dea93a5b0ce269af04f5706a0d230c58"
     }
   ]
 }

@@ -10,18 +10,41 @@
     "id": "cusa-03173",
     "images": 9,
     "name": "retail title CUSA03173, decrypted, eboot.bin and sce_module",
-    "unreadable": [
-      "sce_sys/about/right.sprx: no string table"
-    ]
+    "relocations": {
+      "images": [
+        {
+          "applied_nowhere": 0,
+          "excluded_sites": [],
+          "image": "sce_module/libSceFios2.prx",
+          "image_sha256": "3b8eb4d5a5c5a7b381d8d0610077e6cd404c29695a686274802f6b2737f6bf22",
+          "not_applied_by_type": {
+            "16": 3
+          },
+          "refused": false
+        },
+        {
+          "applied_nowhere": 0,
+          "excluded_sites": [],
+          "image": "sce_module/libc.prx",
+          "image_sha256": "4378b47f46f1d856824a6f971db1a0c3f41833b77f49d2fba9538f667a139166",
+          "not_applied_by_type": {
+            "16": 14
+          },
+          "refused": false
+        }
+      ],
+      "method": "each caller image's relocations applied as probe-core applies them; a relocation of a type it does not apply, or of one it applies that lands nowhere (a symbol past its import region, or a target nothing maps), leaves the file's bytes where a loader would have written a word, and every run watches reads of those words",
+      "rule": "an image with a relocation applied nowhere is not run; in one whose other relocations are all applied, a call site is left out when a run its readings come from read an unapplied relocation's word, and every other site counts",
+      "task": "ABI-95"
+    },
+    "unreadable": ["sce_sys/about/right.sprx: no string table"]
   },
   "functions": {
     "1xxcMiGu2fo": {
       "arity": {
         "ceiling": {
           "assumes": "each caller was compiled against Sony's prototype and type-checked against it, so a register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer register arguments only: a seventh argument would go on the stack, which nothing here reads",
-          "callers": [
-            "eboot.bin:fn_d1bd50:0xd1bdfe"
-          ],
+          "callers": ["eboot.bin:fn_d1bd50:0xd1bdfe"],
           "method": "the caller run to each call site in both import-return modes, and the argument registers read at the call: 1 + the highest position not holding the clobber marker an earlier emulated call left (decision-7). A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
           "source": "1 call site(s) in 1 caller image(s) of retail title CUSA03173, decrypted, eboot.bin and sce_module",
           "task": "ABI-7",
@@ -35,14 +58,7 @@
         {
           "accepted": true,
           "after": [],
-          "arg_address": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
+          "arg_address": [false, false, false, false, false, false],
           "arg_writers": [
             {
               "at": "0xd1bdf8",
@@ -75,24 +91,12 @@
               "by": "emulated_call"
             }
           ],
-          "arg_zero": [
-            true,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0xd1bdfe",
-          "before": [
-            "fPhymKNvK-A"
-          ],
+          "arg_zero": [true, false, false, false, false, false],
+          "before": ["fPhymKNvK-A"],
           "first_call": false,
           "float_sound_ceiling": 0,
-          "function": "fn_d1bd50",
           "id": "eboot.bin:fn_d1bd50:0xd1bdfe",
           "if_nothing_forwarded": 4,
-          "image": "eboot.bin",
           "image_sha256": "6764938b23539d29c936bca9880fc4a774e7b0099ce31c7e8c4b0f8bd0befb80",
           "modes_agree": true,
           "planted": null,
@@ -110,9 +114,7 @@
       "float_arity": {
         "ceiling": {
           "assumes": "each caller was compiled against Sony's prototype, so a vector register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the eight vector argument registers only: a ninth float argument would go on the stack",
-          "callers": [
-            "eboot.bin:fn_d1bd50:0xd1bdfe"
-          ],
+          "callers": ["eboot.bin:fn_d1bd50:0xd1bdfe"],
           "method": "the caller run to each call site in both import-return modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the clobber marker an earlier emulated call left there (decision-7, applied to the vector registers). A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
           "source": "1 call site(s) in 1 caller image(s) of retail title CUSA03173, decrypted, eboot.bin and sce_module",
           "task": "ABI-38",
@@ -140,9 +142,7 @@
       "stack_arity": {
         "ceiling": {
           "assumes": "each caller was compiled against Sony's prototype, and a callee may overwrite its stack arguments, so a caller writes them again before every call: an eightbyte it did not write since its previous call is no argument. ⚠ A local the caller wrote there counts too, which only raises the bound",
-          "callers": [
-            "eboot.bin:fn_d1bd50:0xd1bdfe"
-          ],
+          "callers": ["eboot.bin:fn_d1bd50:0xd1bdfe"],
           "method": "the caller run to each call site in both import-return modes, and the eightbytes above rsp at the call that the caller's own code wrote since its previous call, pushes included: 1 + the highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
           "source": "1 call site(s) in 1 caller image(s) of retail title CUSA03173, decrypted, eboot.bin and sce_module",
           "task": "ABI-31",
@@ -174,9 +174,7 @@
       "arity": {
         "ceiling": {
           "assumes": "each caller was compiled against Sony's prototype and type-checked against it, so a register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer register arguments only: a seventh argument would go on the stack, which nothing here reads",
-          "callers": [
-            "eboot.bin:fn_1c406a0:0x1c40728"
-          ],
+          "callers": ["eboot.bin:fn_1c406a0:0x1c40728"],
           "method": "the caller run to each call site in both import-return modes, and the argument registers read at the call: 1 + the highest position not holding the clobber marker an earlier emulated call left (decision-7). A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
           "source": "1 call site(s) in 1 caller image(s) of retail title CUSA03173, decrypted, eboot.bin and sce_module",
           "task": "ABI-7",
@@ -189,17 +187,8 @@
       "callers": [
         {
           "accepted": true,
-          "after": [
-            "p-o74CnoNzY"
-          ],
-          "arg_address": [
-            true,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
+          "after": ["p-o74CnoNzY"],
+          "arg_address": [true, false, false, false, false, false],
           "arg_writers": [
             {
               "at": "0xcc0845",
@@ -213,22 +202,12 @@
             null,
             null
           ],
-          "arg_zero": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0xcc084a",
+          "arg_zero": [false, false, false, false, false, false],
           "before": [],
           "first_call": true,
           "float_sound_ceiling": 8,
-          "function": "fn_cc0800",
           "id": "eboot.bin:fn_cc0800:0xcc084a",
           "if_nothing_forwarded": 1,
-          "image": "eboot.bin",
           "image_sha256": "6764938b23539d29c936bca9880fc4a774e7b0099ce31c7e8c4b0f8bd0befb80",
           "modes_agree": true,
           "planted": null,
@@ -244,18 +223,8 @@
         },
         {
           "accepted": true,
-          "after": [
-            "b7kJI+nx2hg",
-            "b7kJI+nx2hg"
-          ],
-          "arg_address": [
-            true,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
+          "after": ["b7kJI+nx2hg", "b7kJI+nx2hg"],
+          "arg_address": [true, false, false, false, false, false],
           "arg_writers": [
             {
               "at": "0xcc8156",
@@ -269,22 +238,12 @@
             null,
             null
           ],
-          "arg_zero": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0xcc815b",
+          "arg_zero": [false, false, false, false, false, false],
           "before": [],
           "first_call": true,
           "float_sound_ceiling": 8,
-          "function": "fn_cc8130",
           "id": "eboot.bin:fn_cc8130:0xcc815b",
           "if_nothing_forwarded": 1,
-          "image": "eboot.bin",
           "image_sha256": "6764938b23539d29c936bca9880fc4a774e7b0099ce31c7e8c4b0f8bd0befb80",
           "modes_agree": true,
           "planted": null,
@@ -301,14 +260,7 @@
         {
           "accepted": true,
           "after": [],
-          "arg_address": [
-            true,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
+          "arg_address": [true, false, false, false, false, false],
           "arg_writers": [
             {
               "at": "0x1c40723",
@@ -332,25 +284,12 @@
               "by": "emulated_call"
             }
           ],
-          "arg_zero": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0x1c40728",
-          "before": [
-            "g8cM39EUZ6o",
-            "0aR2aWmQal4"
-          ],
+          "arg_zero": [false, false, false, false, false, false],
+          "before": ["g8cM39EUZ6o", "0aR2aWmQal4"],
           "first_call": false,
           "float_sound_ceiling": 1,
-          "function": "fn_1c406a0",
           "id": "eboot.bin:fn_1c406a0:0x1c40728",
           "if_nothing_forwarded": 1,
-          "image": "eboot.bin",
           "image_sha256": "6764938b23539d29c936bca9880fc4a774e7b0099ce31c7e8c4b0f8bd0befb80",
           "modes_agree": true,
           "planted": null,
@@ -367,14 +306,7 @@
         {
           "accepted": true,
           "after": [],
-          "arg_address": [
-            true,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
+          "arg_address": [true, false, false, false, false, false],
           "arg_writers": [
             {
               "at": "0x1c415b7",
@@ -388,22 +320,12 @@
             null,
             null
           ],
-          "arg_zero": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0x1c415bb",
+          "arg_zero": [false, false, false, false, false, false],
           "before": [],
           "first_call": true,
           "float_sound_ceiling": 8,
-          "function": "fn_1c415a0",
           "id": "eboot.bin:fn_1c415a0:0x1c415bb",
           "if_nothing_forwarded": 1,
-          "image": "eboot.bin",
           "image_sha256": "6764938b23539d29c936bca9880fc4a774e7b0099ce31c7e8c4b0f8bd0befb80",
           "modes_agree": true,
           "planted": null,
@@ -420,14 +342,7 @@
         {
           "accepted": true,
           "after": [],
-          "arg_address": [
-            true,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
+          "arg_address": [true, false, false, false, false, false],
           "arg_writers": [
             {
               "at": "0x1e75a80",
@@ -451,22 +366,12 @@
             null,
             null
           ],
-          "arg_zero": [
-            false,
-            false,
-            true,
-            true,
-            false,
-            false
-          ],
-          "at": "0x1e75a85",
+          "arg_zero": [false, false, true, true, false, false],
           "before": [],
           "first_call": true,
           "float_sound_ceiling": 8,
-          "function": "fn_1e759f0",
           "id": "eboot.bin:fn_1e759f0:0x1e75a85",
           "if_nothing_forwarded": 4,
-          "image": "eboot.bin",
           "image_sha256": "6764938b23539d29c936bca9880fc4a774e7b0099ce31c7e8c4b0f8bd0befb80",
           "modes_agree": true,
           "planted": "reads through a pointer argument return 1",
@@ -483,14 +388,7 @@
         {
           "accepted": true,
           "after": [],
-          "arg_address": [
-            true,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
+          "arg_address": [true, false, false, false, false, false],
           "arg_writers": [
             {
               "at": "0x1e768ea",
@@ -504,22 +402,12 @@
             null,
             null
           ],
-          "arg_zero": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0x1e768ef",
+          "arg_zero": [false, false, false, false, false, false],
           "before": [],
           "first_call": true,
           "float_sound_ceiling": 8,
-          "function": "fn_1e76880",
           "id": "eboot.bin:fn_1e76880:0x1e768ef",
           "if_nothing_forwarded": 1,
-          "image": "eboot.bin",
           "image_sha256": "6764938b23539d29c936bca9880fc4a774e7b0099ce31c7e8c4b0f8bd0befb80",
           "modes_agree": true,
           "planted": null,
@@ -536,14 +424,7 @@
         {
           "accepted": true,
           "after": [],
-          "arg_address": [
-            true,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
+          "arg_address": [true, false, false, false, false, false],
           "arg_writers": [
             {
               "at": "0x1e76bf4",
@@ -557,22 +438,12 @@
             null,
             null
           ],
-          "arg_zero": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0x1e76bf9",
+          "arg_zero": [false, false, false, false, false, false],
           "before": [],
           "first_call": true,
           "float_sound_ceiling": 8,
-          "function": "fn_1e76ba0",
           "id": "eboot.bin:fn_1e76ba0:0x1e76bf9",
           "if_nothing_forwarded": 1,
-          "image": "eboot.bin",
           "image_sha256": "6764938b23539d29c936bca9880fc4a774e7b0099ce31c7e8c4b0f8bd0befb80",
           "modes_agree": true,
           "planted": null,
@@ -588,17 +459,8 @@
         },
         {
           "accepted": true,
-          "after": [
-            "XbkjbobZlCY"
-          ],
-          "arg_address": [
-            true,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
+          "after": ["XbkjbobZlCY"],
+          "arg_address": [true, false, false, false, false, false],
           "arg_writers": [
             {
               "at": "0x2021860",
@@ -612,22 +474,12 @@
             null,
             null
           ],
-          "arg_zero": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0x2021864",
+          "arg_zero": [false, false, false, false, false, false],
           "before": [],
           "first_call": true,
           "float_sound_ceiling": 8,
-          "function": "fn_2021840",
           "id": "eboot.bin:fn_2021840:0x2021864",
           "if_nothing_forwarded": 1,
-          "image": "eboot.bin",
           "image_sha256": "6764938b23539d29c936bca9880fc4a774e7b0099ce31c7e8c4b0f8bd0befb80",
           "modes_agree": true,
           "planted": null,
@@ -640,18 +492,8 @@
         },
         {
           "accepted": true,
-          "after": [
-            "XbkjbobZlCY",
-            "XbkjbobZlCY"
-          ],
-          "arg_address": [
-            true,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
+          "after": ["XbkjbobZlCY", "XbkjbobZlCY"],
+          "arg_address": [true, false, false, false, false, false],
           "arg_writers": [
             {
               "at": "0x20266bc",
@@ -665,22 +507,12 @@
             null,
             null
           ],
-          "arg_zero": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0x20266c0",
+          "arg_zero": [false, false, false, false, false, false],
           "before": [],
           "first_call": true,
           "float_sound_ceiling": 8,
-          "function": "fn_20266a0",
           "id": "eboot.bin:fn_20266a0:0x20266c0",
           "if_nothing_forwarded": 1,
-          "image": "eboot.bin",
           "image_sha256": "6764938b23539d29c936bca9880fc4a774e7b0099ce31c7e8c4b0f8bd0befb80",
           "modes_agree": true,
           "planted": null,
@@ -694,14 +526,7 @@
         {
           "accepted": true,
           "after": [],
-          "arg_address": [
-            true,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
+          "arg_address": [true, false, false, false, false, false],
           "arg_writers": [
             {
               "at": "0x268c45c",
@@ -715,22 +540,12 @@
             null,
             null
           ],
-          "arg_zero": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0x268c460",
+          "arg_zero": [false, false, false, false, false, false],
           "before": [],
           "first_call": true,
           "float_sound_ceiling": 8,
-          "function": "fn_268c440",
           "id": "eboot.bin:fn_268c440:0x268c460",
           "if_nothing_forwarded": 1,
-          "image": "eboot.bin",
           "image_sha256": "6764938b23539d29c936bca9880fc4a774e7b0099ce31c7e8c4b0f8bd0befb80",
           "modes_agree": true,
           "planted": null,
@@ -747,14 +562,7 @@
         {
           "accepted": true,
           "after": [],
-          "arg_address": [
-            true,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
+          "arg_address": [true, false, false, false, false, false],
           "arg_writers": [
             {
               "at": "0x268c94c",
@@ -768,22 +576,12 @@
             null,
             null
           ],
-          "arg_zero": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0x268c950",
+          "arg_zero": [false, false, false, false, false, false],
           "before": [],
           "first_call": true,
           "float_sound_ceiling": 8,
-          "function": "fn_268c930",
           "id": "eboot.bin:fn_268c930:0x268c950",
           "if_nothing_forwarded": 1,
-          "image": "eboot.bin",
           "image_sha256": "6764938b23539d29c936bca9880fc4a774e7b0099ce31c7e8c4b0f8bd0befb80",
           "modes_agree": true,
           "planted": null,
@@ -801,9 +599,7 @@
       "float_arity": {
         "ceiling": {
           "assumes": "each caller was compiled against Sony's prototype, so a vector register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the eight vector argument registers only: a ninth float argument would go on the stack",
-          "callers": [
-            "eboot.bin:fn_1c406a0:0x1c40728"
-          ],
+          "callers": ["eboot.bin:fn_1c406a0:0x1c40728"],
           "method": "the caller run to each call site in both import-return modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the clobber marker an earlier emulated call left there (decision-7, applied to the vector registers). A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
           "source": "1 call site(s) in 1 caller image(s) of retail title CUSA03173, decrypted, eboot.bin and sce_module",
           "task": "ABI-38",
@@ -892,38 +688,14 @@
         {
           "accepted": true,
           "after": [],
-          "arg_address": [
-            true,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "arg_writers": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ],
-          "arg_zero": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0x20e131a",
+          "arg_address": [true, false, false, false, false, false],
+          "arg_writers": [null, null, null, null, null, null],
+          "arg_zero": [false, false, false, false, false, false],
           "before": [],
           "first_call": true,
           "float_sound_ceiling": 8,
-          "function": "fn_20e1300",
           "id": "eboot.bin:fn_20e1300:0x20e131a",
           "if_nothing_forwarded": 0,
-          "image": "eboot.bin",
           "image_sha256": "6764938b23539d29c936bca9880fc4a774e7b0099ce31c7e8c4b0f8bd0befb80",
           "modes_agree": true,
           "planted": "reads through a pointer argument return 1",
@@ -957,9 +729,7 @@
       "stack_arity": {
         "ceiling": {
           "assumes": "each caller was compiled against Sony's prototype, and a callee may overwrite its stack arguments, so a caller writes them again before every call: an eightbyte it did not write since its previous call is no argument. ⚠ A local the caller wrote there counts too, which only raises the bound",
-          "callers": [
-            "eboot.bin:fn_20e1300:0x20e131a"
-          ],
+          "callers": ["eboot.bin:fn_20e1300:0x20e131a"],
           "method": "the caller run to each call site in both import-return modes, and the eightbytes above rsp at the call that the caller's own code wrote since its previous call, pushes included: 1 + the highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
           "source": "1 call site(s) in 1 caller image(s) of retail title CUSA03173, decrypted, eboot.bin and sce_module",
           "task": "ABI-31",
@@ -987,14 +757,7 @@
         {
           "accepted": true,
           "after": [],
-          "arg_address": [
-            true,
-            true,
-            false,
-            false,
-            false,
-            false
-          ],
+          "arg_address": [true, true, false, false, false, false],
           "arg_writers": [
             {
               "at": "0xd1b341",
@@ -1008,22 +771,12 @@
             null,
             null
           ],
-          "arg_zero": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0xd1b345",
+          "arg_zero": [false, false, false, false, false, false],
           "before": [],
           "first_call": true,
           "float_sound_ceiling": 8,
-          "function": "fn_d1b320",
           "id": "eboot.bin:fn_d1b320:0xd1b345",
           "if_nothing_forwarded": 1,
-          "image": "eboot.bin",
           "image_sha256": "6764938b23539d29c936bca9880fc4a774e7b0099ce31c7e8c4b0f8bd0befb80",
           "modes_agree": true,
           "planted": null,
@@ -1040,14 +793,7 @@
         {
           "accepted": true,
           "after": [],
-          "arg_address": [
-            true,
-            true,
-            false,
-            false,
-            false,
-            false
-          ],
+          "arg_address": [true, true, false, false, false, false],
           "arg_writers": [
             {
               "at": "0xd1bc31",
@@ -1061,22 +807,12 @@
             null,
             null
           ],
-          "arg_zero": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0xd1bc35",
+          "arg_zero": [false, false, false, false, false, false],
           "before": [],
           "first_call": true,
           "float_sound_ceiling": 8,
-          "function": "fn_d1bc10",
           "id": "eboot.bin:fn_d1bc10:0xd1bc35",
           "if_nothing_forwarded": 1,
-          "image": "eboot.bin",
           "image_sha256": "6764938b23539d29c936bca9880fc4a774e7b0099ce31c7e8c4b0f8bd0befb80",
           "modes_agree": true,
           "planted": null,
@@ -1092,17 +828,8 @@
         },
         {
           "accepted": true,
-          "after": [
-            "fPhymKNvK-A"
-          ],
-          "arg_address": [
-            true,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
+          "after": ["fPhymKNvK-A"],
+          "arg_address": [true, false, false, false, false, false],
           "arg_writers": [
             {
               "at": "0xd1bcb6",
@@ -1116,22 +843,12 @@
             null,
             null
           ],
-          "arg_zero": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0xd1bcba",
+          "arg_zero": [false, false, false, false, false, false],
           "before": [],
           "first_call": true,
           "float_sound_ceiling": 8,
-          "function": "fn_d1bc90",
           "id": "eboot.bin:fn_d1bc90:0xd1bcba",
           "if_nothing_forwarded": 1,
-          "image": "eboot.bin",
           "image_sha256": "6764938b23539d29c936bca9880fc4a774e7b0099ce31c7e8c4b0f8bd0befb80",
           "modes_agree": true,
           "planted": null,
@@ -1147,17 +864,8 @@
         },
         {
           "accepted": true,
-          "after": [
-            "1xxcMiGu2fo"
-          ],
-          "arg_address": [
-            true,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
+          "after": ["1xxcMiGu2fo"],
+          "arg_address": [true, false, false, false, false, false],
           "arg_writers": [
             {
               "at": "0xd1bd7b",
@@ -1171,22 +879,12 @@
             null,
             null
           ],
-          "arg_zero": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0xd1bd7f",
+          "arg_zero": [false, false, false, false, false, false],
           "before": [],
           "first_call": true,
           "float_sound_ceiling": 8,
-          "function": "fn_d1bd50",
           "id": "eboot.bin:fn_d1bd50:0xd1bd7f",
           "if_nothing_forwarded": 1,
-          "image": "eboot.bin",
           "image_sha256": "6764938b23539d29c936bca9880fc4a774e7b0099ce31c7e8c4b0f8bd0befb80",
           "modes_agree": true,
           "planted": null,
@@ -1202,17 +900,8 @@
         },
         {
           "accepted": true,
-          "after": [
-            "5NE8Sjc7VC8"
-          ],
-          "arg_address": [
-            true,
-            true,
-            false,
-            false,
-            false,
-            false
-          ],
+          "after": ["5NE8Sjc7VC8"],
+          "arg_address": [true, true, false, false, false, false],
           "arg_writers": [
             {
               "at": "0xd1c078",
@@ -1226,22 +915,12 @@
             null,
             null
           ],
-          "arg_zero": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0xd1c07c",
+          "arg_zero": [false, false, false, false, false, false],
           "before": [],
           "first_call": true,
           "float_sound_ceiling": 8,
-          "function": "fn_d1c050",
           "id": "eboot.bin:fn_d1c050:0xd1c07c",
           "if_nothing_forwarded": 1,
-          "image": "eboot.bin",
           "image_sha256": "6764938b23539d29c936bca9880fc4a774e7b0099ce31c7e8c4b0f8bd0befb80",
           "modes_agree": true,
           "planted": null,
@@ -1280,10 +959,7 @@
       "stack_arity": {
         "ceiling": {
           "assumes": "each caller was compiled against Sony's prototype, and a callee may overwrite its stack arguments, so a caller writes them again before every call: an eightbyte it did not write since its previous call is no argument. ⚠ A local the caller wrote there counts too, which only raises the bound",
-          "callers": [
-            "eboot.bin:fn_d1b320:0xd1b345",
-            "eboot.bin:fn_d1bc10:0xd1bc35"
-          ],
+          "callers": ["eboot.bin:fn_d1b320:0xd1b345", "eboot.bin:fn_d1bc10:0xd1bc35"],
           "method": "the caller run to each call site in both import-return modes, and the eightbytes above rsp at the call that the caller's own code wrote since its previous call, pushes included: 1 + the highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
           "source": "2 call site(s) in 1 caller image(s) of retail title CUSA03173, decrypted, eboot.bin and sce_module",
           "task": "ABI-31",
@@ -1326,18 +1002,8 @@
       "callers": [
         {
           "accepted": true,
-          "after": [
-            "1jfXLRVzisc",
-            "yH17Q6NWtVg"
-          ],
-          "arg_address": [
-            true,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
+          "after": ["1jfXLRVzisc", "yH17Q6NWtVg"],
+          "arg_address": [true, false, false, false, false, false],
           "arg_writers": [
             {
               "at": "0x2163cd0",
@@ -1351,22 +1017,12 @@
             null,
             null
           ],
-          "arg_zero": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0x2163cd4",
+          "arg_zero": [false, false, false, false, false, false],
           "before": [],
           "first_call": false,
           "float_sound_ceiling": 8,
-          "function": "fn_2163c80",
           "id": "eboot.bin:fn_2163c80:0x2163cd4",
           "if_nothing_forwarded": 1,
-          "image": "eboot.bin",
           "image_sha256": "6764938b23539d29c936bca9880fc4a774e7b0099ce31c7e8c4b0f8bd0befb80",
           "modes_agree": true,
           "planted": null,
@@ -1405,9 +1061,7 @@
       "stack_arity": {
         "ceiling": {
           "assumes": "each caller was compiled against Sony's prototype, and a callee may overwrite its stack arguments, so a caller writes them again before every call: an eightbyte it did not write since its previous call is no argument. ⚠ A local the caller wrote there counts too, which only raises the bound",
-          "callers": [
-            "eboot.bin:fn_2163c80:0x2163cd4"
-          ],
+          "callers": ["eboot.bin:fn_2163c80:0x2163cd4"],
           "method": "the caller run to each call site in both import-return modes, and the eightbytes above rsp at the call that the caller's own code wrote since its previous call, pushes included: 1 + the highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
           "source": "1 call site(s) in 1 caller image(s) of retail title CUSA03173, decrypted, eboot.bin and sce_module",
           "task": "ABI-31",
@@ -1442,7 +1096,7 @@
     }
   },
   "library": "libSceUserService",
-  "schema": "ps4-abi-callers/1",
+  "schema": "ps4-abi-callers/2",
   "structures": {
     "libSceUserService:CdWp0oHWGr0:arg0": {
       "caller_writes": {
@@ -1454,9 +1108,7 @@
           {
             "offset": 0,
             "sites": 1,
-            "values": [
-              "000000000000000000000000"
-            ],
+            "values": ["000000000000000000000000"],
             "width": 12
           },
           {
@@ -1473,120 +1125,90 @@
             "import_value": true,
             "offset": 4,
             "sites": 5,
-            "values": [
-              "00482a3900000000"
-            ],
+            "values": ["00482a3900000000"],
             "width": 8
           },
           {
             "offset": 8,
             "sites": 3,
-            "values": [
-              "0100000000000000",
-              "0200000000000000",
-              "0300000000000000"
-            ],
+            "values": ["0100000000000000", "0200000000000000", "0300000000000000"],
             "width": 8
           },
           {
             "offset": 12,
             "sites": 1,
-            "values": [
-              "0000000000000000000000000000000000000000000000000000000000000000"
-            ],
+            "values": ["0000000000000000000000000000000000000000000000000000000000000000"],
             "width": 32
           },
           {
             "offset": 24,
             "sites": 3,
-            "values": [
-              "0000000000000000"
-            ],
+            "values": ["0000000000000000"],
             "width": 8
           },
           {
             "offset": 32,
             "sites": 3,
-            "values": [
-              "0000000000000000"
-            ],
+            "values": ["0000000000000000"],
             "width": 8
           },
           {
             "offset": 40,
             "sites": 3,
-            "values": [
-              "0000000000000000"
-            ],
+            "values": ["0000000000000000"],
             "width": 8
           },
           {
             "offset": 44,
             "sites": 1,
-            "values": [
-              "0000000000000000000000000000000000000000000000000000000000000000"
-            ],
+            "values": ["0000000000000000000000000000000000000000000000000000000000000000"],
             "width": 32
           },
           {
             "import_value": true,
             "offset": 52,
             "sites": 1,
-            "values": [
-              "00482a3900000000"
-            ],
+            "values": ["00482a3900000000"],
             "width": 8
           },
           {
             "import_value": true,
             "offset": 56,
             "sites": 2,
-            "values": [
-              "00482a3900000000"
-            ],
+            "values": ["00482a3900000000"],
             "width": 8
           },
           {
             "offset": 68,
             "sites": 1,
-            "values": [
-              "0000000000000000000000000000000000000000000000000000000000000000"
-            ],
+            "values": ["0000000000000000000000000000000000000000000000000000000000000000"],
             "width": 32
           },
           {
             "import_value": true,
             "offset": 72,
             "sites": 1,
-            "values": [
-              "00482a3900000000"
-            ],
+            "values": ["00482a3900000000"],
             "width": 8
           },
           {
             "import_value": true,
             "offset": 76,
             "sites": 1,
-            "values": [
-              "00482a3900000000"
-            ],
+            "values": ["00482a3900000000"],
             "width": 8
           },
           {
             "offset": 100,
             "sites": 1,
-            "values": [
-              "00000000"
-            ],
+            "values": ["00000000"],
             "width": 4
           },
           {
             "import_value": true,
             "offset": 132,
             "sites": 1,
-            "values": [
-              "00482a3900000000"
-            ],
+            "values": ["00482a3900000000"],
             "width": 8
           }
         ]
@@ -1607,9 +1229,7 @@
             "import_value": true,
             "offset": 16,
             "sites": 5,
-            "values": [
-              "00482a3900000000"
-            ],
+            "values": ["00482a3900000000"],
             "width": 8
           }
         ]
@@ -1630,9 +1250,7 @@
             "import_value": true,
             "offset": 16,
             "sites": 1,
-            "values": [
-              "00482a3900000000"
-            ],
+            "values": ["00482a3900000000"],
             "width": 8
           }
         ]
@@ -1646,7 +1264,7 @@
   "tools": [
     {
       "name": "ps4-abi",
-      "revision": "sha256:998bf7cb0fa1aed3cb089f59b0efb164310cc023afad2e476dde8cec21c4de96"
+      "revision": "sha256:fca2fee880757d335531d3170555f178dea93a5b0ce269af04f5706a0d230c58"
     }
   ]
 }

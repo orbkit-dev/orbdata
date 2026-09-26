@@ -1,13 +1,126 @@
 {
+  "caller_relocations": {
+    "images": [
+      {
+        "applied_nowhere": 10,
+        "excluded_sites": [],
+        "image": "System.Reactive.Linq.dll.sprx",
+        "image_sha256": "207aa70a79fd092e1c1e732c1dc7f80a1766b7c1cb4994bd6bcfcde1d0f34011",
+        "not_applied_by_type": {},
+        "refused": true
+      },
+      {
+        "applied_nowhere": 0,
+        "excluded_sites": [],
+        "image": "libSceFios2.sprx",
+        "image_sha256": "d48c22d4591b9b52822b11655b4764f6f718a17b9e981064f8df39d845df7a30",
+        "not_applied_by_type": {
+          "16": 1
+        },
+        "refused": false
+      },
+      {
+        "applied_nowhere": 0,
+        "excluded_sites": [],
+        "image": "libSceLibcInternal.sprx",
+        "image_sha256": "f7e625743963dcc5c028014aa70d0975530e6904277143f9e7409a3889b558d1",
+        "not_applied_by_type": {
+          "16": 3
+        },
+        "refused": false
+      },
+      {
+        "applied_nowhere": 0,
+        "excluded_sites": [],
+        "image": "libSceNKWebKit.sprx",
+        "image_sha256": "3af992253665387feeb5df90ff27dff683e3aa270cc4d92a0535b46ab18fa20d",
+        "not_applied_by_type": {
+          "16": 1
+        },
+        "refused": false
+      },
+      {
+        "applied_nowhere": 0,
+        "excluded_sites": [],
+        "image": "libSceNet.sprx",
+        "image_sha256": "43f8e3411acdcf5fe21f51aa770586a05e76471c9fc8200dd4422017e110a8ae",
+        "not_applied_by_type": {
+          "16": 1
+        },
+        "refused": false
+      },
+      {
+        "applied_nowhere": 0,
+        "excluded_sites": [],
+        "image": "libScePsm.sprx",
+        "image_sha256": "3d706d9315e1216ed10e4b11ec177c66dc446533264f12e900427ff0efaf7664",
+        "not_applied_by_type": {
+          "16": 1
+        },
+        "refused": false
+      },
+      {
+        "applied_nowhere": 0,
+        "excluded_sites": [],
+        "image": "libScePsmUtil.sprx",
+        "image_sha256": "6686e9ff4c0a530ed6fe24ac7547990f1a1a483315f59b8b319196c8e93e629f",
+        "not_applied_by_type": {
+          "16": 1
+        },
+        "refused": false
+      },
+      {
+        "applied_nowhere": 0,
+        "excluded_sites": [],
+        "image": "libSceUlt.sprx",
+        "image_sha256": "091005a21ac20d40436748315f3c7276b4f48277132a42b3774fa71b2b2b0d1f",
+        "not_applied_by_type": {
+          "16": 2
+        },
+        "refused": false
+      },
+      {
+        "applied_nowhere": 0,
+        "excluded_sites": [],
+        "image": "libSceWebKit2.sprx",
+        "image_sha256": "ee4faf92bba5ef0b69fae713754b67099257fdca89ba2b6d8e6734056d77730a",
+        "not_applied_by_type": {
+          "16": 1
+        },
+        "refused": false
+      },
+      {
+        "applied_nowhere": 0,
+        "excluded_sites": [],
+        "image": "libSceWebKit2Secure.sprx",
+        "image_sha256": "d8f81b1b109580f8ea7e9dcf272f78b9cd434a38e2a2ddd84bc4f81ecead8af4",
+        "not_applied_by_type": {
+          "16": 1
+        },
+        "refused": false
+      },
+      {
+        "applied_nowhere": 0,
+        "excluded_sites": [],
+        "image": "libc.sprx",
+        "image_sha256": "452bc9a0b9caba4f24c7a58644dfd55e7af7986966b94b2758d6ba3875c39164",
+        "not_applied_by_type": {
+          "16": 3
+        },
+        "refused": false
+      }
+    ],
+    "method": "each caller image's relocations applied as probe-core applies them; a relocation of a type it does not apply, or of one it applies that lands nowhere (a symbol past its import region, or a target nothing maps), leaves the file's bytes where a loader would have written a word, and every run watches reads of those words",
+    "rule": "an image with a relocation applied nowhere is not run; in one whose other relocations are all applied, a call site is left out when a run its readings come from read an unapplied relocation's word, and every other site counts",
+    "task": "ABI-95"
+  },
   "functions": {
     "+4c9xRLmiXQ": {
       "address": "0x6560",
       "arity": {
         "ceiling": {
           "assumes": "each caller was compiled against Sony's prototype and type-checked against it, so a register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer register arguments only: a seventh argument would go on the stack, which nothing here reads",
-          "callers": [
-            "libSceVrTracker.sprx:fn_b6180:0xb6189"
-          ],
+          "callers": ["libSceVrTracker.sprx:fn_b6180:0xb6189"],
           "method": "the caller run to each call site in both import-return modes, and the argument registers read at the call: 1 + the highest position not holding the clobber marker an earlier emulated call left (decision-7). A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
           "source": "1 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware 11.00",
           "task": "ABI-7",
@@ -22,14 +135,7 @@
         {
           "accepted": true,
           "after": [],
-          "arg_address": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
+          "arg_address": [false, false, false, false, false, false],
           "arg_writers": [
             {
               "by": "emulated_call"
@@ -50,24 +156,12 @@
               "by": "emulated_call"
             }
           ],
-          "arg_zero": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0xb6189",
-          "before": [
-            "k1W6RPkd0mc"
-          ],
+          "arg_zero": [false, false, false, false, false, false],
+          "before": ["k1W6RPkd0mc"],
           "first_call": false,
           "float_sound_ceiling": 0,
-          "function": "fn_b6180",
           "id": "libSceVrTracker.sprx:fn_b6180:0xb6189",
           "if_nothing_forwarded": 0,
-          "image": "libSceVrTracker.sprx",
           "image_sha256": "3a8718d1fa72768d173bfc6d6211934b573c1cc94d3543124cc2e0bc8b050163",
           "modes_agree": true,
           "planted": null,
@@ -82,9 +176,7 @@
       "float_arity": {
         "ceiling": {
           "assumes": "each caller was compiled against Sony's prototype, so a vector register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the eight vector argument registers only: a ninth float argument would go on the stack",
-          "callers": [
-            "libSceVrTracker.sprx:fn_b6180:0xb6189"
-          ],
+          "callers": ["libSceVrTracker.sprx:fn_b6180:0xb6189"],
           "method": "the caller run to each call site in both import-return modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the clobber marker an earlier emulated call left there (decision-7, applied to the vector registers). A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
           "source": "1 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware 11.00",
           "task": "ABI-38",
@@ -98,14 +190,7 @@
         "fields": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
@@ -143,9 +228,7 @@
       "stack_arity": {
         "ceiling": {
           "assumes": "each caller was compiled against Sony's prototype, and a callee may overwrite its stack arguments, so a caller writes them again before every call: an eightbyte it did not write since its previous call is no argument. ⚠ A local the caller wrote there counts too, which only raises the bound",
-          "callers": [
-            "libSceVrTracker.sprx:fn_b6180:0xb6189"
-          ],
+          "callers": ["libSceVrTracker.sprx:fn_b6180:0xb6189"],
           "method": "the caller run to each call site in both import-return modes, and the eightbytes above rsp at the call that the caller's own code wrote since its previous call, pushes included: 1 + the highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
           "source": "1 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware 11.00",
           "task": "ABI-31",
@@ -188,14 +271,7 @@
         {
           "accepted": true,
           "after": [],
-          "arg_address": [
-            false,
-            true,
-            true,
-            false,
-            false,
-            false
-          ],
+          "arg_address": [false, true, true, false, false, false],
           "arg_writers": [
             {
               "at": "0xc8e80",
@@ -224,22 +300,12 @@
               "call_at": "0xc8e7b"
             }
           ],
-          "arg_zero": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0xc8e87",
+          "arg_zero": [false, false, false, false, false, false],
           "before": [],
           "first_call": true,
           "float_sound_ceiling": 8,
-          "function": "fn_c8e60",
           "id": "libSceVrTracker.sprx:fn_c8e60:0xc8e87",
           "if_nothing_forwarded": 3,
-          "image": "libSceVrTracker.sprx",
           "image_sha256": "3a8718d1fa72768d173bfc6d6211934b573c1cc94d3543124cc2e0bc8b050163",
           "modes_agree": true,
           "planted": null,
@@ -260,14 +326,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "1 call site(s) counted and none bounds the vector argument registers below 8: at a first call nothing is clobbered, and an untouched register may hold a forwarded argument",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
@@ -305,9 +364,7 @@
       "stack_arity": {
         "ceiling": {
           "assumes": "each caller was compiled against Sony's prototype, and a callee may overwrite its stack arguments, so a caller writes them again before every call: an eightbyte it did not write since its previous call is no argument. ⚠ A local the caller wrote there counts too, which only raises the bound",
-          "callers": [
-            "libSceVrTracker.sprx:fn_c8e60:0xc8e87"
-          ],
+          "callers": ["libSceVrTracker.sprx:fn_c8e60:0xc8e87"],
           "method": "the caller run to each call site in both import-return modes, and the eightbytes above rsp at the call that the caller's own code wrote since its previous call, pushes included: 1 + the highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
           "source": "1 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware 11.00",
           "task": "ABI-31",
@@ -349,14 +406,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -388,9 +438,7 @@
       "arity": {
         "ceiling": {
           "assumes": "each caller was compiled against Sony's prototype and type-checked against it, so a register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer register arguments only: a seventh argument would go on the stack, which nothing here reads",
-          "callers": [
-            "libSceVrTracker.sprx:fn_bc1a0:0xbc1f7"
-          ],
+          "callers": ["libSceVrTracker.sprx:fn_bc1a0:0xbc1f7"],
           "method": "the caller run to each call site in both import-return modes, and the argument registers read at the call: 1 + the highest position not holding the clobber marker an earlier emulated call left (decision-7). A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
           "source": "1 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware 11.00",
           "task": "ABI-7",
@@ -405,14 +453,7 @@
         {
           "accepted": true,
           "after": [],
-          "arg_address": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
+          "arg_address": [false, false, false, false, false, false],
           "arg_writers": [
             {
               "at": "0xbc1f2",
@@ -436,24 +477,12 @@
               "by": "emulated_call"
             }
           ],
-          "arg_zero": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0xbc1f7",
-          "before": [
-            "3VJOpzKoIeM"
-          ],
+          "arg_zero": [false, false, false, false, false, false],
+          "before": ["3VJOpzKoIeM"],
           "first_call": false,
           "float_sound_ceiling": 0,
-          "function": "fn_bc1a0",
           "id": "libSceVrTracker.sprx:fn_bc1a0:0xbc1f7",
           "if_nothing_forwarded": 1,
-          "image": "libSceVrTracker.sprx",
           "image_sha256": "3a8718d1fa72768d173bfc6d6211934b573c1cc94d3543124cc2e0bc8b050163",
           "modes_agree": true,
           "planted": null,
@@ -469,17 +498,8 @@
         },
         {
           "accepted": true,
-          "after": [
-            "3VJOpzKoIeM"
-          ],
-          "arg_address": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
+          "after": ["3VJOpzKoIeM"],
+          "arg_address": [false, false, false, false, false, false],
           "arg_writers": [
             {
               "at": "0xbc242",
@@ -493,22 +513,12 @@
             null,
             null
           ],
-          "arg_zero": [
-            true,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0xbc244",
+          "arg_zero": [true, false, false, false, false, false],
           "before": [],
           "first_call": true,
           "float_sound_ceiling": 8,
-          "function": "fn_bc230",
           "id": "libSceVrTracker.sprx:fn_bc230:0xbc244",
           "if_nothing_forwarded": 1,
-          "image": "libSceVrTracker.sprx",
           "image_sha256": "3a8718d1fa72768d173bfc6d6211934b573c1cc94d3543124cc2e0bc8b050163",
           "modes_agree": true,
           "planted": null,
@@ -523,9 +533,7 @@
       "float_arity": {
         "ceiling": {
           "assumes": "each caller was compiled against Sony's prototype, so a vector register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the eight vector argument registers only: a ninth float argument would go on the stack",
-          "callers": [
-            "libSceVrTracker.sprx:fn_bc1a0:0xbc1f7"
-          ],
+          "callers": ["libSceVrTracker.sprx:fn_bc1a0:0xbc1f7"],
           "method": "the caller run to each call site in both import-return modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the clobber marker an earlier emulated call left there (decision-7, applied to the vector registers). A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
           "source": "1 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware 11.00",
           "task": "ABI-38",
@@ -539,14 +547,7 @@
         "fields": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
@@ -586,9 +587,7 @@
       "stack_arity": {
         "ceiling": {
           "assumes": "each caller was compiled against Sony's prototype, and a callee may overwrite its stack arguments, so a caller writes them again before every call: an eightbyte it did not write since its previous call is no argument. ⚠ A local the caller wrote there counts too, which only raises the bound",
-          "callers": [
-            "libSceVrTracker.sprx:fn_bc230:0xbc244"
-          ],
+          "callers": ["libSceVrTracker.sprx:fn_bc230:0xbc244"],
           "method": "the caller run to each call site in both import-return modes, and the eightbytes above rsp at the call that the caller's own code wrote since its previous call, pushes included: 1 + the highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
           "source": "1 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware 11.00",
           "task": "ABI-31",
@@ -642,14 +641,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -691,14 +683,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -740,14 +725,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -789,14 +767,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "returns": "the run returned by the ret at 0x6542, outside the export's st_size of 0x7 bytes: the function reached it by a tail call, and the value is the tail callee's",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
@@ -825,14 +796,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -874,14 +838,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -923,14 +880,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -972,14 +922,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "returns": "the run returned by the ret at 0x6542, outside the export's st_size of 0xc bytes: the function reached it by a tail call, and the value is the tail callee's",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
@@ -1008,14 +951,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -1126,12 +1062,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "returns": "the run returned by the ret at 0xe99, outside the export's st_size of 0xa bytes: the function reached it by a tail call, and the value is the tail callee's",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
@@ -1229,17 +1160,8 @@
       "callers": [
         {
           "accepted": false,
-          "after": [
-            "EotR8a3ASf4"
-          ],
-          "arg_address": [
-            true,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
+          "after": ["EotR8a3ASf4"],
+          "arg_address": [false, false, false, false, false, false],
           "arg_writers": [
             {
               "at": "0x283e3",
@@ -1263,26 +1185,12 @@
               "by": "emulated_call"
             }
           ],
-          "arg_zero": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0x283ea",
-          "before": [
-            "KRL-S9qBqXw",
-            "KRL-S9qBqXw",
-            "KRL-S9qBqXw"
-          ],
+          "arg_zero": [false, false, false, false, false, false],
+          "before": ["KRL-S9qBqXw", "KRL-S9qBqXw", "KRL-S9qBqXw"],
           "first_call": false,
           "float_sound_ceiling": 0,
-          "function": "fn_278a0",
           "id": "libScePsm.sprx:fn_278a0:0x283ea",
           "if_nothing_forwarded": 1,
-          "image": "libScePsm.sprx",
           "image_sha256": "3d706d9315e1216ed10e4b11ec177c66dc446533264f12e900427ff0efaf7664",
           "modes_agree": null,
           "planted": "reads through a pointer argument return a pointer to another object, whose methods return 0",
@@ -1306,14 +1214,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "1 call site(s) reached, and none counted: a later call must be reached in both import-return modes and agree (decision-7)",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "1 call site(s) reached, and none counted: a later call must be reached in both import-return modes and agree",
@@ -1398,14 +1299,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -1447,14 +1341,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -1496,14 +1383,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -1545,14 +1425,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -1594,14 +1467,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -1643,14 +1509,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -1692,14 +1551,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -1741,14 +1593,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -1840,25 +1685,9 @@
         "fields": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
-        "float_registers_forwarded": [
-          "xmm0",
-          "xmm1",
-          "xmm2",
-          "xmm3",
-          "xmm4",
-          "xmm5",
-          "xmm6",
-          "xmm7"
-        ],
+        "float_registers_forwarded": ["xmm0", "xmm1", "xmm2", "xmm3", "xmm4", "xmm5", "xmm6", "xmm7"],
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_float_forwarded": "these vector argument registers were still untouched when control passed to something the probe does not run, an import or a tail call, which may read them: silence about them, not absence",
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
@@ -1901,14 +1730,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -1950,14 +1772,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -1999,14 +1814,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "returns": "the run returned by the ret at 0x4aba, outside the export's st_size of 0xb bytes: the function reached it by a tail call, and the value is the tail callee's",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
@@ -2035,14 +1843,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -2084,14 +1885,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -2133,14 +1927,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -2182,14 +1969,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -2231,14 +2011,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -2275,14 +2048,7 @@
         {
           "accepted": true,
           "after": [],
-          "arg_address": [
-            false,
-            true,
-            false,
-            false,
-            false,
-            false
-          ],
+          "arg_address": [false, true, false, false, false, false],
           "arg_writers": [
             null,
             {
@@ -2301,22 +2067,12 @@
             null,
             null
           ],
-          "arg_zero": [
-            false,
-            false,
-            false,
-            true,
-            false,
-            false
-          ],
-          "at": "0x14fd90",
+          "arg_zero": [false, false, false, true, false, false],
           "before": [],
           "first_call": true,
           "float_sound_ceiling": 8,
-          "function": "fn_14fca0",
           "id": "libScePsm.sprx:fn_14fca0:0x14fd90",
           "if_nothing_forwarded": 4,
-          "image": "libScePsm.sprx",
           "image_sha256": "3d706d9315e1216ed10e4b11ec177c66dc446533264f12e900427ff0efaf7664",
           "modes_agree": true,
           "planted": null,
@@ -2337,14 +2093,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "1 call site(s) counted and none bounds the vector argument registers below 8: at a first call nothing is clobbered, and an untouched register may hold a forwarded argument",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
@@ -2382,9 +2131,7 @@
       "stack_arity": {
         "ceiling": {
           "assumes": "each caller was compiled against Sony's prototype, and a callee may overwrite its stack arguments, so a caller writes them again before every call: an eightbyte it did not write since its previous call is no argument. ⚠ A local the caller wrote there counts too, which only raises the bound",
-          "callers": [
-            "libScePsm.sprx:fn_14fca0:0x14fd90"
-          ],
+          "callers": ["libScePsm.sprx:fn_14fca0:0x14fd90"],
           "method": "the caller run to each call site in both import-return modes, and the eightbytes above rsp at the call that the caller's own code wrote since its previous call, pushes included: 1 + the highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
           "source": "1 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware 11.00",
           "task": "ABI-31",
@@ -2426,14 +2173,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -2475,14 +2215,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -2524,14 +2257,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -2573,14 +2299,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -2622,14 +2341,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -2666,14 +2378,7 @@
         {
           "accepted": true,
           "after": [],
-          "arg_address": [
-            true,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
+          "arg_address": [true, false, false, false, false, false],
           "arg_writers": [
             {
               "at": "0x14fc4f",
@@ -2692,22 +2397,12 @@
             null,
             null
           ],
-          "arg_zero": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0x14fc67",
+          "arg_zero": [false, false, false, false, false, false],
           "before": [],
           "first_call": true,
           "float_sound_ceiling": 8,
-          "function": "fn_14fc30",
           "id": "libScePsm.sprx:fn_14fc30:0x14fc67",
           "if_nothing_forwarded": 2,
-          "image": "libScePsm.sprx",
           "image_sha256": "3d706d9315e1216ed10e4b11ec177c66dc446533264f12e900427ff0efaf7664",
           "modes_agree": true,
           "planted": null,
@@ -2728,14 +2423,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "1 call site(s) counted and none bounds the vector argument registers below 8: at a first call nothing is clobbered, and an untouched register may hold a forwarded argument",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
@@ -2773,9 +2461,7 @@
       "stack_arity": {
         "ceiling": {
           "assumes": "each caller was compiled against Sony's prototype, and a callee may overwrite its stack arguments, so a caller writes them again before every call: an eightbyte it did not write since its previous call is no argument. ⚠ A local the caller wrote there counts too, which only raises the bound",
-          "callers": [
-            "libScePsm.sprx:fn_14fc30:0x14fc67"
-          ],
+          "callers": ["libScePsm.sprx:fn_14fc30:0x14fc67"],
           "method": "the caller run to each call site in both import-return modes, and the eightbytes above rsp at the call that the caller's own code wrote since its previous call, pushes included: 1 + the highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
           "source": "1 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware 11.00",
           "task": "ABI-31",
@@ -2817,14 +2503,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -2866,14 +2545,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -2915,14 +2587,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -2958,17 +2623,8 @@
       "callers": [
         {
           "accepted": true,
-          "after": [
-            "NFLs+dRJGNg"
-          ],
-          "arg_address": [
-            false,
-            true,
-            false,
-            false,
-            false,
-            false
-          ],
+          "after": ["NFLs+dRJGNg"],
+          "arg_address": [false, true, false, false, false, false],
           "arg_writers": [
             {
               "at": "0xef344",
@@ -2987,22 +2643,12 @@
             null,
             null
           ],
-          "arg_zero": [
-            true,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0xef349",
+          "arg_zero": [true, false, false, false, false, false],
           "before": [],
           "first_call": true,
           "float_sound_ceiling": 8,
-          "function": "fn_ef310",
           "id": "libSceVrTracker.sprx:fn_ef310:0xef349",
           "if_nothing_forwarded": 2,
-          "image": "libSceVrTracker.sprx",
           "image_sha256": "3a8718d1fa72768d173bfc6d6211934b573c1cc94d3543124cc2e0bc8b050163",
           "modes_agree": true,
           "planted": null,
@@ -3018,17 +2664,8 @@
         },
         {
           "accepted": true,
-          "after": [
-            "Q66U8FdrMaw"
-          ],
-          "arg_address": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
+          "after": ["Q66U8FdrMaw"],
+          "arg_address": [false, false, false, false, false, false],
           "arg_writers": [
             {
               "at": "0xf6676",
@@ -3047,22 +2684,12 @@
             null,
             null
           ],
-          "arg_zero": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0xf667e",
+          "arg_zero": [false, false, false, false, false, false],
           "before": [],
           "first_call": true,
           "float_sound_ceiling": 8,
-          "function": "fn_f6670",
           "id": "libSceVrTracker.sprx:fn_f6670:0xf667e",
           "if_nothing_forwarded": 2,
-          "image": "libSceVrTracker.sprx",
           "image_sha256": "3a8718d1fa72768d173bfc6d6211934b573c1cc94d3543124cc2e0bc8b050163",
           "modes_agree": true,
           "planted": null,
@@ -3078,17 +2705,8 @@
         },
         {
           "accepted": true,
-          "after": [
-            "Q66U8FdrMaw"
-          ],
-          "arg_address": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
+          "after": ["Q66U8FdrMaw"],
+          "arg_address": [false, false, false, false, false, false],
           "arg_writers": [
             {
               "at": "0xff2c6",
@@ -3107,22 +2725,12 @@
             null,
             null
           ],
-          "arg_zero": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0xff2ce",
+          "arg_zero": [false, false, false, false, false, false],
           "before": [],
           "first_call": true,
           "float_sound_ceiling": 8,
-          "function": "fn_ff2c0",
           "id": "libSceVrTracker.sprx:fn_ff2c0:0xff2ce",
           "if_nothing_forwarded": 2,
-          "image": "libSceVrTracker.sprx",
           "image_sha256": "3a8718d1fa72768d173bfc6d6211934b573c1cc94d3543124cc2e0bc8b050163",
           "modes_agree": true,
           "planted": null,
@@ -3146,14 +2754,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "3 call site(s) counted and none bounds the vector argument registers below 8: at a first call nothing is clobbered, and an untouched register may hold a forwarded argument",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
@@ -3193,10 +2794,7 @@
       "stack_arity": {
         "ceiling": {
           "assumes": "each caller was compiled against Sony's prototype, and a callee may overwrite its stack arguments, so a caller writes them again before every call: an eightbyte it did not write since its previous call is no argument. ⚠ A local the caller wrote there counts too, which only raises the bound",
-          "callers": [
-            "libSceVrTracker.sprx:fn_f6670:0xf667e",
-            "libSceVrTracker.sprx:fn_ff2c0:0xff2ce"
-          ],
+          "callers": ["libSceVrTracker.sprx:fn_f6670:0xf667e", "libSceVrTracker.sprx:fn_ff2c0:0xff2ce"],
           "method": "the caller run to each call site in both import-return modes, and the eightbytes above rsp at the call that the caller's own code wrote since its previous call, pushes included: 1 + the highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
           "source": "2 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware 11.00",
           "task": "ABI-31",
@@ -3249,14 +2847,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "returns": "the run returned by the ret at 0x1982, outside the export's st_size of 0xa bytes: the function reached it by a tail call, and the value is the tail callee's",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
@@ -3285,14 +2876,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -3334,14 +2918,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "returns": "the run returned by the ret at 0x3159, outside the export's st_size of 0x7 bytes: the function reached it by a tail call, and the value is the tail callee's",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
@@ -3370,14 +2947,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -3429,9 +2999,7 @@
             "bits": 64,
             "callee_position": 0,
             "moved": false,
-            "nids": [
-              "hv1luiJrqQM"
-            ],
+            "nids": ["hv1luiJrqQM"],
             "position": 0,
             "target": "0x220",
             "to": "internal"
@@ -3441,9 +3009,7 @@
             "bits": 64,
             "callee_position": 1,
             "moved": false,
-            "nids": [
-              "hv1luiJrqQM"
-            ],
+            "nids": ["hv1luiJrqQM"],
             "position": 1,
             "target": "0x220",
             "to": "internal"
@@ -3453,9 +3019,7 @@
             "bits": 64,
             "callee_position": 3,
             "moved": false,
-            "nids": [
-              "hv1luiJrqQM"
-            ],
+            "nids": ["hv1luiJrqQM"],
             "position": 3,
             "target": "0x220",
             "to": "internal"
@@ -3465,9 +3029,7 @@
             "bits": 64,
             "callee_position": 4,
             "moved": false,
-            "nids": [
-              "hv1luiJrqQM"
-            ],
+            "nids": ["hv1luiJrqQM"],
             "position": 4,
             "target": "0x220",
             "to": "internal"
@@ -3477,9 +3039,7 @@
             "bits": 64,
             "callee_position": 5,
             "moved": false,
-            "nids": [
-              "hv1luiJrqQM"
-            ],
+            "nids": ["hv1luiJrqQM"],
             "position": 5,
             "target": "0x220",
             "to": "internal"
@@ -3495,25 +3055,9 @@
         "fields": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
-        "float_registers_forwarded": [
-          "xmm0",
-          "xmm1",
-          "xmm2",
-          "xmm3",
-          "xmm4",
-          "xmm5",
-          "xmm6",
-          "xmm7"
-        ],
+        "float_registers_forwarded": ["xmm0", "xmm1", "xmm2", "xmm3", "xmm4", "xmm5", "xmm6", "xmm7"],
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_float_forwarded": "these vector argument registers were still untouched when control passed to something the probe does not run, an import or a tail call, which may read them: silence about them, not absence",
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "returns": "the run returned by the ret at 0x567, outside the export's st_size of 0xa bytes: the function reached it by a tail call, and the value is the tail callee's",
@@ -3543,14 +3087,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -3592,14 +3129,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -3656,14 +3186,7 @@
         {
           "accepted": true,
           "after": [],
-          "arg_address": [
-            false,
-            true,
-            false,
-            false,
-            false,
-            false
-          ],
+          "arg_address": [false, true, false, false, false, false],
           "arg_writers": [
             {
               "at": "0x3b8c6",
@@ -3682,22 +3205,12 @@
             null,
             null
           ],
-          "arg_zero": [
-            true,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0x3b8c9",
+          "arg_zero": [true, false, false, false, false, false],
           "before": [],
           "first_call": true,
           "float_sound_ceiling": 8,
-          "function": "fn_3b8a0",
           "id": "libSceOrbisCompat.sprx:fn_3b8a0:0x3b8c9",
           "if_nothing_forwarded": 2,
-          "image": "libSceOrbisCompat.sprx",
           "image_sha256": "e11fdaa18363be0154e7690b295c4cdfdd7251e6127aad538dbe0d22ac564f0e",
           "modes_agree": true,
           "planted": null,
@@ -3714,14 +3227,7 @@
         {
           "accepted": true,
           "after": [],
-          "arg_address": [
-            false,
-            true,
-            false,
-            false,
-            false,
-            false
-          ],
+          "arg_address": [false, true, false, false, false, false],
           "arg_writers": [
             {
               "at": "0x10bbf6",
@@ -3740,22 +3246,12 @@
             null,
             null
           ],
-          "arg_zero": [
-            true,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0x10bbf9",
+          "arg_zero": [true, false, false, false, false, false],
           "before": [],
           "first_call": true,
           "float_sound_ceiling": 8,
-          "function": "fn_10bbd0",
           "id": "libSceOrbisCompatForVideoService.sprx:fn_10bbd0:0x10bbf9",
           "if_nothing_forwarded": 2,
-          "image": "libSceOrbisCompatForVideoService.sprx",
           "image_sha256": "3138e9411650d12475df468c874746b1e2e68a809a511a7abfe5cd243bdef2ea",
           "modes_agree": true,
           "planted": null,
@@ -3772,14 +3268,7 @@
         {
           "accepted": true,
           "after": [],
-          "arg_address": [
-            false,
-            true,
-            false,
-            false,
-            false,
-            false
-          ],
+          "arg_address": [false, true, false, false, false, false],
           "arg_writers": [
             null,
             {
@@ -3793,22 +3282,12 @@
             null,
             null
           ],
-          "arg_zero": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0x14fbf7",
+          "arg_zero": [false, false, false, false, false, false],
           "before": [],
           "first_call": true,
           "float_sound_ceiling": 8,
-          "function": "fn_14fbb0",
           "id": "libScePsm.sprx:fn_14fbb0:0x14fbf7",
           "if_nothing_forwarded": 2,
-          "image": "libScePsm.sprx",
           "image_sha256": "3d706d9315e1216ed10e4b11ec177c66dc446533264f12e900427ff0efaf7664",
           "modes_agree": true,
           "planted": null,
@@ -3889,12 +3368,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "3 call site(s) counted and none bounds the vector argument registers below 8: at a first call nothing is clobbered, and an untouched register may hold a forwarded argument",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "returns": "the run returned by the ret at 0xe99, outside the export's st_size of 0x7 bytes: the function reached it by a tail call, and the value is the tail callee's",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
@@ -4042,14 +3516,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -4091,14 +3558,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -4140,14 +3600,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -4189,14 +3642,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -4238,14 +3684,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -4287,14 +3726,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -4336,14 +3768,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -4385,14 +3810,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -4434,14 +3852,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -4483,14 +3894,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -4532,14 +3936,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -4581,14 +3978,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -4630,14 +4020,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -4679,14 +4062,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -4744,9 +4120,7 @@
             "bits": 64,
             "callee_position": 0,
             "moved": false,
-            "nids": [
-              "gjP9-KQzoUk"
-            ],
+            "nids": ["gjP9-KQzoUk"],
             "position": 0,
             "target": "0x36a0",
             "to": "internal"
@@ -4756,9 +4130,7 @@
             "bits": 64,
             "callee_position": 1,
             "moved": false,
-            "nids": [
-              "gjP9-KQzoUk"
-            ],
+            "nids": ["gjP9-KQzoUk"],
             "position": 1,
             "target": "0x36a0",
             "to": "internal"
@@ -4768,9 +4140,7 @@
             "bits": 64,
             "callee_position": 2,
             "moved": false,
-            "nids": [
-              "gjP9-KQzoUk"
-            ],
+            "nids": ["gjP9-KQzoUk"],
             "position": 2,
             "target": "0x36a0",
             "to": "internal"
@@ -4780,9 +4150,7 @@
             "bits": 64,
             "callee_position": 3,
             "moved": false,
-            "nids": [
-              "gjP9-KQzoUk"
-            ],
+            "nids": ["gjP9-KQzoUk"],
             "position": 3,
             "target": "0x36a0",
             "to": "internal"
@@ -4792,9 +4160,7 @@
             "bits": 64,
             "callee_position": 4,
             "moved": false,
-            "nids": [
-              "gjP9-KQzoUk"
-            ],
+            "nids": ["gjP9-KQzoUk"],
             "position": 4,
             "target": "0x36a0",
             "to": "internal"
@@ -4804,9 +4170,7 @@
             "bits": 64,
             "callee_position": 5,
             "moved": false,
-            "nids": [
-              "gjP9-KQzoUk"
-            ],
+            "nids": ["gjP9-KQzoUk"],
             "position": 5,
             "target": "0x36a0",
             "to": "internal"
@@ -4823,12 +4187,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "return_width": "on the path the run took, the function's own code did not write rax after the last call, syscall or entry: what it returns is passed through or nothing, and its width is not measured",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
@@ -4891,14 +4250,7 @@
         {
           "accepted": false,
           "after": [],
-          "arg_address": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
+          "arg_address": [false, false, false, false, false, false],
           "arg_writers": [
             {
               "by": "emulated_call"
@@ -4919,26 +4271,12 @@
               "by": "emulated_call"
             }
           ],
-          "arg_zero": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0x27263",
-          "before": [
-            "wRPXMGtkOq0",
-            "hdm0YfMa7TQ",
-            "c08SEHicDNU"
-          ],
+          "arg_zero": [false, false, false, false, false, false],
+          "before": ["wRPXMGtkOq0", "hdm0YfMa7TQ", "c08SEHicDNU"],
           "first_call": false,
           "float_sound_ceiling": 0,
-          "function": "fn_271c0",
           "id": "libScePsm.sprx:fn_271c0:0x27263",
           "if_nothing_forwarded": 0,
-          "image": "libScePsm.sprx",
           "image_sha256": "3d706d9315e1216ed10e4b11ec177c66dc446533264f12e900427ff0efaf7664",
           "modes_agree": null,
           "planted": null,
@@ -5001,25 +4339,9 @@
         "fields": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "1 call site(s) reached, and none counted: a later call must be reached in both import-return modes and agree (decision-7)",
-        "float_registers_forwarded": [
-          "xmm0",
-          "xmm1",
-          "xmm2",
-          "xmm3",
-          "xmm4",
-          "xmm5",
-          "xmm6",
-          "xmm7"
-        ],
+        "float_registers_forwarded": ["xmm0", "xmm1", "xmm2", "xmm3", "xmm4", "xmm5", "xmm6", "xmm7"],
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_float_forwarded": "these vector argument registers were still untouched when control passed to something the probe does not run, an import or a tail call, which may read them: silence about them, not absence",
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
@@ -5124,14 +4446,7 @@
         {
           "accepted": true,
           "after": [],
-          "arg_address": [
-            false,
-            true,
-            true,
-            true,
-            false,
-            false
-          ],
+          "arg_address": [false, true, true, true, false, false],
           "arg_writers": [
             {
               "at": "0x1025ea",
@@ -5162,22 +4477,12 @@
               "call_at": "0x1025d7"
             }
           ],
-          "arg_zero": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0x1025fb",
+          "arg_zero": [false, false, false, false, false, false],
           "before": [],
           "first_call": true,
           "float_sound_ceiling": 8,
-          "function": "fn_1025b0",
           "id": "libSceVrTracker.sprx:fn_1025b0:0x1025fb",
           "if_nothing_forwarded": 4,
-          "image": "libSceVrTracker.sprx",
           "image_sha256": "3a8718d1fa72768d173bfc6d6211934b573c1cc94d3543124cc2e0bc8b050163",
           "modes_agree": true,
           "planted": null,
@@ -5191,14 +4496,7 @@
         {
           "accepted": true,
           "after": [],
-          "arg_address": [
-            false,
-            true,
-            true,
-            true,
-            false,
-            false
-          ],
+          "arg_address": [false, true, true, true, false, false],
           "arg_writers": [
             {
               "at": "0x1058d3",
@@ -5229,22 +4527,12 @@
               "call_at": "0x1058c7"
             }
           ],
-          "arg_zero": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0x1058e4",
+          "arg_zero": [false, false, false, false, false, false],
           "before": [],
           "first_call": true,
           "float_sound_ceiling": 8,
-          "function": "fn_1058a0",
           "id": "libSceVrTracker.sprx:fn_1058a0:0x1058e4",
           "if_nothing_forwarded": 4,
-          "image": "libSceVrTracker.sprx",
           "image_sha256": "3a8718d1fa72768d173bfc6d6211934b573c1cc94d3543124cc2e0bc8b050163",
           "modes_agree": true,
           "planted": null,
@@ -5343,24 +4631,9 @@
         "fields": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "2 call site(s) counted and none bounds the vector argument registers below 8: at a first call nothing is clobbered, and an untouched register may hold a forwarded argument",
-        "float_registers_forwarded": [
-          "xmm0",
-          "xmm1",
-          "xmm2",
-          "xmm3",
-          "xmm4",
-          "xmm5",
-          "xmm6",
-          "xmm7"
-        ],
+        "float_registers_forwarded": ["xmm0", "xmm1", "xmm2", "xmm3", "xmm4", "xmm5", "xmm6", "xmm7"],
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rsi", "rdx", "rcx", "r8", "r9"],
         "note_float_forwarded": "these vector argument registers were still untouched when control passed to something the probe does not run, an import or a tail call, which may read them: silence about them, not absence",
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "returns": "the run returned by the ret at 0x3159, outside the export's st_size of 0x189 bytes: the function reached it by a tail call, and the value is the tail callee's",
@@ -5386,9 +4659,7 @@
       "stack_arity": {
         "ceiling": {
           "assumes": "each caller was compiled against Sony's prototype, and a callee may overwrite its stack arguments, so a caller writes them again before every call: an eightbyte it did not write since its previous call is no argument. ⚠ A local the caller wrote there counts too, which only raises the bound",
-          "callers": [
-            "libSceVrTracker.sprx:fn_1025b0:0x1025fb"
-          ],
+          "callers": ["libSceVrTracker.sprx:fn_1025b0:0x1025fb"],
           "method": "the caller run to each call site in both import-return modes, and the eightbytes above rsp at the call that the caller's own code wrote since its previous call, pushes included: 1 + the highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
           "source": "1 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware 11.00",
           "task": "ABI-31",
@@ -5451,14 +4722,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -5500,14 +4764,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "returns": "the run returned by the ret at 0x2e82, outside the export's st_size of 0xa bytes: the function reached it by a tail call, and the value is the tail callee's",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
@@ -5536,14 +4793,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -5585,14 +4835,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -5634,14 +4877,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -5683,14 +4919,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -5722,9 +4951,7 @@
       "arity": {
         "ceiling": {
           "assumes": "each caller was compiled against Sony's prototype and type-checked against it, so a register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer register arguments only: a seventh argument would go on the stack, which nothing here reads",
-          "callers": [
-            "libSceVrTracker.sprx:fn_a43c0:0xa4453"
-          ],
+          "callers": ["libSceVrTracker.sprx:fn_a43c0:0xa4453"],
           "method": "the caller run to each call site in both import-return modes, and the argument registers read at the call: 1 + the highest position not holding the clobber marker an earlier emulated call left (decision-7). A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
           "source": "1 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware 11.00",
           "task": "ABI-7",
@@ -5739,14 +4966,7 @@
         {
           "accepted": true,
           "after": [],
-          "arg_address": [
-            false,
-            false,
-            false,
-            true,
-            false,
-            false
-          ],
+          "arg_address": [false, false, false, true, false, false],
           "arg_writers": [
             {
               "at": "0xa4440",
@@ -5773,25 +4993,12 @@
               "by": "emulated_call"
             }
           ],
-          "arg_zero": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0xa4453",
-          "before": [
-            "Q3VBxCXhUHs",
-            "Q3VBxCXhUHs"
-          ],
+          "arg_zero": [false, false, false, false, false, false],
+          "before": ["Q3VBxCXhUHs", "Q3VBxCXhUHs"],
           "first_call": false,
           "float_sound_ceiling": 0,
-          "function": "fn_a43c0",
           "id": "libSceVrTracker.sprx:fn_a43c0:0xa4453",
           "if_nothing_forwarded": 4,
-          "image": "libSceVrTracker.sprx",
           "image_sha256": "3a8718d1fa72768d173bfc6d6211934b573c1cc94d3543124cc2e0bc8b050163",
           "modes_agree": true,
           "planted": "reads through a pointer argument return 1",
@@ -5809,9 +5016,7 @@
       "float_arity": {
         "ceiling": {
           "assumes": "each caller was compiled against Sony's prototype, so a vector register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the eight vector argument registers only: a ninth float argument would go on the stack",
-          "callers": [
-            "libSceVrTracker.sprx:fn_a43c0:0xa4453"
-          ],
+          "callers": ["libSceVrTracker.sprx:fn_a43c0:0xa4453"],
           "method": "the caller run to each call site in both import-return modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the clobber marker an earlier emulated call left there (decision-7, applied to the vector registers). A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
           "source": "1 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware 11.00",
           "task": "ABI-38",
@@ -5825,14 +5030,7 @@
         "fields": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
@@ -5872,9 +5070,7 @@
       "stack_arity": {
         "ceiling": {
           "assumes": "each caller was compiled against Sony's prototype, and a callee may overwrite its stack arguments, so a caller writes them again before every call: an eightbyte it did not write since its previous call is no argument. ⚠ A local the caller wrote there counts too, which only raises the bound",
-          "callers": [
-            "libSceVrTracker.sprx:fn_a43c0:0xa4453"
-          ],
+          "callers": ["libSceVrTracker.sprx:fn_a43c0:0xa4453"],
           "method": "the caller run to each call site in both import-return modes, and the eightbytes above rsp at the call that the caller's own code wrote since its previous call, pushes included: 1 + the highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
           "source": "1 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware 11.00",
           "task": "ABI-31",
@@ -5922,14 +5118,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -5971,14 +5160,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -6015,14 +5197,7 @@
         {
           "accepted": true,
           "after": [],
-          "arg_address": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
+          "arg_address": [false, false, false, false, false, false],
           "arg_writers": [
             {
               "at": "0xf5444",
@@ -6041,22 +5216,12 @@
             null,
             null
           ],
-          "arg_zero": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0xf544b",
+          "arg_zero": [false, false, false, false, false, false],
           "before": [],
           "first_call": true,
           "float_sound_ceiling": 8,
-          "function": "fn_f5440",
           "id": "libSceVrTracker.sprx:fn_f5440:0xf544b",
           "if_nothing_forwarded": 2,
-          "image": "libSceVrTracker.sprx",
           "image_sha256": "3a8718d1fa72768d173bfc6d6211934b573c1cc94d3543124cc2e0bc8b050163",
           "modes_agree": true,
           "planted": null,
@@ -6073,14 +5238,7 @@
         {
           "accepted": true,
           "after": [],
-          "arg_address": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
+          "arg_address": [false, false, false, false, false, false],
           "arg_writers": [
             {
               "at": "0xfe244",
@@ -6099,22 +5257,12 @@
             null,
             null
           ],
-          "arg_zero": [
-            false,
-            true,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0xfe248",
+          "arg_zero": [false, true, false, false, false, false],
           "before": [],
           "first_call": true,
           "float_sound_ceiling": 8,
-          "function": "fn_fe240",
           "id": "libSceVrTracker.sprx:fn_fe240:0xfe248",
           "if_nothing_forwarded": 2,
-          "image": "libSceVrTracker.sprx",
           "image_sha256": "3a8718d1fa72768d173bfc6d6211934b573c1cc94d3543124cc2e0bc8b050163",
           "modes_agree": true,
           "planted": null,
@@ -6138,14 +5286,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "2 call site(s) counted and none bounds the vector argument registers below 8: at a first call nothing is clobbered, and an untouched register may hold a forwarded argument",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
@@ -6185,10 +5326,7 @@
       "stack_arity": {
         "ceiling": {
           "assumes": "each caller was compiled against Sony's prototype, and a callee may overwrite its stack arguments, so a caller writes them again before every call: an eightbyte it did not write since its previous call is no argument. ⚠ A local the caller wrote there counts too, which only raises the bound",
-          "callers": [
-            "libSceVrTracker.sprx:fn_f5440:0xf544b",
-            "libSceVrTracker.sprx:fn_fe240:0xfe248"
-          ],
+          "callers": ["libSceVrTracker.sprx:fn_f5440:0xf544b", "libSceVrTracker.sprx:fn_fe240:0xfe248"],
           "method": "the caller run to each call site in both import-return modes, and the eightbytes above rsp at the call that the caller's own code wrote since its previous call, pushes included: 1 + the highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
           "source": "2 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware 11.00",
           "task": "ABI-31",
@@ -6230,14 +5368,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -6279,14 +5410,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -6328,14 +5452,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "returns": "the run returned by the ret at 0x1982, outside the export's st_size of 0x7 bytes: the function reached it by a tail call, and the value is the tail callee's",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
@@ -6364,14 +5481,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -6413,14 +5523,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -6462,14 +5565,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "returns": "the run returned by the ret at 0x2e82, outside the export's st_size of 0x7 bytes: the function reached it by a tail call, and the value is the tail callee's",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
@@ -6498,14 +5594,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -6547,14 +5636,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -6596,14 +5678,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -6645,14 +5720,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -6689,14 +5757,7 @@
         {
           "accepted": false,
           "after": [],
-          "arg_address": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
+          "arg_address": [false, false, false, false, false, false],
           "arg_writers": [
             {
               "at": "0x3b6ab",
@@ -6729,26 +5790,12 @@
               "by": "emulated_call"
             }
           ],
-          "arg_zero": [
-            true,
-            true,
-            true,
-            true,
-            false,
-            false
-          ],
-          "at": "0x3b6d7",
-          "before": [
-            "smbQukfxYJM",
-            "1Pk0qZQGeWo",
-            "fJnpuVVBbKk"
-          ],
+          "arg_zero": [true, true, true, true, false, false],
+          "before": ["smbQukfxYJM", "1Pk0qZQGeWo", "fJnpuVVBbKk"],
           "first_call": false,
           "float_sound_ceiling": 1,
-          "function": "fn_3b630",
           "id": "libSceOrbisCompat.sprx:fn_3b630:0x3b6d7",
           "if_nothing_forwarded": 4,
-          "image": "libSceOrbisCompat.sprx",
           "image_sha256": "e11fdaa18363be0154e7690b295c4cdfdd7251e6127aad538dbe0d22ac564f0e",
           "modes_agree": null,
           "planted": null,
@@ -6765,14 +5812,7 @@
         {
           "accepted": false,
           "after": [],
-          "arg_address": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
+          "arg_address": [false, false, false, false, false, false],
           "arg_writers": [
             {
               "at": "0x10b838",
@@ -6805,26 +5845,12 @@
               "by": "emulated_call"
             }
           ],
-          "arg_zero": [
-            true,
-            true,
-            true,
-            true,
-            false,
-            false
-          ],
-          "at": "0x10b85e",
-          "before": [
-            "smbQukfxYJM",
-            "1Pk0qZQGeWo",
-            "fJnpuVVBbKk"
-          ],
+          "arg_zero": [true, true, true, true, false, false],
+          "before": ["smbQukfxYJM", "1Pk0qZQGeWo", "fJnpuVVBbKk"],
           "first_call": false,
           "float_sound_ceiling": 1,
-          "function": "fn_10b7d0",
           "id": "libSceOrbisCompatForVideoService.sprx:fn_10b7d0:0x10b85e",
           "if_nothing_forwarded": 4,
-          "image": "libSceOrbisCompatForVideoService.sprx",
           "image_sha256": "3138e9411650d12475df468c874746b1e2e68a809a511a7abfe5cd243bdef2ea",
           "modes_agree": null,
           "planted": null,
@@ -6848,14 +5874,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "2 call site(s) reached, and none counted: a later call must be reached in both import-return modes and agree (decision-7)",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "2 call site(s) reached, and none counted: a later call must be reached in both import-return modes and agree",
@@ -6944,14 +5963,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "returns": "the run returned by the ret at 0x4aba, outside the export's st_size of 0x8 bytes: the function reached it by a tail call, and the value is the tail callee's",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
@@ -6980,14 +5992,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -7029,14 +6034,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -7078,14 +6076,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -7127,14 +6118,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": [
-          "rdi",
-          "rsi",
-          "rdx",
-          "rcx",
-          "r8",
-          "r9"
-        ],
+        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -7196,7 +6180,7 @@
       "name": "the whole file"
     }
   ],
-  "schema": "ps4-abi/3",
+  "schema": "ps4-abi/4",
   "structures": {
     "libScePad:5Wf4q349s+Q:arg1": {
       "accesses": [
@@ -7308,50 +6292,38 @@
           {
             "offset": 0,
             "sites": 1,
-            "values": [
-              "0000000080808080000000000000000000000000000000000000000000000000"
-            ],
+            "values": ["0000000080808080000000000000000000000000000000000000000000000000"],
             "width": 32
           },
           {
             "offset": 4,
             "sites": 1,
-            "values": [
-              "80808080"
-            ],
+            "values": ["80808080"],
             "width": 4
           },
           {
             "offset": 32,
             "sites": 1,
-            "values": [
-              "0000000000000000000000000000000000000000000000000000000000000000"
-            ],
+            "values": ["0000000000000000000000000000000000000000000000000000000000000000"],
             "width": 32
           },
           {
             "offset": 64,
             "sites": 1,
-            "values": [
-              "0000000000000000000000000000000000000000000000000000000000000000"
-            ],
+            "values": ["0000000000000000000000000000000000000000000000000000000000000000"],
             "width": 32
           },
           {
             "offset": 88,
             "sites": 1,
-            "values": [
-              "0000000000000000000000000000000000000000000000000000000000000000"
-            ],
+            "values": ["0000000000000000000000000000000000000000000000000000000000000000"],
             "width": 32
           },
           {
             "import_value": true,
             "offset": 128,
             "sites": 1,
-            "values": [
-              "0038103900000000"
-            ],
+            "values": ["0038103900000000"],
             "width": 8
           }
         ]
@@ -7377,34 +6349,26 @@
           {
             "offset": 0,
             "sites": 1,
-            "values": [
-              "00000000010000000000000000000000"
-            ],
+            "values": ["00000000010000000000000000000000"],
             "width": 16
           },
           {
             "offset": 4,
             "sites": 1,
-            "values": [
-              "01"
-            ],
+            "values": ["01"],
             "width": 1
           },
           {
             "offset": 16,
             "sites": 1,
-            "values": [
-              "00000000"
-            ],
+            "values": ["00000000"],
             "width": 4
           },
           {
             "import_value": true,
             "offset": 32,
             "sites": 1,
-            "values": [
-              "0038103900000000"
-            ],
+            "values": ["0038103900000000"],
             "width": 8
           }
         ]
@@ -7430,26 +6394,20 @@
           {
             "offset": 0,
             "sites": 1,
-            "values": [
-              "ffffffffffffffff"
-            ],
+            "values": ["ffffffffffffffff"],
             "width": 8
           },
           {
             "offset": 8,
             "sites": 1,
-            "values": [
-              "00000000"
-            ],
+            "values": ["00000000"],
             "width": 4
           },
           {
             "import_value": true,
             "offset": 16,
             "sites": 1,
-            "values": [
-              "00f80c3900000000"
-            ],
+            "values": ["00f80c3900000000"],
             "width": 8
           }
         ]
@@ -7556,44 +6514,32 @@
           {
             "offset": 0,
             "sites": 1,
-            "values": [
-              "0000000000000000000000000000000000000000000000000000000000000000"
-            ],
+            "values": ["0000000000000000000000000000000000000000000000000000000000000000"],
             "width": 32
           },
           {
             "offset": 32,
             "sites": 1,
-            "values": [
-              "0000000000000000000000000000000000000000000000000000000000000000"
-            ],
+            "values": ["0000000000000000000000000000000000000000000000000000000000000000"],
             "width": 32
           },
           {
             "offset": 64,
             "sites": 1,
-            "values": [
-              "0000000000000000000000000000000000000000000000000000000000000000"
-            ],
+            "values": ["0000000000000000000000000000000000000000000000000000000000000000"],
             "width": 32
           },
           {
             "offset": 88,
             "sites": 1,
-            "values": [
-              "0000000000000000000000000000000000000000000000000000000000000000"
-            ],
+            "values": ["0000000000000000000000000000000000000000000000000000000000000000"],
             "width": 32
           },
           {
             "import_value": true,
             "offset": 120,
             "sites": 3,
-            "values": [
-              "0038103900000000",
-              "0038143900000000",
-              "00680a3900000000"
-            ],
+            "values": ["0038103900000000", "0038143900000000", "00680a3900000000"],
             "width": 8
           }
         ]
@@ -7664,42 +6610,32 @@
           {
             "offset": 0,
             "sites": 2,
-            "values": [
-              "00"
-            ],
+            "values": ["00"],
             "width": 1
           },
           {
             "offset": 0,
             "sites": 1,
-            "values": [
-              "00000000"
-            ],
+            "values": ["00000000"],
             "width": 4
           },
           {
             "offset": 1,
             "sites": 2,
-            "values": [
-              "00"
-            ],
+            "values": ["00"],
             "width": 1
           },
           {
             "offset": 2,
             "sites": 2,
-            "values": [
-              "00"
-            ],
+            "values": ["00"],
             "width": 1
           },
           {
             "import_value": true,
             "offset": 8,
             "sites": 2,
-            "values": [
-              "00f80c3900000000"
-            ],
+            "values": ["00f80c3900000000"],
             "width": 8
           }
         ]
@@ -7719,8 +6655,8 @@
     {
       "name": "ps4-abi",
       "note": "every number in this file: probe-core runs each function, abi-core reads the SCE tables for the exports and their addresses, loops, aggregates and writes. The revision is the digest of those sources (abi-core/build.rs), not of a git tree",
-      "report_schema": "ps4-abi-probe/17",
-      "revision": "sha256:998bf7cb0fa1aed3cb089f59b0efb164310cc023afad2e476dde8cec21c4de96"
+      "report_schema": "ps4-abi-probe/19",
+      "revision": "sha256:fca2fee880757d335531d3170555f178dea93a5b0ce269af04f5706a0d230c58"
     },
     {
       "name": "x86jit",

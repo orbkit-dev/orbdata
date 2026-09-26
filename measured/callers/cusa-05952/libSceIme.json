@@ -10,9 +10,54 @@
     "id": "cusa-05952",
     "images": 9,
     "name": "retail title CUSA05952, decrypted, eboot.bin and sce_module",
-    "unreadable": [
-      "sce_sys/about/right.sprx: no string table"
-    ]
+    "relocations": {
+      "images": [
+        {
+          "applied_nowhere": 0,
+          "excluded_sites": [],
+          "image": "sce_module/libSceFios2.prx",
+          "image_sha256": "d7bd1129f719e20e2add4f9792e72389dc3fb44b79dc13c1c4da0239fe808750",
+          "not_applied_by_type": {
+            "16": 3
+          },
+          "refused": false
+        },
+        {
+          "applied_nowhere": 0,
+          "excluded_sites": [],
+          "image": "sce_module/libSceJobManager.prx",
+          "image_sha256": "5a1d79eb7dc2fe6c0baba5b4270fb60fab74b1ac10731fd93d8337f2d2404bef",
+          "not_applied_by_type": {
+            "16": 1
+          },
+          "refused": false
+        },
+        {
+          "applied_nowhere": 0,
+          "excluded_sites": [],
+          "image": "sce_module/libSceNpToolkit.prx",
+          "image_sha256": "ac57585f2b8bac3289e12a29191c423f27ff844ee641b79fc5f2df55aaef6407",
+          "not_applied_by_type": {
+            "16": 1
+          },
+          "refused": false
+        },
+        {
+          "applied_nowhere": 0,
+          "excluded_sites": [],
+          "image": "sce_module/libc.prx",
+          "image_sha256": "55b3d660d9ed9470aad013154c394ca9f4f72ac4a784846903058231f59bcd45",
+          "not_applied_by_type": {
+            "16": 13
+          },
+          "refused": false
+        }
+      ],
+      "method": "each caller image's relocations applied as probe-core applies them; a relocation of a type it does not apply, or of one it applies that lands nowhere (a symbol past its import region, or a target nothing maps), leaves the file's bytes where a loader would have written a word, and every run watches reads of those words",
+      "rule": "an image with a relocation applied nowhere is not run; in one whose other relocations are all applied, a call site is left out when a run its readings come from read an unapplied relocation's word, and every other site counts",
+      "task": "ABI-95"
+    },
+    "unreadable": ["sce_sys/about/right.sprx: no string table"]
   },
   "functions": {
     "PMVehSlfZ94": {
@@ -20,17 +65,8 @@
       "callers": [
         {
           "accepted": true,
-          "after": [
-            "CdWp0oHWGr0"
-          ],
-          "arg_address": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
+          "after": ["CdWp0oHWGr0"],
+          "arg_address": [false, false, false, false, false, false],
           "arg_writers": [
             {
               "at": "0x6a398c",
@@ -44,22 +80,12 @@
             null,
             null
           ],
-          "arg_zero": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0x6a3991",
+          "arg_zero": [false, false, false, false, false, false],
           "before": [],
           "first_call": true,
           "float_sound_ceiling": 8,
-          "function": "fn_6a3960",
           "id": "eboot.bin:fn_6a3960:0x6a3991",
           "if_nothing_forwarded": 1,
-          "image": "eboot.bin",
           "image_sha256": "b82574d15fa8314e632729c2cbf7d41fa797b4cd9b56c730c892bd5140578d9a",
           "modes_agree": true,
           "planted": "reads through a pointer argument return 1",
@@ -93,9 +119,7 @@
       "stack_arity": {
         "ceiling": {
           "assumes": "each caller was compiled against Sony's prototype, and a callee may overwrite its stack arguments, so a caller writes them again before every call: an eightbyte it did not write since its previous call is no argument. ⚠ A local the caller wrote there counts too, which only raises the bound",
-          "callers": [
-            "eboot.bin:fn_6a3960:0x6a3991"
-          ],
+          "callers": ["eboot.bin:fn_6a3960:0x6a3991"],
           "method": "the caller run to each call site in both import-return modes, and the eightbytes above rsp at the call that the caller's own code wrote since its previous call, pushes included: 1 + the highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
           "source": "1 call site(s) in 1 caller image(s) of retail title CUSA05952, decrypted, eboot.bin and sce_module",
           "task": "ABI-31",
@@ -128,19 +152,8 @@
       "callers": [
         {
           "accepted": false,
-          "after": [
-            "VkqLPArfFdc",
-            "VkqLPArfFdc",
-            "VkqLPArfFdc"
-          ],
-          "arg_address": [
-            false,
-            true,
-            false,
-            false,
-            false,
-            false
-          ],
+          "after": ["VkqLPArfFdc", "VkqLPArfFdc", "VkqLPArfFdc"],
+          "arg_address": [false, true, false, false, false, false],
           "arg_writers": [
             {
               "at": "0x6ae008",
@@ -167,25 +180,12 @@
               "by": "emulated_call"
             }
           ],
-          "arg_zero": [
-            true,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0x6ae00f",
-          "before": [
-            "CdWp0oHWGr0",
-            "dKadqZFgKKQ"
-          ],
+          "arg_zero": [true, false, false, false, false, false],
+          "before": ["CdWp0oHWGr0", "dKadqZFgKKQ"],
           "first_call": false,
           "float_sound_ceiling": 0,
-          "function": "fn_6adfd0",
           "id": "eboot.bin:fn_6adfd0:0x6ae00f",
           "if_nothing_forwarded": 2,
-          "image": "eboot.bin",
           "image_sha256": "b82574d15fa8314e632729c2cbf7d41fa797b4cd9b56c730c892bd5140578d9a",
           "modes_agree": null,
           "planted": null,
@@ -201,19 +201,8 @@
         },
         {
           "accepted": false,
-          "after": [
-            "VkqLPArfFdc",
-            "VkqLPArfFdc",
-            "VkqLPArfFdc"
-          ],
-          "arg_address": [
-            false,
-            true,
-            false,
-            false,
-            false,
-            false
-          ],
+          "after": ["VkqLPArfFdc", "VkqLPArfFdc", "VkqLPArfFdc"],
+          "arg_address": [false, true, false, false, false, false],
           "arg_writers": [
             {
               "at": "0x6ae01f",
@@ -240,26 +229,12 @@
               "by": "emulated_call"
             }
           ],
-          "arg_zero": [
-            true,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0x6ae026",
-          "before": [
-            "CdWp0oHWGr0",
-            "dKadqZFgKKQ",
-            "VkqLPArfFdc"
-          ],
+          "arg_zero": [true, false, false, false, false, false],
+          "before": ["CdWp0oHWGr0", "dKadqZFgKKQ", "VkqLPArfFdc"],
           "first_call": false,
           "float_sound_ceiling": 0,
-          "function": "fn_6adfd0",
           "id": "eboot.bin:fn_6adfd0:0x6ae026",
           "if_nothing_forwarded": 2,
-          "image": "eboot.bin",
           "image_sha256": "b82574d15fa8314e632729c2cbf7d41fa797b4cd9b56c730c892bd5140578d9a",
           "modes_agree": null,
           "planted": null,
@@ -275,18 +250,8 @@
         },
         {
           "accepted": false,
-          "after": [
-            "VkqLPArfFdc",
-            "VkqLPArfFdc"
-          ],
-          "arg_address": [
-            false,
-            true,
-            false,
-            false,
-            false,
-            false
-          ],
+          "after": ["VkqLPArfFdc", "VkqLPArfFdc"],
+          "arg_address": [false, true, false, false, false, false],
           "arg_writers": [
             {
               "at": "0x6ae036",
@@ -313,26 +278,12 @@
               "by": "emulated_call"
             }
           ],
-          "arg_zero": [
-            true,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0x6ae03d",
-          "before": [
-            "dKadqZFgKKQ",
-            "VkqLPArfFdc",
-            "VkqLPArfFdc"
-          ],
+          "arg_zero": [true, false, false, false, false, false],
+          "before": ["dKadqZFgKKQ", "VkqLPArfFdc", "VkqLPArfFdc"],
           "first_call": false,
           "float_sound_ceiling": 0,
-          "function": "fn_6adfd0",
           "id": "eboot.bin:fn_6adfd0:0x6ae03d",
           "if_nothing_forwarded": 2,
-          "image": "eboot.bin",
           "image_sha256": "b82574d15fa8314e632729c2cbf7d41fa797b4cd9b56c730c892bd5140578d9a",
           "modes_agree": null,
           "planted": null,
@@ -348,17 +299,8 @@
         },
         {
           "accepted": false,
-          "after": [
-            "VkqLPArfFdc"
-          ],
-          "arg_address": [
-            false,
-            true,
-            false,
-            false,
-            false,
-            false
-          ],
+          "after": ["VkqLPArfFdc"],
+          "arg_address": [false, true, false, false, false, false],
           "arg_writers": [
             {
               "at": "0x6ae04d",
@@ -385,26 +327,12 @@
               "by": "emulated_call"
             }
           ],
-          "arg_zero": [
-            true,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0x6ae054",
-          "before": [
-            "VkqLPArfFdc",
-            "VkqLPArfFdc",
-            "VkqLPArfFdc"
-          ],
+          "arg_zero": [true, false, false, false, false, false],
+          "before": ["VkqLPArfFdc", "VkqLPArfFdc", "VkqLPArfFdc"],
           "first_call": false,
           "float_sound_ceiling": 0,
-          "function": "fn_6adfd0",
           "id": "eboot.bin:fn_6adfd0:0x6ae054",
           "if_nothing_forwarded": 2,
-          "image": "eboot.bin",
           "image_sha256": "b82574d15fa8314e632729c2cbf7d41fa797b4cd9b56c730c892bd5140578d9a",
           "modes_agree": null,
           "planted": null,
@@ -421,14 +349,7 @@
         {
           "accepted": false,
           "after": [],
-          "arg_address": [
-            false,
-            true,
-            false,
-            false,
-            false,
-            false
-          ],
+          "arg_address": [false, true, false, false, false, false],
           "arg_writers": [
             {
               "at": "0x6ae064",
@@ -455,26 +376,12 @@
               "by": "emulated_call"
             }
           ],
-          "arg_zero": [
-            true,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0x6ae06b",
-          "before": [
-            "VkqLPArfFdc",
-            "VkqLPArfFdc",
-            "VkqLPArfFdc"
-          ],
+          "arg_zero": [true, false, false, false, false, false],
+          "before": ["VkqLPArfFdc", "VkqLPArfFdc", "VkqLPArfFdc"],
           "first_call": false,
           "float_sound_ceiling": 0,
-          "function": "fn_6adfd0",
           "id": "eboot.bin:fn_6adfd0:0x6ae06b",
           "if_nothing_forwarded": 2,
-          "image": "eboot.bin",
           "image_sha256": "b82574d15fa8314e632729c2cbf7d41fa797b4cd9b56c730c892bd5140578d9a",
           "modes_agree": null,
           "planted": null,
@@ -553,19 +460,8 @@
       "callers": [
         {
           "accepted": false,
-          "after": [
-            "VkqLPArfFdc",
-            "VkqLPArfFdc",
-            "VkqLPArfFdc"
-          ],
-          "arg_address": [
-            false,
-            true,
-            false,
-            false,
-            false,
-            false
-          ],
+          "after": ["VkqLPArfFdc", "VkqLPArfFdc", "VkqLPArfFdc"],
+          "arg_address": [false, true, false, false, false, false],
           "arg_writers": [
             {
               "at": "0x6adff8",
@@ -592,24 +488,12 @@
               "by": "emulated_call"
             }
           ],
-          "arg_zero": [
-            true,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0x6adfff",
-          "before": [
-            "CdWp0oHWGr0"
-          ],
+          "arg_zero": [true, false, false, false, false, false],
+          "before": ["CdWp0oHWGr0"],
           "first_call": false,
           "float_sound_ceiling": 0,
-          "function": "fn_6adfd0",
           "id": "eboot.bin:fn_6adfd0:0x6adfff",
           "if_nothing_forwarded": 2,
-          "image": "eboot.bin",
           "image_sha256": "b82574d15fa8314e632729c2cbf7d41fa797b4cd9b56c730c892bd5140578d9a",
           "modes_agree": null,
           "planted": null,
@@ -690,14 +574,7 @@
         {
           "accepted": false,
           "after": [],
-          "arg_address": [
-            false,
-            true,
-            false,
-            false,
-            false,
-            false
-          ],
+          "arg_address": [false, true, false, false, false, false],
           "arg_writers": [
             {
               "at": "0x6a39c7",
@@ -724,25 +601,12 @@
               "by": "emulated_call"
             }
           ],
-          "arg_zero": [
-            true,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0x6a39ec",
-          "before": [
-            "PMVehSlfZ94",
-            "CdWp0oHWGr0"
-          ],
+          "arg_zero": [true, false, false, false, false, false],
+          "before": ["PMVehSlfZ94", "CdWp0oHWGr0"],
           "first_call": false,
           "float_sound_ceiling": 0,
-          "function": "fn_6a3960",
           "id": "eboot.bin:fn_6a3960:0x6a39ec",
           "if_nothing_forwarded": 2,
-          "image": "eboot.bin",
           "image_sha256": "b82574d15fa8314e632729c2cbf7d41fa797b4cd9b56c730c892bd5140578d9a",
           "modes_agree": null,
           "planted": "reads through a pointer argument return 1",
@@ -807,7 +671,7 @@
     }
   },
   "library": "libSceIme",
-  "schema": "ps4-abi-callers/1",
+  "schema": "ps4-abi-callers/2",
   "structures": {
     "libSceIme:VkqLPArfFdc:arg1": {
       "caller_writes": {
@@ -820,9 +684,7 @@
             "import_value": true,
             "offset": 64,
             "sites": 5,
-            "values": [
-              "0058323900000000"
-            ],
+            "values": ["0058323900000000"],
             "width": 8
           }
         ]
@@ -843,9 +705,7 @@
             "import_value": true,
             "offset": 24,
             "sites": 1,
-            "values": [
-              "0058323900000000"
-            ],
+            "values": ["0058323900000000"],
             "width": 8
           }
         ]
@@ -865,50 +725,38 @@
           {
             "offset": 0,
             "sites": 1,
-            "values": [
-              "03000000"
-            ],
+            "values": ["03000000"],
             "width": 4
           },
           {
             "offset": 4,
             "sites": 1,
-            "values": [
-              "00000000"
-            ],
+            "values": ["00000000"],
             "width": 4
           },
           {
             "offset": 8,
             "sites": 1,
-            "values": [
-              "0000803000000000"
-            ],
+            "values": ["0000803000000000"],
             "width": 8
           },
           {
             "offset": 16,
             "sites": 1,
-            "values": [
-              "50da6a1000000000"
-            ],
+            "values": ["50da6a1000000000"],
             "width": 8
           },
           {
             "offset": 24,
             "sites": 1,
-            "values": [
-              "0000000000000000"
-            ],
+            "values": ["0000000000000000"],
             "width": 8
           },
           {
             "import_value": true,
             "offset": 32,
             "sites": 1,
-            "values": [
-              "0058323900000000"
-            ],
+            "values": ["0058323900000000"],
             "width": 8
           }
         ]
@@ -922,7 +770,7 @@
   "tools": [
     {
       "name": "ps4-abi",
-      "revision": "sha256:998bf7cb0fa1aed3cb089f59b0efb164310cc023afad2e476dde8cec21c4de96"
+      "revision": "sha256:fca2fee880757d335531d3170555f178dea93a5b0ce269af04f5706a0d230c58"
     }
   ]
 }

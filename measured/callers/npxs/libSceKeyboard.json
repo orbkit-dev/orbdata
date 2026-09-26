@@ -9,6 +9,51 @@
     "id": "npxs",
     "images": 58,
     "name": "Sony's applications, /system_ex/app, firmware 11.00",
+    "relocations": {
+      "images": [
+        {
+          "applied_nowhere": 10,
+          "excluded_sites": [],
+          "image": "NPXS20001/psm/Application/app.exe.sprx",
+          "image_sha256": "ee0ca655725205d7f4bd401f18e40557de8a43c7bec96d42a417a192815e1c9c",
+          "not_applied_by_type": {},
+          "refused": true
+        },
+        {
+          "applied_nowhere": 0,
+          "excluded_sites": [],
+          "image": "NPXS20118/gaikai-player.sprx",
+          "image_sha256": "94ccd91aae04c5c6ac10d02129dcc42e472c83d10535aade9cec0531440b5d21",
+          "not_applied_by_type": {
+            "16": 1
+          },
+          "refused": false
+        },
+        {
+          "applied_nowhere": 0,
+          "excluded_sites": [],
+          "image": "NPXS21002/libSceWebRtc.sprx",
+          "image_sha256": "e464c49037750c46d31b82376d993821a5f80063758a3e043da6383290e58126",
+          "not_applied_by_type": {
+            "16": 2
+          },
+          "refused": false
+        },
+        {
+          "applied_nowhere": 0,
+          "excluded_sites": [],
+          "image": "NPXS21021/gaikai-player.sprx",
+          "image_sha256": "94ccd91aae04c5c6ac10d02129dcc42e472c83d10535aade9cec0531440b5d21",
+          "not_applied_by_type": {
+            "16": 1
+          },
+          "refused": false
+        }
+      ],
+      "method": "each caller image's relocations applied as probe-core applies them; a relocation of a type it does not apply, or of one it applies that lands nowhere (a symbol past its import region, or a target nothing maps), leaves the file's bytes where a loader would have written a word, and every run watches reads of those words",
+      "rule": "an image with a relocation applied nowhere is not run; in one whose other relocations are all applied, a call site is left out when a run its readings come from read an unapplied relocation's word, and every other site counts",
+      "task": "ABI-95"
+    },
     "unreadable": []
   },
   "functions": {
@@ -18,14 +63,7 @@
         {
           "accepted": true,
           "after": [],
-          "arg_address": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
+          "arg_address": [false, false, false, false, false, false],
           "arg_writers": [
             {
               "at": "0x108d90",
@@ -39,22 +77,12 @@
             null,
             null
           ],
-          "arg_zero": [
-            true,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0x108d98",
+          "arg_zero": [true, false, false, false, false, false],
           "before": [],
           "first_call": true,
           "float_sound_ceiling": 8,
-          "function": "fn_108d70",
           "id": "NPXS21006/eboot.bin:fn_108d70:0x108d98",
           "if_nothing_forwarded": 1,
-          "image": "NPXS21006/eboot.bin",
           "image_sha256": "789513bba1c271b31eda0f84c582270670d0d9bef09b48b40319abed36caa807",
           "modes_agree": true,
           "planted": null,
@@ -93,9 +121,7 @@
       "stack_arity": {
         "ceiling": {
           "assumes": "each caller was compiled against Sony's prototype, and a callee may overwrite its stack arguments, so a caller writes them again before every call: an eightbyte it did not write since its previous call is no argument. ⚠ A local the caller wrote there counts too, which only raises the bound",
-          "callers": [
-            "NPXS21006/eboot.bin:fn_108d70:0x108d98"
-          ],
+          "callers": ["NPXS21006/eboot.bin:fn_108d70:0x108d98"],
           "method": "the caller run to each call site in both import-return modes, and the eightbytes above rsp at the call that the caller's own code wrote since its previous call, pushes included: 1 + the highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
           "source": "1 call site(s) in 1 caller image(s) of Sony's applications, /system_ex/app, firmware 11.00",
           "task": "ABI-31",
@@ -121,9 +147,7 @@
       "arity": {
         "ceiling": {
           "assumes": "each caller was compiled against Sony's prototype and type-checked against it, so a register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer register arguments only: a seventh argument would go on the stack, which nothing here reads",
-          "callers": [
-            "NPXS21006/eboot.bin:fn_108c60:0x108cd1"
-          ],
+          "callers": ["NPXS21006/eboot.bin:fn_108c60:0x108cd1"],
           "method": "the caller run to each call site in both import-return modes, and the argument registers read at the call: 1 + the highest position not holding the clobber marker an earlier emulated call left (decision-7). A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
           "source": "1 call site(s) in 1 caller image(s) of Sony's applications, /system_ex/app, firmware 11.00",
           "task": "ABI-7",
@@ -136,17 +160,8 @@
       "callers": [
         {
           "accepted": true,
-          "after": [
-            "+L98PIbGttk"
-          ],
-          "arg_address": [
-            true,
-            true,
-            false,
-            false,
-            false,
-            false
-          ],
+          "after": ["+L98PIbGttk"],
+          "arg_address": [true, true, false, false, false, false],
           "arg_writers": [
             {
               "at": "0x108cb1",
@@ -176,25 +191,12 @@
               "by": "emulated_call"
             }
           ],
-          "arg_zero": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0x108cd1",
-          "before": [
-            "mqdNorrB+gI",
-            "mqdNorrB+gI"
-          ],
+          "arg_zero": [false, false, false, false, false, false],
+          "before": ["mqdNorrB+gI", "mqdNorrB+gI"],
           "first_call": false,
           "float_sound_ceiling": 0,
-          "function": "fn_108c60",
           "id": "NPXS21006/eboot.bin:fn_108c60:0x108cd1",
           "if_nothing_forwarded": 4,
-          "image": "NPXS21006/eboot.bin",
           "image_sha256": "789513bba1c271b31eda0f84c582270670d0d9bef09b48b40319abed36caa807",
           "modes_agree": true,
           "planted": "reads through a pointer argument return all ones",
@@ -212,9 +214,7 @@
       "float_arity": {
         "ceiling": {
           "assumes": "each caller was compiled against Sony's prototype, so a vector register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the eight vector argument registers only: a ninth float argument would go on the stack",
-          "callers": [
-            "NPXS21006/eboot.bin:fn_108c60:0x108cd1"
-          ],
+          "callers": ["NPXS21006/eboot.bin:fn_108c60:0x108cd1"],
           "method": "the caller run to each call site in both import-return modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the clobber marker an earlier emulated call left there (decision-7, applied to the vector registers). A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
           "source": "1 call site(s) in 1 caller image(s) of Sony's applications, /system_ex/app, firmware 11.00",
           "task": "ABI-38",
@@ -242,9 +242,7 @@
       "stack_arity": {
         "ceiling": {
           "assumes": "each caller was compiled against Sony's prototype, and a callee may overwrite its stack arguments, so a caller writes them again before every call: an eightbyte it did not write since its previous call is no argument. ⚠ A local the caller wrote there counts too, which only raises the bound",
-          "callers": [
-            "NPXS21006/eboot.bin:fn_108c60:0x108cd1"
-          ],
+          "callers": ["NPXS21006/eboot.bin:fn_108c60:0x108cd1"],
           "method": "the caller run to each call site in both import-return modes, and the eightbytes above rsp at the call that the caller's own code wrote since its previous call, pushes included: 1 + the highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
           "source": "1 call site(s) in 1 caller image(s) of Sony's applications, /system_ex/app, firmware 11.00",
           "task": "ABI-31",
@@ -282,9 +280,7 @@
       "arity": {
         "ceiling": {
           "assumes": "each caller was compiled against Sony's prototype and type-checked against it, so a register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer register arguments only: a seventh argument would go on the stack, which nothing here reads",
-          "callers": [
-            "NPXS21006/eboot.bin:fn_bc20:0xbc70"
-          ],
+          "callers": ["NPXS21006/eboot.bin:fn_bc20:0xbc70"],
           "method": "the caller run to each call site in both import-return modes, and the argument registers read at the call: 1 + the highest position not holding the clobber marker an earlier emulated call left (decision-7). A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
           "source": "1 call site(s) in 1 caller image(s) of Sony's applications, /system_ex/app, firmware 11.00",
           "task": "ABI-7",
@@ -297,17 +293,8 @@
       "callers": [
         {
           "accepted": true,
-          "after": [
-            "Qs0wWulgl7U"
-          ],
-          "arg_address": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
+          "after": ["Qs0wWulgl7U"],
+          "arg_address": [false, false, false, false, false, false],
           "arg_writers": [
             {
               "by": "emulated_call"
@@ -328,26 +315,12 @@
               "by": "emulated_call"
             }
           ],
-          "arg_zero": [
-            false,
-            false,
-            false,
-            false,
-            false,
-            false
-          ],
-          "at": "0xbc70",
-          "before": [
-            "DWzAHSX9KW8",
-            "XFYItOxS6r0",
-            "-htpXyfaKlM"
-          ],
+          "arg_zero": [false, false, false, false, false, false],
+          "before": ["DWzAHSX9KW8", "XFYItOxS6r0", "-htpXyfaKlM"],
           "first_call": false,
           "float_sound_ceiling": 0,
-          "function": "fn_bc20",
           "id": "NPXS21006/eboot.bin:fn_bc20:0xbc70",
           "if_nothing_forwarded": 0,
-          "image": "NPXS21006/eboot.bin",
           "image_sha256": "789513bba1c271b31eda0f84c582270670d0d9bef09b48b40319abed36caa807",
           "modes_agree": true,
           "planted": null,
@@ -365,9 +338,7 @@
       "float_arity": {
         "ceiling": {
           "assumes": "each caller was compiled against Sony's prototype, so a vector register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the eight vector argument registers only: a ninth float argument would go on the stack",
-          "callers": [
-            "NPXS21006/eboot.bin:fn_bc20:0xbc70"
-          ],
+          "callers": ["NPXS21006/eboot.bin:fn_bc20:0xbc70"],
           "method": "the caller run to each call site in both import-return modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the clobber marker an earlier emulated call left there (decision-7, applied to the vector registers). A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
           "source": "1 call site(s) in 1 caller image(s) of Sony's applications, /system_ex/app, firmware 11.00",
           "task": "ABI-38",
@@ -395,9 +366,7 @@
       "stack_arity": {
         "ceiling": {
           "assumes": "each caller was compiled against Sony's prototype, and a callee may overwrite its stack arguments, so a caller writes them again before every call: an eightbyte it did not write since its previous call is no argument. ⚠ A local the caller wrote there counts too, which only raises the bound",
-          "callers": [
-            "NPXS21006/eboot.bin:fn_bc20:0xbc70"
-          ],
+          "callers": ["NPXS21006/eboot.bin:fn_bc20:0xbc70"],
           "method": "the caller run to each call site in both import-return modes, and the eightbytes above rsp at the call that the caller's own code wrote since its previous call, pushes included: 1 + the highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
           "source": "1 call site(s) in 1 caller image(s) of Sony's applications, /system_ex/app, firmware 11.00",
           "task": "ABI-31",
@@ -443,7 +412,7 @@
     }
   },
   "library": "libSceKeyboard",
-  "schema": "ps4-abi-callers/1",
+  "schema": "ps4-abi-callers/2",
   "structures": {
     "libSceKeyboard:RV-uFDJUkFQ:arg0": {
       "caller_writes": {
@@ -455,34 +424,26 @@
           {
             "offset": 0,
             "sites": 1,
-            "values": [
-              "ff00ffd0"
-            ],
+            "values": ["ff00ffd0"],
             "width": 4
           },
           {
             "offset": 4,
             "sites": 1,
-            "values": [
-              "0000000000000000"
-            ],
+            "values": ["0000000000000000"],
             "width": 8
           },
           {
             "offset": 12,
             "sites": 1,
-            "values": [
-              "00000000"
-            ],
+            "values": ["00000000"],
             "width": 4
           },
           {
             "import_value": true,
             "offset": 16,
             "sites": 1,
-            "values": [
-              "00b8243900000000"
-            ],
+            "values": ["00b8243900000000"],
             "width": 8
           }
         ]
@@ -502,34 +463,26 @@
           {
             "offset": 4,
             "sites": 1,
-            "values": [
-              "ff00ffd0"
-            ],
+            "values": ["ff00ffd0"],
             "width": 4
           },
           {
             "offset": 8,
             "sites": 1,
-            "values": [
-              "0000000000000000"
-            ],
+            "values": ["0000000000000000"],
             "width": 8
           },
           {
             "offset": 16,
             "sites": 1,
-            "values": [
-              "00000000"
-            ],
+            "values": ["00000000"],
             "width": 4
           },
           {
             "import_value": true,
             "offset": 20,
             "sites": 1,
-            "values": [
-              "00b8243900000000"
-            ],
+            "values": ["00b8243900000000"],
             "width": 8
           }
         ]
@@ -543,7 +496,7 @@
   "tools": [
     {
       "name": "ps4-abi",
-      "revision": "sha256:998bf7cb0fa1aed3cb089f59b0efb164310cc023afad2e476dde8cec21c4de96"
+      "revision": "sha256:fca2fee880757d335531d3170555f178dea93a5b0ce269af04f5706a0d230c58"
     }
   ]
 }
