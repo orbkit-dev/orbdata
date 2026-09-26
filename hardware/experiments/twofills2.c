@@ -1,17 +1,20 @@
 /* Copyright (c) 2026 Mikołaj Mikołajczyk
  * SPDX-License-Identifier: BSD-2-Clause
  *
- * ABI-32 criterion 2: the first run that measures. Out-parameters from `ps4-abi console-candidates`
+ * ABI-32: twofills1 again, with a sourced control. Out-parameters from `ps4-abi console-candidates`
  * that the emulated callee writes through and no console run has sized, chosen among those that need
  * no setup and open nothing. Each is measured by two fills of a 256-byte buffer, so a structure larger
  * than the emulated extent shows. The mutex and condition initialisers allocate and are never
  * destroyed; the two leaked objects per call are the cost of calling them as their callers do.
  *
- * The control is sceKernelUuidCreate: a UUID is sixteen bytes, so a correct run says 16.
+ * twofills1 repeated with a control whose answer has a source (owner, 2026-09-26): sigemptyset writes
+ * a sigset_t, which both pinned FreeBSD trees (freebsd-4e26149e5c0c, freebsd-5ed7eb0d97ba,
+ * sys/sys/_sigset.h) define as __uint32_t __bits[_SIG_WORDS] with _SIG_WORDS 4: sixteen bytes.
+ * sceKernelUuidCreate, twofills1's control, is now a target.
  *
  * ps4-abi table
  * call uuid sceKernelUuidCreate library=libkernel module=/system/common/lib/libkernel.sprx arg=0 method=two-fills task=ABI-32
- * control uuid 16 a UUID is sixteen bytes; a run whose control says otherwise yields nothing
+ * control sigempty 16 sigset_t is __uint32_t __bits[4] in both pinned FreeBSD trees (sys/sys/_sigset.h at freebsd-4e26149e5c0c and freebsd-5ed7eb0d97ba); a run whose control says otherwise yields nothing
  * call mattr scePthreadMutexattrInit library=libkernel module=/system/common/lib/libkernel.sprx arg=0 method=two-fills task=ABI-32
  * call cattr scePthreadCondattrInit library=libkernel module=/system/common/lib/libkernel.sprx arg=0 method=two-fills task=ABI-32
  * call rwattr scePthreadRwlockattrInit library=libkernel module=/system/common/lib/libkernel.sprx arg=0 method=two-fills task=ABI-32
