@@ -6,11 +6,11 @@
  * modules first. This asks the question in one run instead of one hypothesis per run: it resolves,
  * then lists, then resolves again, and reports every result. It measures nothing.
  *
- * ⚠ Syscall 591 is measured (sceKernelDlsym reaches it, ABI-5): rsi and rdx arrive whole, and the
- * handle in rdi as its low 32 bits zero-extended (ABI-88), which the literal 0 below is. The listing
- * numbers are NOT ours: 659 is what our image says __sys_dynlib_get_list2 reaches, and 592 is
- * somebody's convention, tried here only because a run of ours saw it answer. Nothing below is a
- * measurement of anything until the log says what happened.
+ * ⚠ Syscall 591 is measured (sceKernelDlsym reaches it and moves no argument, ABI-5). Both listing
+ * numbers are read from our image: 659 is what __sys_dynlib_get_list2 reaches, and 592 is the one
+ * stub call of sceKernelGetModuleListInternal (NID u+mlUkWpU3Y, 0x2c880), with rdi, rsi and rdx
+ * unchanged (measured/libkernel.json, stub_calls, ABI-85). Nothing below is a measurement of
+ * anything until the log says what happened.
  *
  * ps4-abi table
  * context dlsym
@@ -18,7 +18,7 @@
 #include "ps4abi.h"
 
 #define SYS_DYNLIB_DLSYM 591
-#define SYS_GET_LIST_CONVENTION 592
+#define SYS_GET_LIST_INTERNAL 592
 #define SYS_GET_LIST2_MEASURED 659
 
 static void try_resolve(const char *when, const char *name)
@@ -51,7 +51,7 @@ void ps4abi_main(void)
     try_resolve("before any listing", "sceKernelDebugOutText");
     try_list("the number our image gives get_list2", SYS_GET_LIST2_MEASURED);
     try_resolve("after 659", "sceKernelDebugOutText");
-    try_list("the number of somebody's convention", SYS_GET_LIST_CONVENTION);
+    try_list("the number sceKernelGetModuleListInternal reaches", SYS_GET_LIST_INTERNAL);
     try_resolve("after 592", "sceKernelDebugOutText");
     try_resolve("after 592, another name", "sceKernelGetSystemSwVersion");
 }

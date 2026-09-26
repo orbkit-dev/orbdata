@@ -33,9 +33,13 @@ source; `docs/hardware-schema.md`, "Recording a run". The experiments themselves
 |---|---|---|
 | `2026-09-25-hello-9` | `hello.c` @ `d7a7667-dirty` | built and sent by `ps4-abi run`: its stamp, firmware `11.008.001`, and `sceKernelGetSystemSwVersion` called with rc 0; measures nothing |
 | `2026-09-25-dlsym-2` | `dlsym.c` @ `d7a7667-dirty` | syscall 591 with handle 0 resolves nothing (rc 0x3, carry set) before and after syscalls 659 (count 1) and 592 (count 33); no firmware stamp; measures nothing |
+| `2026-09-26-modlist` | `modlist.c` @ `65d1df9-dirty` | the module listing (ABI-85): syscall 592 and `sceKernelGetModuleListInternal` list 33 handles (`0 8193 2 17 …`), syscall 659 and `sceKernelGetModuleList` one, with SDK `0x11008001`; measures nothing |
+| `2026-09-26-guardcatch` | `guardcatch.c` @ `64480f0-dirty` | the runtime's guarded probe (ABI-87) reading its own guard page: every read past the boundary faulted and was caught, and the search bisected to 256 bytes; measures nothing of Sony's |
+| `2026-09-26-twofills2` | `twofills2.c` @ `930e889-dirty` | two fills of eleven libkernel out-parameters, the control `sigemptyset` writing exactly 16 bytes (ABI-84, ABI-32); `twofills1`, the same run with a convention for its control, was withdrawn by the owner and its raw capture kept in `~/.cache/ps4-abi-hw` |
 
 ⚠ `d7a7667` was a commit on the ABI-56 branch before it was rebased and squashed into `9801726`, and the build was
-`-dirty` besides: neither run's binary sha256 can be reproduced from a commit on `main`.
+`-dirty` besides: neither run's binary sha256 can be reproduced from a commit on `main`. The later directory runs
+are `-dirty` too, each stamped with the commit its build started from.
 
 The first four come from one raw capture, `ps4-klog-20260923-074919.log` (sha256 `9760bc9a…`). The owner's
 klog client saved it on the host from 07:49 on 2026-09-23 to 14:31 on 2026-09-24. `orb91` comes from
