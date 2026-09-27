@@ -1,0 +1,58 @@
+# Sony's API the experiment server needs (plan.md question 5, ABI-129). Person-written: which
+# functions, never what they look like. Each entry cites Sony's own call sites of it, as
+# measured/<lib>.json (the system modules) or measured/callers/npxs/ (Sony's applications) list
+# them; no program written against another SDK is a source here (decision-18).
+schema ps4-abi-set/1
+
+# load and start a module, resolve a symbol, stop and unload it
+libkernel:sceKernelLoadStartModule  ABI-129, 2026-09-27: load and start a module, resolve a symbol, stop and unload it; Sony's callers, measured/libkernel.json: libSceNKWebKitRequirements.sprx:fn_17b0b0:0x17b0fc, libSceOrbisCompat.sprx:fn_3a850:0x3a886
+libkernel:sceKernelDlsym  ABI-129, 2026-09-27: load and start a module, resolve a symbol, stop and unload it; Sony's callers, measured/libkernel.json: libSceNKWebKitRequirements.sprx:fn_17b030:0x17b052, libSceOrbisCompat.sprx:fn_3a8c0:0x3a8e2
+libkernel:sceKernelStopUnloadModule  ABI-129, 2026-09-27: load and start a module, resolve a symbol, stop and unload it; Sony's callers, measured/libkernel.json: libSceNKWebKitRequirements.sprx:fn_17aff0:0x17b016, libSceOrbisCompat.sprx:fn_3a810:0x3a836
+
+# load and unload a system module
+libSceSysmodule:sceSysmoduleLoadModule  ABI-129, 2026-09-27: load and unload a system module; Sony's callers, measured/libSceSysmodule.json: libSceAvPlayer.sprx:fn_186e0:0x18776, libSceGvMp4Parser.sprx:fn_1a920:0x1a963
+libSceSysmodule:sceSysmoduleUnloadModule  ABI-129, 2026-09-27: load and unload a system module; Sony's callers, measured/libSceSysmodule.json: libSceAvPlayer.sprx:fn_19640:0x19758, libSceGvMp4Parser.sprx:fn_1ab10:0x1abb1
+
+# a TCP server
+libkernel:socket  ABI-129, 2026-09-27: a TCP server; Sony's callers, measured/libkernel.json: libSceGLSlimServerVSH.sprx:fn_1550:0x158a, libSceSystemService.sprx:fn_2c4f0:0x2c550
+libkernel:setsockopt  ABI-129, 2026-09-27: a TCP server; Sony's callers, measured/libkernel.json: libSceCompanionHttpd.sprx:fn_d310:0xd36a, libSceCompositeExt.sprx:fn_3240:0x3400
+libkernel:bind  ABI-129, 2026-09-27: a TCP server; Sony's callers, measured/libkernel.json: libSceGLSlimServerVSH.sprx:fn_1550:0x15f7, libSceSystemService.sprx:fn_2c620:0x2c642
+libkernel:listen  ABI-129, 2026-09-27: a TCP server; Sony's callers, measured/libkernel.json: libSceGLSlimServerVSH.sprx:fn_1550:0x1645, libSceSystemService.sprx:fn_2c620:0x2c653
+libkernel:accept  ABI-129, 2026-09-27: a TCP server; Sony's callers, measured/libkernel.json: libSceGLSlimServerVSH.sprx:fn_1550:0x1688, libSceSystemService.sprx:fn_2c6a0:0x2c70f
+libkernel:recv  ABI-129, 2026-09-27: a TCP server; Sony's callers, measured/libkernel.json: libSceGLSlimServerVSH.sprx:fn_1d00:0x1f3e, libSceCompanionHttpd.sprx:fn_1ab80:0x1abc9
+libkernel:send  ABI-129, 2026-09-27: a TCP server; Sony's callers, measured/libkernel.json: libSceGLSlimServerVSH.sprx:fn_1d00:0x1d6d, libSceCompanionHttpd.sprx:fn_3c900:0x3c96a
+libkernel:shutdown  ABI-129, 2026-09-27: a TCP server; Sony's callers, measured/libkernel.json: libSceJsc.sprx:fn_5a6ca0:0x5a6d79, libSceLibreSsl.sprx:fn_527a0:0x527d0
+libkernel:close  ABI-129, 2026-09-27: a TCP server; Sony's callers, measured/libkernel.json: libSceGLSlimServerVSH.sprx:fn_2090:0x21c1, libSceSystemService.sprx:fn_282f0:0x282fa
+
+# the pad
+libScePad:scePadInit  ABI-129, 2026-09-27: the pad; Sony's callers, measured/libScePad.json: libScePsm.sprx:fn_271c0:0x27263
+libScePad:scePadOpen  ABI-129, 2026-09-27: the pad; Sony's callers, measured/libScePad.json: libSceOrbisCompat.sprx:fn_3b630:0x3b6d7, libSceOrbisCompatForVideoService.sprx:fn_10b7d0:0x10b85e
+libScePad:scePadReadState  ABI-129, 2026-09-27: the pad; Sony's callers, measured/libScePad.json: libScePsm.sprx:fn_14fbb0:0x14fbf7, libSceOrbisCompat.sprx:fn_3b8a0:0x3b8c9
+libScePad:scePadClose  ABI-129, 2026-09-27: the pad; Sony's callers, measured/libScePad.json: libScePsm.sprx:fn_278a0:0x283ea
+
+# the user service
+libSceUserService:sceUserServiceInitialize  ABI-129, 2026-09-27: the user service; Sony's callers, measured/libSceUserService.json: libSceInjectedBundle.sprx:fn_2680:0x2717, WebAppBundle.sprx:fn_5530:0x584c
+libSceUserService:sceUserServiceGetInitialUser  ABI-129, 2026-09-27: the user service; Sony's callers, measured/libSceUserService.json: WebAppBundle.sprx:fn_5530:0x5860, libSceContentSearch.sprx:fn_1f10:0x1f5e
+libSceUserService:sceUserServiceTerminate  ABI-129, 2026-09-27: the user service; Sony's callers, measured/libSceUserService.json: libSceInjectedBundle.sprx:fn_22c0:0x22c9
+
+# a text screen through VideoOut
+libSceVideoOut:sceVideoOutOpen  ABI-129, 2026-09-27: a text screen through VideoOut; Sony's callers, measured/libSceVideoOut.json: libSceVideoCoreInterface.sprx:fn_2910:0x2928
+libSceVideoOut:sceVideoOutSetBufferAttribute  ABI-129, 2026-09-27: a text screen through VideoOut; Sony's callers, measured/libSceVideoOut.json: libSceVideoCoreInterface.sprx:fn_2cc0:0x2d71
+libSceVideoOut:sceVideoOutRegisterBuffers  ABI-129, 2026-09-27: a text screen through VideoOut; Sony's callers, measured/libSceVideoOut.json: libSceVideoCoreInterface.sprx:fn_2cc0:0x2d87
+libSceVideoOut:sceVideoOutAddFlipEvent  ABI-129, 2026-09-27: a text screen through VideoOut; Sony's callers, measured/libSceVideoOut.json: libSceVideoCoreInterface.sprx:fn_2910:0x294d
+libSceVideoOut:sceVideoOutSubmitFlip  ABI-129, 2026-09-27: a text screen through VideoOut; Sony's callers, measured/libSceVideoOut.json: libSceVideoCoreInterface.sprx:fn_2980:0x2b0b
+libSceVideoOut:sceVideoOutGetFlipStatus  ABI-129, 2026-09-27: a text screen through VideoOut; Sony's callers, measured/libSceVideoOut.json: libSceVideoCoreInterface.sprx:fn_2e40:0x2e6b
+libSceVideoOut:sceVideoOutClose  ABI-129, 2026-09-27: a text screen through VideoOut; Sony's callers, measured/libSceVideoOut.json: libSceVideoCoreInterface.sprx:fn_2560:0x25e7
+
+# the screen's memory and its flip events
+libkernel:sceKernelAllocateDirectMemory  ABI-129, 2026-09-27: the screen's memory and its flip events; Sony's callers, measured/libkernel.json: libSceGnmDriver.sprx:fn_2c0:0x2eb, libSceFont.sprx:fn_1db30:0x1db99
+libkernel:sceKernelMapDirectMemory  ABI-129, 2026-09-27: the screen's memory and its flip events; Sony's callers, measured/libkernel.json: libSceFont.sprx:fn_1db30:0x1dbec, libSceVrTracker.sprx:fn_981f0:0x98264
+libkernel:sceKernelReleaseDirectMemory  ABI-129, 2026-09-27: the screen's memory and its flip events; Sony's callers, measured/libkernel.json: libSceFont.sprx:fn_1ddb0:0x1dde3, libSceHttp.sprx:fn_19e30:0x19e67
+libkernel:sceKernelCreateEqueue  ABI-129, 2026-09-27: the screen's memory and its flip events; Sony's callers, measured/libkernel.json: libSceHmd.sprx:fn_86d0:0x8750, libSceDepth.sprx:fn_5a9c0:0x5aa4d
+libkernel:sceKernelWaitEqueue  ABI-129, 2026-09-27: the screen's memory and its flip events; Sony's callers, measured/libkernel.json: libSceHmd.sprx:fn_8530:0x8574, libSceDepth.sprx:fn_5b030:0x5b075
+libkernel:sceKernelDeleteEqueue  ABI-129, 2026-09-27: the screen's memory and its flip events; Sony's callers, measured/libkernel.json: libSceHmd.sprx:fn_8a00:0x8a67, libSceDepth.sprx:fn_5aac0:0x5aada
+
+# a clock
+libkernel:sceKernelClockGettime  ABI-129, 2026-09-27: a clock; Sony's callers, measured/libkernel.json: libSceFios2.sprx:fn_387a0:0x387c0, libSceCustomMusicCore.sprx:fn_1050:0x1079
+libkernel:sceKernelGetProcessTime  ABI-129, 2026-09-27: a clock; Sony's callers, measured/libkernel.json: libSceAudio3d.sprx:fn_c5f0:0xc927, libSceCommonDialog.sprx:fn_c60:0xc78
+libkernel:sceKernelUsleep  ABI-129, 2026-09-27: a clock; Sony's callers, measured/libkernel.json: libSceFios2.sprx:fn_3a350:0x3a3bc, libSceAvPlayer.sprx:fn_15df0:0x15e4f
