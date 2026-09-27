@@ -787,6 +787,38 @@
     },
     "E2OcGgi-FPY": {
       "address": "0xed40",
+      "arity": {
+        "floor": {
+          "assumes": "the run followed one path through the function, so a register it never reached is silence and not absence. Nothing about a kernel or a caller is assumed",
+          "method": "sigprobe run of the callee: the highest integer argument register seen in use, plus one (see reproduce[])",
+          "source": "the callee itself at 0xed40",
+          "task": "ABI-1",
+          "through_memory": {
+            "arguments": [
+              {
+                "argument": 0,
+                "uses": [
+                  {
+                    "bits": 32,
+                    "offset": 0,
+                    "position": 1,
+                    "store_at": "0xed6a",
+                    "to": {
+                      "call": "0xed79",
+                      "target": "0xe810"
+                    }
+                  }
+                ]
+              }
+            ],
+            "assumes": "that what receives the address reads the bytes the function stored there; nothing ran past the call or the syscall to show it. A store of the value is a read of the argument register by the function's own code either way. A pointer passed into the middle of a larger object of the function's may be credited with a field of it",
+            "method": "the run's evidence per argument: register_floor is 1 + the highest argument the function's own code was seen using in a register or through a probe region (a dereference, a store, a return, a call through it, a move before a call); each argument listed was seen only through memory: its planted value, or bits of it, written by the function's own code at offset of the object whose address the receiving call (from the function's own code) or syscall held in argument position, the object being the bytes the function's own code wrote contiguously from that address, up to 512, when the receiver ran",
+            "register_floor": 0,
+            "task": "ABI-125"
+          },
+          "value": 1
+        }
+      },
       "assumptions": {
         "ceiling_from_first_call": null,
         "import_call_returns": "placeholder"
@@ -794,14 +826,13 @@
       "library": "libSceIme",
       "nid": "E2OcGgi-FPY",
       "not_established": {
-        "arity": "the run returned without a use of any integer argument register, so nothing was established in either direction: arity unknown, which is a result, and not arity zero",
         "ceiling": "1 call site(s) examined, 0 reached, and none counted: a later call must be reached in both import-return modes and agree (decision-7)",
         "fields": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "float_registers_forwarded": ["xmm0", "xmm1", "xmm2", "xmm3", "xmm4", "xmm5", "xmm6", "xmm7"],
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
+        "int_registers_unseen": ["rsi", "rdx", "rcx", "r8", "r9"],
         "note_float_forwarded": "these vector argument registers were still untouched when control passed to something the probe does not run, an import or a tail call, which may read them: silence about them, not absence",
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "return_width": "on the path the run took, the function's own code did not write rax after the last call, syscall or entry: what it returns is passed through or nothing, and its width is not measured",
@@ -4587,6 +4618,38 @@
     },
     "l01GKoyiQrY": {
       "address": "0xece0",
+      "arity": {
+        "floor": {
+          "assumes": "the run followed one path through the function, so a register it never reached is silence and not absence. Nothing about a kernel or a caller is assumed",
+          "method": "sigprobe run of the callee: the highest integer argument register seen in use, plus one (see reproduce[])",
+          "source": "the callee itself at 0xece0",
+          "task": "ABI-1",
+          "through_memory": {
+            "arguments": [
+              {
+                "argument": 0,
+                "uses": [
+                  {
+                    "bits": 32,
+                    "offset": 0,
+                    "position": 1,
+                    "store_at": "0xed0a",
+                    "to": {
+                      "call": "0xed19",
+                      "target": "0xe810"
+                    }
+                  }
+                ]
+              }
+            ],
+            "assumes": "that what receives the address reads the bytes the function stored there; nothing ran past the call or the syscall to show it. A store of the value is a read of the argument register by the function's own code either way. A pointer passed into the middle of a larger object of the function's may be credited with a field of it",
+            "method": "the run's evidence per argument: register_floor is 1 + the highest argument the function's own code was seen using in a register or through a probe region (a dereference, a store, a return, a call through it, a move before a call); each argument listed was seen only through memory: its planted value, or bits of it, written by the function's own code at offset of the object whose address the receiving call (from the function's own code) or syscall held in argument position, the object being the bytes the function's own code wrote contiguously from that address, up to 512, when the receiver ran",
+            "register_floor": 0,
+            "task": "ABI-125"
+          },
+          "value": 1
+        }
+      },
       "assumptions": {
         "ceiling_from_first_call": null,
         "import_call_returns": "placeholder"
@@ -4594,14 +4657,13 @@
       "library": "libSceIme",
       "nid": "l01GKoyiQrY",
       "not_established": {
-        "arity": "the run returned without a use of any integer argument register, so nothing was established in either direction: arity unknown, which is a result, and not arity zero",
         "ceiling": "1 call site(s) examined, 0 reached, and none counted: a later call must be reached in both import-return modes and agree (decision-7)",
         "fields": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "float_registers_forwarded": ["xmm0", "xmm1", "xmm2", "xmm3", "xmm4", "xmm5", "xmm6", "xmm7"],
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
+        "int_registers_unseen": ["rsi", "rdx", "rcx", "r8", "r9"],
         "note_float_forwarded": "these vector argument registers were still untouched when control passed to something the probe does not run, an import or a tail call, which may read them: silence about them, not absence",
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "return_width": "on the path the run took, the function's own code did not write rax after the last call, syscall or entry: what it returns is passed through or nothing, and its width is not measured",
@@ -7740,8 +7802,8 @@
     {
       "name": "ps4-abi",
       "note": "every number in this file: probe-core runs each function, abi-core reads the SCE tables for the exports and their addresses, loops, aggregates and writes. The revision is the digest of those sources (abi-core/build.rs), not of a git tree",
-      "report_schema": "ps4-abi-probe/19",
-      "revision": "sha256:a1daf7e9991458e169127086ced8feb79a4a21580221d48e3aff538fe55e1b23"
+      "report_schema": "ps4-abi-probe/20",
+      "revision": "sha256:0813199f1169dad9d124e5cbb2f559386c239e33448ba24836a12b5012b723d3"
     },
     {
       "name": "x86jit",

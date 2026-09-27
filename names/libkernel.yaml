@@ -58,3 +58,8 @@ functions:
   sources:
   - {"for": ["returns"], "kind": "freebsd", "commit": "5ed7eb0d97ba4436218e810f61bd059acba984c2", "at": "sys/kern/syscalls.master:78"}
   note: "Prototype copied from FreeBSD sys/kern/syscalls.master at 5ed7eb0d97ba, syscall 10: `int unlink(char *path);` Measured (ABI-5): sceKernelUnlink reaches syscall 10 and only it, moves no argument before it, and its floor equals the syscall's arity. ⚠ That is evidence about the shape of the interface, not its behaviour: whether Sony changed what the syscall does behind the same number is not measured."
+- function: "getargc"
+  returns: "int32_t"
+  sources:
+  - {"for": ["function", "returns"], "kind": "console-run", "run": "2026-09-27-nonsce1"}
+  note: "Named and declared after a console run (ABI-57, decision-19): 2026-09-27-nonsce1 called getargc twice and it answered 2 both times, with the upper half of rax zero; argv[argc] was NULL."
