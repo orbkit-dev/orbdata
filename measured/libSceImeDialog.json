@@ -332,8 +332,14 @@
       ],
       "uses": {
         "assumes": "the run followed one path, so an instruction it never reached is silence, not absence. ⚠ The probe's report keeps no order between these, so which of them came first is not recorded here: the sites are sorted by address, which is not the order they ran in. A value arriving at a syscall unmoved is counted only where FreeBSD's table says the syscall reads that position, and even then the function itself may never have touched it",
-        "method": "sigprobe run of the callee: every instruction the run tied to an argument register's planted value. A read or a write through it as a pointer (the field's instruction), a move of it into another argument register before a call (the call), its arrival at a syscall (the syscall), and for a vector register the instruction that read it before anything wrote it",
+        "method": "sigprobe run of the callee: every instruction the run tied to an argument register's planted value. A read or a write through it as a pointer (the field's instruction), a move of it into another argument register before a call (the call), its arrival at a syscall (the syscall), the first instruction other than a move that read its value, in its own register or a copy a move made (ABI-130), and for a vector register the instruction that read it before anything wrote it",
         "sites": [
+          {
+            "at": "0x4f8",
+            "how": "read as an operand",
+            "position": 0,
+            "register": "rdi"
+          },
           {
             "at": "0x522",
             "how": "read through",
@@ -357,6 +363,18 @@
             "how": "read through",
             "position": 0,
             "register": "rdi"
+          },
+          {
+            "at": "0x510",
+            "how": "read as an operand",
+            "position": 2,
+            "register": "rdx"
+          },
+          {
+            "at": "0x519",
+            "how": "read as an operand",
+            "position": 3,
+            "register": "rcx"
           },
           {
             "at": "0x671",
@@ -618,7 +636,7 @@
       ],
       "uses": {
         "assumes": "the run followed one path, so an instruction it never reached is silence, not absence. ⚠ The probe's report keeps no order between these, so which of them came first is not recorded here: the sites are sorted by address, which is not the order they ran in. A value arriving at a syscall unmoved is counted only where FreeBSD's table says the syscall reads that position, and even then the function itself may never have touched it",
-        "method": "sigprobe run of the callee: every instruction the run tied to an argument register's planted value. A read or a write through it as a pointer (the field's instruction), a move of it into another argument register before a call (the call), its arrival at a syscall (the syscall), and for a vector register the instruction that read it before anything wrote it",
+        "method": "sigprobe run of the callee: every instruction the run tied to an argument register's planted value. A read or a write through it as a pointer (the field's instruction), a move of it into another argument register before a call (the call), its arrival at a syscall (the syscall), the first instruction other than a move that read its value, in its own register or a copy a move made (ABI-130), and for a vector register the instruction that read it before anything wrote it",
         "sites": [
           {
             "at": "0x10aa",
@@ -813,6 +831,30 @@
       "assumptions": {
         "ceiling_from_first_call": null,
         "import_call_returns": "placeholder"
+      },
+      "call_constants": {
+        "arguments": [
+          {
+            "position": 1,
+            "values": [
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceInjectedBundle.sprx:fn_7b90:0x7c5c",
+                    "image_sha256": "ec2df2c840e33b62a39c23b56bb286b5f9f593695cf8a6281de0039a7b555851",
+                    "internal": false,
+                    "load": "0x7c5a"
+                  }
+                ],
+                "value": "0x0"
+              }
+            ]
+          }
+        ],
+        "assumes": "the run followed one path, so a constant another path passes is not seen. A value computed, read from memory, passed on or narrower than 32 bits is no constant here and is not recorded: an argument with no value listed is silence, not a claim that it varies. What the value means is not measured",
+        "method": "the caller run to each call site, as for callers[] and flows: at the call, an integer argument register the caller's own code loaded with a constant (a mov of an immediate, or a zeroing xor or sub of the register with itself, at 32 or 64 bits, or a mov from a register holding one) and nothing wrote since. The value is the register's at the call; bits is the width the load wrote, and a 32-bit load zero-extends",
+        "task": "ABI-160"
       },
       "caller_classes": [
         {
@@ -1016,7 +1058,7 @@
       },
       "uses": {
         "assumes": "the run followed one path, so an instruction it never reached is silence, not absence. ⚠ The probe's report keeps no order between these, so which of them came first is not recorded here: the sites are sorted by address, which is not the order they ran in. A value arriving at a syscall unmoved is counted only where FreeBSD's table says the syscall reads that position, and even then the function itself may never have touched it",
-        "method": "sigprobe run of the callee: every instruction the run tied to an argument register's planted value. A read or a write through it as a pointer (the field's instruction), a move of it into another argument register before a call (the call), its arrival at a syscall (the syscall), and for a vector register the instruction that read it before anything wrote it",
+        "method": "sigprobe run of the callee: every instruction the run tied to an argument register's planted value. A read or a write through it as a pointer (the field's instruction), a move of it into another argument register before a call (the call), its arrival at a syscall (the syscall), the first instruction other than a move that read its value, in its own register or a copy a move made (ABI-130), and for a vector register the instruction that read it before anything wrote it",
         "sites": [
           {
             "at": "0x10aa",
@@ -1177,6 +1219,12 @@
           {
             "at": "0x15f4",
             "how": "read through",
+            "position": 0,
+            "register": "rdi"
+          },
+          {
+            "at": "0x17b3",
+            "how": "read as an operand",
             "position": 0,
             "register": "rdi"
           }
@@ -1340,8 +1388,14 @@
       ],
       "uses": {
         "assumes": "the run followed one path, so an instruction it never reached is silence, not absence. ⚠ The probe's report keeps no order between these, so which of them came first is not recorded here: the sites are sorted by address, which is not the order they ran in. A value arriving at a syscall unmoved is counted only where FreeBSD's table says the syscall reads that position, and even then the function itself may never have touched it",
-        "method": "sigprobe run of the callee: every instruction the run tied to an argument register's planted value. A read or a write through it as a pointer (the field's instruction), a move of it into another argument register before a call (the call), its arrival at a syscall (the syscall), and for a vector register the instruction that read it before anything wrote it",
+        "method": "sigprobe run of the callee: every instruction the run tied to an argument register's planted value. A read or a write through it as a pointer (the field's instruction), a move of it into another argument register before a call (the call), its arrival at a syscall (the syscall), the first instruction other than a move that read its value, in its own register or a copy a move made (ABI-130), and for a vector register the instruction that read it before anything wrote it",
         "sites": [
+          {
+            "at": "0xd4f",
+            "how": "read as an operand",
+            "position": 0,
+            "register": "rdi"
+          },
           {
             "at": "0xd67",
             "how": "read through",
@@ -1862,7 +1916,7 @@
       ],
       "uses": {
         "assumes": "the run followed one path, so an instruction it never reached is silence, not absence. ⚠ The probe's report keeps no order between these, so which of them came first is not recorded here: the sites are sorted by address, which is not the order they ran in. A value arriving at a syscall unmoved is counted only where FreeBSD's table says the syscall reads that position, and even then the function itself may never have touched it",
-        "method": "sigprobe run of the callee: every instruction the run tied to an argument register's planted value. A read or a write through it as a pointer (the field's instruction), a move of it into another argument register before a call (the call), its arrival at a syscall (the syscall), and for a vector register the instruction that read it before anything wrote it",
+        "method": "sigprobe run of the callee: every instruction the run tied to an argument register's planted value. A read or a write through it as a pointer (the field's instruction), a move of it into another argument register before a call (the call), its arrival at a syscall (the syscall), the first instruction other than a move that read its value, in its own register or a copy a move made (ABI-130), and for a vector register the instruction that read it before anything wrote it",
         "sites": [
           {
             "at": "0x10aa",
@@ -2178,8 +2232,14 @@
       ],
       "uses": {
         "assumes": "the run followed one path, so an instruction it never reached is silence, not absence. ⚠ The probe's report keeps no order between these, so which of them came first is not recorded here: the sites are sorted by address, which is not the order they ran in. A value arriving at a syscall unmoved is counted only where FreeBSD's table says the syscall reads that position, and even then the function itself may never have touched it",
-        "method": "sigprobe run of the callee: every instruction the run tied to an argument register's planted value. A read or a write through it as a pointer (the field's instruction), a move of it into another argument register before a call (the call), its arrival at a syscall (the syscall), and for a vector register the instruction that read it before anything wrote it",
+        "method": "sigprobe run of the callee: every instruction the run tied to an argument register's planted value. A read or a write through it as a pointer (the field's instruction), a move of it into another argument register before a call (the call), its arrival at a syscall (the syscall), the first instruction other than a move that read its value, in its own register or a copy a move made (ABI-130), and for a vector register the instruction that read it before anything wrote it",
         "sites": [
+          {
+            "at": "0x2e1",
+            "how": "read as an operand",
+            "position": 0,
+            "register": "rdi"
+          },
           {
             "at": "0x307",
             "how": "read through",
@@ -2217,10 +2277,22 @@
             "register": "rdi"
           },
           {
+            "at": "0x2f2",
+            "how": "read as an operand",
+            "position": 1,
+            "register": "rsi"
+          },
+          {
             "at": "0x4b7",
             "how": "written through",
             "position": 1,
             "register": "rsi"
+          },
+          {
+            "at": "0x2fe",
+            "how": "read as an operand",
+            "position": 2,
+            "register": "rdx"
           },
           {
             "at": "0x4c1",
@@ -2300,6 +2372,886 @@
       }
     }
   },
+  "globals": {
+    "addresses": [
+      {
+        "accesses": [
+          {
+            "access": "read",
+            "at": "0x2608",
+            "function": "0x2370",
+            "via": "rip",
+            "width": 4
+          },
+          {
+            "access": "write",
+            "at": "0x1017",
+            "function": "0xd00",
+            "via": "rip",
+            "width": 4
+          },
+          {
+            "access": "write",
+            "at": "0x27e7",
+            "function": "0x2700",
+            "via": "rip",
+            "width": 4
+          }
+        ],
+        "address": "0xc020"
+      },
+      {
+        "accesses": [
+          {
+            "access": "address",
+            "at": "0x6c10",
+            "function": "0x6c10",
+            "via": "rip",
+            "width": null
+          }
+        ],
+        "address": "0xc028"
+      },
+      {
+        "accesses": [
+          {
+            "access": "read",
+            "at": "0x2c3",
+            "function": "0x2c0",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x691",
+            "function": "0x4e0",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x6fd",
+            "function": "0x4e0",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x762",
+            "function": "0x4e0",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x785",
+            "function": "0x4e0",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x794",
+            "function": "0x4e0",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x7fe",
+            "function": "0x4e0",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x8a1",
+            "function": "0x4e0",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x8b0",
+            "function": "0x4e0",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0xd24",
+            "function": "0xd00",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0xe5e",
+            "function": "0xd00",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0xe9f",
+            "function": "0xd00",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0xed4",
+            "function": "0xd00",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0xefe",
+            "function": "0xd00",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0xf51",
+            "function": "0xd00",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0xfb5",
+            "function": "0xd00",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x1022",
+            "function": "0xd00",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x1052",
+            "function": "0xd00",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x16fe",
+            "function": "0x16f0",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x1812",
+            "function": "0x16f0",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x19c6",
+            "function": "0x16f0",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x19eb",
+            "function": "0x16f0",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x19fa",
+            "function": "0x16f0",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x1f61",
+            "function": "0x1f50",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x1fd7",
+            "function": "0x1f50",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x2099",
+            "function": "0x1f50",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x20a8",
+            "function": "0x1f50",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x2171",
+            "function": "0x2160",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x21e6",
+            "function": "0x2160",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x22a8",
+            "function": "0x2160",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x22b6",
+            "function": "0x2160",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x2396",
+            "function": "0x2370",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x23cc",
+            "function": "0x2370",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x23d8",
+            "function": "0x2370",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x246f",
+            "function": "0x2370",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x24a9",
+            "function": "0x2370",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x24f0",
+            "function": "0x2370",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x2514",
+            "function": "0x2370",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x2520",
+            "function": "0x2370",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x2575",
+            "function": "0x2370",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x2593",
+            "function": "0x2370",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x25a2",
+            "function": "0x2370",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x25e4",
+            "function": "0x2370",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x2660",
+            "function": "0x2660",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x2683",
+            "function": "0x2680",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x2707",
+            "function": "0x2700",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x2727",
+            "function": "0x2700",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x2733",
+            "function": "0x2700",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x2817",
+            "function": "0x2810",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x282c",
+            "function": "0x2810",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x28e7",
+            "function": "0x28e0",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x2913",
+            "function": "0x2910",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x2944",
+            "function": "0x2940",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "write",
+            "at": "0x7e4",
+            "function": "0x4e0",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "write",
+            "at": "0x82a",
+            "function": "0x4e0",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "write",
+            "at": "0x8cf",
+            "function": "0x4e0",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "write",
+            "at": "0xe15",
+            "function": "0xd00",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "write",
+            "at": "0xe7a",
+            "function": "0xd00",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "write",
+            "at": "0xf1a",
+            "function": "0xd00",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "write",
+            "at": "0xf6d",
+            "function": "0xd00",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "write",
+            "at": "0x106e",
+            "function": "0xd00",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "write",
+            "at": "0x17e7",
+            "function": "0x16f0",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "write",
+            "at": "0x18b1",
+            "function": "0x16f0",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "write",
+            "at": "0x1a27",
+            "function": "0x16f0",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "write",
+            "at": "0x1fbb",
+            "function": "0x1f50",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "write",
+            "at": "0x2140",
+            "function": "0x1f50",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "write",
+            "at": "0x21c8",
+            "function": "0x2160",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "write",
+            "at": "0x234b",
+            "function": "0x2160",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "write",
+            "at": "0x27c5",
+            "function": "0x2700",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "write",
+            "at": "0x28ba",
+            "function": "0x2810",
+            "via": "rip",
+            "width": 8
+          }
+        ],
+        "address": "0xc070"
+      },
+      {
+        "accesses": [
+          {
+            "access": "read",
+            "at": "0x21cf",
+            "function": "0x2160",
+            "via": "rip",
+            "width": 4
+          },
+          {
+            "access": "read",
+            "at": "0x23af",
+            "function": "0x2370",
+            "via": "rip",
+            "width": 4
+          },
+          {
+            "access": "write",
+            "at": "0xdfb",
+            "function": "0xd00",
+            "via": "rip",
+            "width": 4
+          },
+          {
+            "access": "write",
+            "at": "0x17ee",
+            "function": "0x16f0",
+            "via": "rip",
+            "width": 4
+          },
+          {
+            "access": "write",
+            "at": "0x1fa1",
+            "function": "0x1f50",
+            "via": "rip",
+            "width": 4
+          },
+          {
+            "access": "write",
+            "at": "0x21b1",
+            "function": "0x2160",
+            "via": "rip",
+            "width": 4
+          }
+        ],
+        "address": "0xc078"
+      },
+      {
+        "accesses": [
+          {
+            "access": "read",
+            "at": "0x2556",
+            "function": "0x2370",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x25f3",
+            "function": "0x2370",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x2621",
+            "function": "0x2370",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x27be",
+            "function": "0x2700",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "write",
+            "at": "0x100c",
+            "function": "0xd00",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "write",
+            "at": "0x27dc",
+            "function": "0x2700",
+            "via": "rip",
+            "width": 8
+          }
+        ],
+        "address": "0xc080"
+      },
+      {
+        "accesses": [
+          {
+            "access": "read",
+            "at": "0x2562",
+            "function": "0x2370",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "read",
+            "at": "0x25ff",
+            "function": "0x2370",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "write",
+            "at": "0x257c",
+            "function": "0x2370",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "write",
+            "at": "0x2613",
+            "function": "0x2370",
+            "via": "rip",
+            "width": 1
+          }
+        ],
+        "address": "0xc088"
+      },
+      {
+        "accesses": [
+          {
+            "access": "read",
+            "at": "0x2ae9",
+            "function": "0x2ad0",
+            "via": "rip",
+            "width": 4
+          },
+          {
+            "access": "write",
+            "at": "0x2bab",
+            "function": "0x2ad0",
+            "via": "rip",
+            "width": 4
+          }
+        ],
+        "address": "0xc08c"
+      },
+      {
+        "accesses": [
+          {
+            "access": "address",
+            "at": "0x2e33",
+            "function": "0x2d70",
+            "via": "rip",
+            "width": null
+          }
+        ],
+        "address": "0xc090"
+      },
+      {
+        "accesses": [
+          {
+            "access": "address",
+            "at": "0x6008",
+            "function": "0x5ee0",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0x6c17",
+            "function": "0x6c10",
+            "via": "rip",
+            "width": null
+          }
+        ],
+        "address": "0xd090"
+      },
+      {
+        "accesses": [
+          {
+            "access": "read",
+            "at": "0x5f07",
+            "function": "0x5ee0",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x63c7",
+            "function": "0x63b0",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x6473",
+            "function": "0x6450",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x666a",
+            "function": "0x6640",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "write",
+            "at": "0x6c29",
+            "function": "0x6c10",
+            "via": "rip",
+            "width": 16
+          }
+        ],
+        "address": "0xd098"
+      },
+      {
+        "accesses": [
+          {
+            "access": "read",
+            "at": "0x5f0e",
+            "function": "0x5ee0",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x63ce",
+            "function": "0x63b0",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x647a",
+            "function": "0x6450",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x65bf",
+            "function": "0x6450",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x6671",
+            "function": "0x6640",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x66a0",
+            "function": "0x6640",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "write",
+            "at": "0x6600",
+            "function": "0x6450",
+            "via": "rip",
+            "width": 8
+          }
+        ],
+        "address": "0xd0a0"
+      },
+      {
+        "accesses": [
+          {
+            "access": "write",
+            "at": "0x6c31",
+            "function": "0x6c10",
+            "via": "rip",
+            "width": 8
+          }
+        ],
+        "address": "0xd0a8"
+      }
+    ],
+    "assumes": "the listing is the code: a register loaded on one path and used on another is not followed, and an address computed any other way (an index, a pointer read from memory, a callee's) is not seen, so an address absent here may still be accessed. A range's function is where its bytes lie, not who called it",
+    "candidates": {
+      "assumes": "⚠ a proposal for a person, never a structure: two globals the compiler placed side by side that one function uses both look exactly like this, and one structure's fields no function shares look like two",
+      "gap": 32,
+      "method": "accessed spans sorted by address, joined where the gap between two is at most GAP bytes and a function accesses both (probe_core::globals::candidates); a lone address is none",
+      "ranges": [
+        {
+          "addresses": 4,
+          "end": "0xc089",
+          "functions": [
+            "0x2c0",
+            "0x4e0",
+            "0xd00",
+            "0x16f0",
+            "0x1f50",
+            "0x2160",
+            "0x2370",
+            "0x2660",
+            "0x2680",
+            "0x2700",
+            "0x2810",
+            "0x28e0",
+            "0x2910",
+            "0x2940"
+          ],
+          "start": "0xc070"
+        },
+        {
+          "addresses": 4,
+          "end": "0xd0b0",
+          "functions": ["0x5ee0", "0x63b0", "0x6450", "0x6640", "0x6c10"],
+          "start": "0xd090"
+        }
+      ]
+    },
+    "counts": {
+      "address": 4,
+      "functions_scanned": 64,
+      "read": 73,
+      "read-write": 0,
+      "write": 31
+    },
+    "functions": {
+      "0x16f0": ["libSceImeDialog:KR6QDasuKco"],
+      "0x1f50": ["libSceImeDialog:oe92cnJQ9HE"],
+      "0x2160": ["libSceImeDialog:IoKIpNf9EK0"],
+      "0x2370": ["libSceImeDialog:IADmD4tScBY"],
+      "0x2660": ["libSceImeDialog:oBmw4xrmfKs"],
+      "0x2680": ["libSceImeDialog:x01jxu+vxlc"],
+      "0x2700": ["libSceImeDialog:gyTyVn+bXMw"],
+      "0x2810": ["libSceImeDialog:bX4H+sxPI-o"],
+      "0x28e0": ["libSceImeDialog:fy6ntM25pEc"],
+      "0x2910": ["libSceImeDialog:8jqzzPioYl8"],
+      "0x2940": ["libSceImeDialog:-2WqB87KKGg"],
+      "0x4e0": ["libSceImeDialog:CRD+jSErEJQ"],
+      "0xd00": ["libSceImeDialog:NUeBrN7hzf0"]
+    },
+    "method": "probe-core's globals scan: each function's bytes, from .eh_frame_hdr's table (the exports' addresses and sizes where it has none), decoded linearly, and every memory operand whose address is RIP-relative, or based on a register the function just loaded from a slot the image's relocations fill with an address of its own data, or set by an lea of one, that lands in a writable segment; lea is an address taken. Nothing is run",
+    "ranges_from": ".eh_frame_hdr",
+    "task": "ABI-152"
+  },
   "image": {
     "firmware": "11.00",
     "name": "libSceImeDialog.sprx",
@@ -2311,7 +3263,7 @@
   "pins": [
     {
       "name": "module cache",
-      "note": "the firmware and the console path of the image, from where it lies in the module cache: ps4-abi-modules/<firmware>/<console path>",
+      "note": "the firmware and the console path of the image, from where it lies in the store: <platform>/firmware/<firmware>/<console path>",
       "revision": "11.00/system/common/lib/libSceImeDialog.sprx"
     },
     {
@@ -2337,6 +3289,12 @@
   "schema": "ps4-abi/4",
   "structures": {
     "libSceImeDialog:CRD+jSErEJQ:arg0": {
+      "access_extent": {
+        "assumes": "the object begins at the pointer the function was given, and every access the run made through it lies inside it, so this bounds the structure from below. ⚠ Only from below: a read shows the object reaches that far, never where it ends, so this is never asserted as a size",
+        "bytes": 36,
+        "method": "access extent of the accesses above: the highest offset any access reached, a read, a write or an execute, plus the width of that access. An extent, not a sizeof",
+        "task": "ABI-151"
+      },
       "accesses": [
         {
           "access": "read",
@@ -2404,10 +3362,16 @@
       "holes": [],
       "not_established": {
         "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
-        "size": "no write through this argument was seen, so there is no write extent and nothing here bounds the structure's size. A read extent needs the page-boundary search (ABI-9)"
+        "write_extent": "no write through this argument was seen, so there is no write extent. access_extent is a lower bound of the size and nothing here bounds it from above. A read extent needs the page-boundary search (ABI-9)"
       }
     },
     "libSceImeDialog:IoKIpNf9EK0:arg0": {
+      "access_extent": {
+        "assumes": "the object begins at the pointer the function was given, and every access the run made through it lies inside it, so this bounds the structure from below. ⚠ Only from below: a read shows the object reaches that far, never where it ends, so this is never asserted as a size",
+        "bytes": 96,
+        "method": "access extent of the accesses above: the highest offset any access reached, a read, a write or an execute, plus the width of that access. An extent, not a sizeof",
+        "task": "ABI-151"
+      },
       "accesses": [
         {
           "access": "read",
@@ -2687,10 +3651,16 @@
       "holes": [],
       "not_established": {
         "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
-        "size": "no write through this argument was seen, so there is no write extent and nothing here bounds the structure's size. A read extent needs the page-boundary search (ABI-9)"
+        "write_extent": "no write through this argument was seen, so there is no write extent. access_extent is a lower bound of the size and nothing here bounds it from above. A read extent needs the page-boundary search (ABI-9)"
       }
     },
     "libSceImeDialog:KR6QDasuKco:arg0": {
+      "access_extent": {
+        "assumes": "the object begins at the pointer the function was given, and every access the run made through it lies inside it, so this bounds the structure from below. ⚠ Only from below: a read shows the object reaches that far, never where it ends, so this is never asserted as a size",
+        "bytes": 96,
+        "method": "access extent of the accesses above: the highest offset any access reached, a read, a write or an execute, plus the width of that access. An extent, not a sizeof",
+        "task": "ABI-151"
+      },
       "accesses": [
         {
           "access": "read",
@@ -3069,10 +4039,16 @@
       "holes": [],
       "not_established": {
         "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
-        "size": "no write through this argument was seen, so there is no write extent and nothing here bounds the structure's size. A read extent needs the page-boundary search (ABI-9)"
+        "write_extent": "no write through this argument was seen, so there is no write extent. access_extent is a lower bound of the size and nothing here bounds it from above. A read extent needs the page-boundary search (ABI-9)"
       }
     },
     "libSceImeDialog:NUeBrN7hzf0:arg0": {
+      "access_extent": {
+        "assumes": "the object begins at the pointer the function was given, and every access the run made through it lies inside it, so this bounds the structure from below. ⚠ Only from below: a read shows the object reaches that far, never where it ends, so this is never asserted as a size",
+        "bytes": 96,
+        "method": "access extent of the accesses above: the highest offset any access reached, a read, a write or an execute, plus the width of that access. An extent, not a sizeof",
+        "task": "ABI-151"
+      },
       "accesses": [
         {
           "access": "read",
@@ -3382,10 +4358,16 @@
       "holes": [],
       "not_established": {
         "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
-        "size": "no write through this argument was seen, so there is no write extent and nothing here bounds the structure's size. A read extent needs the page-boundary search (ABI-9)"
+        "write_extent": "no write through this argument was seen, so there is no write extent. access_extent is a lower bound of the size and nothing here bounds it from above. A read extent needs the page-boundary search (ABI-9)"
       }
     },
     "libSceImeDialog:oe92cnJQ9HE:arg0": {
+      "access_extent": {
+        "assumes": "the object begins at the pointer the function was given, and every access the run made through it lies inside it, so this bounds the structure from below. ⚠ Only from below: a read shows the object reaches that far, never where it ends, so this is never asserted as a size",
+        "bytes": 96,
+        "method": "access extent of the accesses above: the highest offset any access reached, a read, a write or an execute, plus the width of that access. An extent, not a sizeof",
+        "task": "ABI-151"
+      },
       "accesses": [
         {
           "access": "read",
@@ -3665,10 +4647,16 @@
       "holes": [],
       "not_established": {
         "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
-        "size": "no write through this argument was seen, so there is no write extent and nothing here bounds the structure's size. A read extent needs the page-boundary search (ABI-9)"
+        "write_extent": "no write through this argument was seen, so there is no write extent. access_extent is a lower bound of the size and nothing here bounds it from above. A read extent needs the page-boundary search (ABI-9)"
       }
     },
     "libSceImeDialog:wqsJvRXwl58:arg0": {
+      "access_extent": {
+        "assumes": "the object begins at the pointer the function was given, and every access the run made through it lies inside it, so this bounds the structure from below. ⚠ Only from below: a read shows the object reaches that far, never where it ends, so this is never asserted as a size",
+        "bytes": 36,
+        "method": "access extent of the accesses above: the highest offset any access reached, a read, a write or an execute, plus the width of that access. An extent, not a sizeof",
+        "task": "ABI-151"
+      },
       "accesses": [
         {
           "access": "read",
@@ -3738,10 +4726,16 @@
       "holes": [],
       "not_established": {
         "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
-        "size": "no write through this argument was seen, so there is no write extent and nothing here bounds the structure's size. A read extent needs the page-boundary search (ABI-9)"
+        "write_extent": "no write through this argument was seen, so there is no write extent. access_extent is a lower bound of the size and nothing here bounds it from above. A read extent needs the page-boundary search (ABI-9)"
       }
     },
     "libSceImeDialog:wqsJvRXwl58:arg1": {
+      "access_extent": {
+        "assumes": "the object begins at the pointer the function was given, and every access the run made through it lies inside it, so this bounds the structure from below. ⚠ Only from below: a read shows the object reaches that far, never where it ends, so this is never asserted as a size",
+        "bytes": 4,
+        "method": "access extent of the accesses above: the highest offset any access reached, a read, a write or an execute, plus the width of that access. An extent, not a sizeof",
+        "task": "ABI-151"
+      },
       "accesses": [
         {
           "access": "write",
@@ -3761,9 +4755,9 @@
       "holes": [],
       "not_established": {
         "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
-        "reads": "the extent above is a write extent. A field the function only reads does not extend it, and a structure larger than the extent is not excluded"
+        "reads": "write_extent is how far the call wrote: a field the function only reads does not extend it, and access_extent, which reads extend, is kept apart. A structure larger than either is not excluded"
       },
-      "size": {
+      "write_extent": {
         "assumes": "the object begins at the pointer the function was given, and the call wrote every field it had a value for. A field this call had no value for is not written and does not extend the extent, so this bounds the structure from below",
         "bytes": 4,
         "method": "write extent of the accesses above: the highest offset written plus the width of that write. An extent, not a sizeof",
@@ -3771,6 +4765,12 @@
       }
     },
     "libSceImeDialog:wqsJvRXwl58:arg2": {
+      "access_extent": {
+        "assumes": "the object begins at the pointer the function was given, and every access the run made through it lies inside it, so this bounds the structure from below. ⚠ Only from below: a read shows the object reaches that far, never where it ends, so this is never asserted as a size",
+        "bytes": 4,
+        "method": "access extent of the accesses above: the highest offset any access reached, a read, a write or an execute, plus the width of that access. An extent, not a sizeof",
+        "task": "ABI-151"
+      },
       "accesses": [
         {
           "access": "write",
@@ -3790,9 +4790,9 @@
       "holes": [],
       "not_established": {
         "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
-        "reads": "the extent above is a write extent. A field the function only reads does not extend it, and a structure larger than the extent is not excluded"
+        "reads": "write_extent is how far the call wrote: a field the function only reads does not extend it, and access_extent, which reads extend, is kept apart. A structure larger than either is not excluded"
       },
-      "size": {
+      "write_extent": {
         "assumes": "the object begins at the pointer the function was given, and the call wrote every field it had a value for. A field this call had no value for is not written and does not extend the extent, so this bounds the structure from below",
         "bytes": 4,
         "method": "write extent of the accesses above: the highest offset written plus the width of that write. An extent, not a sizeof",
@@ -3804,8 +4804,8 @@
     {
       "name": "ps4-abi",
       "note": "every number in this file: probe-core runs each function, abi-core reads the SCE tables for the exports and their addresses, loops, aggregates and writes. The revision is the digest of those sources (abi-core/build.rs), not of a git tree",
-      "report_schema": "ps4-abi-probe/20",
-      "revision": "sha256:0813199f1169dad9d124e5cbb2f559386c239e33448ba24836a12b5012b723d3"
+      "report_schema": "ps4-abi-probe/23",
+      "revision": "sha256:45a6c2dfd105a84789786c78e069e9145506f8437590506b5778c4f8ee43fddc"
     },
     {
       "name": "x86jit",

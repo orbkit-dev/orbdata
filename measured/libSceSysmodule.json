@@ -164,18 +164,772 @@
           "value": 1
         },
         "floor": {
-          "assumes": "the run that established it planted the values named in `planted`, so it followed the path the function takes for them; a register it never reached is silence and not absence, and the overridden register itself is implied by position rather than seen",
+          "assumes": "the run followed one path through the function, so a register it never reached is silence and not absence. Nothing about a kernel or a caller is assumed",
           "method": "sigprobe run of the callee: the highest integer argument register seen in use, plus one (see reproduce[])",
-          "ordinary_run": null,
-          "planted": "imports return 0",
-          "source": "the callee itself at 0x5d0, on the path its planted values select",
-          "task": "ABI-30",
+          "source": "the callee itself at 0x5d0",
+          "task": "ABI-1",
+          "through_operands": {
+            "arguments": [
+              {
+                "argument": 0,
+                "at": "0x5e8",
+                "bits": 32,
+                "copied_at": "0x5d6"
+              }
+            ],
+            "assumes": "that compiled code reads an argument register before writing it only when the function takes that argument: a register the caller did not set holds nothing the function could compute with. What breaks it is code that handles registers it was not passed, and that code moves them — saves them to restore later, or passes them on — rather than computing with them, which is why a move alone is not counted, a syscall wrapper's mov r10,rcx among them. A function that computes with a register it was not passed would be counted all the same, and nothing here tells it apart. The run followed one path, so a read it never reached is silence and not absence",
+            "method": "the run's evidence per argument: other_floor is 1 + the highest argument the function's own code was seen using in any other way in a register or through a probe region (a dereference, a store, a return, a call through it, a move before a call); each argument listed was seen above it only as an operand: an instruction of the function's own code that is not a move read the argument's value, in its own register or in a copy a move made, before anything wrote the register it was read in. An operand of arithmetic or of a compare counts, and so does the base or the index of an address. ⚠ A move is no read: mov, movzx, movsx, movsxd, xchg, cmov, push and a move into a vector register copy a value without using it, and the copy counts only once an instruction that is not a move reads it, which copied_at names. A call or a syscall ends every copy held in a caller-saved register; a zeroing idiom (xor, sub or sbb of a register with itself) reads nothing; an implicit operand (a rep count, a dividend) is not counted",
+            "other_floor": 0,
+            "task": "ABI-130"
+          },
           "value": 1
         }
       },
       "assumptions": {
         "ceiling_from_first_call": false,
         "import_call_returns": "placeholder"
+      },
+      "call_constants": {
+        "arguments": [
+          {
+            "position": 0,
+            "values": [
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libScePsmUtil.sprx:fn_55f0:0x5621",
+                    "image_sha256": "6686e9ff4c0a530ed6fe24ac7547990f1a1a483315f59b8b319196c8e93e629f",
+                    "internal": false,
+                    "load": "0x561c"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libScePsmUtil.sprx:fn_5760:0x5769",
+                    "image_sha256": "6686e9ff4c0a530ed6fe24ac7547990f1a1a483315f59b8b319196c8e93e629f",
+                    "internal": false,
+                    "load": "0x5764"
+                  }
+                ],
+                "value": "0x95"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libScePsmUtil.sprx:fn_4ac0:0x4ac9",
+                    "image_sha256": "6686e9ff4c0a530ed6fe24ac7547990f1a1a483315f59b8b319196c8e93e629f",
+                    "internal": false,
+                    "load": "0x4ac4"
+                  }
+                ],
+                "value": "0x96"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "WebAppBundle.sprx:fn_5530:0x5724",
+                    "image_sha256": "daa9977a5f1acc35f229032bb128cc724eced4f76029b773d6fed1ec3cc176ab",
+                    "internal": false,
+                    "load": "0x5718"
+                  }
+                ],
+                "value": "0x9d"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "WebAppBundle.sprx:fn_5530:0x57de",
+                    "image_sha256": "daa9977a5f1acc35f229032bb128cc724eced4f76029b773d6fed1ec3cc176ab",
+                    "internal": false,
+                    "load": "0x57d2"
+                  }
+                ],
+                "value": "0xac"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libScePsm.sprx:fn_bffc0:0xc0125",
+                    "image_sha256": "3d706d9315e1216ed10e4b11ec177c66dc446533264f12e900427ff0efaf7664",
+                    "internal": false,
+                    "load": "0xc0120"
+                  }
+                ],
+                "value": "0xaf"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libScePsm.sprx:fn_3f070:0x3f098",
+                    "image_sha256": "3d706d9315e1216ed10e4b11ec177c66dc446533264f12e900427ff0efaf7664",
+                    "internal": false,
+                    "load": "0x3f093"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libScePsm.sprx:fn_bffc0:0xc00ab",
+                    "image_sha256": "3d706d9315e1216ed10e4b11ec177c66dc446533264f12e900427ff0efaf7664",
+                    "internal": false,
+                    "load": "0xc00a6"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_4340:0x43c9",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x43c4"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoNativeExtEssential.sprx:fn_11510:0x115ab",
+                    "image_sha256": "5d65aa0600d2a3d5d94be7e2848be327071d5519180506882d6a3e668528f898",
+                    "internal": false,
+                    "load": "0x115a6"
+                  }
+                ],
+                "value": "0x80000001"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceGLSlimServerVSH.sprx:fn_222c0:0x2244c",
+                    "image_sha256": "622311b0226aaeb8a561ca919ad30a54e0f8773ee24b014144d5cfd516000cb6",
+                    "internal": false,
+                    "load": "0x22447"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libScePigletv2VSH.sprx:fn_27fc0:0x28110",
+                    "image_sha256": "f1c6cf6ff93634c056ba53851106c7f6e88d79dd157d7b88ef0f800a63fd07dc",
+                    "internal": false,
+                    "load": "0x2810b"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libScePsm.sprx:fn_bffc0:0xbffe4",
+                    "image_sha256": "3d706d9315e1216ed10e4b11ec177c66dc446533264f12e900427ff0efaf7664",
+                    "internal": false,
+                    "load": "0xbffdf"
+                  }
+                ],
+                "value": "0x80000004"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_4340:0x4423",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x441e"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoNativeExtEssential.sprx:fn_11510:0x11583",
+                    "image_sha256": "5d65aa0600d2a3d5d94be7e2848be327071d5519180506882d6a3e668528f898",
+                    "internal": false,
+                    "load": "0x1157e"
+                  }
+                ],
+                "value": "0x80000009"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "WebAppBundle.sprx:fn_5530:0x566a",
+                    "image_sha256": "daa9977a5f1acc35f229032bb128cc724eced4f76029b773d6fed1ec3cc176ab",
+                    "internal": false,
+                    "load": "0x565e"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceCdlgUtilServer.sprx:fn_b940:0xbb69",
+                    "image_sha256": "5968e5f0e2f9c6b5550f75ba0e81a3baa9c32ea5f18d0af538136748ff368f45",
+                    "internal": false,
+                    "load": "0xbb62"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceContentSearch.sprx:fn_e1200:0xe1429",
+                    "image_sha256": "af44252b7b9a0c2d83d01197a4d38119375fb14b82c7e2a822187a49432b42e4",
+                    "internal": false,
+                    "load": "0xe1422"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceHttpCache.sprx:fn_e6b20:0xe6d49",
+                    "image_sha256": "0d825d639b642a73b3ae7d7e0217f602104609d388cf8e0ae83ba50a8a2c2fd1",
+                    "internal": false,
+                    "load": "0xe6d42"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_4340:0x443f",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x443a"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoNativeExtEssential.sprx:fn_11510:0x11597",
+                    "image_sha256": "5d65aa0600d2a3d5d94be7e2848be327071d5519180506882d6a3e668528f898",
+                    "internal": false,
+                    "load": "0x11592"
+                  }
+                ],
+                "value": "0x8000000a"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceInjectedBundle.sprx:fn_2680:0x26fc",
+                    "image_sha256": "ec2df2c840e33b62a39c23b56bb286b5f9f593695cf8a6281de0039a7b555851",
+                    "internal": false,
+                    "load": "0x26f7"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_4340:0x4431",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x442c"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoNativeExtEssential.sprx:fn_11510:0x1158d",
+                    "image_sha256": "5d65aa0600d2a3d5d94be7e2848be327071d5519180506882d6a3e668528f898",
+                    "internal": false,
+                    "load": "0x11588"
+                  }
+                ],
+                "value": "0x8000000b"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "WebAppBundle.sprx:fn_5530:0x560d",
+                    "image_sha256": "daa9977a5f1acc35f229032bb128cc724eced4f76029b773d6fed1ec3cc176ab",
+                    "internal": false,
+                    "load": "0x5601"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceInjectedBundle.sprx:fn_2680:0x26de",
+                    "image_sha256": "ec2df2c840e33b62a39c23b56bb286b5f9f593695cf8a6281de0039a7b555851",
+                    "internal": false,
+                    "load": "0x26d9"
+                  }
+                ],
+                "value": "0x8000000c"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "WebAppBundle.sprx:fn_5530:0x56c7",
+                    "image_sha256": "daa9977a5f1acc35f229032bb128cc724eced4f76029b773d6fed1ec3cc176ab",
+                    "internal": false,
+                    "load": "0x56bb"
+                  }
+                ],
+                "value": "0x8000000d"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceOrbisCompatForVideoService.sprx:fn_1ab0:0x1aee",
+                    "image_sha256": "3138e9411650d12475df468c874746b1e2e68a809a511a7abfe5cd243bdef2ea",
+                    "internal": false,
+                    "load": "0x1ad2"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceOrbisCompatForVideoService.sprx:fn_2790:0x27c8",
+                    "image_sha256": "3138e9411650d12475df468c874746b1e2e68a809a511a7abfe5cd243bdef2ea",
+                    "internal": false,
+                    "load": "0x27b2"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libScePlayReady.sprx:fn_2f30:0x2f5a",
+                    "image_sha256": "c85377e6edbc7bc5090a8f963c0f2c44e3dc300c0467e709d6cde50bac22ad1b",
+                    "internal": false,
+                    "load": "0x2f42"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libScePlayReady2.sprx:fn_3730:0x375a",
+                    "image_sha256": "f58fe56f5f2e456f10aff3c2e818db5e890a4733e351314f4fa91bc773f39c03",
+                    "internal": false,
+                    "load": "0x3742"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libScePsm.sprx:fn_bffc0:0xc006c",
+                    "image_sha256": "3d706d9315e1216ed10e4b11ec177c66dc446533264f12e900427ff0efaf7664",
+                    "internal": false,
+                    "load": "0xc0067"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_4340:0x43ff",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x43fa"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoNativeExtEssential.sprx:fn_11510:0x1156f",
+                    "image_sha256": "5d65aa0600d2a3d5d94be7e2848be327071d5519180506882d6a3e668528f898",
+                    "internal": false,
+                    "load": "0x1156a"
+                  }
+                ],
+                "value": "0x80000010"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "WebAppBundle.sprx:fn_5530:0x55b0",
+                    "image_sha256": "daa9977a5f1acc35f229032bb128cc724eced4f76029b773d6fed1ec3cc176ab",
+                    "internal": false,
+                    "load": "0x55a4"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_4340:0x4411",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x440c"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoNativeExtEssential.sprx:fn_11510:0x11579",
+                    "image_sha256": "5d65aa0600d2a3d5d94be7e2848be327071d5519180506882d6a3e668528f898",
+                    "internal": false,
+                    "load": "0x11574"
+                  }
+                ],
+                "value": "0x80000011"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoNativeExtEssential.sprx:fn_11510:0x115a1",
+                    "image_sha256": "5d65aa0600d2a3d5d94be7e2848be327071d5519180506882d6a3e668528f898",
+                    "internal": false,
+                    "load": "0x1159c"
+                  }
+                ],
+                "value": "0x80000015"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_4340:0x4457",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x4452"
+                  }
+                ],
+                "value": "0x80000019"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libScePsm.sprx:fn_bffc0:0xc00e8",
+                    "image_sha256": "3d706d9315e1216ed10e4b11ec177c66dc446533264f12e900427ff0efaf7664",
+                    "internal": false,
+                    "load": "0xc00e3"
+                  }
+                ],
+                "value": "0x8000001a"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_4340:0x434b",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x4346"
+                  }
+                ],
+                "value": "0x8000001c"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceCdlgUtilServer.sprx:fn_b940:0xb9e8",
+                    "image_sha256": "5968e5f0e2f9c6b5550f75ba0e81a3baa9c32ea5f18d0af538136748ff368f45",
+                    "internal": false,
+                    "load": "0xb9e1"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceContentSearch.sprx:fn_e1200:0xe12a8",
+                    "image_sha256": "af44252b7b9a0c2d83d01197a4d38119375fb14b82c7e2a822187a49432b42e4",
+                    "internal": false,
+                    "load": "0xe12a1"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceHttpCache.sprx:fn_e6b20:0xe6bc8",
+                    "image_sha256": "0d825d639b642a73b3ae7d7e0217f602104609d388cf8e0ae83ba50a8a2c2fd1",
+                    "internal": false,
+                    "load": "0xe6bc1"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_4340:0x435d",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x4358"
+                  }
+                ],
+                "value": "0x8000001d"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_4340:0x436f",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x436a"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoNativeExtEssential.sprx:fn_11510:0x115e7",
+                    "image_sha256": "5d65aa0600d2a3d5d94be7e2848be327071d5519180506882d6a3e668528f898",
+                    "internal": false,
+                    "load": "0x115e2"
+                  }
+                ],
+                "value": "0x8000001e"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceCdlgUtilServer.sprx:fn_9d00:0x9d33",
+                    "image_sha256": "5968e5f0e2f9c6b5550f75ba0e81a3baa9c32ea5f18d0af538136748ff368f45",
+                    "internal": false,
+                    "load": "0x9d2e"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceContentSearch.sprx:fn_df5c0:0xdf5f3",
+                    "image_sha256": "af44252b7b9a0c2d83d01197a4d38119375fb14b82c7e2a822187a49432b42e4",
+                    "internal": false,
+                    "load": "0xdf5ee"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceDtcpIp.sprx:fn_5480:0x54b0",
+                    "image_sha256": "2216c1b108d5a8e4741dc90871944a9387fa676960b78222d2a7241dada8efe0",
+                    "internal": false,
+                    "load": "0x54ab"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceHttpCache.sprx:fn_e4ee0:0xe4f13",
+                    "image_sha256": "0d825d639b642a73b3ae7d7e0217f602104609d388cf8e0ae83ba50a8a2c2fd1",
+                    "internal": false,
+                    "load": "0xe4f0e"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceInjectedBundle.sprx:fn_145b0:0x145fe",
+                    "image_sha256": "ec2df2c840e33b62a39c23b56bb286b5f9f593695cf8a6281de0039a7b555851",
+                    "internal": false,
+                    "load": "0x145e4"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libScePigletv2VSH.sprx:fn_537b0:0x537f2",
+                    "image_sha256": "f1c6cf6ff93634c056ba53851106c7f6e88d79dd157d7b88ef0f800a63fd07dc",
+                    "internal": false,
+                    "load": "0x537e6"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_4340:0x4381",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x437c"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceVrTracker.sprx:fn_d6010:0xd6029",
+                    "image_sha256": "3a8718d1fa72768d173bfc6d6211934b573c1cc94d3543124cc2e0bc8b050163",
+                    "internal": false,
+                    "load": "0xd6021"
+                  }
+                ],
+                "value": "0x8000001f"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceCdlgUtilServer.sprx:fn_9d00:0x9dce",
+                    "image_sha256": "5968e5f0e2f9c6b5550f75ba0e81a3baa9c32ea5f18d0af538136748ff368f45",
+                    "internal": false,
+                    "load": "0x9dc7"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceContentSearch.sprx:fn_df5c0:0xdf68e",
+                    "image_sha256": "af44252b7b9a0c2d83d01197a4d38119375fb14b82c7e2a822187a49432b42e4",
+                    "internal": false,
+                    "load": "0xdf687"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceHttpCache.sprx:fn_e4ee0:0xe4fae",
+                    "image_sha256": "0d825d639b642a73b3ae7d7e0217f602104609d388cf8e0ae83ba50a8a2c2fd1",
+                    "internal": false,
+                    "load": "0xe4fa7"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceJpegParser.sprx:fn_9bc0:0x9be5",
+                    "image_sha256": "ab466454cff1a2713dbb69d26be0b3ecf8bc589a7961b2f6eeba4e05e739520c",
+                    "internal": false,
+                    "load": "0x9bd9"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_4340:0x4393",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x438e"
+                  }
+                ],
+                "value": "0x80000020"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_4340:0x43a5",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x43a0"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoOut.sprx:fn_ea30:0xea4e",
+                    "image_sha256": "33a6f16349f07637e168db0d6338f0b2ae8aea626b86bc3d28325ecb5155e2c1",
+                    "internal": false,
+                    "load": "0xea49"
+                  }
+                ],
+                "value": "0x80000021"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_4340:0x43b7",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x43b2"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoNativeExtEssential.sprx:fn_11510:0x115b5",
+                    "image_sha256": "5d65aa0600d2a3d5d94be7e2848be327071d5519180506882d6a3e668528f898",
+                    "internal": false,
+                    "load": "0x115b0"
+                  }
+                ],
+                "value": "0x80000022"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_4340:0x43db",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x43d6"
+                  }
+                ],
+                "value": "0x80000023"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_4340:0x444d",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x4448"
+                  }
+                ],
+                "value": "0x80000025"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "WebAppBundle.sprx:fn_5530:0x5781",
+                    "image_sha256": "daa9977a5f1acc35f229032bb128cc724eced4f76029b773d6fed1ec3cc176ab",
+                    "internal": false,
+                    "load": "0x5775"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_4340:0x43ed",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x43e8"
+                  }
+                ],
+                "value": "0x80000026"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libScePsmUtil.sprx:fn_1360:0x1369",
+                    "image_sha256": "6686e9ff4c0a530ed6fe24ac7547990f1a1a483315f59b8b319196c8e93e629f",
+                    "internal": false,
+                    "load": "0x1364"
+                  }
+                ],
+                "value": "0x80000031"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libScePsmUtil.sprx:fn_cdc0:0xce20",
+                    "image_sha256": "6686e9ff4c0a530ed6fe24ac7547990f1a1a483315f59b8b319196c8e93e629f",
+                    "internal": false,
+                    "load": "0xce1b"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceTextToSpeech.sprx:fn_3d80:0x3de0",
+                    "image_sha256": "06cb2510d26a543e9361cce38b2491440434d2c35f138cb1d4b27965ea58851b",
+                    "internal": false,
+                    "load": "0x3ddb"
+                  }
+                ],
+                "value": "0x80000041"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libScePsmUtil.sprx:fn_cdc0:0xcdcf",
+                    "image_sha256": "6686e9ff4c0a530ed6fe24ac7547990f1a1a483315f59b8b319196c8e93e629f",
+                    "internal": false,
+                    "load": "0xcdca"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceTextToSpeech.sprx:fn_3d80:0x3d8f",
+                    "image_sha256": "06cb2510d26a543e9361cce38b2491440434d2c35f138cb1d4b27965ea58851b",
+                    "internal": false,
+                    "load": "0x3d8a"
+                  }
+                ],
+                "value": "0x80000042"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoRecording.sprx:fn_620:0x63c",
+                    "image_sha256": "6e5dafcc8a7ca577c857e63fa797a6362b3d3bd2041b4750444bc693249c7eb6",
+                    "internal": false,
+                    "load": "0x630"
+                  }
+                ],
+                "value": "0x80000046"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_4340:0x4482",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x447d"
+                  }
+                ],
+                "value": "0x80000052"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceGifParser.sprx:fn_660:0x693",
+                    "image_sha256": "78458c4236ab93e55fe9ba6ce266779e16e3f6505bed7bc9d0801bedab1f42d2",
+                    "internal": false,
+                    "load": "0x67e"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceGvMp4Parser.sprx:fn_1a920:0x1a977",
+                    "image_sha256": "b40f8394a660a04bbbc0b821306a02f9b273f80399fbea9793af7ebe1a7c7b68",
+                    "internal": false,
+                    "load": "0x1a972"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libScePngParser.sprx:fn_690:0x6c3",
+                    "image_sha256": "7045a15cc5f66e6e49a0aa3bf156b42e96d5deb92a7d4a3f9612681491d002a6",
+                    "internal": false,
+                    "load": "0x6ae"
+                  }
+                ],
+                "value": "0x80000059"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libScePsm.sprx:fn_149900:0x149914",
+                    "image_sha256": "3d706d9315e1216ed10e4b11ec177c66dc446533264f12e900427ff0efaf7664",
+                    "internal": false,
+                    "load": "0x14990f"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libScePsm.sprx:fn_149930:0x149994",
+                    "image_sha256": "3d706d9315e1216ed10e4b11ec177c66dc446533264f12e900427ff0efaf7664",
+                    "internal": false,
+                    "load": "0x14998f"
+                  }
+                ],
+                "value": "0x80000078"
+              }
+            ]
+          }
+        ],
+        "assumes": "the run followed one path, so a constant another path passes is not seen. A value computed, read from memory, passed on or narrower than 32 bits is no constant here and is not recorded: an argument with no value listed is silence, not a claim that it varies. What the value means is not measured",
+        "method": "the caller run to each call site, as for callers[] and flows: at the call, an integer argument register the caller's own code loaded with a constant (a mov of an immediate, or a zeroing xor or sub of the register with itself, at 32 or 64 bits, or a mov from a register holding one) and nothing wrote since. The value is the register's at the call; bits is the width the load wrote, and a 32-bit load zero-extends",
+        "task": "ABI-160"
       },
       "caller_classes": [
         {
@@ -3651,6 +4405,14 @@
           "stack_written": 7
         }
       ],
+      "classes": [
+        {
+          "class": "int",
+          "method": "sigprobe run of the callee: what a use showed the value being used as (see reproduce[])",
+          "position": 0,
+          "task": "ABI-1"
+        }
+      ],
       "float_arity": {
         "ceiling": {
           "assumes": "each caller was compiled against Sony's prototype, so a vector register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the eight vector argument registers only: a ninth float argument would go on the stack",
@@ -3793,7 +4555,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_registers_forwarded": ["xmm0", "xmm1", "xmm2", "xmm3", "xmm4", "xmm5", "xmm6", "xmm7"],
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
+        "int_registers_unseen": ["rsi", "rdx", "rcx", "r8", "r9"],
         "note_float_forwarded": "these vector argument registers were still untouched when control passed to something the probe does not run, an import or a tail call, which may read them: silence about them, not absence",
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
@@ -3978,11 +4740,32 @@
         "task": "ABI-54",
         "window": 3
       },
+      "uses": {
+        "assumes": "the run followed one path, so an instruction it never reached is silence, not absence. ⚠ The probe's report keeps no order between these, so which of them came first is not recorded here: the sites are sorted by address, which is not the order they ran in. A value arriving at a syscall unmoved is counted only where FreeBSD's table says the syscall reads that position, and even then the function itself may never have touched it",
+        "method": "sigprobe run of the callee: every instruction the run tied to an argument register's planted value. A read or a write through it as a pointer (the field's instruction), a move of it into another argument register before a call (the call), its arrival at a syscall (the syscall), the first instruction other than a move that read its value, in its own register or a copy a move made (ABI-130), and for a vector register the instruction that read it before anything wrote it",
+        "sites": [
+          {
+            "at": "0x5e8",
+            "how": "read as an operand",
+            "position": 0,
+            "register": "rdi"
+          }
+        ],
+        "task": "ABI-46"
+      },
       "variadic": {
         "method": "prologue read with probe-core's disassembler: `test al,al` present AND all eight of xmm0..xmm7 spilled distinctly by movaps/vmovaps within the first 38 instruction(s) / 108 byte(s) of the function. ⚠ The naive form — an %al test plus any movaps — calls creat and nanosleep variadic and is not this rule",
         "task": "ABI-6",
         "value": false
-      }
+      },
+      "widths": [
+        {
+          "bits": 32,
+          "method": "sigprobe run of the callee: the width the use of the register showed (see reproduce[])",
+          "position": 0,
+          "task": "ABI-1"
+        }
+      ]
     },
     "4fU5yvOkVG4": {
       "address": "0xbb0",
@@ -3996,7 +4779,7 @@
           "value": 3
         },
         "floor": {
-          "assumes": "the run that established it planted the values named in `planted`, so it followed the path the function takes for them; a register it never reached is silence and not absence, and the overridden register itself is implied by position rather than seen",
+          "assumes": "the run that established it planted the values named in `planted`, so it followed the path the function takes for them; a register it never reached is silence and not absence, and the overridden register itself is seen only where an instruction read it as an operand (ABI-130), and is otherwise implied by position",
           "method": "sigprobe run of the callee: the highest integer argument register seen in use, plus one (see reproduce[])",
           "ordinary_run": null,
           "planted": "imports return 0",
@@ -4008,6 +4791,30 @@
       "assumptions": {
         "ceiling_from_first_call": false,
         "import_call_returns": "placeholder"
+      },
+      "call_constants": {
+        "arguments": [
+          {
+            "position": 1,
+            "values": [
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libc.sprx:fn_b84e0:0xb852c",
+                    "image_sha256": "452bc9a0b9caba4f24c7a58644dfd55e7af7986966b94b2758d6ba3875c39164",
+                    "internal": false,
+                    "load": "0xb851c"
+                  }
+                ],
+                "value": "0x1"
+              }
+            ]
+          }
+        ],
+        "assumes": "the run followed one path, so a constant another path passes is not seen. A value computed, read from memory, passed on or narrower than 32 bits is no constant here and is not recorded: an argument with no value listed is silence, not a claim that it varies. What the value means is not measured",
+        "method": "the caller run to each call site, as for callers[] and flows: at the call, an integer argument register the caller's own code loaded with a constant (a mov of an immediate, or a zeroing xor or sub of the register with itself, at 32 or 64 bits, or a mov from a register holding one) and nothing wrote since. The value is the register's at the call; bits is the width the load wrote, and a 32-bit load zero-extends",
+        "task": "ABI-160"
       },
       "caller_classes": [
         {
@@ -4270,6 +5077,277 @@
       "assumptions": {
         "ceiling_from_first_call": false,
         "import_call_returns": "placeholder"
+      },
+      "call_constants": {
+        "arguments": [
+          {
+            "position": 1,
+            "values": [
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceGLSlimServerVSH.sprx:fn_222c0:0x2247f",
+                    "image_sha256": "622311b0226aaeb8a561ca919ad30a54e0f8773ee24b014144d5cfd516000cb6",
+                    "internal": false,
+                    "load": "0x22473"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceInjectedBundle.sprx:fn_2680:0x2699",
+                    "image_sha256": "ec2df2c840e33b62a39c23b56bb286b5f9f593695cf8a6281de0039a7b555851",
+                    "internal": false,
+                    "load": "0x2690"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceInjectedBundle.sprx:fn_2680:0x26c1",
+                    "image_sha256": "ec2df2c840e33b62a39c23b56bb286b5f9f593695cf8a6281de0039a7b555851",
+                    "internal": false,
+                    "load": "0x26b8"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libScePigletv2VSH.sprx:fn_27fc0:0x28143",
+                    "image_sha256": "f1c6cf6ff93634c056ba53851106c7f6e88d79dd157d7b88ef0f800a63fd07dc",
+                    "internal": false,
+                    "load": "0x28137"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libScePsm.sprx:fn_bffc0:0xc001d",
+                    "image_sha256": "3d706d9315e1216ed10e4b11ec177c66dc446533264f12e900427ff0efaf7664",
+                    "internal": false,
+                    "load": "0xc0014"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_4340:0x446e",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x4465"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceWebForVideoService.sprx:fn_15320:0x15351",
+                    "image_sha256": "00f2f1f090ae0ac4281205d9cf667e029ce27e91d26e43c79efbe3b7310db936",
+                    "internal": false,
+                    "load": "0x15340"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceWebForVideoService.sprx:fn_15320:0x1538c",
+                    "image_sha256": "00f2f1f090ae0ac4281205d9cf667e029ce27e91d26e43c79efbe3b7310db936",
+                    "internal": false,
+                    "load": "0x15383"
+                  }
+                ],
+                "value": "0x0"
+              }
+            ]
+          },
+          {
+            "position": 2,
+            "values": [
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceGLSlimServerVSH.sprx:fn_222c0:0x2247f",
+                    "image_sha256": "622311b0226aaeb8a561ca919ad30a54e0f8773ee24b014144d5cfd516000cb6",
+                    "internal": false,
+                    "load": "0x22475"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceInjectedBundle.sprx:fn_2680:0x2699",
+                    "image_sha256": "ec2df2c840e33b62a39c23b56bb286b5f9f593695cf8a6281de0039a7b555851",
+                    "internal": false,
+                    "load": "0x2692"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceInjectedBundle.sprx:fn_2680:0x26c1",
+                    "image_sha256": "ec2df2c840e33b62a39c23b56bb286b5f9f593695cf8a6281de0039a7b555851",
+                    "internal": false,
+                    "load": "0x26ba"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libScePigletv2VSH.sprx:fn_27fc0:0x28143",
+                    "image_sha256": "f1c6cf6ff93634c056ba53851106c7f6e88d79dd157d7b88ef0f800a63fd07dc",
+                    "internal": false,
+                    "load": "0x28139"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libScePsm.sprx:fn_bffc0:0xc001d",
+                    "image_sha256": "3d706d9315e1216ed10e4b11ec177c66dc446533264f12e900427ff0efaf7664",
+                    "internal": false,
+                    "load": "0xc0016"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_4340:0x446e",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x4467"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceWebForVideoService.sprx:fn_15320:0x15351",
+                    "image_sha256": "00f2f1f090ae0ac4281205d9cf667e029ce27e91d26e43c79efbe3b7310db936",
+                    "internal": false,
+                    "load": "0x15342"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceWebForVideoService.sprx:fn_15320:0x1538c",
+                    "image_sha256": "00f2f1f090ae0ac4281205d9cf667e029ce27e91d26e43c79efbe3b7310db936",
+                    "internal": false,
+                    "load": "0x15385"
+                  }
+                ],
+                "value": "0x0"
+              }
+            ]
+          },
+          {
+            "position": 3,
+            "values": [
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceGLSlimServerVSH.sprx:fn_222c0:0x2247f",
+                    "image_sha256": "622311b0226aaeb8a561ca919ad30a54e0f8773ee24b014144d5cfd516000cb6",
+                    "internal": false,
+                    "load": "0x22477"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceInjectedBundle.sprx:fn_2680:0x2699",
+                    "image_sha256": "ec2df2c840e33b62a39c23b56bb286b5f9f593695cf8a6281de0039a7b555851",
+                    "internal": false,
+                    "load": "0x2694"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceInjectedBundle.sprx:fn_2680:0x26c1",
+                    "image_sha256": "ec2df2c840e33b62a39c23b56bb286b5f9f593695cf8a6281de0039a7b555851",
+                    "internal": false,
+                    "load": "0x26bc"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libScePigletv2VSH.sprx:fn_27fc0:0x28143",
+                    "image_sha256": "f1c6cf6ff93634c056ba53851106c7f6e88d79dd157d7b88ef0f800a63fd07dc",
+                    "internal": false,
+                    "load": "0x2813b"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libScePsm.sprx:fn_bffc0:0xc001d",
+                    "image_sha256": "3d706d9315e1216ed10e4b11ec177c66dc446533264f12e900427ff0efaf7664",
+                    "internal": false,
+                    "load": "0xc0018"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_4340:0x446e",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x4469"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceWebForVideoService.sprx:fn_15320:0x15351",
+                    "image_sha256": "00f2f1f090ae0ac4281205d9cf667e029ce27e91d26e43c79efbe3b7310db936",
+                    "internal": false,
+                    "load": "0x15344"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceWebForVideoService.sprx:fn_15320:0x1538c",
+                    "image_sha256": "00f2f1f090ae0ac4281205d9cf667e029ce27e91d26e43c79efbe3b7310db936",
+                    "internal": false,
+                    "load": "0x15387"
+                  }
+                ],
+                "value": "0x0"
+              }
+            ]
+          },
+          {
+            "position": 4,
+            "values": [
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceGLSlimServerVSH.sprx:fn_222c0:0x2247f",
+                    "image_sha256": "622311b0226aaeb8a561ca919ad30a54e0f8773ee24b014144d5cfd516000cb6",
+                    "internal": false,
+                    "load": "0x22479"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceInjectedBundle.sprx:fn_2680:0x2699",
+                    "image_sha256": "ec2df2c840e33b62a39c23b56bb286b5f9f593695cf8a6281de0039a7b555851",
+                    "internal": false,
+                    "load": "0x2696"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceInjectedBundle.sprx:fn_2680:0x26c1",
+                    "image_sha256": "ec2df2c840e33b62a39c23b56bb286b5f9f593695cf8a6281de0039a7b555851",
+                    "internal": false,
+                    "load": "0x26be"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libScePigletv2VSH.sprx:fn_27fc0:0x28143",
+                    "image_sha256": "f1c6cf6ff93634c056ba53851106c7f6e88d79dd157d7b88ef0f800a63fd07dc",
+                    "internal": false,
+                    "load": "0x2813d"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libScePsm.sprx:fn_bffc0:0xc001d",
+                    "image_sha256": "3d706d9315e1216ed10e4b11ec177c66dc446533264f12e900427ff0efaf7664",
+                    "internal": false,
+                    "load": "0xc001a"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_4340:0x446e",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x446b"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceWebForVideoService.sprx:fn_15320:0x15351",
+                    "image_sha256": "00f2f1f090ae0ac4281205d9cf667e029ce27e91d26e43c79efbe3b7310db936",
+                    "internal": false,
+                    "load": "0x15346"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceWebForVideoService.sprx:fn_15320:0x1538c",
+                    "image_sha256": "00f2f1f090ae0ac4281205d9cf667e029ce27e91d26e43c79efbe3b7310db936",
+                    "internal": false,
+                    "load": "0x15389"
+                  }
+                ],
+                "value": "0x0"
+              }
+            ]
+          }
+        ],
+        "assumes": "the run followed one path, so a constant another path passes is not seen. A value computed, read from memory, passed on or narrower than 32 bits is no constant here and is not recorded: an argument with no value listed is silence, not a claim that it varies. What the value means is not measured",
+        "method": "the caller run to each call site, as for callers[] and flows: at the call, an integer argument register the caller's own code loaded with a constant (a mov of an immediate, or a zeroing xor or sub of the register with itself, at 32 or 64 bits, or a mov from a register holding one) and nothing wrote since. The value is the register's at the call; bits is the width the load wrote, and a 32-bit load zero-extends",
+        "task": "ABI-160"
       },
       "caller_classes": [
         {
@@ -5036,8 +6114,14 @@
       },
       "uses": {
         "assumes": "the run followed one path, so an instruction it never reached is silence, not absence. ⚠ The probe's report keeps no order between these, so which of them came first is not recorded here: the sites are sorted by address, which is not the order they ran in. A value arriving at a syscall unmoved is counted only where FreeBSD's table says the syscall reads that position, and even then the function itself may never have touched it",
-        "method": "sigprobe run of the callee: every instruction the run tied to an argument register's planted value. A read or a write through it as a pointer (the field's instruction), a move of it into another argument register before a call (the call), its arrival at a syscall (the syscall), and for a vector register the instruction that read it before anything wrote it",
+        "method": "sigprobe run of the callee: every instruction the run tied to an argument register's planted value. A read or a write through it as a pointer (the field's instruction), a move of it into another argument register before a call (the call), its arrival at a syscall (the syscall), the first instruction other than a move that read its value, in its own register or a copy a move made (ABI-130), and for a vector register the instruction that read it before anything wrote it",
         "sites": [
+          {
+            "at": "0x87b",
+            "how": "read as an operand",
+            "position": 0,
+            "register": "rdi"
+          },
           {
             "at": "0x8d2",
             "how": "moved to a call",
@@ -5089,18 +6173,73 @@
           "value": 2
         },
         "floor": {
-          "assumes": "the run that established it planted the values named in `planted`, so it followed the path the function takes for them; a register it never reached is silence and not absence, and the overridden register itself is implied by position rather than seen",
+          "assumes": "the run followed one path through the function, so a register it never reached is silence and not absence. Nothing about a kernel or a caller is assumed",
           "method": "sigprobe run of the callee: the highest integer argument register seen in use, plus one (see reproduce[])",
-          "ordinary_run": null,
-          "planted": "imports return 0",
-          "source": "the callee itself at 0x800, on the path its planted values select",
-          "task": "ABI-30",
+          "source": "the callee itself at 0x800",
+          "task": "ABI-1",
+          "through_operands": {
+            "arguments": [
+              {
+                "argument": 0,
+                "at": "0x807",
+                "bits": 32,
+                "copied_at": null
+              }
+            ],
+            "assumes": "that compiled code reads an argument register before writing it only when the function takes that argument: a register the caller did not set holds nothing the function could compute with. What breaks it is code that handles registers it was not passed, and that code moves them — saves them to restore later, or passes them on — rather than computing with them, which is why a move alone is not counted, a syscall wrapper's mov r10,rcx among them. A function that computes with a register it was not passed would be counted all the same, and nothing here tells it apart. The run followed one path, so a read it never reached is silence and not absence",
+            "method": "the run's evidence per argument: other_floor is 1 + the highest argument the function's own code was seen using in any other way in a register or through a probe region (a dereference, a store, a return, a call through it, a move before a call); each argument listed was seen above it only as an operand: an instruction of the function's own code that is not a move read the argument's value, in its own register or in a copy a move made, before anything wrote the register it was read in. An operand of arithmetic or of a compare counts, and so does the base or the index of an address. ⚠ A move is no read: mov, movzx, movsx, movsxd, xchg, cmov, push and a move into a vector register copy a value without using it, and the copy counts only once an instruction that is not a move reads it, which copied_at names. A call or a syscall ends every copy held in a caller-saved register; a zeroing idiom (xor, sub or sbb of a register with itself) reads nothing; an implicit operand (a rep count, a dividend) is not counted",
+            "other_floor": 0,
+            "task": "ABI-130"
+          },
           "value": 1
         }
       },
       "assumptions": {
         "ceiling_from_first_call": false,
         "import_call_returns": "placeholder"
+      },
+      "call_constants": {
+        "arguments": [
+          {
+            "position": 0,
+            "values": [
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libScePsmUtil.sprx:fn_55f0:0x5636",
+                    "image_sha256": "6686e9ff4c0a530ed6fe24ac7547990f1a1a483315f59b8b319196c8e93e629f",
+                    "internal": false,
+                    "load": "0x5631"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libScePsmUtil.sprx:fn_5760:0x5782",
+                    "image_sha256": "6686e9ff4c0a530ed6fe24ac7547990f1a1a483315f59b8b319196c8e93e629f",
+                    "internal": false,
+                    "load": "0x577d"
+                  }
+                ],
+                "value": "0x95"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libScePsmUtil.sprx:fn_4ac0:0x4ae2",
+                    "image_sha256": "6686e9ff4c0a530ed6fe24ac7547990f1a1a483315f59b8b319196c8e93e629f",
+                    "internal": false,
+                    "load": "0x4add"
+                  }
+                ],
+                "value": "0x96"
+              }
+            ]
+          }
+        ],
+        "assumes": "the run followed one path, so a constant another path passes is not seen. A value computed, read from memory, passed on or narrower than 32 bits is no constant here and is not recorded: an argument with no value listed is silence, not a claim that it varies. What the value means is not measured",
+        "method": "the caller run to each call site, as for callers[] and flows: at the call, an integer argument register the caller's own code loaded with a constant (a mov of an immediate, or a zeroing xor or sub of the register with itself, at 32 or 64 bits, or a mov from a register holding one) and nothing wrote since. The value is the register's at the call; bits is the width the load wrote, and a 32-bit load zero-extends",
+        "task": "ABI-160"
       },
       "caller_classes": [
         {
@@ -5262,6 +6401,14 @@
           "stack_written": 0
         }
       ],
+      "classes": [
+        {
+          "class": "int",
+          "method": "sigprobe run of the callee: what a use showed the value being used as (see reproduce[])",
+          "position": 0,
+          "task": "ABI-1"
+        }
+      ],
       "float_arity": {
         "ceiling": {
           "assumes": "each caller was compiled against Sony's prototype, so a vector register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the eight vector argument registers only: a ninth float argument would go on the stack",
@@ -5345,7 +6492,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_registers_forwarded": ["xmm0", "xmm1", "xmm2", "xmm3", "xmm4", "xmm5", "xmm6", "xmm7"],
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
+        "int_registers_unseen": ["rsi", "rdx", "rcx", "r8", "r9"],
         "note_float_forwarded": "these vector argument registers were still untouched when control passed to something the probe does not run, an import or a tail call, which may read them: silence about them, not absence",
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
@@ -5423,11 +6570,32 @@
         "task": "ABI-54",
         "window": 3
       },
+      "uses": {
+        "assumes": "the run followed one path, so an instruction it never reached is silence, not absence. ⚠ The probe's report keeps no order between these, so which of them came first is not recorded here: the sites are sorted by address, which is not the order they ran in. A value arriving at a syscall unmoved is counted only where FreeBSD's table says the syscall reads that position, and even then the function itself may never have touched it",
+        "method": "sigprobe run of the callee: every instruction the run tied to an argument register's planted value. A read or a write through it as a pointer (the field's instruction), a move of it into another argument register before a call (the call), its arrival at a syscall (the syscall), the first instruction other than a move that read its value, in its own register or a copy a move made (ABI-130), and for a vector register the instruction that read it before anything wrote it",
+        "sites": [
+          {
+            "at": "0x807",
+            "how": "read as an operand",
+            "position": 0,
+            "register": "rdi"
+          }
+        ],
+        "task": "ABI-46"
+      },
       "variadic": {
         "method": "prologue read with probe-core's disassembler: `test al,al` present AND all eight of xmm0..xmm7 spilled distinctly by movaps/vmovaps within the first 27 instruction(s) / 81 byte(s) of the function. ⚠ The naive form — an %al test plus any movaps — calls creat and nanosleep variadic and is not this rule",
         "task": "ABI-6",
         "value": false
-      }
+      },
+      "widths": [
+        {
+          "bits": 32,
+          "method": "sigprobe run of the callee: the width the use of the register showed (see reproduce[])",
+          "position": 0,
+          "task": "ABI-1"
+        }
+      ]
     },
     "DOO+zuW1lrE": {
       "address": "0xc30",
@@ -5630,9 +6798,9 @@
       "address": "0x790",
       "arity": {
         "floor": {
-          "assumes": "the run that established it planted the values named in `planted`, so it followed the path the function takes for them; a register it never reached is silence and not absence, and the overridden register itself is implied by position rather than seen",
+          "assumes": "the run that established it planted the values named in `planted`, so it followed the path the function takes for them; a register it never reached is silence and not absence, and the overridden register itself is seen only where an instruction read it as an operand (ABI-130), and is otherwise implied by position",
           "method": "sigprobe run of the callee: the highest integer argument register seen in use, plus one (see reproduce[])",
-          "ordinary_run": null,
+          "ordinary_run": 4,
           "planted": "arg3=0, imports return 0",
           "source": "the callee itself at 0x790, on the path its planted values select",
           "task": "ABI-30",
@@ -5643,6 +6811,20 @@
         "ceiling_from_first_call": null,
         "import_call_returns": "placeholder"
       },
+      "classes": [
+        {
+          "class": "int",
+          "method": "sigprobe run of the callee: what a use showed the value being used as (see reproduce[])",
+          "position": 0,
+          "task": "ABI-1"
+        },
+        {
+          "class": "int",
+          "method": "sigprobe run of the callee: what a use showed the value being used as (see reproduce[])",
+          "position": 3,
+          "task": "ABI-1"
+        }
+      ],
       "library": "libSceSysmodule",
       "nid": "aKa6YfBKZs4",
       "not_established": {
@@ -5651,7 +6833,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
+        "int_registers_unseen": ["r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
@@ -5672,28 +6854,91 @@
           "thread_value": false
         }
       ],
+      "uses": {
+        "assumes": "the run followed one path, so an instruction it never reached is silence, not absence. ⚠ The probe's report keeps no order between these, so which of them came first is not recorded here: the sites are sorted by address, which is not the order they ran in. A value arriving at a syscall unmoved is counted only where FreeBSD's table says the syscall reads that position, and even then the function itself may never have touched it",
+        "method": "sigprobe run of the callee: every instruction the run tied to an argument register's planted value. A read or a write through it as a pointer (the field's instruction), a move of it into another argument register before a call (the call), its arrival at a syscall (the syscall), the first instruction other than a move that read its value, in its own register or a copy a move made (ABI-130), and for a vector register the instruction that read it before anything wrote it",
+        "sites": [
+          {
+            "at": "0x79b",
+            "how": "read as an operand",
+            "position": 0,
+            "register": "rdi"
+          },
+          {
+            "at": "0x7a8",
+            "how": "read as an operand",
+            "position": 3,
+            "register": "rcx"
+          }
+        ],
+        "task": "ABI-46"
+      },
       "variadic": {
         "method": "prologue read with probe-core's disassembler: `test al,al` present AND all eight of xmm0..xmm7 spilled distinctly by movaps/vmovaps within the first 37 instruction(s) / 109 byte(s) of the function. ⚠ The naive form — an %al test plus any movaps — calls creat and nanosleep variadic and is not this rule",
         "task": "ABI-6",
         "value": false
-      }
+      },
+      "widths": [
+        {
+          "bits": 32,
+          "method": "sigprobe run of the callee: the width the use of the register showed (see reproduce[])",
+          "position": 0,
+          "task": "ABI-1"
+        },
+        {
+          "bits": 32,
+          "method": "sigprobe run of the callee: the width the use of the register showed (see reproduce[])",
+          "position": 3,
+          "task": "ABI-1"
+        }
+      ]
     },
     "cbjGaiFpMeE": {
       "address": "0xf20",
+      "arity": {
+        "floor": {
+          "assumes": "the run followed one path through the function, so a register it never reached is silence and not absence. Nothing about a kernel or a caller is assumed",
+          "method": "sigprobe run of the callee: the highest integer argument register seen in use, plus one (see reproduce[])",
+          "source": "the callee itself at 0xf20",
+          "task": "ABI-1",
+          "through_operands": {
+            "arguments": [
+              {
+                "argument": 0,
+                "at": "0xf20",
+                "bits": 32,
+                "copied_at": null
+              }
+            ],
+            "assumes": "that compiled code reads an argument register before writing it only when the function takes that argument: a register the caller did not set holds nothing the function could compute with. What breaks it is code that handles registers it was not passed, and that code moves them — saves them to restore later, or passes them on — rather than computing with them, which is why a move alone is not counted, a syscall wrapper's mov r10,rcx among them. A function that computes with a register it was not passed would be counted all the same, and nothing here tells it apart. The run followed one path, so a read it never reached is silence and not absence",
+            "method": "the run's evidence per argument: other_floor is 1 + the highest argument the function's own code was seen using in any other way in a register or through a probe region (a dereference, a store, a return, a call through it, a move before a call); each argument listed was seen above it only as an operand: an instruction of the function's own code that is not a move read the argument's value, in its own register or in a copy a move made, before anything wrote the register it was read in. An operand of arithmetic or of a compare counts, and so does the base or the index of an address. ⚠ A move is no read: mov, movzx, movsx, movsxd, xchg, cmov, push and a move into a vector register copy a value without using it, and the copy counts only once an instruction that is not a move reads it, which copied_at names. A call or a syscall ends every copy held in a caller-saved register; a zeroing idiom (xor, sub or sbb of a register with itself) reads nothing; an implicit operand (a rep count, a dividend) is not counted",
+            "other_floor": 0,
+            "task": "ABI-130"
+          },
+          "value": 1
+        }
+      },
       "assumptions": {
         "ceiling_from_first_call": null,
         "import_call_returns": "placeholder"
       },
+      "classes": [
+        {
+          "class": "int",
+          "method": "sigprobe run of the callee: what a use showed the value being used as (see reproduce[])",
+          "position": 0,
+          "task": "ABI-1"
+        }
+      ],
       "library": "libSceSysmodule",
       "nid": "cbjGaiFpMeE",
       "not_established": {
-        "arity": "the run returned without a use of any integer argument register, so nothing was established in either direction: arity unknown, which is a result, and not arity zero",
         "ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00): nothing bounds the arity from above",
         "fields": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
+        "int_registers_unseen": ["rsi", "rdx", "rcx", "r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "returns": "the run returned by the ret at 0x14a3, outside the export's st_size of 0x15 bytes: the function reached it by a tail call, and the value is the tail callee's",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
@@ -5701,11 +6946,32 @@
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
+      "uses": {
+        "assumes": "the run followed one path, so an instruction it never reached is silence, not absence. ⚠ The probe's report keeps no order between these, so which of them came first is not recorded here: the sites are sorted by address, which is not the order they ran in. A value arriving at a syscall unmoved is counted only where FreeBSD's table says the syscall reads that position, and even then the function itself may never have touched it",
+        "method": "sigprobe run of the callee: every instruction the run tied to an argument register's planted value. A read or a write through it as a pointer (the field's instruction), a move of it into another argument register before a call (the call), its arrival at a syscall (the syscall), the first instruction other than a move that read its value, in its own register or a copy a move made (ABI-130), and for a vector register the instruction that read it before anything wrote it",
+        "sites": [
+          {
+            "at": "0xf20",
+            "how": "read as an operand",
+            "position": 0,
+            "register": "rdi"
+          }
+        ],
+        "task": "ABI-46"
+      },
       "variadic": {
         "method": "prologue read with probe-core's disassembler: `test al,al` present AND all eight of xmm0..xmm7 spilled distinctly by movaps/vmovaps within the first 6 instruction(s) / 21 byte(s) of the function. ⚠ The naive form — an %al test plus any movaps — calls creat and nanosleep variadic and is not this rule",
         "task": "ABI-6",
         "value": false
-      }
+      },
+      "widths": [
+        {
+          "bits": 32,
+          "method": "sigprobe run of the callee: the width the use of the register showed (see reproduce[])",
+          "position": 0,
+          "task": "ABI-1"
+        }
+      ]
     },
     "ctfO7dQ7geg": {
       "address": "0xb70",
@@ -5834,18 +7100,152 @@
           "value": 1
         },
         "floor": {
-          "assumes": "the run that established it planted the values named in `planted`, so it followed the path the function takes for them; a register it never reached is silence and not absence, and the overridden register itself is implied by position rather than seen",
+          "assumes": "the run followed one path through the function, so a register it never reached is silence and not absence. Nothing about a kernel or a caller is assumed",
           "method": "sigprobe run of the callee: the highest integer argument register seen in use, plus one (see reproduce[])",
-          "ordinary_run": null,
-          "planted": "imports return 0",
-          "source": "the callee itself at 0x520, on the path its planted values select",
-          "task": "ABI-30",
+          "source": "the callee itself at 0x520",
+          "task": "ABI-1",
+          "through_operands": {
+            "arguments": [
+              {
+                "argument": 0,
+                "at": "0x526",
+                "bits": 32,
+                "copied_at": null
+              }
+            ],
+            "assumes": "that compiled code reads an argument register before writing it only when the function takes that argument: a register the caller did not set holds nothing the function could compute with. What breaks it is code that handles registers it was not passed, and that code moves them — saves them to restore later, or passes them on — rather than computing with them, which is why a move alone is not counted, a syscall wrapper's mov r10,rcx among them. A function that computes with a register it was not passed would be counted all the same, and nothing here tells it apart. The run followed one path, so a read it never reached is silence and not absence",
+            "method": "the run's evidence per argument: other_floor is 1 + the highest argument the function's own code was seen using in any other way in a register or through a probe region (a dereference, a store, a return, a call through it, a move before a call); each argument listed was seen above it only as an operand: an instruction of the function's own code that is not a move read the argument's value, in its own register or in a copy a move made, before anything wrote the register it was read in. An operand of arithmetic or of a compare counts, and so does the base or the index of an address. ⚠ A move is no read: mov, movzx, movsx, movsxd, xchg, cmov, push and a move into a vector register copy a value without using it, and the copy counts only once an instruction that is not a move reads it, which copied_at names. A call or a syscall ends every copy held in a caller-saved register; a zeroing idiom (xor, sub or sbb of a register with itself) reads nothing; an implicit operand (a rep count, a dividend) is not counted",
+            "other_floor": 0,
+            "task": "ABI-130"
+          },
           "value": 1
         }
       },
       "assumptions": {
         "ceiling_from_first_call": false,
         "import_call_returns": "placeholder"
+      },
+      "call_constants": {
+        "arguments": [
+          {
+            "position": 0,
+            "values": [
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceTtsCoreEnUs.sprx:fn_70b70:0x70ba5",
+                    "image_sha256": "4dfac83a7f2b406b0b9bbd6c8fb42ee573e71be8076273c2b68e6ae95bfb3bd0",
+                    "internal": false,
+                    "load": "0x70ba0"
+                  }
+                ],
+                "value": "0x17"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceAvPlayer.sprx:fn_1a680:0x1a71b",
+                    "image_sha256": "3f1a2dbe47bb0d8d731fb670babcd9e72d4b55acf99e190e845093eb63dfbe7f",
+                    "internal": false,
+                    "load": "0x1a716"
+                  }
+                ],
+                "value": "0x8e"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceGvMp4Parser.sprx:fn_1ab10:0x1abb1",
+                    "image_sha256": "b40f8394a660a04bbbc0b821306a02f9b273f80399fbea9793af7ebe1a7c7b68",
+                    "internal": false,
+                    "load": "0x1abac"
+                  }
+                ],
+                "value": "0xaf"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoNativeExtEssential.sprx:fn_11720:0x11894",
+                    "image_sha256": "5d65aa0600d2a3d5d94be7e2848be327071d5519180506882d6a3e668528f898",
+                    "internal": false,
+                    "load": "0x1188f"
+                  }
+                ],
+                "value": "0xbd"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoNativeExtEssential.sprx:fn_11720:0x1188a",
+                    "image_sha256": "5d65aa0600d2a3d5d94be7e2848be327071d5519180506882d6a3e668528f898",
+                    "internal": false,
+                    "load": "0x11885"
+                  }
+                ],
+                "value": "0xbe"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoNativeExtEssential.sprx:fn_11720:0x11880",
+                    "image_sha256": "5d65aa0600d2a3d5d94be7e2848be327071d5519180506882d6a3e668528f898",
+                    "internal": false,
+                    "load": "0x1187b"
+                  }
+                ],
+                "value": "0xc0"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoNativeExtEssential.sprx:fn_11720:0x11876",
+                    "image_sha256": "5d65aa0600d2a3d5d94be7e2848be327071d5519180506882d6a3e668528f898",
+                    "internal": false,
+                    "load": "0x11871"
+                  }
+                ],
+                "value": "0xc9"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceAvPlayer.sprx:fn_19640:0x19758",
+                    "image_sha256": "3f1a2dbe47bb0d8d731fb670babcd9e72d4b55acf99e190e845093eb63dfbe7f",
+                    "internal": false,
+                    "load": "0x19753"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceAvPlayer.sprx:fn_1ba40:0x1bb58",
+                    "image_sha256": "3f1a2dbe47bb0d8d731fb670babcd9e72d4b55acf99e190e845093eb63dfbe7f",
+                    "internal": false,
+                    "load": "0x1bb53"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceAvPlayer.sprx:fn_1def0:0x1e0e1",
+                    "image_sha256": "3f1a2dbe47bb0d8d731fb670babcd9e72d4b55acf99e190e845093eb63dfbe7f",
+                    "internal": false,
+                    "load": "0x1e04f"
+                  }
+                ],
+                "value": "0xcf"
+              }
+            ]
+          }
+        ],
+        "assumes": "the run followed one path, so a constant another path passes is not seen. A value computed, read from memory, passed on or narrower than 32 bits is no constant here and is not recorded: an argument with no value listed is silence, not a claim that it varies. What the value means is not measured",
+        "method": "the caller run to each call site, as for callers[] and flows: at the call, an integer argument register the caller's own code loaded with a constant (a mov of an immediate, or a zeroing xor or sub of the register with itself, at 32 or 64 bits, or a mov from a register holding one) and nothing wrote since. The value is the register's at the call; bits is the width the load wrote, and a 32-bit load zero-extends",
+        "task": "ABI-160"
       },
       "caller_classes": [
         {
@@ -6310,6 +7710,14 @@
           "stack_written": 0
         }
       ],
+      "classes": [
+        {
+          "class": "int",
+          "method": "sigprobe run of the callee: what a use showed the value being used as (see reproduce[])",
+          "position": 0,
+          "task": "ABI-1"
+        }
+      ],
       "float_arity": {
         "ceiling": {
           "assumes": "each caller was compiled against Sony's prototype, so a vector register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the eight vector argument registers only: a ninth float argument would go on the stack",
@@ -6397,7 +7805,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_registers_forwarded": ["xmm0", "xmm1", "xmm2", "xmm3", "xmm4", "xmm5", "xmm6", "xmm7"],
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
+        "int_registers_unseen": ["rsi", "rdx", "rcx", "r8", "r9"],
         "note_float_forwarded": "these vector argument registers were still untouched when control passed to something the probe does not run, an import or a tail call, which may read them: silence about them, not absence",
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
@@ -6526,11 +7934,32 @@
         "task": "ABI-54",
         "window": 3
       },
+      "uses": {
+        "assumes": "the run followed one path, so an instruction it never reached is silence, not absence. ⚠ The probe's report keeps no order between these, so which of them came first is not recorded here: the sites are sorted by address, which is not the order they ran in. A value arriving at a syscall unmoved is counted only where FreeBSD's table says the syscall reads that position, and even then the function itself may never have touched it",
+        "method": "sigprobe run of the callee: every instruction the run tied to an argument register's planted value. A read or a write through it as a pointer (the field's instruction), a move of it into another argument register before a call (the call), its arrival at a syscall (the syscall), the first instruction other than a move that read its value, in its own register or a copy a move made (ABI-130), and for a vector register the instruction that read it before anything wrote it",
+        "sites": [
+          {
+            "at": "0x526",
+            "how": "read as an operand",
+            "position": 0,
+            "register": "rdi"
+          }
+        ],
+        "task": "ABI-46"
+      },
       "variadic": {
         "method": "prologue read with probe-core's disassembler: `test al,al` present AND all eight of xmm0..xmm7 spilled distinctly by movaps/vmovaps within the first 29 instruction(s) / 81 byte(s) of the function. ⚠ The naive form — an %al test plus any movaps — calls creat and nanosleep variadic and is not this rule",
         "task": "ABI-6",
         "value": false
-      }
+      },
+      "widths": [
+        {
+          "bits": 32,
+          "method": "sigprobe run of the callee: the width the use of the register showed (see reproduce[])",
+          "position": 0,
+          "task": "ABI-1"
+        }
+      ]
     },
     "fMP5NHUOaMk": {
       "address": "0x580",
@@ -6544,18 +7973,73 @@
           "value": 1
         },
         "floor": {
-          "assumes": "the run that established it planted the values named in `planted`, so it followed the path the function takes for them; a register it never reached is silence and not absence, and the overridden register itself is implied by position rather than seen",
+          "assumes": "the run followed one path through the function, so a register it never reached is silence and not absence. Nothing about a kernel or a caller is assumed",
           "method": "sigprobe run of the callee: the highest integer argument register seen in use, plus one (see reproduce[])",
-          "ordinary_run": null,
-          "planted": "imports return 0",
-          "source": "the callee itself at 0x580, on the path its planted values select",
-          "task": "ABI-30",
+          "source": "the callee itself at 0x580",
+          "task": "ABI-1",
+          "through_operands": {
+            "arguments": [
+              {
+                "argument": 0,
+                "at": "0x586",
+                "bits": 32,
+                "copied_at": null
+              }
+            ],
+            "assumes": "that compiled code reads an argument register before writing it only when the function takes that argument: a register the caller did not set holds nothing the function could compute with. What breaks it is code that handles registers it was not passed, and that code moves them — saves them to restore later, or passes them on — rather than computing with them, which is why a move alone is not counted, a syscall wrapper's mov r10,rcx among them. A function that computes with a register it was not passed would be counted all the same, and nothing here tells it apart. The run followed one path, so a read it never reached is silence and not absence",
+            "method": "the run's evidence per argument: other_floor is 1 + the highest argument the function's own code was seen using in any other way in a register or through a probe region (a dereference, a store, a return, a call through it, a move before a call); each argument listed was seen above it only as an operand: an instruction of the function's own code that is not a move read the argument's value, in its own register or in a copy a move made, before anything wrote the register it was read in. An operand of arithmetic or of a compare counts, and so does the base or the index of an address. ⚠ A move is no read: mov, movzx, movsx, movsxd, xchg, cmov, push and a move into a vector register copy a value without using it, and the copy counts only once an instruction that is not a move reads it, which copied_at names. A call or a syscall ends every copy held in a caller-saved register; a zeroing idiom (xor, sub or sbb of a register with itself) reads nothing; an implicit operand (a rep count, a dividend) is not counted",
+            "other_floor": 0,
+            "task": "ABI-130"
+          },
           "value": 1
         }
       },
       "assumptions": {
         "ceiling_from_first_call": false,
         "import_call_returns": "placeholder"
+      },
+      "call_constants": {
+        "arguments": [
+          {
+            "position": 0,
+            "values": [
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libScePsm.sprx:fn_408d0:0x4090a",
+                    "image_sha256": "3d706d9315e1216ed10e4b11ec177c66dc446533264f12e900427ff0efaf7664",
+                    "internal": false,
+                    "load": "0x40905"
+                  }
+                ],
+                "value": "0x88"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceGvMp4Parser.sprx:fn_1a920:0x1a955",
+                    "image_sha256": "b40f8394a660a04bbbc0b821306a02f9b273f80399fbea9793af7ebe1a7c7b68",
+                    "internal": false,
+                    "load": "0x1a950"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceGvMp4Parser.sprx:fn_1ab10:0x1aba3",
+                    "image_sha256": "b40f8394a660a04bbbc0b821306a02f9b273f80399fbea9793af7ebe1a7c7b68",
+                    "internal": false,
+                    "load": "0x1ab9e"
+                  }
+                ],
+                "value": "0xaf"
+              }
+            ]
+          }
+        ],
+        "assumes": "the run followed one path, so a constant another path passes is not seen. A value computed, read from memory, passed on or narrower than 32 bits is no constant here and is not recorded: an argument with no value listed is silence, not a claim that it varies. What the value means is not measured",
+        "method": "the caller run to each call site, as for callers[] and flows: at the call, an integer argument register the caller's own code loaded with a constant (a mov of an immediate, or a zeroing xor or sub of the register with itself, at 32 or 64 bits, or a mov from a register holding one) and nothing wrote since. The value is the register's at the call; bits is the width the load wrote, and a 32-bit load zero-extends",
+        "task": "ABI-160"
       },
       "caller_classes": [
         {
@@ -6698,6 +8182,14 @@
           "stack_written": 0
         }
       ],
+      "classes": [
+        {
+          "class": "int",
+          "method": "sigprobe run of the callee: what a use showed the value being used as (see reproduce[])",
+          "position": 0,
+          "task": "ABI-1"
+        }
+      ],
       "float_arity": {
         "ceiling": {
           "assumes": "each caller was compiled against Sony's prototype, so a vector register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the eight vector argument registers only: a ninth float argument would go on the stack",
@@ -6777,7 +8269,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_registers_forwarded": ["xmm0", "xmm1", "xmm2", "xmm3", "xmm4", "xmm5", "xmm6", "xmm7"],
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
+        "int_registers_unseen": ["rsi", "rdx", "rcx", "r8", "r9"],
         "note_float_forwarded": "these vector argument registers were still untouched when control passed to something the probe does not run, an import or a tail call, which may read them: silence about them, not absence",
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
@@ -6856,11 +8348,32 @@
         "task": "ABI-54",
         "window": 3
       },
+      "uses": {
+        "assumes": "the run followed one path, so an instruction it never reached is silence, not absence. ⚠ The probe's report keeps no order between these, so which of them came first is not recorded here: the sites are sorted by address, which is not the order they ran in. A value arriving at a syscall unmoved is counted only where FreeBSD's table says the syscall reads that position, and even then the function itself may never have touched it",
+        "method": "sigprobe run of the callee: every instruction the run tied to an argument register's planted value. A read or a write through it as a pointer (the field's instruction), a move of it into another argument register before a call (the call), its arrival at a syscall (the syscall), the first instruction other than a move that read its value, in its own register or a copy a move made (ABI-130), and for a vector register the instruction that read it before anything wrote it",
+        "sites": [
+          {
+            "at": "0x586",
+            "how": "read as an operand",
+            "position": 0,
+            "register": "rdi"
+          }
+        ],
+        "task": "ABI-46"
+      },
       "variadic": {
         "method": "prologue read with probe-core's disassembler: `test al,al` present AND all eight of xmm0..xmm7 spilled distinctly by movaps/vmovaps within the first 26 instruction(s) / 74 byte(s) of the function. ⚠ The naive form — an %al test plus any movaps — calls creat and nanosleep variadic and is not this rule",
         "task": "ABI-6",
         "value": false
-      }
+      },
+      "widths": [
+        {
+          "bits": 32,
+          "method": "sigprobe run of the callee: the width the use of the register showed (see reproduce[])",
+          "position": 0,
+          "task": "ABI-1"
+        }
+      ]
     },
     "g8cM39EUZ6o": {
       "address": "0x410",
@@ -6880,7 +8393,7 @@
           "value": 1
         },
         "floor": {
-          "assumes": "the run that established it planted the values named in `planted`, so it followed the path the function takes for them; a register it never reached is silence and not absence, and the overridden register itself is implied by position rather than seen",
+          "assumes": "the run that established it planted the values named in `planted`, so it followed the path the function takes for them; a register it never reached is silence and not absence, and the overridden register itself is seen only where an instruction read it as an operand (ABI-130), and is otherwise implied by position",
           "method": "sigprobe run of the callee: the highest integer argument register seen in use, plus one (see reproduce[])",
           "ordinary_run": null,
           "planted": "imports return 0",
@@ -6892,6 +8405,190 @@
       "assumptions": {
         "ceiling_from_first_call": false,
         "import_call_returns": "placeholder"
+      },
+      "call_constants": {
+        "arguments": [
+          {
+            "position": 0,
+            "values": [
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceTtsCoreEnUs.sprx:fn_70950:0x70a66",
+                    "image_sha256": "4dfac83a7f2b406b0b9bbd6c8fb42ee573e71be8076273c2b68e6ae95bfb3bd0",
+                    "internal": false,
+                    "load": "0x70a5a"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceTtsCoreEnUs.sprx:fn_70ae0:0x70af3",
+                    "image_sha256": "4dfac83a7f2b406b0b9bbd6c8fb42ee573e71be8076273c2b68e6ae95bfb3bd0",
+                    "internal": false,
+                    "load": "0x70aee"
+                  }
+                ],
+                "value": "0x17"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libScePsm.sprx:fn_40870:0x4087b",
+                    "image_sha256": "3d706d9315e1216ed10e4b11ec177c66dc446533264f12e900427ff0efaf7664",
+                    "internal": false,
+                    "load": "0x40876"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libScePsm.sprx:fn_bffc0:0xc014f",
+                    "image_sha256": "3d706d9315e1216ed10e4b11ec177c66dc446533264f12e900427ff0efaf7664",
+                    "internal": false,
+                    "load": "0xc014a"
+                  }
+                ],
+                "value": "0x88"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceAvPlayer.sprx:fn_199b0:0x19a38",
+                    "image_sha256": "3f1a2dbe47bb0d8d731fb670babcd9e72d4b55acf99e190e845093eb63dfbe7f",
+                    "internal": false,
+                    "load": "0x19a33"
+                  }
+                ],
+                "value": "0x8e"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceGvMp4Parser.sprx:fn_1a920:0x1a963",
+                    "image_sha256": "b40f8394a660a04bbbc0b821306a02f9b273f80399fbea9793af7ebe1a7c7b68",
+                    "internal": false,
+                    "load": "0x1a95e"
+                  }
+                ],
+                "value": "0xaf"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "WebAppBundle.sprx:fn_6490:0x64a7",
+                    "image_sha256": "daa9977a5f1acc35f229032bb128cc724eced4f76029b773d6fed1ec3cc176ab",
+                    "internal": false,
+                    "load": "0x64a2"
+                  }
+                ],
+                "value": "0xb6"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoNativeExtEssential.sprx:fn_11510:0x115bf",
+                    "image_sha256": "5d65aa0600d2a3d5d94be7e2848be327071d5519180506882d6a3e668528f898",
+                    "internal": false,
+                    "load": "0x115ba"
+                  }
+                ],
+                "value": "0xbd"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoNativeExtEssential.sprx:fn_11510:0x115c9",
+                    "image_sha256": "5d65aa0600d2a3d5d94be7e2848be327071d5519180506882d6a3e668528f898",
+                    "internal": false,
+                    "load": "0x115c4"
+                  }
+                ],
+                "value": "0xbe"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoNativeExtEssential.sprx:fn_11510:0x115d3",
+                    "image_sha256": "5d65aa0600d2a3d5d94be7e2848be327071d5519180506882d6a3e668528f898",
+                    "internal": false,
+                    "load": "0x115ce"
+                  }
+                ],
+                "value": "0xc0"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoNativeExtEssential.sprx:fn_11510:0x115dd",
+                    "image_sha256": "5d65aa0600d2a3d5d94be7e2848be327071d5519180506882d6a3e668528f898",
+                    "internal": false,
+                    "load": "0x115d8"
+                  }
+                ],
+                "value": "0xc9"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libScePigletv2VSH.sprx:fn_59dd0:0x59e0b",
+                    "image_sha256": "f1c6cf6ff93634c056ba53851106c7f6e88d79dd157d7b88ef0f800a63fd07dc",
+                    "internal": false,
+                    "load": "0x59e06"
+                  }
+                ],
+                "value": "0xca"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceAvPlayer.sprx:fn_186e0:0x18776",
+                    "image_sha256": "3f1a2dbe47bb0d8d731fb670babcd9e72d4b55acf99e190e845093eb63dfbe7f",
+                    "internal": false,
+                    "load": "0x18771"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceAvPlayer.sprx:fn_1a9e0:0x1aa78",
+                    "image_sha256": "3f1a2dbe47bb0d8d731fb670babcd9e72d4b55acf99e190e845093eb63dfbe7f",
+                    "internal": false,
+                    "load": "0x1aa73"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceAvPlayer.sprx:fn_1c980:0x1c9fb",
+                    "image_sha256": "3f1a2dbe47bb0d8d731fb670babcd9e72d4b55acf99e190e845093eb63dfbe7f",
+                    "internal": false,
+                    "load": "0x1c9cd"
+                  }
+                ],
+                "value": "0xcf"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceAvPlayer.sprx:fn_1c810:0x1c897",
+                    "image_sha256": "3f1a2dbe47bb0d8d731fb670babcd9e72d4b55acf99e190e845093eb63dfbe7f",
+                    "internal": false,
+                    "load": "0x1c892"
+                  }
+                ],
+                "value": "0xfc"
+              }
+            ]
+          }
+        ],
+        "assumes": "the run followed one path, so a constant another path passes is not seen. A value computed, read from memory, passed on or narrower than 32 bits is no constant here and is not recorded: an argument with no value listed is silence, not a claim that it varies. What the value means is not measured",
+        "method": "the caller run to each call site, as for callers[] and flows: at the call, an integer argument register the caller's own code loaded with a constant (a mov of an immediate, or a zeroing xor or sub of the register with itself, at 32 or 64 bits, or a mov from a register holding one) and nothing wrote since. The value is the register's at the call; bits is the width the load wrote, and a 32-bit load zero-extends",
+        "task": "ABI-160"
       },
       "caller_classes": [
         {
@@ -7842,9 +9539,9 @@
       "address": "0x710",
       "arity": {
         "floor": {
-          "assumes": "the run that established it planted the values named in `planted`, so it followed the path the function takes for them; a register it never reached is silence and not absence, and the overridden register itself is implied by position rather than seen",
+          "assumes": "the run that established it planted the values named in `planted`, so it followed the path the function takes for them; a register it never reached is silence and not absence, and the overridden register itself is seen only where an instruction read it as an operand (ABI-130), and is otherwise implied by position",
           "method": "sigprobe run of the callee: the highest integer argument register seen in use, plus one (see reproduce[])",
-          "ordinary_run": null,
+          "ordinary_run": 4,
           "planted": "arg3=0, imports return 0",
           "source": "the callee itself at 0x710, on the path its planted values select",
           "task": "ABI-30",
@@ -7854,6 +9551,81 @@
       "assumptions": {
         "ceiling_from_first_call": null,
         "import_call_returns": "placeholder"
+      },
+      "call_constants": {
+        "arguments": [
+          {
+            "position": 0,
+            "values": [
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceFios2.sprx:fn_39460:0x394a5",
+                    "image_sha256": "d48c22d4591b9b52822b11655b4764f6f718a17b9e981064f8df39d845df7a30",
+                    "internal": false,
+                    "load": "0x39493"
+                  }
+                ],
+                "value": "0xd7"
+              }
+            ]
+          },
+          {
+            "position": 1,
+            "values": [
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceFios2.sprx:fn_39460:0x394a5",
+                    "image_sha256": "d48c22d4591b9b52822b11655b4764f6f718a17b9e981064f8df39d845df7a30",
+                    "internal": false,
+                    "load": "0x3949f"
+                  }
+                ],
+                "value": "0x0"
+              }
+            ]
+          },
+          {
+            "position": 2,
+            "values": [
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceFios2.sprx:fn_39460:0x394a5",
+                    "image_sha256": "d48c22d4591b9b52822b11655b4764f6f718a17b9e981064f8df39d845df7a30",
+                    "internal": false,
+                    "load": "0x394a1"
+                  }
+                ],
+                "value": "0x0"
+              }
+            ]
+          },
+          {
+            "position": 3,
+            "values": [
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceFios2.sprx:fn_39460:0x394a5",
+                    "image_sha256": "d48c22d4591b9b52822b11655b4764f6f718a17b9e981064f8df39d845df7a30",
+                    "internal": false,
+                    "load": "0x394a3"
+                  }
+                ],
+                "value": "0x0"
+              }
+            ]
+          }
+        ],
+        "assumes": "the run followed one path, so a constant another path passes is not seen. A value computed, read from memory, passed on or narrower than 32 bits is no constant here and is not recorded: an argument with no value listed is silence, not a claim that it varies. What the value means is not measured",
+        "method": "the caller run to each call site, as for callers[] and flows: at the call, an integer argument register the caller's own code loaded with a constant (a mov of an immediate, or a zeroing xor or sub of the register with itself, at 32 or 64 bits, or a mov from a register holding one) and nothing wrote since. The value is the register's at the call; bits is the width the load wrote, and a 32-bit load zero-extends",
+        "task": "ABI-160"
       },
       "caller_classes": [
         {
@@ -7935,6 +9707,14 @@
           "stack_written": 1
         }
       ],
+      "classes": [
+        {
+          "class": "int",
+          "method": "sigprobe run of the callee: what a use showed the value being used as (see reproduce[])",
+          "position": 3,
+          "task": "ABI-1"
+        }
+      ],
       "flows": {
         "assumes": "the run followed one path, and another may pass an argument elsewhere. A value arriving whole is the caller's argument unchanged; what the callee does with it, and whether the role is the same at both ends, is not measured. ⚠ moved: false is a value still in its own register, which this function may never have touched: it shows the callee could read it, not that it was passed",
         "edges": [
@@ -8010,7 +9790,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "1 call site(s) reached, and none counted: a later call must be reached in both import-return modes and agree (decision-7)",
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
+        "int_registers_unseen": ["r8", "r9"],
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
         "stack_ceiling": "1 call site(s) reached, and none counted: a later call must be reached in both import-return modes and agree",
@@ -8062,11 +9842,32 @@
         "task": "ABI-54",
         "window": 3
       },
+      "uses": {
+        "assumes": "the run followed one path, so an instruction it never reached is silence, not absence. ⚠ The probe's report keeps no order between these, so which of them came first is not recorded here: the sites are sorted by address, which is not the order they ran in. A value arriving at a syscall unmoved is counted only where FreeBSD's table says the syscall reads that position, and even then the function itself may never have touched it",
+        "method": "sigprobe run of the callee: every instruction the run tied to an argument register's planted value. A read or a write through it as a pointer (the field's instruction), a move of it into another argument register before a call (the call), its arrival at a syscall (the syscall), the first instruction other than a move that read its value, in its own register or a copy a move made (ABI-130), and for a vector register the instruction that read it before anything wrote it",
+        "sites": [
+          {
+            "at": "0x73a",
+            "how": "read as an operand",
+            "position": 3,
+            "register": "rcx"
+          }
+        ],
+        "task": "ABI-46"
+      },
       "variadic": {
         "method": "prologue read with probe-core's disassembler: `test al,al` present AND all eight of xmm0..xmm7 spilled distinctly by movaps/vmovaps within the first 42 instruction(s) / 117 byte(s) of the function. ⚠ The naive form — an %al test plus any movaps — calls creat and nanosleep variadic and is not this rule",
         "task": "ABI-6",
         "value": false
-      }
+      },
+      "widths": [
+        {
+          "bits": 32,
+          "method": "sigprobe run of the callee: the width the use of the register showed (see reproduce[])",
+          "position": 3,
+          "task": "ABI-1"
+        }
+      ]
     },
     "lZ6RvVl0vo0": {
       "address": "0xc20",
@@ -8218,7 +10019,7 @@
       },
       "uses": {
         "assumes": "the run followed one path, so an instruction it never reached is silence, not absence. ⚠ The probe's report keeps no order between these, so which of them came first is not recorded here: the sites are sorted by address, which is not the order they ran in. A value arriving at a syscall unmoved is counted only where FreeBSD's table says the syscall reads that position, and even then the function itself may never have touched it",
-        "method": "sigprobe run of the callee: every instruction the run tied to an argument register's planted value. A read or a write through it as a pointer (the field's instruction), a move of it into another argument register before a call (the call), its arrival at a syscall (the syscall), and for a vector register the instruction that read it before anything wrote it",
+        "method": "sigprobe run of the callee: every instruction the run tied to an argument register's planted value. A read or a write through it as a pointer (the field's instruction), a move of it into another argument register before a call (the call), its arrival at a syscall (the syscall), the first instruction other than a move that read its value, in its own register or a copy a move made (ABI-130), and for a vector register the instruction that read it before anything wrote it",
         "sites": [
           {
             "at": "0x36e0",
@@ -8574,18 +10375,477 @@
           "value": 1
         },
         "floor": {
-          "assumes": "the run that established it planted the values named in `planted`, so it followed the path the function takes for them; a register it never reached is silence and not absence, and the overridden register itself is implied by position rather than seen",
+          "assumes": "the run followed one path through the function, so a register it never reached is silence and not absence. Nothing about a kernel or a caller is assumed",
           "method": "sigprobe run of the callee: the highest integer argument register seen in use, plus one (see reproduce[])",
-          "ordinary_run": null,
-          "planted": "imports return 0",
-          "source": "the callee itself at 0x640, on the path its planted values select",
-          "task": "ABI-30",
+          "source": "the callee itself at 0x640",
+          "task": "ABI-1",
+          "through_operands": {
+            "arguments": [
+              {
+                "argument": 0,
+                "at": "0x646",
+                "bits": 32,
+                "copied_at": null
+              }
+            ],
+            "assumes": "that compiled code reads an argument register before writing it only when the function takes that argument: a register the caller did not set holds nothing the function could compute with. What breaks it is code that handles registers it was not passed, and that code moves them — saves them to restore later, or passes them on — rather than computing with them, which is why a move alone is not counted, a syscall wrapper's mov r10,rcx among them. A function that computes with a register it was not passed would be counted all the same, and nothing here tells it apart. The run followed one path, so a read it never reached is silence and not absence",
+            "method": "the run's evidence per argument: other_floor is 1 + the highest argument the function's own code was seen using in any other way in a register or through a probe region (a dereference, a store, a return, a call through it, a move before a call); each argument listed was seen above it only as an operand: an instruction of the function's own code that is not a move read the argument's value, in its own register or in a copy a move made, before anything wrote the register it was read in. An operand of arithmetic or of a compare counts, and so does the base or the index of an address. ⚠ A move is no read: mov, movzx, movsx, movsxd, xchg, cmov, push and a move into a vector register copy a value without using it, and the copy counts only once an instruction that is not a move reads it, which copied_at names. A call or a syscall ends every copy held in a caller-saved register; a zeroing idiom (xor, sub or sbb of a register with itself) reads nothing; an implicit operand (a rep count, a dividend) is not counted",
+            "other_floor": 0,
+            "task": "ABI-130"
+          },
           "value": 1
         }
       },
       "assumptions": {
         "ceiling_from_first_call": false,
         "import_call_returns": "placeholder"
+      },
+      "call_constants": {
+        "arguments": [
+          {
+            "position": 0,
+            "values": [
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_45b0:0x45ff",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x45fa"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoNativeExtEssential.sprx:fn_11720:0x118a8",
+                    "image_sha256": "5d65aa0600d2a3d5d94be7e2848be327071d5519180506882d6a3e668528f898",
+                    "internal": false,
+                    "load": "0x118a3"
+                  }
+                ],
+                "value": "0x80000001"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_45b0:0x4631",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x462c"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoNativeExtEssential.sprx:fn_11720:0x118d0",
+                    "image_sha256": "5d65aa0600d2a3d5d94be7e2848be327071d5519180506882d6a3e668528f898",
+                    "internal": false,
+                    "load": "0x118cb"
+                  }
+                ],
+                "value": "0x80000009"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_45b0:0x4645",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x4640"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoNativeExtEssential.sprx:fn_11720:0x118bc",
+                    "image_sha256": "5d65aa0600d2a3d5d94be7e2848be327071d5519180506882d6a3e668528f898",
+                    "internal": false,
+                    "load": "0x118b7"
+                  }
+                ],
+                "value": "0x8000000a"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_45b0:0x463b",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x4636"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoNativeExtEssential.sprx:fn_11720:0x118c6",
+                    "image_sha256": "5d65aa0600d2a3d5d94be7e2848be327071d5519180506882d6a3e668528f898",
+                    "internal": false,
+                    "load": "0x118c1"
+                  }
+                ],
+                "value": "0x8000000b"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceInjectedBundle.sprx:fn_22c0:0x2300",
+                    "image_sha256": "ec2df2c840e33b62a39c23b56bb286b5f9f593695cf8a6281de0039a7b555851",
+                    "internal": false,
+                    "load": "0x22fb"
+                  }
+                ],
+                "value": "0x8000000c"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libScePlayReady.sprx:fn_2f30:0x2fbc",
+                    "image_sha256": "c85377e6edbc7bc5090a8f963c0f2c44e3dc300c0467e709d6cde50bac22ad1b",
+                    "internal": false,
+                    "load": "0x2fb7"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libScePlayReady2.sprx:fn_3730:0x37bd",
+                    "image_sha256": "f58fe56f5f2e456f10aff3c2e818db5e890a4733e351314f4fa91bc773f39c03",
+                    "internal": false,
+                    "load": "0x37b8"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_45b0:0x461d",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x4618"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoNativeExtEssential.sprx:fn_11720:0x118e4",
+                    "image_sha256": "5d65aa0600d2a3d5d94be7e2848be327071d5519180506882d6a3e668528f898",
+                    "internal": false,
+                    "load": "0x118df"
+                  }
+                ],
+                "value": "0x80000010"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_45b0:0x4627",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x4622"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoNativeExtEssential.sprx:fn_11720:0x118da",
+                    "image_sha256": "5d65aa0600d2a3d5d94be7e2848be327071d5519180506882d6a3e668528f898",
+                    "internal": false,
+                    "load": "0x118d5"
+                  }
+                ],
+                "value": "0x80000011"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoNativeExtEssential.sprx:fn_11720:0x118b2",
+                    "image_sha256": "5d65aa0600d2a3d5d94be7e2848be327071d5519180506882d6a3e668528f898",
+                    "internal": false,
+                    "load": "0x118ad"
+                  }
+                ],
+                "value": "0x80000015"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_45b0:0x4675",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x4670"
+                  }
+                ],
+                "value": "0x80000019"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libScePsm.sprx:fn_d1df0:0xd1e15",
+                    "image_sha256": "3d706d9315e1216ed10e4b11ec177c66dc446533264f12e900427ff0efaf7664",
+                    "internal": false,
+                    "load": "0xd1e10"
+                  }
+                ],
+                "value": "0x8000001a"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_45b0:0x45b9",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x45b4"
+                  }
+                ],
+                "value": "0x8000001c"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_45b0:0x45c3",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x45be"
+                  }
+                ],
+                "value": "0x8000001d"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_45b0:0x45cd",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x45c8"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoNativeExtEssential.sprx:fn_11720:0x1186c",
+                    "image_sha256": "5d65aa0600d2a3d5d94be7e2848be327071d5519180506882d6a3e668528f898",
+                    "internal": false,
+                    "load": "0x11867"
+                  }
+                ],
+                "value": "0x8000001e"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceDtcpIp.sprx:fn_5480:0x54fb",
+                    "image_sha256": "2216c1b108d5a8e4741dc90871944a9387fa676960b78222d2a7241dada8efe0",
+                    "internal": false,
+                    "load": "0x54f6"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceInjectedBundle.sprx:fn_14510:0x14534",
+                    "image_sha256": "ec2df2c840e33b62a39c23b56bb286b5f9f593695cf8a6281de0039a7b555851",
+                    "internal": false,
+                    "load": "0x14528"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libScePigletv2VSH.sprx:fn_537b0:0x53893",
+                    "image_sha256": "f1c6cf6ff93634c056ba53851106c7f6e88d79dd157d7b88ef0f800a63fd07dc",
+                    "internal": false,
+                    "load": "0x5388e"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_45b0:0x45d7",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x45d2"
+                  }
+                ],
+                "value": "0x8000001f"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceGifParser.sprx:fn_c90:0xca8",
+                    "image_sha256": "78458c4236ab93e55fe9ba6ce266779e16e3f6505bed7bc9d0801bedab1f42d2",
+                    "internal": false,
+                    "load": "0xca3"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceJpegParser.sprx:fn_9bc0:0x9c89",
+                    "image_sha256": "ab466454cff1a2713dbb69d26be0b3ecf8bc589a7961b2f6eeba4e05e739520c",
+                    "internal": false,
+                    "load": "0x9c84"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libScePngParser.sprx:fn_cb0:0xcc8",
+                    "image_sha256": "7045a15cc5f66e6e49a0aa3bf156b42e96d5deb92a7d4a3f9612681491d002a6",
+                    "internal": false,
+                    "load": "0xcc3"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_45b0:0x45e1",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x45dc"
+                  }
+                ],
+                "value": "0x80000020"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_45b0:0x45eb",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x45e6"
+                  }
+                ],
+                "value": "0x80000021"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_45b0:0x45f5",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x45f0"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoNativeExtEssential.sprx:fn_11720:0x1189e",
+                    "image_sha256": "5d65aa0600d2a3d5d94be7e2848be327071d5519180506882d6a3e668528f898",
+                    "internal": false,
+                    "load": "0x11899"
+                  }
+                ],
+                "value": "0x80000022"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_45b0:0x4609",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x4604"
+                  }
+                ],
+                "value": "0x80000023"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_45b0:0x465d",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x4658"
+                  }
+                ],
+                "value": "0x80000025"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_45b0:0x4613",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x460e"
+                  }
+                ],
+                "value": "0x80000026"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libScePsmUtil.sprx:fn_1390:0x1399",
+                    "image_sha256": "6686e9ff4c0a530ed6fe24ac7547990f1a1a483315f59b8b319196c8e93e629f",
+                    "internal": false,
+                    "load": "0x1394"
+                  }
+                ],
+                "value": "0x80000031"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libScePsmUtil.sprx:fn_ce80:0xcec2",
+                    "image_sha256": "6686e9ff4c0a530ed6fe24ac7547990f1a1a483315f59b8b319196c8e93e629f",
+                    "internal": false,
+                    "load": "0xcebd"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceTextToSpeech.sprx:fn_3e40:0x3e82",
+                    "image_sha256": "06cb2510d26a543e9361cce38b2491440434d2c35f138cb1d4b27965ea58851b",
+                    "internal": false,
+                    "load": "0x3e7d"
+                  }
+                ],
+                "value": "0x80000041"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libScePsmUtil.sprx:fn_ce80:0xceaa",
+                    "image_sha256": "6686e9ff4c0a530ed6fe24ac7547990f1a1a483315f59b8b319196c8e93e629f",
+                    "internal": false,
+                    "load": "0xcea5"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceTextToSpeech.sprx:fn_3e40:0x3e6a",
+                    "image_sha256": "06cb2510d26a543e9361cce38b2491440434d2c35f138cb1d4b27965ea58851b",
+                    "internal": false,
+                    "load": "0x3e65"
+                  }
+                ],
+                "value": "0x80000042"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceGifParser.sprx:fn_660:0x6fc",
+                    "image_sha256": "78458c4236ab93e55fe9ba6ce266779e16e3f6505bed7bc9d0801bedab1f42d2",
+                    "internal": false,
+                    "load": "0x6f7"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceGvMp4Parser.sprx:fn_1ab10:0x1ab96",
+                    "image_sha256": "b40f8394a660a04bbbc0b821306a02f9b273f80399fbea9793af7ebe1a7c7b68",
+                    "internal": false,
+                    "load": "0x1ab91"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceJpegParser.sprx:fn_94a0:0x9503",
+                    "image_sha256": "ab466454cff1a2713dbb69d26be0b3ecf8bc589a7961b2f6eeba4e05e739520c",
+                    "internal": false,
+                    "load": "0x94fe"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libScePngParser.sprx:fn_690:0x72c",
+                    "image_sha256": "7045a15cc5f66e6e49a0aa3bf156b42e96d5deb92a7d4a3f9612681491d002a6",
+                    "internal": false,
+                    "load": "0x727"
+                  }
+                ],
+                "value": "0x80000059"
+              }
+            ]
+          }
+        ],
+        "assumes": "the run followed one path, so a constant another path passes is not seen. A value computed, read from memory, passed on or narrower than 32 bits is no constant here and is not recorded: an argument with no value listed is silence, not a claim that it varies. What the value means is not measured",
+        "method": "the caller run to each call site, as for callers[] and flows: at the call, an integer argument register the caller's own code loaded with a constant (a mov of an immediate, or a zeroing xor or sub of the register with itself, at 32 or 64 bits, or a mov from a register holding one) and nothing wrote since. The value is the register's at the call; bits is the width the load wrote, and a 32-bit load zero-extends",
+        "task": "ABI-160"
       },
       "caller_classes": [
         {
@@ -10469,6 +12729,14 @@
           "stack_written": 0
         }
       ],
+      "classes": [
+        {
+          "class": "int",
+          "method": "sigprobe run of the callee: what a use showed the value being used as (see reproduce[])",
+          "position": 0,
+          "task": "ABI-1"
+        }
+      ],
       "float_arity": {
         "ceiling": {
           "assumes": "each caller was compiled against Sony's prototype, so a vector register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the eight vector argument registers only: a ninth float argument would go on the stack",
@@ -10576,7 +12844,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_registers_forwarded": ["xmm0", "xmm1", "xmm2", "xmm3", "xmm4", "xmm5", "xmm6", "xmm7"],
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
+        "int_registers_unseen": ["rsi", "rdx", "rcx", "r8", "r9"],
         "note_float_forwarded": "these vector argument registers were still untouched when control passed to something the probe does not run, an import or a tail call, which may read them: silence about them, not absence",
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
@@ -10745,11 +13013,32 @@
         "task": "ABI-54",
         "window": 3
       },
+      "uses": {
+        "assumes": "the run followed one path, so an instruction it never reached is silence, not absence. ⚠ The probe's report keeps no order between these, so which of them came first is not recorded here: the sites are sorted by address, which is not the order they ran in. A value arriving at a syscall unmoved is counted only where FreeBSD's table says the syscall reads that position, and even then the function itself may never have touched it",
+        "method": "sigprobe run of the callee: every instruction the run tied to an argument register's planted value. A read or a write through it as a pointer (the field's instruction), a move of it into another argument register before a call (the call), its arrival at a syscall (the syscall), the first instruction other than a move that read its value, in its own register or a copy a move made (ABI-130), and for a vector register the instruction that read it before anything wrote it",
+        "sites": [
+          {
+            "at": "0x646",
+            "how": "read as an operand",
+            "position": 0,
+            "register": "rdi"
+          }
+        ],
+        "task": "ABI-46"
+      },
       "variadic": {
         "method": "prologue read with probe-core's disassembler: `test al,al` present AND all eight of xmm0..xmm7 spilled distinctly by movaps/vmovaps within the first 40 instruction(s) / 124 byte(s) of the function. ⚠ The naive form — an %al test plus any movaps — calls creat and nanosleep variadic and is not this rule",
         "task": "ABI-6",
         "value": false
-      }
+      },
+      "widths": [
+        {
+          "bits": 32,
+          "method": "sigprobe run of the callee: the width the use of the register showed (see reproduce[])",
+          "position": 0,
+          "task": "ABI-1"
+        }
+      ]
     },
     "vpTHmA6Knvg": {
       "address": "0xb60",
@@ -10794,18 +13083,262 @@
           "value": 1
         },
         "floor": {
-          "assumes": "the run that established it planted the values named in `planted`, so it followed the path the function takes for them; a register it never reached is silence and not absence, and the overridden register itself is implied by position rather than seen",
+          "assumes": "the run followed one path through the function, so a register it never reached is silence and not absence. Nothing about a kernel or a caller is assumed",
           "method": "sigprobe run of the callee: the highest integer argument register seen in use, plus one (see reproduce[])",
-          "ordinary_run": null,
-          "planted": "imports return 0",
-          "source": "the callee itself at 0x6c0, on the path its planted values select",
-          "task": "ABI-30",
+          "source": "the callee itself at 0x6c0",
+          "task": "ABI-1",
+          "through_operands": {
+            "arguments": [
+              {
+                "argument": 0,
+                "at": "0x6c6",
+                "bits": 32,
+                "copied_at": null
+              }
+            ],
+            "assumes": "that compiled code reads an argument register before writing it only when the function takes that argument: a register the caller did not set holds nothing the function could compute with. What breaks it is code that handles registers it was not passed, and that code moves them — saves them to restore later, or passes them on — rather than computing with them, which is why a move alone is not counted, a syscall wrapper's mov r10,rcx among them. A function that computes with a register it was not passed would be counted all the same, and nothing here tells it apart. The run followed one path, so a read it never reached is silence and not absence",
+            "method": "the run's evidence per argument: other_floor is 1 + the highest argument the function's own code was seen using in any other way in a register or through a probe region (a dereference, a store, a return, a call through it, a move before a call); each argument listed was seen above it only as an operand: an instruction of the function's own code that is not a move read the argument's value, in its own register or in a copy a move made, before anything wrote the register it was read in. An operand of arithmetic or of a compare counts, and so does the base or the index of an address. ⚠ A move is no read: mov, movzx, movsx, movsxd, xchg, cmov, push and a move into a vector register copy a value without using it, and the copy counts only once an instruction that is not a move reads it, which copied_at names. A call or a syscall ends every copy held in a caller-saved register; a zeroing idiom (xor, sub or sbb of a register with itself) reads nothing; an implicit operand (a rep count, a dividend) is not counted",
+            "other_floor": 0,
+            "task": "ABI-130"
+          },
           "value": 1
         }
       },
       "assumptions": {
         "ceiling_from_first_call": false,
         "import_call_returns": "placeholder"
+      },
+      "call_constants": {
+        "arguments": [
+          {
+            "position": 0,
+            "values": [
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libScePsm.sprx:fn_3f070:0x3f08a",
+                    "image_sha256": "3d706d9315e1216ed10e4b11ec177c66dc446533264f12e900427ff0efaf7664",
+                    "internal": false,
+                    "load": "0x3f085"
+                  }
+                ],
+                "value": "0x80000001"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceCdlgUtilServer.sprx:fn_b940:0xbb59",
+                    "image_sha256": "5968e5f0e2f9c6b5550f75ba0e81a3baa9c32ea5f18d0af538136748ff368f45",
+                    "internal": false,
+                    "load": "0xbb54"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceContentSearch.sprx:fn_e1200:0xe1419",
+                    "image_sha256": "af44252b7b9a0c2d83d01197a4d38119375fb14b82c7e2a822187a49432b42e4",
+                    "internal": false,
+                    "load": "0xe1414"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceHttpCache.sprx:fn_e6b20:0xe6d39",
+                    "image_sha256": "0d825d639b642a73b3ae7d7e0217f602104609d388cf8e0ae83ba50a8a2c2fd1",
+                    "internal": false,
+                    "load": "0xe6d34"
+                  }
+                ],
+                "value": "0x8000000a"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceFiber.sprx:fn_410:0x45f",
+                    "image_sha256": "28919a9eaf91e27c3c4976c349b611bc5ce631de1207ddd830e0189faf3e8e86",
+                    "internal": false,
+                    "load": "0x447"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_45b0:0x4667",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x4662"
+                  }
+                ],
+                "value": "0x80000019"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceCdlgUtilServer.sprx:fn_b940:0xb9d8",
+                    "image_sha256": "5968e5f0e2f9c6b5550f75ba0e81a3baa9c32ea5f18d0af538136748ff368f45",
+                    "internal": false,
+                    "load": "0xb9d3"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceContentSearch.sprx:fn_e1200:0xe1298",
+                    "image_sha256": "af44252b7b9a0c2d83d01197a4d38119375fb14b82c7e2a822187a49432b42e4",
+                    "internal": false,
+                    "load": "0xe1293"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceHttpCache.sprx:fn_e6b20:0xe6bb8",
+                    "image_sha256": "0d825d639b642a73b3ae7d7e0217f602104609d388cf8e0ae83ba50a8a2c2fd1",
+                    "internal": false,
+                    "load": "0xe6bb3"
+                  }
+                ],
+                "value": "0x8000001d"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceCdlgUtilServer.sprx:fn_9d00:0x9d25",
+                    "image_sha256": "5968e5f0e2f9c6b5550f75ba0e81a3baa9c32ea5f18d0af538136748ff368f45",
+                    "internal": false,
+                    "load": "0x9d18"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceContentSearch.sprx:fn_df5c0:0xdf5e5",
+                    "image_sha256": "af44252b7b9a0c2d83d01197a4d38119375fb14b82c7e2a822187a49432b42e4",
+                    "internal": false,
+                    "load": "0xdf5d8"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceHttpCache.sprx:fn_e4ee0:0xe4f05",
+                    "image_sha256": "0d825d639b642a73b3ae7d7e0217f602104609d388cf8e0ae83ba50a8a2c2fd1",
+                    "internal": false,
+                    "load": "0xe4ef8"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceWeb.sprx:fn_ab0:0xace",
+                    "image_sha256": "25f2b8ae518b7c32bbbd8b2e2f477adfcaaf339d5273a4b2844bf3d0abcee467",
+                    "internal": false,
+                    "load": "0xac2"
+                  }
+                ],
+                "value": "0x8000001f"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceCdlgUtilServer.sprx:fn_411b0:0x411ed",
+                    "image_sha256": "5968e5f0e2f9c6b5550f75ba0e81a3baa9c32ea5f18d0af538136748ff368f45",
+                    "internal": false,
+                    "load": "0x411e8"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceCdlgUtilServer.sprx:fn_9d00:0x9dbe",
+                    "image_sha256": "5968e5f0e2f9c6b5550f75ba0e81a3baa9c32ea5f18d0af538136748ff368f45",
+                    "internal": false,
+                    "load": "0x9db9"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceCdlgUtilServer.sprx:fn_a6b0:0xa6f5",
+                    "image_sha256": "5968e5f0e2f9c6b5550f75ba0e81a3baa9c32ea5f18d0af538136748ff368f45",
+                    "internal": false,
+                    "load": "0xa6f0"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceContentSearch.sprx:fn_119c80:0x119cbd",
+                    "image_sha256": "af44252b7b9a0c2d83d01197a4d38119375fb14b82c7e2a822187a49432b42e4",
+                    "internal": false,
+                    "load": "0x119cb8"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceContentSearch.sprx:fn_df5c0:0xdf67e",
+                    "image_sha256": "af44252b7b9a0c2d83d01197a4d38119375fb14b82c7e2a822187a49432b42e4",
+                    "internal": false,
+                    "load": "0xdf679"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceContentSearch.sprx:fn_dff70:0xdffb5",
+                    "image_sha256": "af44252b7b9a0c2d83d01197a4d38119375fb14b82c7e2a822187a49432b42e4",
+                    "internal": false,
+                    "load": "0xdffb0"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceHttpCache.sprx:fn_11abd0:0x11ac0d",
+                    "image_sha256": "0d825d639b642a73b3ae7d7e0217f602104609d388cf8e0ae83ba50a8a2c2fd1",
+                    "internal": false,
+                    "load": "0x11ac08"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceHttpCache.sprx:fn_e4ee0:0xe4f9e",
+                    "image_sha256": "0d825d639b642a73b3ae7d7e0217f602104609d388cf8e0ae83ba50a8a2c2fd1",
+                    "internal": false,
+                    "load": "0xe4f99"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "libSceHttpCache.sprx:fn_e5890:0xe58d5",
+                    "image_sha256": "0d825d639b642a73b3ae7d7e0217f602104609d388cf8e0ae83ba50a8a2c2fd1",
+                    "internal": false,
+                    "load": "0xe58d0"
+                  }
+                ],
+                "value": "0x80000020"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceVideoCoreInterface.sprx:fn_45b0:0x464f",
+                    "image_sha256": "0ef2728cb3c62d793f850a3d89d98c7a7e74014f2c7ea8358ebb18bedeb60df7",
+                    "internal": false,
+                    "load": "0x464a"
+                  }
+                ],
+                "value": "0x80000025"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libScePsm.sprx:fn_b73d0:0xb73db",
+                    "image_sha256": "3d706d9315e1216ed10e4b11ec177c66dc446533264f12e900427ff0efaf7664",
+                    "internal": false,
+                    "load": "0xb73d6"
+                  }
+                ],
+                "value": "0x80000031"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "libSceGvMp4Parser.sprx:fn_1ab10:0x1ab88",
+                    "image_sha256": "b40f8394a660a04bbbc0b821306a02f9b273f80399fbea9793af7ebe1a7c7b68",
+                    "internal": false,
+                    "load": "0x1ab83"
+                  }
+                ],
+                "value": "0x80000059"
+              }
+            ]
+          }
+        ],
+        "assumes": "the run followed one path, so a constant another path passes is not seen. A value computed, read from memory, passed on or narrower than 32 bits is no constant here and is not recorded: an argument with no value listed is silence, not a claim that it varies. What the value means is not measured",
+        "method": "the caller run to each call site, as for callers[] and flows: at the call, an integer argument register the caller's own code loaded with a constant (a mov of an immediate, or a zeroing xor or sub of the register with itself, at 32 or 64 bits, or a mov from a register holding one) and nothing wrote since. The value is the register's at the call; bits is the width the load wrote, and a 32-bit load zero-extends",
+        "task": "ABI-160"
       },
       "caller_classes": [
         {
@@ -11895,6 +14428,14 @@
           "stack_written": 5
         }
       ],
+      "classes": [
+        {
+          "class": "int",
+          "method": "sigprobe run of the callee: what a use showed the value being used as (see reproduce[])",
+          "position": 0,
+          "task": "ABI-1"
+        }
+      ],
       "float_arity": {
         "ceiling": {
           "assumes": "each caller was compiled against Sony's prototype, so a vector register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the eight vector argument registers only: a ninth float argument would go on the stack",
@@ -11986,7 +14527,7 @@
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_registers_forwarded": ["xmm0", "xmm1", "xmm2", "xmm3", "xmm4", "xmm5", "xmm6", "xmm7"],
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
+        "int_registers_unseen": ["rsi", "rdx", "rcx", "r8", "r9"],
         "note_float_forwarded": "these vector argument registers were still untouched when control passed to something the probe does not run, an import or a tail call, which may read them: silence about them, not absence",
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "stack_arity": "no eightbyte above the return address was read before being written on the path the run took; a floor of nothing is not a finding that nothing is passed on the stack",
@@ -12115,12 +14656,1467 @@
         "task": "ABI-54",
         "window": 3
       },
+      "uses": {
+        "assumes": "the run followed one path, so an instruction it never reached is silence, not absence. ⚠ The probe's report keeps no order between these, so which of them came first is not recorded here: the sites are sorted by address, which is not the order they ran in. A value arriving at a syscall unmoved is counted only where FreeBSD's table says the syscall reads that position, and even then the function itself may never have touched it",
+        "method": "sigprobe run of the callee: every instruction the run tied to an argument register's planted value. A read or a write through it as a pointer (the field's instruction), a move of it into another argument register before a call (the call), its arrival at a syscall (the syscall), the first instruction other than a move that read its value, in its own register or a copy a move made (ABI-130), and for a vector register the instruction that read it before anything wrote it",
+        "sites": [
+          {
+            "at": "0x6c6",
+            "how": "read as an operand",
+            "position": 0,
+            "register": "rdi"
+          }
+        ],
+        "task": "ABI-46"
+      },
       "variadic": {
         "method": "prologue read with probe-core's disassembler: `test al,al` present AND all eight of xmm0..xmm7 spilled distinctly by movaps/vmovaps within the first 26 instruction(s) / 78 byte(s) of the function. ⚠ The naive form — an %al test plus any movaps — calls creat and nanosleep variadic and is not this rule",
         "task": "ABI-6",
         "value": false
-      }
+      },
+      "widths": [
+        {
+          "bits": 32,
+          "method": "sigprobe run of the callee: the width the use of the register showed (see reproduce[])",
+          "position": 0,
+          "task": "ABI-1"
+        }
+      ]
     }
+  },
+  "globals": {
+    "addresses": [
+      {
+        "accesses": [
+          {
+            "access": "address",
+            "at": "0x10b1",
+            "function": "0x10a0",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0x1218",
+            "function": "0x1200",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0x1460",
+            "function": "0x1460",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0x14be",
+            "function": "0x14b0",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0x154b",
+            "function": "0x1530",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0x1b70",
+            "function": "0x1b70",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0x1dae",
+            "function": "0x1d90",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0x1ea9",
+            "function": "0x1e50",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0x1f74",
+            "function": "0x1e50",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0x2000",
+            "function": "0x1e50",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0x2030",
+            "function": "0x1e50",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0x2098",
+            "function": "0x1e50",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0x20c7",
+            "function": "0x1e50",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0x2113",
+            "function": "0x1e50",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0x21e2",
+            "function": "0x1e50",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0x2430",
+            "function": "0x2430",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0x2480",
+            "function": "0x2480",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0x24ff",
+            "function": "0x24d0",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0x2c23",
+            "function": "0x27d0",
+            "via": "rip",
+            "width": null
+          }
+        ],
+        "address": "0x107d0"
+      },
+      {
+        "accesses": [
+          {
+            "access": "address",
+            "at": "0x1224",
+            "function": "0x1200",
+            "lea": "0x1218",
+            "via": "lea",
+            "width": null
+          }
+        ],
+        "address": "0x107f8"
+      },
+      {
+        "accesses": [
+          {
+            "access": "read-write",
+            "at": "0x2c2c",
+            "function": "0x27d0",
+            "lea": "0x2c23",
+            "via": "lea",
+            "width": 4
+          }
+        ],
+        "address": "0x10818"
+      },
+      {
+        "accesses": [
+          {
+            "access": "read-write",
+            "at": "0x2c2f",
+            "function": "0x27d0",
+            "lea": "0x2c23",
+            "via": "lea",
+            "width": 4
+          }
+        ],
+        "address": "0x10858"
+      },
+      {
+        "accesses": [
+          {
+            "access": "read",
+            "at": "0x2037",
+            "function": "0x1e50",
+            "lea": "0x2030",
+            "via": "lea",
+            "width": 8
+          }
+        ],
+        "address": "0x108a0"
+      },
+      {
+        "accesses": [
+          {
+            "access": "read",
+            "at": "0x1f7b",
+            "function": "0x1e50",
+            "lea": "0x1f74",
+            "via": "lea",
+            "width": 8
+          }
+        ],
+        "address": "0x10d20"
+      },
+      {
+        "accesses": [
+          {
+            "access": "read",
+            "at": "0x20ce",
+            "function": "0x1e50",
+            "lea": "0x20c7",
+            "via": "lea",
+            "width": 8
+          }
+        ],
+        "address": "0x111a0"
+      },
+      {
+        "accesses": [
+          {
+            "access": "read",
+            "at": "0x2007",
+            "function": "0x1e50",
+            "lea": "0x2000",
+            "via": "lea",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x209f",
+            "function": "0x1e50",
+            "lea": "0x2098",
+            "via": "lea",
+            "width": 8
+          }
+        ],
+        "address": "0x134a0"
+      },
+      {
+        "accesses": [
+          {
+            "access": "read",
+            "at": "0x1eb0",
+            "function": "0x1e50",
+            "lea": "0x1ea9",
+            "via": "lea",
+            "width": 8
+          }
+        ],
+        "address": "0x14220"
+      },
+      {
+        "accesses": [
+          {
+            "access": "address",
+            "at": "0x425",
+            "function": "0x410",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0x448",
+            "function": "0x410",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0x52c",
+            "function": "0x520",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0x553",
+            "function": "0x520",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0x58c",
+            "function": "0x580",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0x5ac",
+            "function": "0x580",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0x606",
+            "function": "0x5d0",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0x62a",
+            "function": "0x5d0",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0x67b",
+            "function": "0x640",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0x6a5",
+            "function": "0x640",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0x6d0",
+            "function": "0x6c0",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0x6f0",
+            "function": "0x6c0",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0x73f",
+            "function": "0x710",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0x766",
+            "function": "0x710",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0x7ae",
+            "function": "0x790",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0x7e4",
+            "function": "0x790",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0x811",
+            "function": "0x800",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0x835",
+            "function": "0x800",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0xb79",
+            "function": "0xb70",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0xb95",
+            "function": "0xb70",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0xc76",
+            "function": "0xc50",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0xf04",
+            "function": "0xf00",
+            "via": "rip",
+            "width": null
+          }
+        ],
+        "address": "0x187f0"
+      },
+      {
+        "accesses": [
+          {
+            "access": "address",
+            "at": "0xcb9",
+            "function": "0xc50",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "read",
+            "at": "0x4af",
+            "function": "0x480",
+            "via": "rip",
+            "width": 4
+          },
+          {
+            "access": "read",
+            "at": "0x4c0",
+            "function": "0x480",
+            "via": "rip",
+            "width": 4
+          },
+          {
+            "access": "read",
+            "at": "0x4d1",
+            "function": "0x480",
+            "via": "rip",
+            "width": 4
+          },
+          {
+            "access": "read",
+            "at": "0xf40",
+            "function": "0xf40",
+            "via": "rip",
+            "width": 4
+          },
+          {
+            "access": "write",
+            "at": "0xccc",
+            "function": "0xc50",
+            "via": "rip",
+            "width": 4
+          }
+        ],
+        "address": "0x187f8"
+      },
+      {
+        "accesses": [
+          {
+            "access": "read",
+            "at": "0xf50",
+            "function": "0xf50",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "write",
+            "at": "0xd4f",
+            "function": "0xc50",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "write",
+            "at": "0xd6e",
+            "function": "0xc50",
+            "via": "rip",
+            "width": 8
+          }
+        ],
+        "address": "0x18800"
+      },
+      {
+        "accesses": [
+          {
+            "access": "address",
+            "at": "0xd15",
+            "function": "0xc50",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "address",
+            "at": "0xf60",
+            "function": "0xf60",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "write",
+            "at": "0xd3f",
+            "function": "0xc50",
+            "via": "rip",
+            "width": 32
+          }
+        ],
+        "address": "0x18808"
+      },
+      {
+        "accesses": [
+          {
+            "access": "read",
+            "at": "0xd67",
+            "function": "0xc50",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "write",
+            "at": "0xd47",
+            "function": "0xc50",
+            "via": "rip",
+            "width": 32
+          }
+        ],
+        "address": "0x18828"
+      },
+      {
+        "accesses": [
+          {
+            "access": "write",
+            "at": "0xd5a",
+            "function": "0xc50",
+            "via": "rip",
+            "width": 8
+          }
+        ],
+        "address": "0x18848"
+      },
+      {
+        "accesses": [
+          {
+            "access": "read",
+            "at": "0x1040",
+            "function": "0x1040",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "write",
+            "at": "0xe39",
+            "function": "0xc50",
+            "via": "rip",
+            "width": 1
+          }
+        ],
+        "address": "0x18850"
+      },
+      {
+        "accesses": [
+          {
+            "access": "read",
+            "at": "0x1050",
+            "function": "0x1050",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "write",
+            "at": "0xe44",
+            "function": "0xc50",
+            "via": "rip",
+            "width": 1
+          }
+        ],
+        "address": "0x18851"
+      },
+      {
+        "accesses": [
+          {
+            "access": "read",
+            "at": "0x1060",
+            "function": "0x1060",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "write",
+            "at": "0xe97",
+            "function": "0xc50",
+            "via": "rip",
+            "width": 1
+          }
+        ],
+        "address": "0x18852"
+      },
+      {
+        "accesses": [
+          {
+            "access": "read",
+            "at": "0xdcc",
+            "function": "0xc50",
+            "via": "rip",
+            "width": 4
+          },
+          {
+            "access": "read",
+            "at": "0x1070",
+            "function": "0x1070",
+            "via": "rip",
+            "width": 4
+          },
+          {
+            "access": "write",
+            "at": "0xdbf",
+            "function": "0xc50",
+            "via": "rip",
+            "width": 4
+          },
+          {
+            "access": "write",
+            "at": "0xde7",
+            "function": "0xc50",
+            "via": "rip",
+            "width": 4
+          }
+        ],
+        "address": "0x18854"
+      },
+      {
+        "accesses": [
+          {
+            "access": "read",
+            "at": "0xd93",
+            "function": "0xc50",
+            "via": "rip",
+            "width": 4
+          },
+          {
+            "access": "read",
+            "at": "0x1080",
+            "function": "0x1080",
+            "via": "rip",
+            "width": 4
+          },
+          {
+            "access": "write",
+            "at": "0xd86",
+            "function": "0xc50",
+            "via": "rip",
+            "width": 4
+          },
+          {
+            "access": "write",
+            "at": "0xdae",
+            "function": "0xc50",
+            "via": "rip",
+            "width": 4
+          }
+        ],
+        "address": "0x18858"
+      },
+      {
+        "accesses": [
+          {
+            "access": "read",
+            "at": "0x1090",
+            "function": "0x1090",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "write",
+            "at": "0xedc",
+            "function": "0xc50",
+            "via": "rip",
+            "width": 1
+          }
+        ],
+        "address": "0x1885c"
+      },
+      {
+        "accesses": [
+          {
+            "access": "read",
+            "at": "0x3800",
+            "function": "0x3800",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "write",
+            "at": "0x3116",
+            "function": "0x2c70",
+            "via": "rip",
+            "width": 1
+          }
+        ],
+        "address": "0x1885d"
+      },
+      {
+        "accesses": [
+          {
+            "access": "address",
+            "at": "0x2a09",
+            "function": "0x27d0",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "read",
+            "at": "0x3043",
+            "function": "0x2c70",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "read",
+            "at": "0x30ad",
+            "function": "0x2c70",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "read",
+            "at": "0x31b5",
+            "function": "0x2c70",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "read",
+            "at": "0x3242",
+            "function": "0x2c70",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "read",
+            "at": "0x32ac",
+            "function": "0x2c70",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "read",
+            "at": "0x3618",
+            "function": "0x3610",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "read",
+            "at": "0x3677",
+            "function": "0x3630",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "read",
+            "at": "0x379b",
+            "function": "0x3770",
+            "via": "rip",
+            "width": 1
+          }
+        ],
+        "address": "0x1885e"
+      },
+      {
+        "accesses": [
+          {
+            "access": "read",
+            "at": "0x3850",
+            "function": "0x3850",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "write",
+            "at": "0x2a26",
+            "function": "0x27d0",
+            "via": "rip",
+            "width": 1
+          }
+        ],
+        "address": "0x1885f"
+      },
+      {
+        "accesses": [
+          {
+            "access": "read",
+            "at": "0x3860",
+            "function": "0x3860",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "write",
+            "at": "0x2c51",
+            "function": "0x27d0",
+            "via": "rip",
+            "width": 1
+          }
+        ],
+        "address": "0x18860"
+      },
+      {
+        "accesses": [
+          {
+            "access": "read",
+            "at": "0x2ee2",
+            "function": "0x2c70",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "read",
+            "at": "0x3358",
+            "function": "0x2c70",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "write",
+            "at": "0x2f62",
+            "function": "0x2c70",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "write",
+            "at": "0x31a9",
+            "function": "0x2c70",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "write",
+            "at": "0x33e6",
+            "function": "0x2c70",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "write",
+            "at": "0x3535",
+            "function": "0x2c70",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "write",
+            "at": "0x3596",
+            "function": "0x2c70",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "write",
+            "at": "0x35f7",
+            "function": "0x2c70",
+            "via": "rip",
+            "width": 1
+          }
+        ],
+        "address": "0x18861"
+      },
+      {
+        "accesses": [
+          {
+            "access": "address",
+            "at": "0x2a32",
+            "function": "0x27d0",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "read",
+            "at": "0x32cf",
+            "function": "0x2c70",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "read",
+            "at": "0x33f2",
+            "function": "0x2c70",
+            "via": "rip",
+            "width": 1
+          }
+        ],
+        "address": "0x18862"
+      },
+      {
+        "accesses": [
+          {
+            "access": "address",
+            "at": "0x27f6",
+            "function": "0x27d0",
+            "via": "rip",
+            "width": null
+          },
+          {
+            "access": "write",
+            "at": "0x27ff",
+            "function": "0x27d0",
+            "via": "rip",
+            "width": 8
+          }
+        ],
+        "address": "0x18868"
+      },
+      {
+        "accesses": [
+          {
+            "access": "read",
+            "at": "0x2877",
+            "function": "0x27d0",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x28d9",
+            "function": "0x27d0",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x29cb",
+            "function": "0x27d0",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x2bbd",
+            "function": "0x27d0",
+            "via": "rip",
+            "width": 8
+          },
+          {
+            "access": "read",
+            "at": "0x28a4",
+            "function": "0x27d0",
+            "via": "rip",
+            "width": 16
+          },
+          {
+            "access": "read",
+            "at": "0x28ec",
+            "function": "0x27d0",
+            "via": "rip",
+            "width": 16
+          },
+          {
+            "access": "read",
+            "at": "0x2917",
+            "function": "0x27d0",
+            "via": "rip",
+            "width": 16
+          },
+          {
+            "access": "read",
+            "at": "0x29de",
+            "function": "0x27d0",
+            "via": "rip",
+            "width": 16
+          }
+        ],
+        "address": "0x18870"
+      },
+      {
+        "accesses": [
+          {
+            "access": "read",
+            "at": "0x29d2",
+            "function": "0x27d0",
+            "via": "rip",
+            "width": 8
+          }
+        ],
+        "address": "0x18875"
+      },
+      {
+        "accesses": [
+          {
+            "access": "read",
+            "at": "0x291f",
+            "function": "0x27d0",
+            "via": "rip",
+            "width": 16
+          },
+          {
+            "access": "read",
+            "at": "0x29e6",
+            "function": "0x27d0",
+            "via": "rip",
+            "width": 16
+          }
+        ],
+        "address": "0x18876"
+      },
+      {
+        "accesses": [
+          {
+            "access": "read",
+            "at": "0x28e0",
+            "function": "0x27d0",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "read",
+            "at": "0x288f",
+            "function": "0x27d0",
+            "via": "rip",
+            "width": 8
+          }
+        ],
+        "address": "0x18878"
+      },
+      {
+        "accesses": [
+          {
+            "access": "read",
+            "at": "0x287e",
+            "function": "0x27d0",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "read",
+            "at": "0x28f4",
+            "function": "0x27d0",
+            "via": "rip",
+            "width": 4
+          },
+          {
+            "access": "read",
+            "at": "0x28ac",
+            "function": "0x27d0",
+            "via": "rip",
+            "width": 8
+          }
+        ],
+        "address": "0x18880"
+      },
+      {
+        "accesses": [
+          {
+            "access": "read",
+            "at": "0x3031",
+            "function": "0x2c70",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "read",
+            "at": "0x3093",
+            "function": "0x2c70",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "read",
+            "at": "0x3230",
+            "function": "0x2c70",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "read",
+            "at": "0x3665",
+            "function": "0x3630",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "read",
+            "at": "0x3789",
+            "function": "0x3770",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "write",
+            "at": "0x2943",
+            "function": "0x27d0",
+            "via": "rip",
+            "width": 1
+          }
+        ],
+        "address": "0x189c8"
+      },
+      {
+        "accesses": [
+          {
+            "access": "read",
+            "at": "0x303a",
+            "function": "0x2c70",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "read",
+            "at": "0x30a0",
+            "function": "0x2c70",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "read",
+            "at": "0x3239",
+            "function": "0x2c70",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "read",
+            "at": "0x366e",
+            "function": "0x3630",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "read",
+            "at": "0x3792",
+            "function": "0x3770",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "write",
+            "at": "0x2975",
+            "function": "0x27d0",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "write",
+            "at": "0x2a20",
+            "function": "0x27d0",
+            "via": "rip",
+            "width": 1
+          }
+        ],
+        "address": "0x189c9"
+      },
+      {
+        "accesses": [
+          {
+            "access": "read",
+            "at": "0x2b08",
+            "function": "0x27d0",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "read",
+            "at": "0x304c",
+            "function": "0x2c70",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "read",
+            "at": "0x30b4",
+            "function": "0x2c70",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "read",
+            "at": "0x31be",
+            "function": "0x2c70",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "read",
+            "at": "0x324b",
+            "function": "0x2c70",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "read",
+            "at": "0x32b3",
+            "function": "0x2c70",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "read",
+            "at": "0x3610",
+            "function": "0x3610",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "read",
+            "at": "0x3680",
+            "function": "0x3630",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "read",
+            "at": "0x37a4",
+            "function": "0x3770",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "write",
+            "at": "0x2a6e",
+            "function": "0x27d0",
+            "via": "rip",
+            "width": 1
+          }
+        ],
+        "address": "0x189ca"
+      },
+      {
+        "accesses": [
+          {
+            "access": "read",
+            "at": "0x306b",
+            "function": "0x2c70",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "read",
+            "at": "0x369b",
+            "function": "0x3630",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "write",
+            "at": "0x2a8f",
+            "function": "0x27d0",
+            "via": "rip",
+            "width": 1
+          }
+        ],
+        "address": "0x189cb"
+      },
+      {
+        "accesses": [
+          {
+            "access": "read",
+            "at": "0x3055",
+            "function": "0x2c70",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "read",
+            "at": "0x30c8",
+            "function": "0x2c70",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "read",
+            "at": "0x3254",
+            "function": "0x2c70",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "read",
+            "at": "0x3689",
+            "function": "0x3630",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "read",
+            "at": "0x37ad",
+            "function": "0x3770",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "write",
+            "at": "0x2a95",
+            "function": "0x27d0",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "write",
+            "at": "0x2ae3",
+            "function": "0x27d0",
+            "via": "rip",
+            "width": 1
+          }
+        ],
+        "address": "0x189cc"
+      },
+      {
+        "accesses": [
+          {
+            "access": "read",
+            "at": "0x305e",
+            "function": "0x2c70",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "read",
+            "at": "0x30d5",
+            "function": "0x2c70",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "read",
+            "at": "0x325d",
+            "function": "0x2c70",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "read",
+            "at": "0x3692",
+            "function": "0x3630",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "read",
+            "at": "0x37b3",
+            "function": "0x3770",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "write",
+            "at": "0x2aef",
+            "function": "0x27d0",
+            "via": "rip",
+            "width": 1
+          },
+          {
+            "access": "write",
+            "at": "0x2ba1",
+            "function": "0x27d0",
+            "via": "rip",
+            "width": 1
+          }
+        ],
+        "address": "0x189cd"
+      }
+    ],
+    "assumes": "the listing is the code: a register loaded on one path and used on another is not followed, and an address computed any other way (an index, a pointer read from memory, a callee's) is not seen, so an address absent here may still be accessed. A range's function is where its bytes lie, not who called it",
+    "candidates": {
+      "assumes": "⚠ a proposal for a person, never a structure: two globals the compiler placed side by side that one function uses both look exactly like this, and one structure's fields no function shares look like two",
+      "gap": 32,
+      "method": "accessed spans sorted by address, joined where the gap between two is at most GAP bytes and a function accesses both (probe_core::globals::candidates); a lone address is none",
+      "ranges": [
+        {
+          "addresses": 12,
+          "end": "0x1885d",
+          "functions": [
+            "0x410",
+            "0x480",
+            "0x520",
+            "0x580",
+            "0x5d0",
+            "0x640",
+            "0x6c0",
+            "0x710",
+            "0x790",
+            "0x800",
+            "0xb70",
+            "0xc50",
+            "0xf00",
+            "0xf40",
+            "0xf50",
+            "0xf60",
+            "0x1040",
+            "0x1050",
+            "0x1060",
+            "0x1070",
+            "0x1080",
+            "0x1090"
+          ],
+          "start": "0x187f0"
+        },
+        {
+          "addresses": 12,
+          "end": "0x18888",
+          "functions": ["0x27d0", "0x2c70", "0x3610", "0x3630", "0x3770", "0x3800", "0x3850", "0x3860"],
+          "start": "0x1885d"
+        },
+        {
+          "addresses": 6,
+          "end": "0x189ce",
+          "functions": ["0x27d0", "0x2c70", "0x3610", "0x3630", "0x3770"],
+          "start": "0x189c8"
+        }
+      ]
+    },
+    "counts": {
+      "address": 48,
+      "functions_scanned": 171,
+      "read": 82,
+      "read-write": 2,
+      "write": 33
+    },
+    "functions": {
+      "0x410": ["libSceSysmodule:g8cM39EUZ6o"],
+      "0x520": ["libSceSysmodule:eR2bZFAAU0Q"],
+      "0x580": ["libSceSysmodule:fMP5NHUOaMk"],
+      "0x5d0": ["libSceSysmodule:39iV5E1HoCk"],
+      "0x640": ["libSceSysmodule:vXZhrtJxkGc"],
+      "0x6c0": ["libSceSysmodule:ynFKQ5bfGks"],
+      "0x710": ["libSceSysmodule:hHrGoGoNf+s"],
+      "0x790": ["libSceSysmodule:aKa6YfBKZs4"],
+      "0x800": ["libSceSysmodule:D8cuU4d72xM"],
+      "0xb70": ["libSceSysmodule:ctfO7dQ7geg"]
+    },
+    "method": "probe-core's globals scan: each function's bytes, from .eh_frame_hdr's table (the exports' addresses and sizes where it has none), decoded linearly, and every memory operand whose address is RIP-relative, or based on a register the function just loaded from a slot the image's relocations fill with an address of its own data, or set by an lea of one, that lands in a writable segment; lea is an address taken. Nothing is run",
+    "ranges_from": ".eh_frame_hdr",
+    "task": "ABI-152"
   },
   "image": {
     "firmware": "11.00",
@@ -12133,7 +16129,7 @@
   "pins": [
     {
       "name": "module cache",
-      "note": "the firmware and the console path of the image, from where it lies in the module cache: ps4-abi-modules/<firmware>/<console path>",
+      "note": "the firmware and the console path of the image, from where it lies in the store: <platform>/firmware/<firmware>/<console path>",
       "revision": "11.00/system/common/lib/libSceSysmodule.sprx"
     },
     {
@@ -12229,8 +16225,8 @@
     {
       "name": "ps4-abi",
       "note": "every number in this file: probe-core runs each function, abi-core reads the SCE tables for the exports and their addresses, loops, aggregates and writes. The revision is the digest of those sources (abi-core/build.rs), not of a git tree",
-      "report_schema": "ps4-abi-probe/20",
-      "revision": "sha256:0813199f1169dad9d124e5cbb2f559386c239e33448ba24836a12b5012b723d3"
+      "report_schema": "ps4-abi-probe/23",
+      "revision": "sha256:45a6c2dfd105a84789786c78e069e9145506f8437590506b5778c4f8ee43fddc"
     },
     {
       "name": "x86jit",

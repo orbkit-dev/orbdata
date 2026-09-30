@@ -404,6 +404,30 @@
     },
     "evjOsE18yuI": {
       "assumptions": {},
+      "call_constants": {
+        "arguments": [
+          {
+            "position": 2,
+            "values": [
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "NPXS20001/eboot.bin:fn_121430:0x1214b6",
+                    "image_sha256": "21fad72ab3a2abde74d5da704977b560d4fe15179e74d03f2d5468bb7ba755f4",
+                    "internal": false,
+                    "load": "0x12149e"
+                  }
+                ],
+                "value": "0x38"
+              }
+            ]
+          }
+        ],
+        "assumes": "the run followed one path, so a constant another path passes is not seen. A value computed, read from memory, passed on or narrower than 32 bits is no constant here and is not recorded: an argument with no value listed is silence, not a claim that it varies. What the value means is not measured",
+        "method": "the caller run to each call site, as for callers[] and flows: at the call, an integer argument register the caller's own code loaded with a constant (a mov of an immediate, or a zeroing xor or sub of the register with itself, at 32 or 64 bits, or a mov from a register holding one) and nothing wrote since. The value is the register's at the call; bits is the width the load wrote, and a 32-bit load zero-extends",
+        "task": "ABI-160"
+      },
       "caller_classes": [
         {
           "assumes": "each caller was compiled against Sony's prototype, so what it passes is of the parameter's type. ⚠ A pointer to memory the probe did not map is not recognised, and an integer written at 64 bits is not told from a pointer",
@@ -448,6 +472,15 @@
           "position": 4,
           "sites": 1,
           "source": "1 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
+          "task": "ABI-41"
+        },
+        {
+          "assumes": "each caller was compiled against Sony's prototype, so what it passes is of the parameter's type. ⚠ A pointer to memory the probe did not map is not recognised, and an integer written at 64 bits is not told from a pointer",
+          "class": "int",
+          "method": "each caller run to its call site, and each argument register read at the call below the callee's floor: an address of the caller's stack, its module or a pointer it was given is a pointer; a value other than zero that the caller's own code last wrote narrower than 64 bits is an integer. Zero decides nothing, since xor edi, edi is how a NULL pointer is passed",
+          "position": 5,
+          "sites": 3,
+          "source": "3 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
           "task": "ABI-41"
         }
       ],
@@ -885,7 +918,7 @@
   "tools": [
     {
       "name": "ps4-abi",
-      "revision": "sha256:0813199f1169dad9d124e5cbb2f559386c239e33448ba24836a12b5012b723d3"
+      "revision": "sha256:45a6c2dfd105a84789786c78e069e9145506f8437590506b5778c4f8ee43fddc"
     }
   ]
 }

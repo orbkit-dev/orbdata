@@ -1,0 +1,524 @@
+{
+  "budget": 100000,
+  "callee": {
+    "firmware": "11.00",
+    "image_sha256": "8b918e5049a5b54eb82c7a170b94dc64956021de0f8b582944b3a3c360756c3a",
+    "measured": "measured/libSceNetCtl.json"
+  },
+  "corpus": {
+    "decision": "decision-13",
+    "id": "cusa-03173",
+    "images": 9,
+    "name": "retail title CUSA03173, decrypted, eboot.bin and sce_module",
+    "relocations": {
+      "images": [
+        {
+          "applied_nowhere": 0,
+          "excluded_sites": [],
+          "image": "sce_module/libSceFios2.prx",
+          "image_sha256": "3b8eb4d5a5c5a7b381d8d0610077e6cd404c29695a686274802f6b2737f6bf22",
+          "not_applied_by_type": {
+            "16": 3
+          },
+          "refused": false
+        },
+        {
+          "applied_nowhere": 0,
+          "excluded_sites": [],
+          "image": "sce_module/libc.prx",
+          "image_sha256": "4378b47f46f1d856824a6f971db1a0c3f41833b77f49d2fba9538f667a139166",
+          "not_applied_by_type": {
+            "16": 14
+          },
+          "refused": false
+        }
+      ],
+      "method": "each caller image's relocations applied as probe-core applies them; a relocation of a type it does not apply, or of one it applies that lands nowhere (a symbol past its import region, or a target nothing maps), leaves the file's bytes where a loader would have written a word, and every run watches reads of those words",
+      "rule": "an image with a relocation applied nowhere is not run; in one whose other relocations are all applied, a call site is left out when a run its readings come from read an unapplied relocation's word, and every other site counts",
+      "task": "ABI-95"
+    },
+    "unreadable": ["sce_sys/about/right.sprx: no string table"]
+  },
+  "functions": {
+    "JO4yuTuMoKI": {
+      "assumptions": {},
+      "callers": [
+        {
+          "accepted": true,
+          "after": [],
+          "arg_address": [true, false, false, false, false, false],
+          "arg_writers": [
+            {
+              "at": "0x1e7632e",
+              "bits": 64,
+              "by": "instruction",
+              "source_bits": null
+            },
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "arg_zero": [false, false, false, false, false, false],
+          "before": [],
+          "first_call": true,
+          "float_sound_ceiling": 8,
+          "id": "eboot.bin:fn_1e76310:0x1e76332",
+          "if_nothing_forwarded": 1,
+          "image_sha256": "6764938b23539d29c936bca9880fc4a774e7b0099ce31c7e8c4b0f8bd0befb80",
+          "modes_agree": true,
+          "planted": null,
+          "result_use": {
+            "address": false,
+            "at": "0x1e76337",
+            "bits": 32,
+            "by": "read",
+            "extend": null
+          },
+          "sdk": "0x02000071",
+          "sound_ceiling": 6,
+          "stack_written": 5
+        }
+      ],
+      "not_established": {
+        "ceiling": "1 call site(s) counted and none bounds the register arguments below 6: at a first call nothing is clobbered, and a register that may hold a forwarded argument is not evidence against one (decision-7)",
+        "float_ceiling": "1 call site(s) counted and none bounds the vector argument registers below 8: at a first call nothing is clobbered, and an untouched register may hold a forwarded argument"
+      },
+      "return_use": {
+        "address": 0,
+        "assumes": "each caller was compiled against Sony's prototype. ⚠ A read shows the width this caller uses, and a caller may use fewer bits than the callee returns; the widest read bounds the return from below and never gives its type. An extension is one compiler's reading of one caller's declaration, and an address use says the caller treats it as a pointer",
+        "call_before": 0,
+        "method": "each caller run to its call site, the call emulated, and the caller's own code followed to its first use of rax: a read (its width, whether sign- or zero-extended, whether as an address), a write before any read, a return with it unread, or another call first. Counted over the call sites reached",
+        "overwritten": 0,
+        "reads": {
+          "32": 1
+        },
+        "returned": 0,
+        "sign_extended": 0,
+        "sites": 1,
+        "source": "1 call site(s) of retail title CUSA03173, decrypted, eboot.bin and sce_module",
+        "task": "ABI-28",
+        "widest_read": 32,
+        "zero_extended": 0
+      },
+      "stack_arity": {
+        "ceiling": {
+          "assumes": "each caller was compiled against Sony's prototype, and a callee may overwrite its stack arguments, so a caller writes them again before every call: an eightbyte it did not write since its previous call is no argument. ⚠ A local the caller wrote there counts too, which only raises the bound",
+          "callers": ["eboot.bin:fn_1e76310:0x1e76332"],
+          "method": "the caller run to each call site in both import-return modes, and the eightbytes above rsp at the call that the caller's own code wrote since its previous call, pushes included: 1 + the highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
+          "source": "1 call site(s) in 1 caller image(s) of retail title CUSA03173, decrypted, eboot.bin and sce_module",
+          "task": "ABI-31",
+          "value": 5
+        }
+      },
+      "usage": {
+        "after": [],
+        "assumes": "the run takes one path through each caller, the one the probe's emulated returns and any plant led it down, so an import on another path is missing and one the probe's values alone led to may be present. A window counts imports the caller and what it called in its own image did, by NID; a call through a pointer the probe could not follow is not in it. A neighbour is order in one run, not a dependency between the two functions",
+        "before": [],
+        "distinct": {
+          "after": 0,
+          "before": 0
+        },
+        "method": "each caller run to its call site, every call through one of the caller's imports recorded in run order; per site, the imports its run called just before and just after it, within the window. Aggregated over the corpus's call sites: per NID, how many sites had it in their window, and the first such site",
+        "sites": 1,
+        "source": "1 call site(s) in 1 caller image(s) of retail title CUSA03173, decrypted, eboot.bin and sce_module",
+        "task": "ABI-54",
+        "window": 3
+      }
+    },
+    "iQw3iQPhvUQ": {
+      "arity": {
+        "ceiling": {
+          "assumes": "each caller was compiled against Sony's prototype and type-checked against it, so a register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer register arguments only: a seventh argument would go on the stack, which nothing here reads",
+          "callers": ["eboot.bin:fn_cb85e0:0xcb884e"],
+          "method": "the caller run to each call site in both import-return modes, and the argument registers read at the call: 1 + the highest position not holding the clobber marker an earlier emulated call left (decision-7). A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
+          "source": "1 call site(s) in 1 caller image(s) of retail title CUSA03173, decrypted, eboot.bin and sce_module",
+          "task": "ABI-7",
+          "value": 0
+        }
+      },
+      "assumptions": {
+        "ceiling_from_first_call": false
+      },
+      "callers": [
+        {
+          "accepted": true,
+          "after": [],
+          "arg_address": [false, false, false, false, false, false],
+          "arg_writers": [
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            }
+          ],
+          "arg_zero": [false, false, false, false, false, false],
+          "before": ["3Zl8BePTh9Y"],
+          "first_call": false,
+          "float_sound_ceiling": 0,
+          "id": "eboot.bin:fn_cb85e0:0xcb884e",
+          "if_nothing_forwarded": 0,
+          "image_sha256": "6764938b23539d29c936bca9880fc4a774e7b0099ce31c7e8c4b0f8bd0befb80",
+          "modes_agree": true,
+          "planted": null,
+          "result_use": {
+            "at": "0xcb8853",
+            "by": "overwritten"
+          },
+          "sdk": "0x02000071",
+          "sound_ceiling": 0,
+          "stack_written": 0
+        }
+      ],
+      "float_arity": {
+        "ceiling": {
+          "assumes": "each caller was compiled against Sony's prototype, so a vector register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the eight vector argument registers only: a ninth float argument would go on the stack",
+          "callers": ["eboot.bin:fn_cb85e0:0xcb884e"],
+          "method": "the caller run to each call site in both import-return modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the clobber marker an earlier emulated call left there (decision-7, applied to the vector registers). A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
+          "source": "1 call site(s) in 1 caller image(s) of retail title CUSA03173, decrypted, eboot.bin and sce_module",
+          "task": "ABI-38",
+          "value": 0
+        }
+      },
+      "not_established": {},
+      "return_use": {
+        "address": 0,
+        "assumes": "each caller was compiled against Sony's prototype. ⚠ A read shows the width this caller uses, and a caller may use fewer bits than the callee returns; the widest read bounds the return from below and never gives its type. An extension is one compiler's reading of one caller's declaration, and an address use says the caller treats it as a pointer",
+        "call_before": 0,
+        "method": "each caller run to its call site, the call emulated, and the caller's own code followed to its first use of rax: a read (its width, whether sign- or zero-extended, whether as an address), a write before any read, a return with it unread, or another call first. Counted over the call sites reached",
+        "overwritten": 1,
+        "reads": {},
+        "returned": 0,
+        "sign_extended": 0,
+        "sites": 1,
+        "source": "1 call site(s) of retail title CUSA03173, decrypted, eboot.bin and sce_module",
+        "task": "ABI-28",
+        "widest_read": null,
+        "zero_extended": 0
+      },
+      "stack_arity": {
+        "ceiling": {
+          "assumes": "each caller was compiled against Sony's prototype, and a callee may overwrite its stack arguments, so a caller writes them again before every call: an eightbyte it did not write since its previous call is no argument. ⚠ A local the caller wrote there counts too, which only raises the bound",
+          "callers": ["eboot.bin:fn_cb85e0:0xcb884e"],
+          "method": "the caller run to each call site in both import-return modes, and the eightbytes above rsp at the call that the caller's own code wrote since its previous call, pushes included: 1 + the highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
+          "source": "1 call site(s) in 1 caller image(s) of retail title CUSA03173, decrypted, eboot.bin and sce_module",
+          "task": "ABI-31",
+          "value": 0
+        }
+      },
+      "usage": {
+        "after": [],
+        "assumes": "the run takes one path through each caller, the one the probe's emulated returns and any plant led it down, so an import on another path is missing and one the probe's values alone led to may be present. A window counts imports the caller and what it called in its own image did, by NID; a call through a pointer the probe could not follow is not in it. A neighbour is order in one run, not a dependency between the two functions",
+        "before": [
+          {
+            "count": 1,
+            "nid": "3Zl8BePTh9Y",
+            "sample": "eboot.bin:fn_cb85e0:0xcb884e"
+          }
+        ],
+        "distinct": {
+          "after": 0,
+          "before": 1
+        },
+        "method": "each caller run to its call site, every call through one of the caller's imports recorded in run order; per site, the imports its run called just before and just after it, within the window. Aggregated over the corpus's call sites: per NID, how many sites had it in their window, and the first such site",
+        "sites": 1,
+        "source": "1 call site(s) in 1 caller image(s) of retail title CUSA03173, decrypted, eboot.bin and sce_module",
+        "task": "ABI-54",
+        "window": 3
+      }
+    },
+    "obuxdTiwkF8": {
+      "assumptions": {},
+      "callers": [],
+      "not_established": {
+        "ceiling": "SDK-gated (sdk_gates): no call site of retail title CUSA03173, decrypted, eboot.bin and sce_module is in an image whose SDK selects the declared arm, so nothing bounds the declared arm's arity from above; the other sites are under sdk_arms",
+        "float_ceiling": "no call site in the caller corpus (retail title CUSA03173, decrypted, eboot.bin and sce_module) was reached: nothing bounds the float arguments from above",
+        "stack_ceiling": "no call site in the caller corpus (retail title CUSA03173, decrypted, eboot.bin and sce_module) was reached: nothing bounds the stack arguments from above"
+      },
+      "sdk_arms": {
+        "arms": [
+          {
+            "callers": ["eboot.bin:fn_9fd1b0:0x9fd2b9", "eboot.bin:fn_9fd380:0x9fd445"],
+            "ceiling": {
+              "assumes": "each caller was compiled against Sony's prototype and type-checked against it, so a register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer register arguments only: a seventh argument would go on the stack, which nothing here reads",
+              "callers": ["eboot.bin:fn_9fd380:0x9fd445"],
+              "method": "the caller run to each call site in both import-return modes, and the argument registers read at the call: 1 + the highest position not holding the clobber marker an earlier emulated call left (decision-7). A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
+              "source": "1 call site(s) in 1 caller image(s) of retail title CUSA03173, decrypted, eboot.bin and sce_module",
+              "task": "ABI-7",
+              "value": 2
+            },
+            "not_established": null,
+            "sdk": {
+              "below": "0x04000000",
+              "from": null
+            }
+          }
+        ],
+        "assumes": "that a process runs the arm its own image's SDK selects. A module has no process param: it runs in whichever process loaded it, so its sites count toward no arm",
+        "method": "each caller image's SDK read from its process param as libkernel's sceKernelGetCompiledSdkVersion reads it (the block PT_SCE_PROCPARAM maps: a size of at least 0x14, ORBI at +8, a word other than 0 at +0xc, the SDK at +0x10); a site counts toward the arm whose interval holds its image's SDK, and each arm's ceiling is decision-7's over its own sites alone. The record's own callers and ceilings are the declared arm's",
+        "no_arm": [],
+        "task": "ABI-121"
+      }
+    },
+    "uBPlr0lbuiI": {
+      "arity": {
+        "ceiling": {
+          "assumes": "each caller was compiled against Sony's prototype and type-checked against it, so a register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer register arguments only: a seventh argument would go on the stack, which nothing here reads",
+          "callers": ["eboot.bin:fn_9fd380:0x9fd462"],
+          "method": "the caller run to each call site in both import-return modes, and the argument registers read at the call: 1 + the highest position not holding the clobber marker an earlier emulated call left (decision-7). A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
+          "source": "1 call site(s) in 1 caller image(s) of retail title CUSA03173, decrypted, eboot.bin and sce_module",
+          "task": "ABI-7",
+          "value": 1
+        }
+      },
+      "assumptions": {
+        "ceiling_from_first_call": false
+      },
+      "callers": [
+        {
+          "accepted": true,
+          "after": ["C4UgDHHPvdw"],
+          "arg_address": [true, false, false, false, false, false],
+          "arg_writers": [
+            {
+              "at": "0x9fd45f",
+              "bits": 64,
+              "by": "instruction",
+              "source_bits": null
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            }
+          ],
+          "arg_zero": [false, false, false, false, false, false],
+          "before": ["kJlYH5uMAWI", "obuxdTiwkF8", "hcuQgD53UxM"],
+          "first_call": false,
+          "float_sound_ceiling": 0,
+          "id": "eboot.bin:fn_9fd380:0x9fd462",
+          "if_nothing_forwarded": 1,
+          "image_sha256": "6764938b23539d29c936bca9880fc4a774e7b0099ce31c7e8c4b0f8bd0befb80",
+          "modes_agree": true,
+          "planted": null,
+          "result_use": {
+            "address": false,
+            "at": "0x9fd3fa",
+            "bits": 32,
+            "by": "read",
+            "extend": null
+          },
+          "sdk": "0x02000071",
+          "sound_ceiling": 1,
+          "stack_written": 0
+        },
+        {
+          "accepted": true,
+          "after": [],
+          "arg_address": [true, false, false, false, false, false],
+          "arg_writers": [
+            {
+              "at": "0x1c41727",
+              "bits": 64,
+              "by": "instruction",
+              "source_bits": null
+            },
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "arg_zero": [false, false, false, false, false, false],
+          "before": [],
+          "first_call": true,
+          "float_sound_ceiling": 8,
+          "id": "eboot.bin:fn_1c41710:0x1c4172b",
+          "if_nothing_forwarded": 1,
+          "image_sha256": "6764938b23539d29c936bca9880fc4a774e7b0099ce31c7e8c4b0f8bd0befb80",
+          "modes_agree": true,
+          "planted": null,
+          "result_use": {
+            "address": false,
+            "at": "0x1c41730",
+            "bits": 32,
+            "by": "read",
+            "extend": null
+          },
+          "sdk": "0x02000071",
+          "sound_ceiling": 6,
+          "stack_written": 5
+        }
+      ],
+      "float_arity": {
+        "ceiling": {
+          "assumes": "each caller was compiled against Sony's prototype, so a vector register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the eight vector argument registers only: a ninth float argument would go on the stack",
+          "callers": ["eboot.bin:fn_9fd380:0x9fd462"],
+          "method": "the caller run to each call site in both import-return modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the clobber marker an earlier emulated call left there (decision-7, applied to the vector registers). A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
+          "source": "1 call site(s) in 1 caller image(s) of retail title CUSA03173, decrypted, eboot.bin and sce_module",
+          "task": "ABI-38",
+          "value": 0
+        }
+      },
+      "not_established": {},
+      "return_use": {
+        "address": 0,
+        "assumes": "each caller was compiled against Sony's prototype. ⚠ A read shows the width this caller uses, and a caller may use fewer bits than the callee returns; the widest read bounds the return from below and never gives its type. An extension is one compiler's reading of one caller's declaration, and an address use says the caller treats it as a pointer",
+        "call_before": 0,
+        "method": "each caller run to its call site, the call emulated, and the caller's own code followed to its first use of rax: a read (its width, whether sign- or zero-extended, whether as an address), a write before any read, a return with it unread, or another call first. Counted over the call sites reached",
+        "overwritten": 0,
+        "reads": {
+          "32": 2
+        },
+        "returned": 0,
+        "sign_extended": 0,
+        "sites": 2,
+        "source": "2 call site(s) of retail title CUSA03173, decrypted, eboot.bin and sce_module",
+        "task": "ABI-28",
+        "widest_read": 32,
+        "zero_extended": 0
+      },
+      "stack_arity": {
+        "ceiling": {
+          "assumes": "each caller was compiled against Sony's prototype, and a callee may overwrite its stack arguments, so a caller writes them again before every call: an eightbyte it did not write since its previous call is no argument. ⚠ A local the caller wrote there counts too, which only raises the bound",
+          "callers": ["eboot.bin:fn_9fd380:0x9fd462"],
+          "method": "the caller run to each call site in both import-return modes, and the eightbytes above rsp at the call that the caller's own code wrote since its previous call, pushes included: 1 + the highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
+          "source": "1 call site(s) in 1 caller image(s) of retail title CUSA03173, decrypted, eboot.bin and sce_module",
+          "task": "ABI-31",
+          "value": 0
+        }
+      },
+      "usage": {
+        "after": [
+          {
+            "count": 1,
+            "nid": "C4UgDHHPvdw",
+            "sample": "eboot.bin:fn_9fd380:0x9fd462"
+          }
+        ],
+        "assumes": "the run takes one path through each caller, the one the probe's emulated returns and any plant led it down, so an import on another path is missing and one the probe's values alone led to may be present. A window counts imports the caller and what it called in its own image did, by NID; a call through a pointer the probe could not follow is not in it. A neighbour is order in one run, not a dependency between the two functions",
+        "before": [
+          {
+            "count": 1,
+            "nid": "hcuQgD53UxM",
+            "sample": "eboot.bin:fn_9fd380:0x9fd462"
+          },
+          {
+            "count": 1,
+            "nid": "kJlYH5uMAWI",
+            "sample": "eboot.bin:fn_9fd380:0x9fd462"
+          },
+          {
+            "count": 1,
+            "nid": "obuxdTiwkF8",
+            "sample": "eboot.bin:fn_9fd380:0x9fd462"
+          }
+        ],
+        "distinct": {
+          "after": 1,
+          "before": 3
+        },
+        "method": "each caller run to its call site, every call through one of the caller's imports recorded in run order; per site, the imports its run called just before and just after it, within the window. Aggregated over the corpus's call sites: per NID, how many sites had it in their window, and the first such site",
+        "sites": 2,
+        "source": "2 call site(s) in 1 caller image(s) of retail title CUSA03173, decrypted, eboot.bin and sce_module",
+        "task": "ABI-54",
+        "window": 3
+      }
+    }
+  },
+  "library": "libSceNetCtl",
+  "schema": "ps4-abi-callers/2",
+  "structures": {
+    "libSceNetCtl:JO4yuTuMoKI:arg0": {
+      "caller_writes": {
+        "assumes": "what a caller wrote before passing a pointer is what that caller passes, on the path the run took. ⚠ A neighbouring local of the caller's is indistinguishable from a field, so a write here may belong to another object; one many callers agree on is stronger. Never a size: nothing here says where the object ends. Callers: retail title CUSA03173, decrypted, eboot.bin and sce_module",
+        "method": "each caller run to its call site with every instruction's writes recorded; for an argument register pointing at the caller's stack or module, every write into the 512 bytes after the pointer that no later write wholly covered, as the bytes held it at the call. Aggregated over call sites by offset and width",
+        "sites": 1,
+        "task": "ABI-24",
+        "writes": [
+          {
+            "offset": 0,
+            "sites": 1,
+            "values": ["10000000"],
+            "width": 4
+          },
+          {
+            "import_value": true,
+            "offset": 16,
+            "sites": 1,
+            "values": ["00482a3900000000"],
+            "width": 8
+          }
+        ]
+      },
+      "from": {
+        "arg": 0,
+        "function_nid": "JO4yuTuMoKI"
+      }
+    },
+    "libSceNetCtl:uBPlr0lbuiI:arg0": {
+      "caller_writes": {
+        "assumes": "what a caller wrote before passing a pointer is what that caller passes, on the path the run took. ⚠ A neighbouring local of the caller's is indistinguishable from a field, so a write here may belong to another object; one many callers agree on is stronger. Never a size: nothing here says where the object ends. Callers: retail title CUSA03173, decrypted, eboot.bin and sce_module",
+        "method": "each caller run to its call site with every instruction's writes recorded; for an argument register pointing at the caller's stack or module, every write into the 512 bytes after the pointer that no later write wholly covered, as the bytes held it at the call. Aggregated over call sites by offset and width",
+        "sites": 2,
+        "task": "ABI-24",
+        "writes": [
+          {
+            "offset": 0,
+            "sites": 1,
+            "values": ["00000000"],
+            "width": 4
+          },
+          {
+            "import_value": true,
+            "offset": 4,
+            "sites": 1,
+            "values": ["00482a3900000000"],
+            "width": 8
+          },
+          {
+            "import_value": true,
+            "offset": 260,
+            "sites": 1,
+            "values": ["00482a3900000000"],
+            "width": 8
+          }
+        ]
+      },
+      "from": {
+        "arg": 0,
+        "function_nid": "uBPlr0lbuiI"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "ps4-abi",
+      "revision": "sha256:45a6c2dfd105a84789786c78e069e9145506f8437590506b5778c4f8ee43fddc"
+    }
+  ]
+}

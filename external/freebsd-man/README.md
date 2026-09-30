@@ -9,8 +9,24 @@ of its NAME section, rendered to plain text), the page relative to the tree, and
 Where several pages give a prototype for one name, the page named for the function is the one taken,
 as the naming TUI takes it.
 
-Only that one line is carried: no DESCRIPTION, RETURN VALUES or ERRORS. That prose describes FreeBSD's
-behaviour, which nothing here measures. The generated headers carry a description from here only for a
-function matched to the page whose prototype agrees with the measurement (decision-15, decision-24).
+Only that one line reaches the headers: no DESCRIPTION, RETURN VALUES or ERRORS. That prose describes
+FreeBSD's behaviour, which nothing here measures. The generated headers carry a description from here
+only for a function matched to the page whose prototype agrees with the measurement (decision-15,
+decision-24), or matched to it by a person (decision-40).
+
+`sections/<commit>/<page>` holds, for each page a `carry` in names/ carries from, the paragraphs
+chosen of each section carried, each after a line naming its id, byte for byte as the page at that
+commit has them, after the page's own notice (decision-40). The manual pages read them from here,
+marked as FreeBSD's, with the page's function name replaced by Sony's. A page nothing carries from has
+no file here.
+
+`matched.tsv`, in the columns above, holds the one-line description of each page a person matched to
+a function (`freebsd_page` in names/), which that function's header then carries, marked matched by a
+person (decision-40's amendment). There is no such file where no person matched a page.
+
+`constants/<commit>/<header>/<prefix>.tsv` holds, for each FreeBSD family a constant set in names/
+takes (decision-41), every `#define` of that header whose name begins with the prefix and that the
+pinned clang evaluates to an integer constant for amd64: its value, its name and its line. The
+decompiler and serve read the values from here; the gate holds them to the tree.
 
 The text is FreeBSD's, from its manual pages, under the BSD licence, at the commit each line names.

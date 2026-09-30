@@ -117,6 +117,35 @@
   "functions": {
     "PI7jIZj4pcE": {
       "address": "0x150",
+      "arity": {
+        "floor": {
+          "assumes": "the run followed one path through the function, so a register it never reached is silence and not absence. Nothing about a kernel or a caller is assumed",
+          "method": "sigprobe run of the callee: the highest integer argument register seen in use, plus one (see reproduce[])",
+          "source": "the callee itself at 0x150",
+          "task": "ABI-1",
+          "through_operands": {
+            "arguments": [
+              {
+                "argument": 0,
+                "at": "0x199",
+                "bits": 64,
+                "copied_at": "0x16f"
+              },
+              {
+                "argument": 1,
+                "at": "0x1c0",
+                "bits": 64,
+                "copied_at": "0x177"
+              }
+            ],
+            "assumes": "that compiled code reads an argument register before writing it only when the function takes that argument: a register the caller did not set holds nothing the function could compute with. What breaks it is code that handles registers it was not passed, and that code moves them — saves them to restore later, or passes them on — rather than computing with them, which is why a move alone is not counted, a syscall wrapper's mov r10,rcx among them. A function that computes with a register it was not passed would be counted all the same, and nothing here tells it apart. The run followed one path, so a read it never reached is silence and not absence",
+            "method": "the run's evidence per argument: other_floor is 1 + the highest argument the function's own code was seen using in any other way in a register or through a probe region (a dereference, a store, a return, a call through it, a move before a call); each argument listed was seen above it only as an operand: an instruction of the function's own code that is not a move read the argument's value, in its own register or in a copy a move made, before anything wrote the register it was read in. An operand of arithmetic or of a compare counts, and so does the base or the index of an address. ⚠ A move is no read: mov, movzx, movsx, movsxd, xchg, cmov, push and a move into a vector register copy a value without using it, and the copy counts only once an instruction that is not a move reads it, which copied_at names. A call or a syscall ends every copy held in a caller-saved register; a zeroing idiom (xor, sub or sbb of a register with itself) reads nothing; an implicit operand (a rep count, a dividend) is not counted",
+            "other_floor": 0,
+            "task": "ABI-130"
+          },
+          "value": 2
+        }
+      },
       "assumptions": {
         "ceiling_from_first_call": null,
         "compiled_sdk_version": "0x08000000",
@@ -187,14 +216,13 @@
       "library": "libSceRandom",
       "nid": "PI7jIZj4pcE",
       "not_established": {
-        "arity": "the run returned without a use of any integer argument register, so nothing was established in either direction: arity unknown, which is a result, and not arity zero",
         "ceiling": "SDK-gated (sdk_gates): no call site of system modules, /system/common/lib, firmware 11.00 is in an image whose SDK selects the declared arm, so nothing bounds the declared arm's arity from above; the other sites are under sdk_arms",
         "fields": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
         "float_arguments": "no vector argument register was read before being written on the path the run took. A path is not the function: a floor of nothing is no evidence that it takes no float argument, which only a ceiling from its callers can give",
         "float_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the float arguments from above",
         "float_registers_forwarded": ["xmm0", "xmm1", "xmm2", "xmm3", "xmm4", "xmm5", "xmm6", "xmm7"],
         "import_return_modes": "only import_call_returns=placeholder was run, so nothing here has been diffed across the other mode. A value that depends on which arm a call through an import returned is not distinguished from one that does not",
-        "int_registers_unseen": ["rdi", "rsi", "rdx", "rcx", "r8", "r9"],
+        "int_registers_unseen": ["rdx", "rcx", "r8", "r9"],
         "note_float_forwarded": "these vector argument registers were still untouched when control passed to something the probe does not run, an import or a tail call, which may read them: silence about them, not absence",
         "note_registers": "a register listed here was not seen in use on the path the run took; that is not evidence that it is not a parameter",
         "sdk_arm": "8 call site(s) of system modules, /system/common/lib, firmware 11.00 are in images with no process param (a module has none), so they count toward no SDK arm of this gated function and bound nothing here (decision-29 §5): sdk_arms.no_arm",
@@ -256,7 +284,7 @@
         "arms": [
           {
             "end": "returned",
-            "floor": null,
+            "floor": 2,
             "planted": "0x06ffffff",
             "sdk": {
               "below": "0x07000000",
@@ -267,7 +295,7 @@
           },
           {
             "end": "returned",
-            "floor": null,
+            "floor": 2,
             "planted": "0x07000000",
             "sdk": {
               "below": "0x08000000",
@@ -278,7 +306,7 @@
           },
           {
             "end": "returned",
-            "floor": null,
+            "floor": 2,
             "planted": "0x08000000",
             "sdk": {
               "below": null,
@@ -324,6 +352,25 @@
         "method": "read from the instruction stream over the function's extent (its st_size, or for a function its run called, the .eh_frame entry starting there): lea rdi of a slot ([rbp+d], [rsp+d] or a rip-relative word); a direct call to sceKernelGetCompiledSdkVersion (its export or its PLT entry, by NID); cmp dword [slot],imm, or mov r32,[slot] and cmp r32,imm; then jb, jae, ja or jbe. The compare is reached only through the call, and on every path from the call to it nothing writes the slot but a store of an immediate (kept in substituted), takes its address again, or moves the frame register (for a rip-relative slot: calls nothing). No indirect jump in the function. A setcc or cmovcc on the same compare is not a gate here. This exact set and no looser one",
         "task": "ABI-112"
       },
+      "uses": {
+        "assumes": "the run followed one path, so an instruction it never reached is silence, not absence. ⚠ The probe's report keeps no order between these, so which of them came first is not recorded here: the sites are sorted by address, which is not the order they ran in. A value arriving at a syscall unmoved is counted only where FreeBSD's table says the syscall reads that position, and even then the function itself may never have touched it",
+        "method": "sigprobe run of the callee: every instruction the run tied to an argument register's planted value. A read or a write through it as a pointer (the field's instruction), a move of it into another argument register before a call (the call), its arrival at a syscall (the syscall), the first instruction other than a move that read its value, in its own register or a copy a move made (ABI-130), and for a vector register the instruction that read it before anything wrote it",
+        "sites": [
+          {
+            "at": "0x199",
+            "how": "read as an operand",
+            "position": 0,
+            "register": "rdi"
+          },
+          {
+            "at": "0x1c0",
+            "how": "read as an operand",
+            "position": 1,
+            "register": "rsi"
+          }
+        ],
+        "task": "ABI-46"
+      },
       "variadic": {
         "method": "prologue read with probe-core's disassembler: `test al,al` present AND all eight of xmm0..xmm7 spilled distinctly by movaps/vmovaps within the first 64 instruction(s) / 427 byte(s) of the function. ⚠ The naive form — an %al test plus any movaps — calls creat and nanosleep variadic and is not this rule",
         "task": "ABI-6",
@@ -342,7 +389,7 @@
   "pins": [
     {
       "name": "module cache",
-      "note": "the firmware and the console path of the image, from where it lies in the module cache: ps4-abi-modules/<firmware>/<console path>",
+      "note": "the firmware and the console path of the image, from where it lies in the store: <platform>/firmware/<firmware>/<console path>",
       "revision": "11.00/system/common/lib/libSceRandom.sprx"
     },
     {
@@ -371,8 +418,8 @@
     {
       "name": "ps4-abi",
       "note": "every number in this file: probe-core runs each function, abi-core reads the SCE tables for the exports and their addresses, loops, aggregates and writes. The revision is the digest of those sources (abi-core/build.rs), not of a git tree",
-      "report_schema": "ps4-abi-probe/20",
-      "revision": "sha256:0813199f1169dad9d124e5cbb2f559386c239e33448ba24836a12b5012b723d3"
+      "report_schema": "ps4-abi-probe/23",
+      "revision": "sha256:45a6c2dfd105a84789786c78e069e9145506f8437590506b5778c4f8ee43fddc"
     },
     {
       "name": "x86jit",

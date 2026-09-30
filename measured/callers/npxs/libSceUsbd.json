@@ -1,0 +1,1188 @@
+{
+  "budget": 100000,
+  "callee": {
+    "firmware": "11.00",
+    "image_sha256": "9cc9d4b4021b66dab5c09ada373cdd042d68e23b5de1ca515d50b82abec28bff",
+    "measured": "measured/libSceUsbd.json"
+  },
+  "corpus": {
+    "id": "npxs",
+    "images": 58,
+    "name": "Sony's applications, /system_ex/app, firmware 11.00",
+    "relocations": {
+      "images": [
+        {
+          "applied_nowhere": 10,
+          "excluded_sites": [],
+          "image": "NPXS20001/psm/Application/app.exe.sprx",
+          "image_sha256": "ee0ca655725205d7f4bd401f18e40557de8a43c7bec96d42a417a192815e1c9c",
+          "not_applied_by_type": {},
+          "refused": true
+        },
+        {
+          "applied_nowhere": 0,
+          "excluded_sites": [],
+          "image": "NPXS20118/gaikai-player.sprx",
+          "image_sha256": "94ccd91aae04c5c6ac10d02129dcc42e472c83d10535aade9cec0531440b5d21",
+          "not_applied_by_type": {
+            "16": 1
+          },
+          "refused": false
+        },
+        {
+          "applied_nowhere": 0,
+          "excluded_sites": [],
+          "image": "NPXS21002/libSceWebRtc.sprx",
+          "image_sha256": "e464c49037750c46d31b82376d993821a5f80063758a3e043da6383290e58126",
+          "not_applied_by_type": {
+            "16": 2
+          },
+          "refused": false
+        },
+        {
+          "applied_nowhere": 0,
+          "excluded_sites": [],
+          "image": "NPXS21021/gaikai-player.sprx",
+          "image_sha256": "94ccd91aae04c5c6ac10d02129dcc42e472c83d10535aade9cec0531440b5d21",
+          "not_applied_by_type": {
+            "16": 1
+          },
+          "refused": false
+        }
+      ],
+      "method": "each caller image's relocations applied as probe-core applies them; a relocation of a type it does not apply, or of one it applies that lands nowhere (a symbol past its import region, or a target nothing maps), leaves the file's bytes where a loader would have written a word, and every run watches reads of those words",
+      "rule": "an image with a relocation applied nowhere is not run; in one whose other relocations are all applied, a call site is left out when a run its readings come from read an unapplied relocation's word, and every other site counts",
+      "task": "ABI-95"
+    },
+    "unreadable": []
+  },
+  "functions": {
+    "8qB9Ar4P5nc": {
+      "assumptions": {},
+      "caller_classes": [
+        {
+          "assumes": "each caller was compiled against Sony's prototype, so what it passes is of the parameter's type. ⚠ A pointer to memory the probe did not map is not recognised, and an integer written at 64 bits is not told from a pointer",
+          "class": "pointer",
+          "method": "each caller run to its call site, and each argument register read at the call below the callee's floor: an address of the caller's stack, its module or a pointer it was given is a pointer; a value other than zero that the caller's own code last wrote narrower than 64 bits is an integer. Zero decides nothing, since xor edi, edi is how a NULL pointer is passed",
+          "position": 0,
+          "sites": 1,
+          "source": "1 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
+          "task": "ABI-41"
+        }
+      ],
+      "callers": [
+        {
+          "accepted": true,
+          "after": [],
+          "arg_address": [true, false, false, false, false, false],
+          "arg_writers": [
+            {
+              "at": "0x366bf",
+              "bits": 64,
+              "by": "instruction",
+              "source_bits": null
+            },
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "arg_zero": [false, false, false, false, false, false],
+          "before": [],
+          "first_call": true,
+          "float_sound_ceiling": 8,
+          "id": "NPXS21005/eboot.bin:fn_366a0:0x366e3",
+          "if_nothing_forwarded": 1,
+          "image_sha256": "a386ff90ac98d28c7210aac58e95a716c7c71f59082a31ae786337d0d6a1ba71",
+          "modes_agree": true,
+          "planted": null,
+          "result_use": {
+            "address": false,
+            "at": "0x366e8",
+            "bits": 64,
+            "by": "read",
+            "extend": null
+          },
+          "sdk": "0x11008001",
+          "sound_ceiling": 6,
+          "stack_written": 16
+        }
+      ],
+      "not_established": {
+        "ceiling": "1 call site(s) counted and none bounds the register arguments below 6: at a first call nothing is clobbered, and a register that may hold a forwarded argument is not evidence against one (decision-7)",
+        "float_ceiling": "1 call site(s) counted and none bounds the vector argument registers below 8: at a first call nothing is clobbered, and an untouched register may hold a forwarded argument"
+      },
+      "return_use": {
+        "address": 0,
+        "assumes": "each caller was compiled against Sony's prototype. ⚠ A read shows the width this caller uses, and a caller may use fewer bits than the callee returns; the widest read bounds the return from below and never gives its type. An extension is one compiler's reading of one caller's declaration, and an address use says the caller treats it as a pointer",
+        "call_before": 0,
+        "method": "each caller run to its call site, the call emulated, and the caller's own code followed to its first use of rax: a read (its width, whether sign- or zero-extended, whether as an address), a write before any read, a return with it unread, or another call first. Counted over the call sites reached",
+        "overwritten": 0,
+        "reads": {
+          "64": 1
+        },
+        "returned": 0,
+        "sign_extended": 0,
+        "sites": 1,
+        "source": "1 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "task": "ABI-28",
+        "widest_read": 64,
+        "zero_extended": 0
+      },
+      "stack_arity": {
+        "ceiling": {
+          "assumes": "each caller was compiled against Sony's prototype, and a callee may overwrite its stack arguments, so a caller writes them again before every call: an eightbyte it did not write since its previous call is no argument. ⚠ A local the caller wrote there counts too, which only raises the bound",
+          "callers": ["NPXS21005/eboot.bin:fn_366a0:0x366e3"],
+          "method": "the caller run to each call site in both import-return modes, and the eightbytes above rsp at the call that the caller's own code wrote since its previous call, pushes included: 1 + the highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
+          "source": "1 call site(s) in 1 caller image(s) of Sony's applications, /system_ex/app, firmware 11.00",
+          "task": "ABI-31",
+          "value": 16
+        }
+      },
+      "usage": {
+        "after": [],
+        "assumes": "the run takes one path through each caller, the one the probe's emulated returns and any plant led it down, so an import on another path is missing and one the probe's values alone led to may be present. A window counts imports the caller and what it called in its own image did, by NID; a call through a pointer the probe could not follow is not in it. A neighbour is order in one run, not a dependency between the two functions",
+        "before": [],
+        "distinct": {
+          "after": 0,
+          "before": 0
+        },
+        "method": "each caller run to its call site, every call through one of the caller's imports recorded in run order; per site, the imports its run called just before and just after it, within the window. Aggregated over the corpus's call sites: per NID, how many sites had it in their window, and the first such site",
+        "sites": 1,
+        "source": "1 call site(s) in 1 caller image(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "task": "ABI-54",
+        "window": 3
+      }
+    },
+    "EQ6SCLMqzkM": {
+      "assumptions": {},
+      "callers": [
+        {
+          "accepted": false,
+          "after": [],
+          "arg_address": [false, false, false, false, false, false],
+          "arg_writers": [
+            {
+              "at": "0x368c1",
+              "bits": 64,
+              "by": "instruction",
+              "source_bits": null
+            },
+            {
+              "at": "0x368c5",
+              "bits": 32,
+              "by": "instruction",
+              "source_bits": null
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            }
+          ],
+          "arg_zero": [true, true, false, false, false, false],
+          "before": ["8qB9Ar4P5nc"],
+          "first_call": false,
+          "float_sound_ceiling": 0,
+          "id": "NPXS21005/eboot.bin:fn_366a0:0x368c8",
+          "if_nothing_forwarded": 2,
+          "image_sha256": "a386ff90ac98d28c7210aac58e95a716c7c71f59082a31ae786337d0d6a1ba71",
+          "modes_agree": null,
+          "planted": null,
+          "result_use": {
+            "at": "0x368ee",
+            "by": "overwritten"
+          },
+          "sdk": "0x11008001",
+          "sound_ceiling": 2,
+          "stack_written": 10
+        }
+      ],
+      "not_established": {
+        "ceiling": "1 call site(s) examined, 1 reached, and none counted: a later call must be reached in both import-return modes and agree (decision-7)",
+        "float_ceiling": "1 call site(s) reached, and none counted: a later call must be reached in both import-return modes and agree (decision-7)",
+        "stack_ceiling": "1 call site(s) reached, and none counted: a later call must be reached in both import-return modes and agree"
+      },
+      "return_use": {
+        "address": 0,
+        "assumes": "each caller was compiled against Sony's prototype. ⚠ A read shows the width this caller uses, and a caller may use fewer bits than the callee returns; the widest read bounds the return from below and never gives its type. An extension is one compiler's reading of one caller's declaration, and an address use says the caller treats it as a pointer",
+        "call_before": 0,
+        "method": "each caller run to its call site, the call emulated, and the caller's own code followed to its first use of rax: a read (its width, whether sign- or zero-extended, whether as an address), a write before any read, a return with it unread, or another call first. Counted over the call sites reached",
+        "overwritten": 1,
+        "reads": {},
+        "returned": 0,
+        "sign_extended": 0,
+        "sites": 1,
+        "source": "1 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "task": "ABI-28",
+        "widest_read": null,
+        "zero_extended": 0
+      },
+      "usage": {
+        "after": [],
+        "assumes": "the run takes one path through each caller, the one the probe's emulated returns and any plant led it down, so an import on another path is missing and one the probe's values alone led to may be present. A window counts imports the caller and what it called in its own image did, by NID; a call through a pointer the probe could not follow is not in it. A neighbour is order in one run, not a dependency between the two functions",
+        "before": [
+          {
+            "count": 1,
+            "nid": "8qB9Ar4P5nc",
+            "sample": "NPXS21005/eboot.bin:fn_366a0:0x368c8"
+          }
+        ],
+        "distinct": {
+          "after": 0,
+          "before": 1
+        },
+        "method": "each caller run to its call site, every call through one of the caller's imports recorded in run order; per site, the imports its run called just before and just after it, within the window. Aggregated over the corpus's call sites: per NID, how many sites had it in their window, and the first such site",
+        "sites": 1,
+        "source": "1 call site(s) in 1 caller image(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "task": "ABI-54",
+        "window": 3
+      }
+    },
+    "Fq6+0Fm55xU": {
+      "assumptions": {},
+      "callers": [
+        {
+          "accepted": true,
+          "after": ["Fq6+0Fm55xU"],
+          "arg_address": [false, false, false, false, false, false],
+          "arg_writers": [null, null, null, null, null, null],
+          "arg_zero": [false, false, false, false, false, false],
+          "before": [],
+          "first_call": true,
+          "float_sound_ceiling": 8,
+          "id": "NPXS21005/eboot.bin:fn_363e0:0x363e9",
+          "if_nothing_forwarded": 0,
+          "image_sha256": "a386ff90ac98d28c7210aac58e95a716c7c71f59082a31ae786337d0d6a1ba71",
+          "modes_agree": true,
+          "planted": null,
+          "result_use": {
+            "at": "0x36432",
+            "by": "overwritten"
+          },
+          "sdk": "0x11008001",
+          "sound_ceiling": 6,
+          "stack_written": 3
+        }
+      ],
+      "not_established": {
+        "ceiling": "1 call site(s) counted and none bounds the register arguments below 6: at a first call nothing is clobbered, and a register that may hold a forwarded argument is not evidence against one (decision-7)",
+        "float_ceiling": "1 call site(s) counted and none bounds the vector argument registers below 8: at a first call nothing is clobbered, and an untouched register may hold a forwarded argument"
+      },
+      "return_use": {
+        "address": 0,
+        "assumes": "each caller was compiled against Sony's prototype. ⚠ A read shows the width this caller uses, and a caller may use fewer bits than the callee returns; the widest read bounds the return from below and never gives its type. An extension is one compiler's reading of one caller's declaration, and an address use says the caller treats it as a pointer",
+        "call_before": 0,
+        "method": "each caller run to its call site, the call emulated, and the caller's own code followed to its first use of rax: a read (its width, whether sign- or zero-extended, whether as an address), a write before any read, a return with it unread, or another call first. Counted over the call sites reached",
+        "overwritten": 1,
+        "reads": {},
+        "returned": 0,
+        "sign_extended": 0,
+        "sites": 1,
+        "source": "1 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "task": "ABI-28",
+        "widest_read": null,
+        "zero_extended": 0
+      },
+      "stack_arity": {
+        "ceiling": {
+          "assumes": "each caller was compiled against Sony's prototype, and a callee may overwrite its stack arguments, so a caller writes them again before every call: an eightbyte it did not write since its previous call is no argument. ⚠ A local the caller wrote there counts too, which only raises the bound",
+          "callers": ["NPXS21005/eboot.bin:fn_363e0:0x363e9"],
+          "method": "the caller run to each call site in both import-return modes, and the eightbytes above rsp at the call that the caller's own code wrote since its previous call, pushes included: 1 + the highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
+          "source": "1 call site(s) in 1 caller image(s) of Sony's applications, /system_ex/app, firmware 11.00",
+          "task": "ABI-31",
+          "value": 3
+        }
+      },
+      "usage": {
+        "after": [
+          {
+            "count": 1,
+            "nid": "Fq6+0Fm55xU",
+            "sample": "NPXS21005/eboot.bin:fn_363e0:0x363e9"
+          }
+        ],
+        "assumes": "the run takes one path through each caller, the one the probe's emulated returns and any plant led it down, so an import on another path is missing and one the probe's values alone led to may be present. A window counts imports the caller and what it called in its own image did, by NID; a call through a pointer the probe could not follow is not in it. A neighbour is order in one run, not a dependency between the two functions",
+        "before": [],
+        "distinct": {
+          "after": 1,
+          "before": 0
+        },
+        "method": "each caller run to its call site, every call through one of the caller's imports recorded in run order; per site, the imports its run called just before and just after it, within the window. Aggregated over the corpus's call sites: per NID, how many sites had it in their window, and the first such site",
+        "sites": 1,
+        "source": "1 call site(s) in 1 caller image(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "task": "ABI-54",
+        "window": 3
+      }
+    },
+    "HarYYlaFGJY": {
+      "arity": {
+        "ceiling": {
+          "assumes": "each caller was compiled against Sony's prototype and type-checked against it, so a register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer register arguments only: a seventh argument would go on the stack, which nothing here reads",
+          "callers": ["NPXS21005/eboot.bin:fn_37be0:0x37c10"],
+          "method": "the caller run to each call site in both import-return modes, and the argument registers read at the call: 1 + the highest position not holding the clobber marker an earlier emulated call left (decision-7). A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
+          "source": "1 call site(s) in 1 caller image(s) of Sony's applications, /system_ex/app, firmware 11.00",
+          "task": "ABI-7",
+          "value": 1
+        }
+      },
+      "assumptions": {
+        "ceiling_from_first_call": false
+      },
+      "callers": [
+        {
+          "accepted": true,
+          "after": ["OULgIo1zAsA", "hcuQgD53UxM", "hcuQgD53UxM"],
+          "arg_address": [false, false, false, false, false, false],
+          "arg_writers": [
+            {
+              "at": "0x37bff",
+              "bits": 64,
+              "by": "instruction",
+              "source_bits": null
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            }
+          ],
+          "arg_zero": [false, false, false, false, false, false],
+          "before": ["Hvd3S--n25w"],
+          "first_call": false,
+          "float_sound_ceiling": 0,
+          "id": "NPXS21005/eboot.bin:fn_37be0:0x37c10",
+          "if_nothing_forwarded": 1,
+          "image_sha256": "a386ff90ac98d28c7210aac58e95a716c7c71f59082a31ae786337d0d6a1ba71",
+          "modes_agree": true,
+          "planted": "reads through a pointer argument return 1",
+          "result_use": {
+            "by": "call_before",
+            "call_at": "0x37c26"
+          },
+          "sdk": "0x11008001",
+          "sound_ceiling": 1,
+          "stack_written": 0
+        }
+      ],
+      "float_arity": {
+        "ceiling": {
+          "assumes": "each caller was compiled against Sony's prototype, so a vector register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the eight vector argument registers only: a ninth float argument would go on the stack",
+          "callers": ["NPXS21005/eboot.bin:fn_37be0:0x37c10"],
+          "method": "the caller run to each call site in both import-return modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the clobber marker an earlier emulated call left there (decision-7, applied to the vector registers). A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
+          "source": "1 call site(s) in 1 caller image(s) of Sony's applications, /system_ex/app, firmware 11.00",
+          "task": "ABI-38",
+          "value": 0
+        }
+      },
+      "not_established": {},
+      "return_use": {
+        "address": 0,
+        "assumes": "each caller was compiled against Sony's prototype. ⚠ A read shows the width this caller uses, and a caller may use fewer bits than the callee returns; the widest read bounds the return from below and never gives its type. An extension is one compiler's reading of one caller's declaration, and an address use says the caller treats it as a pointer",
+        "call_before": 1,
+        "method": "each caller run to its call site, the call emulated, and the caller's own code followed to its first use of rax: a read (its width, whether sign- or zero-extended, whether as an address), a write before any read, a return with it unread, or another call first. Counted over the call sites reached",
+        "overwritten": 0,
+        "reads": {},
+        "returned": 0,
+        "sign_extended": 0,
+        "sites": 1,
+        "source": "1 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "task": "ABI-28",
+        "widest_read": null,
+        "zero_extended": 0
+      },
+      "stack_arity": {
+        "ceiling": {
+          "assumes": "each caller was compiled against Sony's prototype, and a callee may overwrite its stack arguments, so a caller writes them again before every call: an eightbyte it did not write since its previous call is no argument. ⚠ A local the caller wrote there counts too, which only raises the bound",
+          "callers": ["NPXS21005/eboot.bin:fn_37be0:0x37c10"],
+          "method": "the caller run to each call site in both import-return modes, and the eightbytes above rsp at the call that the caller's own code wrote since its previous call, pushes included: 1 + the highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
+          "source": "1 call site(s) in 1 caller image(s) of Sony's applications, /system_ex/app, firmware 11.00",
+          "task": "ABI-31",
+          "value": 0
+        }
+      },
+      "usage": {
+        "after": [
+          {
+            "count": 1,
+            "nid": "OULgIo1zAsA",
+            "sample": "NPXS21005/eboot.bin:fn_37be0:0x37c10"
+          },
+          {
+            "count": 1,
+            "nid": "hcuQgD53UxM",
+            "sample": "NPXS21005/eboot.bin:fn_37be0:0x37c10"
+          }
+        ],
+        "assumes": "the run takes one path through each caller, the one the probe's emulated returns and any plant led it down, so an import on another path is missing and one the probe's values alone led to may be present. A window counts imports the caller and what it called in its own image did, by NID; a call through a pointer the probe could not follow is not in it. A neighbour is order in one run, not a dependency between the two functions",
+        "before": [
+          {
+            "count": 1,
+            "nid": "Hvd3S--n25w",
+            "sample": "NPXS21005/eboot.bin:fn_37be0:0x37c10"
+          }
+        ],
+        "distinct": {
+          "after": 2,
+          "before": 1
+        },
+        "method": "each caller run to its call site, every call through one of the caller's imports recorded in run order; per site, the imports its run called just before and just after it, within the window. Aggregated over the corpus's call sites: per NID, how many sites had it in their window, and the first such site",
+        "sites": 1,
+        "source": "1 call site(s) in 1 caller image(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "task": "ABI-54",
+        "window": 3
+      }
+    },
+    "Hvd3S--n25w": {
+      "assumptions": {},
+      "callers": [
+        {
+          "accepted": true,
+          "after": ["HarYYlaFGJY", "OULgIo1zAsA", "hcuQgD53UxM"],
+          "arg_address": [false, false, false, false, false, false],
+          "arg_writers": [
+            {
+              "at": "0x37be9",
+              "bits": 64,
+              "by": "instruction",
+              "source_bits": null
+            },
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "arg_zero": [false, false, false, false, false, false],
+          "before": [],
+          "first_call": true,
+          "float_sound_ceiling": 8,
+          "id": "NPXS21005/eboot.bin:fn_37be0:0x37bfa",
+          "if_nothing_forwarded": 1,
+          "image_sha256": "a386ff90ac98d28c7210aac58e95a716c7c71f59082a31ae786337d0d6a1ba71",
+          "modes_agree": true,
+          "planted": "reads through a pointer argument return 1",
+          "result_use": {
+            "by": "call_before",
+            "call_at": "0x37c10"
+          },
+          "sdk": "0x11008001",
+          "sound_ceiling": 6,
+          "stack_written": 3
+        }
+      ],
+      "not_established": {
+        "ceiling": "1 call site(s) counted and none bounds the register arguments below 6: at a first call nothing is clobbered, and a register that may hold a forwarded argument is not evidence against one (decision-7)",
+        "float_ceiling": "1 call site(s) counted and none bounds the vector argument registers below 8: at a first call nothing is clobbered, and an untouched register may hold a forwarded argument"
+      },
+      "return_use": {
+        "address": 0,
+        "assumes": "each caller was compiled against Sony's prototype. ⚠ A read shows the width this caller uses, and a caller may use fewer bits than the callee returns; the widest read bounds the return from below and never gives its type. An extension is one compiler's reading of one caller's declaration, and an address use says the caller treats it as a pointer",
+        "call_before": 1,
+        "method": "each caller run to its call site, the call emulated, and the caller's own code followed to its first use of rax: a read (its width, whether sign- or zero-extended, whether as an address), a write before any read, a return with it unread, or another call first. Counted over the call sites reached",
+        "overwritten": 0,
+        "reads": {},
+        "returned": 0,
+        "sign_extended": 0,
+        "sites": 1,
+        "source": "1 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "task": "ABI-28",
+        "widest_read": null,
+        "zero_extended": 0
+      },
+      "stack_arity": {
+        "ceiling": {
+          "assumes": "each caller was compiled against Sony's prototype, and a callee may overwrite its stack arguments, so a caller writes them again before every call: an eightbyte it did not write since its previous call is no argument. ⚠ A local the caller wrote there counts too, which only raises the bound",
+          "callers": ["NPXS21005/eboot.bin:fn_37be0:0x37bfa"],
+          "method": "the caller run to each call site in both import-return modes, and the eightbytes above rsp at the call that the caller's own code wrote since its previous call, pushes included: 1 + the highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
+          "source": "1 call site(s) in 1 caller image(s) of Sony's applications, /system_ex/app, firmware 11.00",
+          "task": "ABI-31",
+          "value": 3
+        }
+      },
+      "usage": {
+        "after": [
+          {
+            "count": 1,
+            "nid": "HarYYlaFGJY",
+            "sample": "NPXS21005/eboot.bin:fn_37be0:0x37bfa"
+          },
+          {
+            "count": 1,
+            "nid": "OULgIo1zAsA",
+            "sample": "NPXS21005/eboot.bin:fn_37be0:0x37bfa"
+          },
+          {
+            "count": 1,
+            "nid": "hcuQgD53UxM",
+            "sample": "NPXS21005/eboot.bin:fn_37be0:0x37bfa"
+          }
+        ],
+        "assumes": "the run takes one path through each caller, the one the probe's emulated returns and any plant led it down, so an import on another path is missing and one the probe's values alone led to may be present. A window counts imports the caller and what it called in its own image did, by NID; a call through a pointer the probe could not follow is not in it. A neighbour is order in one run, not a dependency between the two functions",
+        "before": [],
+        "distinct": {
+          "after": 3,
+          "before": 0
+        },
+        "method": "each caller run to its call site, every call through one of the caller's imports recorded in run order; per site, the imports its run called just before and just after it, within the window. Aggregated over the corpus's call sites: per NID, how many sites had it in their window, and the first such site",
+        "sites": 1,
+        "source": "1 call site(s) in 1 caller image(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "task": "ABI-54",
+        "window": 3
+      }
+    },
+    "OULgIo1zAsA": {
+      "arity": {
+        "ceiling": {
+          "assumes": "each caller was compiled against Sony's prototype and type-checked against it, so a register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer register arguments only: a seventh argument would go on the stack, which nothing here reads",
+          "callers": ["NPXS21005/eboot.bin:fn_37be0:0x37c26"],
+          "method": "the caller run to each call site in both import-return modes, and the argument registers read at the call: 1 + the highest position not holding the clobber marker an earlier emulated call left (decision-7). A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
+          "source": "1 call site(s) in 1 caller image(s) of Sony's applications, /system_ex/app, firmware 11.00",
+          "task": "ABI-7",
+          "value": 1
+        }
+      },
+      "assumptions": {
+        "ceiling_from_first_call": false
+      },
+      "callers": [
+        {
+          "accepted": false,
+          "after": ["hcuQgD53UxM", "hcuQgD53UxM", "m5wN+SwZOR4"],
+          "arg_address": [false, false, false, false, false, false],
+          "arg_writers": [
+            {
+              "at": "0x37985",
+              "bits": 64,
+              "by": "instruction",
+              "source_bits": null
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            }
+          ],
+          "arg_zero": [false, false, false, false, false, false],
+          "before": ["U1t1SoJvV-A", "VJ6oMq-Di2U"],
+          "first_call": false,
+          "float_sound_ceiling": 0,
+          "id": "NPXS21005/eboot.bin:fn_37930:0x37999",
+          "if_nothing_forwarded": 1,
+          "image_sha256": "a386ff90ac98d28c7210aac58e95a716c7c71f59082a31ae786337d0d6a1ba71",
+          "modes_agree": null,
+          "planted": "reads through a pointer argument return 1",
+          "result_use": {
+            "at": "0x379ac",
+            "by": "overwritten"
+          },
+          "sdk": "0x11008001",
+          "sound_ceiling": 1,
+          "stack_written": 0
+        },
+        {
+          "accepted": false,
+          "after": [],
+          "arg_address": [false, false, false, false, false, false],
+          "arg_writers": [
+            {
+              "at": "0x37a76",
+              "bits": 64,
+              "by": "instruction",
+              "source_bits": null
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            }
+          ],
+          "arg_zero": [false, false, false, false, false, false],
+          "before": ["hcuQgD53UxM", "hcuQgD53UxM", "m5wN+SwZOR4"],
+          "first_call": false,
+          "float_sound_ceiling": 0,
+          "id": "NPXS21005/eboot.bin:fn_37930:0x37a79",
+          "if_nothing_forwarded": 1,
+          "image_sha256": "a386ff90ac98d28c7210aac58e95a716c7c71f59082a31ae786337d0d6a1ba71",
+          "modes_agree": null,
+          "planted": null,
+          "result_use": {
+            "at": "0x37a7e",
+            "by": "overwritten"
+          },
+          "sdk": "0x11008001",
+          "sound_ceiling": 1,
+          "stack_written": 0
+        },
+        {
+          "accepted": true,
+          "after": ["hcuQgD53UxM", "hcuQgD53UxM"],
+          "arg_address": [false, false, false, false, false, false],
+          "arg_writers": [
+            {
+              "at": "0x37c15",
+              "bits": 64,
+              "by": "instruction",
+              "source_bits": null
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            }
+          ],
+          "arg_zero": [false, false, false, false, false, false],
+          "before": ["Hvd3S--n25w", "HarYYlaFGJY"],
+          "first_call": false,
+          "float_sound_ceiling": 0,
+          "id": "NPXS21005/eboot.bin:fn_37be0:0x37c26",
+          "if_nothing_forwarded": 1,
+          "image_sha256": "a386ff90ac98d28c7210aac58e95a716c7c71f59082a31ae786337d0d6a1ba71",
+          "modes_agree": true,
+          "planted": "reads through a pointer argument return 1",
+          "result_use": {
+            "at": "0x37c39",
+            "by": "overwritten"
+          },
+          "sdk": "0x11008001",
+          "sound_ceiling": 1,
+          "stack_written": 0
+        }
+      ],
+      "float_arity": {
+        "ceiling": {
+          "assumes": "each caller was compiled against Sony's prototype, so a vector register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the eight vector argument registers only: a ninth float argument would go on the stack",
+          "callers": ["NPXS21005/eboot.bin:fn_37be0:0x37c26"],
+          "method": "the caller run to each call site in both import-return modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the clobber marker an earlier emulated call left there (decision-7, applied to the vector registers). A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
+          "source": "1 call site(s) in 1 caller image(s) of Sony's applications, /system_ex/app, firmware 11.00",
+          "task": "ABI-38",
+          "value": 0
+        }
+      },
+      "not_established": {},
+      "return_use": {
+        "address": 0,
+        "assumes": "each caller was compiled against Sony's prototype. ⚠ A read shows the width this caller uses, and a caller may use fewer bits than the callee returns; the widest read bounds the return from below and never gives its type. An extension is one compiler's reading of one caller's declaration, and an address use says the caller treats it as a pointer",
+        "call_before": 0,
+        "method": "each caller run to its call site, the call emulated, and the caller's own code followed to its first use of rax: a read (its width, whether sign- or zero-extended, whether as an address), a write before any read, a return with it unread, or another call first. Counted over the call sites reached",
+        "overwritten": 3,
+        "reads": {},
+        "returned": 0,
+        "sign_extended": 0,
+        "sites": 3,
+        "source": "3 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "task": "ABI-28",
+        "widest_read": null,
+        "zero_extended": 0
+      },
+      "stack_arity": {
+        "ceiling": {
+          "assumes": "each caller was compiled against Sony's prototype, and a callee may overwrite its stack arguments, so a caller writes them again before every call: an eightbyte it did not write since its previous call is no argument. ⚠ A local the caller wrote there counts too, which only raises the bound",
+          "callers": ["NPXS21005/eboot.bin:fn_37be0:0x37c26"],
+          "method": "the caller run to each call site in both import-return modes, and the eightbytes above rsp at the call that the caller's own code wrote since its previous call, pushes included: 1 + the highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
+          "source": "1 call site(s) in 1 caller image(s) of Sony's applications, /system_ex/app, firmware 11.00",
+          "task": "ABI-31",
+          "value": 0
+        }
+      },
+      "usage": {
+        "after": [
+          {
+            "count": 2,
+            "nid": "hcuQgD53UxM",
+            "sample": "NPXS21005/eboot.bin:fn_37930:0x37999"
+          },
+          {
+            "count": 1,
+            "nid": "m5wN+SwZOR4",
+            "sample": "NPXS21005/eboot.bin:fn_37930:0x37999"
+          }
+        ],
+        "assumes": "the run takes one path through each caller, the one the probe's emulated returns and any plant led it down, so an import on another path is missing and one the probe's values alone led to may be present. A window counts imports the caller and what it called in its own image did, by NID; a call through a pointer the probe could not follow is not in it. A neighbour is order in one run, not a dependency between the two functions",
+        "before": [
+          {
+            "count": 1,
+            "nid": "HarYYlaFGJY",
+            "sample": "NPXS21005/eboot.bin:fn_37be0:0x37c26"
+          },
+          {
+            "count": 1,
+            "nid": "Hvd3S--n25w",
+            "sample": "NPXS21005/eboot.bin:fn_37be0:0x37c26"
+          },
+          {
+            "count": 1,
+            "nid": "U1t1SoJvV-A",
+            "sample": "NPXS21005/eboot.bin:fn_37930:0x37999"
+          },
+          {
+            "count": 1,
+            "nid": "VJ6oMq-Di2U",
+            "sample": "NPXS21005/eboot.bin:fn_37930:0x37999"
+          },
+          {
+            "count": 1,
+            "nid": "hcuQgD53UxM",
+            "sample": "NPXS21005/eboot.bin:fn_37930:0x37a79"
+          },
+          {
+            "count": 1,
+            "nid": "m5wN+SwZOR4",
+            "sample": "NPXS21005/eboot.bin:fn_37930:0x37a79"
+          }
+        ],
+        "distinct": {
+          "after": 2,
+          "before": 6
+        },
+        "method": "each caller run to its call site, every call through one of the caller's imports recorded in run order; per site, the imports its run called just before and just after it, within the window. Aggregated over the corpus's call sites: per NID, how many sites had it in their window, and the first such site",
+        "sites": 3,
+        "source": "3 call site(s) in 1 caller image(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "task": "ABI-54",
+        "window": 3
+      }
+    },
+    "TOhg7P6kTH4": {
+      "assumptions": {},
+      "callers": [
+        {
+          "accepted": false,
+          "after": [],
+          "arg_address": [false, false, false, false, false, false],
+          "arg_writers": [
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            }
+          ],
+          "arg_zero": [false, false, false, false, false, false],
+          "before": ["hcuQgD53UxM", "m5wN+SwZOR4", "fMP5NHUOaMk"],
+          "first_call": false,
+          "float_sound_ceiling": 0,
+          "id": "NPXS21005/eboot.bin:fn_359a0:0x35a3e",
+          "if_nothing_forwarded": 0,
+          "image_sha256": "a386ff90ac98d28c7210aac58e95a716c7c71f59082a31ae786337d0d6a1ba71",
+          "modes_agree": null,
+          "planted": null,
+          "result_use": {
+            "address": false,
+            "at": "0x35a43",
+            "bits": 32,
+            "by": "read",
+            "extend": null
+          },
+          "sdk": "0x11008001",
+          "sound_ceiling": 0,
+          "stack_written": 0
+        }
+      ],
+      "not_established": {
+        "ceiling": "1 call site(s) examined, 1 reached, and none counted: a later call must be reached in both import-return modes and agree (decision-7)",
+        "float_ceiling": "1 call site(s) reached, and none counted: a later call must be reached in both import-return modes and agree (decision-7)",
+        "stack_ceiling": "1 call site(s) reached, and none counted: a later call must be reached in both import-return modes and agree"
+      },
+      "return_use": {
+        "address": 0,
+        "assumes": "each caller was compiled against Sony's prototype. ⚠ A read shows the width this caller uses, and a caller may use fewer bits than the callee returns; the widest read bounds the return from below and never gives its type. An extension is one compiler's reading of one caller's declaration, and an address use says the caller treats it as a pointer",
+        "call_before": 0,
+        "method": "each caller run to its call site, the call emulated, and the caller's own code followed to its first use of rax: a read (its width, whether sign- or zero-extended, whether as an address), a write before any read, a return with it unread, or another call first. Counted over the call sites reached",
+        "overwritten": 0,
+        "reads": {
+          "32": 1
+        },
+        "returned": 0,
+        "sign_extended": 0,
+        "sites": 1,
+        "source": "1 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "task": "ABI-28",
+        "widest_read": 32,
+        "zero_extended": 0
+      },
+      "usage": {
+        "after": [],
+        "assumes": "the run takes one path through each caller, the one the probe's emulated returns and any plant led it down, so an import on another path is missing and one the probe's values alone led to may be present. A window counts imports the caller and what it called in its own image did, by NID; a call through a pointer the probe could not follow is not in it. A neighbour is order in one run, not a dependency between the two functions",
+        "before": [
+          {
+            "count": 1,
+            "nid": "fMP5NHUOaMk",
+            "sample": "NPXS21005/eboot.bin:fn_359a0:0x35a3e"
+          },
+          {
+            "count": 1,
+            "nid": "hcuQgD53UxM",
+            "sample": "NPXS21005/eboot.bin:fn_359a0:0x35a3e"
+          },
+          {
+            "count": 1,
+            "nid": "m5wN+SwZOR4",
+            "sample": "NPXS21005/eboot.bin:fn_359a0:0x35a3e"
+          }
+        ],
+        "distinct": {
+          "after": 0,
+          "before": 3
+        },
+        "method": "each caller run to its call site, every call through one of the caller's imports recorded in run order; per site, the imports its run called just before and just after it, within the window. Aggregated over the corpus's call sites: per NID, how many sites had it in their window, and the first such site",
+        "sites": 1,
+        "source": "1 call site(s) in 1 caller image(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "task": "ABI-54",
+        "window": 3
+      }
+    },
+    "U1t1SoJvV-A": {
+      "assumptions": {},
+      "callers": [
+        {
+          "accepted": true,
+          "after": ["VJ6oMq-Di2U", "hcuQgD53UxM", "hcuQgD53UxM"],
+          "arg_address": [false, false, false, false, false, false],
+          "arg_writers": [
+            {
+              "at": "0x37959",
+              "bits": 64,
+              "by": "instruction",
+              "source_bits": null
+            },
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "arg_zero": [false, false, false, false, false, false],
+          "before": [],
+          "first_call": true,
+          "float_sound_ceiling": 8,
+          "id": "NPXS21005/eboot.bin:fn_37930:0x3795c",
+          "if_nothing_forwarded": 1,
+          "image_sha256": "a386ff90ac98d28c7210aac58e95a716c7c71f59082a31ae786337d0d6a1ba71",
+          "modes_agree": true,
+          "planted": null,
+          "result_use": {
+            "address": false,
+            "at": "0x37961",
+            "bits": 64,
+            "by": "read",
+            "extend": null
+          },
+          "sdk": "0x11008001",
+          "sound_ceiling": 6,
+          "stack_written": 11
+        }
+      ],
+      "not_established": {
+        "ceiling": "1 call site(s) counted and none bounds the register arguments below 6: at a first call nothing is clobbered, and a register that may hold a forwarded argument is not evidence against one (decision-7)",
+        "float_ceiling": "1 call site(s) counted and none bounds the vector argument registers below 8: at a first call nothing is clobbered, and an untouched register may hold a forwarded argument"
+      },
+      "return_use": {
+        "address": 0,
+        "assumes": "each caller was compiled against Sony's prototype. ⚠ A read shows the width this caller uses, and a caller may use fewer bits than the callee returns; the widest read bounds the return from below and never gives its type. An extension is one compiler's reading of one caller's declaration, and an address use says the caller treats it as a pointer",
+        "call_before": 0,
+        "method": "each caller run to its call site, the call emulated, and the caller's own code followed to its first use of rax: a read (its width, whether sign- or zero-extended, whether as an address), a write before any read, a return with it unread, or another call first. Counted over the call sites reached",
+        "overwritten": 0,
+        "reads": {
+          "64": 1
+        },
+        "returned": 0,
+        "sign_extended": 0,
+        "sites": 1,
+        "source": "1 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "task": "ABI-28",
+        "widest_read": 64,
+        "zero_extended": 0
+      },
+      "stack_arity": {
+        "ceiling": {
+          "assumes": "each caller was compiled against Sony's prototype, and a callee may overwrite its stack arguments, so a caller writes them again before every call: an eightbyte it did not write since its previous call is no argument. ⚠ A local the caller wrote there counts too, which only raises the bound",
+          "callers": ["NPXS21005/eboot.bin:fn_37930:0x3795c"],
+          "method": "the caller run to each call site in both import-return modes, and the eightbytes above rsp at the call that the caller's own code wrote since its previous call, pushes included: 1 + the highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
+          "source": "1 call site(s) in 1 caller image(s) of Sony's applications, /system_ex/app, firmware 11.00",
+          "task": "ABI-31",
+          "value": 11
+        }
+      },
+      "usage": {
+        "after": [
+          {
+            "count": 1,
+            "nid": "VJ6oMq-Di2U",
+            "sample": "NPXS21005/eboot.bin:fn_37930:0x3795c"
+          },
+          {
+            "count": 1,
+            "nid": "hcuQgD53UxM",
+            "sample": "NPXS21005/eboot.bin:fn_37930:0x3795c"
+          }
+        ],
+        "assumes": "the run takes one path through each caller, the one the probe's emulated returns and any plant led it down, so an import on another path is missing and one the probe's values alone led to may be present. A window counts imports the caller and what it called in its own image did, by NID; a call through a pointer the probe could not follow is not in it. A neighbour is order in one run, not a dependency between the two functions",
+        "before": [],
+        "distinct": {
+          "after": 2,
+          "before": 0
+        },
+        "method": "each caller run to its call site, every call through one of the caller's imports recorded in run order; per site, the imports its run called just before and just after it, within the window. Aggregated over the corpus's call sites: per NID, how many sites had it in their window, and the first such site",
+        "sites": 1,
+        "source": "1 call site(s) in 1 caller image(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "task": "ABI-54",
+        "window": 3
+      }
+    },
+    "VJ6oMq-Di2U": {
+      "assumptions": {},
+      "caller_classes": [
+        {
+          "assumes": "each caller was compiled against Sony's prototype, so what it passes is of the parameter's type. ⚠ A pointer to memory the probe did not map is not recognised, and an integer written at 64 bits is not told from a pointer",
+          "class": "pointer",
+          "method": "each caller run to its call site, and each argument register read at the call below the callee's floor: an address of the caller's stack, its module or a pointer it was given is a pointer; a value other than zero that the caller's own code last wrote narrower than 64 bits is an integer. Zero decides nothing, since xor edi, edi is how a NULL pointer is passed",
+          "position": 1,
+          "sites": 1,
+          "source": "1 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
+          "task": "ABI-41"
+        }
+      ],
+      "callers": [
+        {
+          "accepted": false,
+          "after": ["hcuQgD53UxM", "hcuQgD53UxM", "m5wN+SwZOR4"],
+          "arg_address": [false, true, false, false, false, false],
+          "arg_writers": [
+            {
+              "at": "0x3796a",
+              "bits": 64,
+              "by": "instruction",
+              "source_bits": null
+            },
+            {
+              "at": "0x37966",
+              "bits": 64,
+              "by": "instruction",
+              "source_bits": null
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            }
+          ],
+          "arg_zero": [false, false, false, false, false, false],
+          "before": ["U1t1SoJvV-A"],
+          "first_call": false,
+          "float_sound_ceiling": 0,
+          "id": "NPXS21005/eboot.bin:fn_37930:0x37978",
+          "if_nothing_forwarded": 2,
+          "image_sha256": "a386ff90ac98d28c7210aac58e95a716c7c71f59082a31ae786337d0d6a1ba71",
+          "modes_agree": null,
+          "planted": null,
+          "result_use": {
+            "address": false,
+            "at": "0x3797d",
+            "bits": 32,
+            "by": "read",
+            "extend": null
+          },
+          "sdk": "0x11008001",
+          "sound_ceiling": 2,
+          "stack_written": 4
+        }
+      ],
+      "not_established": {
+        "ceiling": "1 call site(s) examined, 1 reached, and none counted: a later call must be reached in both import-return modes and agree (decision-7)",
+        "float_ceiling": "1 call site(s) reached, and none counted: a later call must be reached in both import-return modes and agree (decision-7)",
+        "stack_ceiling": "1 call site(s) reached, and none counted: a later call must be reached in both import-return modes and agree"
+      },
+      "return_use": {
+        "address": 0,
+        "assumes": "each caller was compiled against Sony's prototype. ⚠ A read shows the width this caller uses, and a caller may use fewer bits than the callee returns; the widest read bounds the return from below and never gives its type. An extension is one compiler's reading of one caller's declaration, and an address use says the caller treats it as a pointer",
+        "call_before": 0,
+        "method": "each caller run to its call site, the call emulated, and the caller's own code followed to its first use of rax: a read (its width, whether sign- or zero-extended, whether as an address), a write before any read, a return with it unread, or another call first. Counted over the call sites reached",
+        "overwritten": 0,
+        "reads": {
+          "32": 1
+        },
+        "returned": 0,
+        "sign_extended": 0,
+        "sites": 1,
+        "source": "1 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "task": "ABI-28",
+        "widest_read": 32,
+        "zero_extended": 0
+      },
+      "usage": {
+        "after": [
+          {
+            "count": 1,
+            "nid": "hcuQgD53UxM",
+            "sample": "NPXS21005/eboot.bin:fn_37930:0x37978"
+          },
+          {
+            "count": 1,
+            "nid": "m5wN+SwZOR4",
+            "sample": "NPXS21005/eboot.bin:fn_37930:0x37978"
+          }
+        ],
+        "assumes": "the run takes one path through each caller, the one the probe's emulated returns and any plant led it down, so an import on another path is missing and one the probe's values alone led to may be present. A window counts imports the caller and what it called in its own image did, by NID; a call through a pointer the probe could not follow is not in it. A neighbour is order in one run, not a dependency between the two functions",
+        "before": [
+          {
+            "count": 1,
+            "nid": "U1t1SoJvV-A",
+            "sample": "NPXS21005/eboot.bin:fn_37930:0x37978"
+          }
+        ],
+        "distinct": {
+          "after": 2,
+          "before": 1
+        },
+        "method": "each caller run to its call site, every call through one of the caller's imports recorded in run order; per site, the imports its run called just before and just after it, within the window. Aggregated over the corpus's call sites: per NID, how many sites had it in their window, and the first such site",
+        "sites": 1,
+        "source": "1 call site(s) in 1 caller image(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "task": "ABI-54",
+        "window": 3
+      }
+    }
+  },
+  "library": "libSceUsbd",
+  "schema": "ps4-abi-callers/2",
+  "structures": {
+    "libSceUsbd:8qB9Ar4P5nc:arg0": {
+      "caller_writes": {
+        "assumes": "what a caller wrote before passing a pointer is what that caller passes, on the path the run took. ⚠ A neighbouring local of the caller's is indistinguishable from a field, so a write here may belong to another object; one many callers agree on is stronger. Never a size: nothing here says where the object ends. Callers: Sony's applications, /system_ex/app, firmware 11.00",
+        "method": "each caller run to its call site with every instruction's writes recorded; for an argument register pointing at the caller's stack or module, every write into the 512 bytes after the pointer that no later write wholly covered, as the bytes held it at the call. Aggregated over call sites by offset and width",
+        "sites": 1,
+        "task": "ABI-24",
+        "writes": [
+          {
+            "offset": 12,
+            "sites": 1,
+            "values": ["00000000"],
+            "width": 4
+          },
+          {
+            "offset": 24,
+            "sites": 1,
+            "values": ["00000000000000000000000000000000"],
+            "width": 16
+          },
+          {
+            "offset": 40,
+            "sites": 1,
+            "values": ["0000000000000000"],
+            "width": 8
+          },
+          {
+            "import_value": true,
+            "offset": 48,
+            "sites": 1,
+            "values": ["00a80f3900000000"],
+            "width": 8
+          }
+        ]
+      },
+      "from": {
+        "arg": 0,
+        "function_nid": "8qB9Ar4P5nc"
+      }
+    },
+    "libSceUsbd:VJ6oMq-Di2U:arg1": {
+      "caller_writes": {
+        "assumes": "what a caller wrote before passing a pointer is what that caller passes, on the path the run took. ⚠ A neighbouring local of the caller's is indistinguishable from a field, so a write here may belong to another object; one many callers agree on is stronger. Never a size: nothing here says where the object ends. Callers: Sony's applications, /system_ex/app, firmware 11.00",
+        "method": "each caller run to its call site with every instruction's writes recorded; for an argument register pointing at the caller's stack or module, every write into the 512 bytes after the pointer that no later write wholly covered, as the bytes held it at the call. Aggregated over call sites by offset and width",
+        "sites": 1,
+        "task": "ABI-24",
+        "writes": [
+          {
+            "offset": 0,
+            "sites": 1,
+            "values": ["0000000000000000"],
+            "width": 8
+          },
+          {
+            "import_value": true,
+            "offset": 8,
+            "sites": 1,
+            "values": ["00a80f3900000000"],
+            "width": 8
+          }
+        ]
+      },
+      "from": {
+        "arg": 1,
+        "function_nid": "VJ6oMq-Di2U"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "ps4-abi",
+      "revision": "sha256:45a6c2dfd105a84789786c78e069e9145506f8437590506b5778c4f8ee43fddc"
+    }
+  ]
+}
