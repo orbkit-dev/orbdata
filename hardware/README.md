@@ -15,7 +15,7 @@ Each run is two files:
   against the klog.
 
 Since ABI-83 a run recorded by `ps4-abi record` (or `ps4-abi run`, ABI-56) is a directory,
-`hardware/<run>/`, holding `run.klog`, a generated `run.json` (`ps4-abi-hw-run/2`) and the experiment's
+`hardware/<run>/`, holding `run.klog`, a generated `run.json` (`orbatlas-hw-run-dir/1`) and the experiment's
 source; `docs/hardware-schema.md`, "Recording a run". The experiments themselves are in
 `hardware/experiments/`. The flat runs below stay as they were received.
 
