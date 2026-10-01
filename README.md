@@ -16,3 +16,9 @@ made the data, where each data directory is and what the store must hold to make
 No console binary is in this repository: the binaries the data was measured from live in the
 person's store, outside it. The history up to here is ps4-abi's (its b2e04c4), cut to these
 directories.
+
+## Using it
+
+Open it with orbatlas: `orbatlas <this directory>`, or name it as `project = "<path>"` in
+`~/.config/orbatlas/config.toml`. Building orbatlas, the configuration file, the store and the
+command line are in [orbatlas's README](https://github.com/orbkit-dev/orbatlas#readme).
