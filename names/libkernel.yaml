@@ -21,10 +21,14 @@ functions:
   - {"for": ["returns"], "kind": "freebsd", "commit": "5ed7eb0d97ba4436218e810f61bd059acba984c2", "at": "sys/kern/syscalls.master:366"}
   note: "Prototype copied from FreeBSD sys/kern/syscalls.master at 5ed7eb0d97ba, syscall 188: `int stat(char *path, struct stat *ub);` Measured (ABI-5): sceKernelStat reaches syscall 188 and only it, moves no argument before it, and its floor equals the syscall's arity. ⚠ That is evidence about the shape of the interface, not its behaviour: whether Sony changed what the syscall does behind the same number is not measured. `struct stat` is FreeBSD's; its layout comes from the platform headers, not from here."
 - function: "sceKernelFstat"
+  ready: true
   returns: "int"
   params:
   - {"name": "fd", "type": "int", "sources": [{"for": ["name", "type"], "kind": "freebsd", "commit": "5ed7eb0d97ba4436218e810f61bd059acba984c2", "at": "sys/kern/syscalls.master:367"}]}
-  - {"name": "sb", "type": "struct stat *", "sources": [{"for": ["name", "type"], "kind": "freebsd", "commit": "5ed7eb0d97ba4436218e810f61bd059acba984c2", "at": "sys/kern/syscalls.master:367"}]}
+  - {"name": "sb", "type": "struct stat *", "sources": [{"for": ["name"], "kind": "freebsd", "commit": "5ed7eb0d97ba", "at": "lib/libc/sys/stat.2:49"}, {"for": ["name"], "kind": "freebsd", "commit": "4e26149e5c0c", "at": "lib/libc/sys/stat.2:50"}, {"for": ["name"], "kind": "argument-flow", "chain": "argument 1 of sceKernelFstat reaches parameter 1 of _fstat, whole, at 0x16404, unmoved, an argument because it is below the measured floor 2 (measured/libkernel.json flows, ABI-53); that parameter is sb from FreeBSD's lib/libc/sys/stat.2:49 at FreeBSD 11 @ 5ed7eb0d97ba, agreeing with its measurement"}, {"for": ["name"], "kind": "argument-flow", "chain": "argument 1 of sceKernelFstat reaches parameter 1 of _fstat, whole, at 0x16404, unmoved, an argument because it is below the measured floor 2 (measured/libkernel.json flows, ABI-53); that parameter is sb from FreeBSD's lib/libc/sys/stat.2:50 at FreeBSD 9 @ 4e26149e5c0c, agreeing with its measurement"}, {"for": ["name"], "kind": "argument-flow", "chain": "argument 1 of sceKernelFstat reaches parameter 1 of _fstat, whole, at 0x16404, unmoved, an argument because it is below the measured floor 2 (measured/libkernel.json flows, ABI-53); then argument 1 of _fstat reaches parameter 1 of syscall 189, whole, at 0x9da, unmoved, an argument because it is below the measured floor 2 (measured/libkernel.json flows, ABI-53); that parameter is sb from FreeBSD's sys/kern/syscalls.master:367 at 5ed7eb0d97ba"}, {"for": ["name"], "kind": "argument-flow", "chain": "argument 1 of sceKernelFstat reaches parameter 1 of fstat, whole, at 0x16404, unmoved, an argument because it is below the measured floor 2 (measured/libkernel.json flows, ABI-53); that parameter is sb from FreeBSD's lib/libc/sys/stat.2:49 at FreeBSD 11 @ 5ed7eb0d97ba, agreeing with its measurement"}, {"for": ["name"], "kind": "argument-flow", "chain": "argument 1 of sceKernelFstat reaches parameter 1 of fstat, whole, at 0x16404, unmoved, an argument because it is below the measured floor 2 (measured/libkernel.json flows, ABI-53); that parameter is sb from FreeBSD's lib/libc/sys/stat.2:50 at FreeBSD 9 @ 4e26149e5c0c, agreeing with its measurement"}, {"for": ["name"], "kind": "argument-flow", "chain": "argument 1 of sceKernelFstat reaches parameter 1 of fstat, whole, at 0x16404, unmoved, an argument because it is below the measured floor 2 (measured/libkernel.json flows, ABI-53); then argument 1 of fstat reaches parameter 1 of syscall 189, whole, at 0x9da, unmoved, an argument because it is below the measured floor 2 (measured/libkernel.json flows, ABI-53); that parameter is sb from FreeBSD's sys/kern/syscalls.master:367 at 5ed7eb0d97ba"}, {"for": ["name"], "kind": "argument-flow", "chain": "argument 1 of sceKernelFstat reaches parameter 1 of syscall 189, whole, at 0x9da, unmoved, an argument because it is below the measured floor 2 (measured/libkernel.json flows, ABI-53); that parameter is sb from FreeBSD's sys/kern/syscalls.master:367 at 5ed7eb0d97ba"}, {"for": ["type"], "kind": "freebsd", "commit": "5ed7eb0d97ba4436218e810f61bd059acba984c2", "at": "sys/kern/syscalls.master:367"}], "note": "name and type proposed from FreeBSD's lib/libc/sys/stat.2:49 at FreeBSD 11 @ 5ed7eb0d97ba (BSD licence), matched by the errno-wrapper template: every argument goes to _fstat (ABI-43), agreeing with the measurement (decision-15), accepted by a person name and type proposed from FreeBSD's lib/libc/sys/stat.2:50 at FreeBSD 9 @ 4e26149e5c0c (BSD licence), matched by the errno-wrapper template: every argument goes to _fstat (ABI-43), agreeing with the measurement (decision-15), accepted by a person"}
+  carry:
+  - {"section": "DESCRIPTION", "paragraphs": ["c78a3957", "d7b1def9", "dc353008", "cb15637f", "1644e111", "6732f21a", "e20132c3", "8917be6f", "0e573b59", "75b444b2"]}
+  - {"section": "ERRORS", "paragraphs": ["eaffc259"]}
   sources:
   - {"for": ["returns"], "kind": "freebsd", "commit": "5ed7eb0d97ba4436218e810f61bd059acba984c2", "at": "sys/kern/syscalls.master:367"}
   note: "Prototype copied from FreeBSD sys/kern/syscalls.master at 5ed7eb0d97ba, syscall 189: `int fstat(int fd, struct stat *sb);` Measured (ABI-5): sceKernelFstat reaches syscall 189 and only it, moves no argument before it, and its floor equals the syscall's arity. ⚠ That is evidence about the shape of the interface, not its behaviour: whether Sony changed what the syscall does behind the same number is not measured. `struct stat` is FreeBSD's; its layout comes from the platform headers, not from here."
@@ -66,3 +70,19 @@ functions:
   sources:
   - {"for": ["function", "returns"], "kind": "console-run", "run": "2026-09-27-nonsce1"}
   note: "Named and declared after a console run (ABI-57, decision-19): 2026-09-27-nonsce1 called getargc twice and it answered 2 both times, with the upper half of rax zero; argv[argc] was NULL."
+- function: "sceKernelGetProcessTime"
+  ready: true
+  returns: "int64_t"
+  doc: "CPU time process used since it was started."
+  see_also: ["clock_gettime(2)"]
+  sources:
+  - {"for": ["returns"], "kind": "reading", "image": "libkernel.sprx", "at": "0x14da5"}
+  - {"for": ["doc"], "kind": "reading", "image": "libkernel.sprx", "at": "0x14d70"}
+
+constants:
+- set: "clockid_t"
+  kind: "enum"
+  from: {"tree": "11", "header": "sys/sys/time.h", "prefix": "CLOCK_"}
+
+bindings:
+- {"set": "clockid_t", "type": "clockid_t", "sources": [{"for": ["binding"], "kind": "freebsd", "commit": "5ed7eb0d97ba4436218e810f61bd059acba984c2", "at": "sys/sys/time.h:384"}]}
