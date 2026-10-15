@@ -211,6 +211,33 @@
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0x1081",
+            "bits": 32,
+            "in": "0xfb0",
+            "set_at": "0x1075",
+            "signed": -2135162625,
+            "value": "0x80bc00ff"
+          },
+          {
+            "at": "0x1081",
+            "in": "0xfb0",
+            "none": "call",
+            "set_at": "0x104e"
+          },
+          {
+            "at": "0x1081",
+            "in": "0xfb0",
+            "none": "other",
+            "set_at": "0x1065"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
+      },
       "returns": [
         {
           "assumes": "the run followed one path, and a return on another may write another width. ⚠ A width of an instruction, not of the return type, in either direction: a 32-bit write also returns a 64-bit value whose upper half is zero, and an int32_t may be returned by a 64-bit write whose upper half its caller ignores (a fixture compiled from tiny.c, ABI-18). Nothing here tells a signed value from an unsigned one or a pointer from an integer. Nor does it tell a return value from scratch: a void function that last used eax for something else shows that width too. import_value says rax holds another module's value, as a stack-protector check leaves it. The ret is the function's own only as far as the export's st_size bounds it",
@@ -270,6 +297,41 @@
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
+      },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0xdb21",
+            "bits": 32,
+            "in": "0xda40",
+            "set_at": "0xdb15",
+            "signed": 0,
+            "value": "0x0"
+          },
+          {
+            "at": "0xdb21",
+            "bits": 32,
+            "in": "0xda40",
+            "set_at": "0xdb15",
+            "signed": -2135162871,
+            "value": "0x80bc0009"
+          },
+          {
+            "at": "0xdb21",
+            "in": "0xda40",
+            "none": "call",
+            "set_at": "0xdaa2"
+          },
+          {
+            "at": "0xdb21",
+            "in": "0xda40",
+            "none": "load",
+            "set_at": "0xdb07"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
       },
       "uses": {
         "assumes": "the run followed one path, so an instruction it never reached is silence, not absence. ⚠ The probe's report keeps no order between these, so which of them came first is not recorded here: the sites are sorted by address, which is not the order they ran in. A value arriving at a syscall unmoved is counted only where FreeBSD's table says the syscall reads that position, and even then the function itself may never have touched it",
@@ -406,6 +468,192 @@
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0x23b5",
+            "bits": 32,
+            "in": "0x1e00",
+            "set_at": "0x23a4",
+            "signed": -2135162879,
+            "value": "0x80bc0001"
+          },
+          {
+            "at": "0x23b5",
+            "bits": 32,
+            "in": "0x1e00",
+            "set_at": "0x23a4",
+            "signed": -2135162874,
+            "value": "0x80bc0006"
+          },
+          {
+            "at": "0x23b5",
+            "bits": 32,
+            "in": "0x1e00",
+            "set_at": "0x23a4",
+            "signed": -2135162864,
+            "value": "0x80bc0010"
+          },
+          {
+            "at": "0x23b5",
+            "bits": 32,
+            "in": "0x1e00",
+            "set_at": "0x23a4",
+            "signed": -2135162863,
+            "value": "0x80bc0011"
+          },
+          {
+            "at": "0x23b5",
+            "bits": 32,
+            "in": "0x1e00",
+            "set_at": "0x23a4",
+            "signed": -2135162862,
+            "value": "0x80bc0012"
+          },
+          {
+            "at": "0x23b5",
+            "bits": 32,
+            "in": "0x1e00",
+            "set_at": "0x23a4",
+            "signed": -2135162861,
+            "value": "0x80bc0013"
+          },
+          {
+            "at": "0x23b5",
+            "bits": 32,
+            "in": "0x1e00",
+            "set_at": "0x23a4",
+            "signed": -2135162860,
+            "value": "0x80bc0014"
+          },
+          {
+            "at": "0x23b5",
+            "bits": 32,
+            "in": "0x1e00",
+            "set_at": "0x23a4",
+            "signed": -2135162859,
+            "value": "0x80bc0015"
+          },
+          {
+            "at": "0x23b5",
+            "bits": 32,
+            "in": "0x1e00",
+            "set_at": "0x23a4",
+            "signed": -2135162858,
+            "value": "0x80bc0016"
+          },
+          {
+            "at": "0x23b5",
+            "bits": 32,
+            "in": "0x1e00",
+            "set_at": "0x23a4",
+            "signed": -2135162857,
+            "value": "0x80bc0017"
+          },
+          {
+            "at": "0x23b5",
+            "bits": 32,
+            "in": "0x1e00",
+            "set_at": "0x23a4",
+            "signed": -2135162856,
+            "value": "0x80bc0018"
+          },
+          {
+            "at": "0x23b5",
+            "bits": 32,
+            "in": "0x1e00",
+            "set_at": "0x23a4",
+            "signed": -2135162855,
+            "value": "0x80bc0019"
+          },
+          {
+            "at": "0x23b5",
+            "bits": 32,
+            "in": "0x1e00",
+            "set_at": "0x23a4",
+            "signed": -2135162854,
+            "value": "0x80bc001a"
+          },
+          {
+            "at": "0x23b5",
+            "bits": 32,
+            "in": "0x1e00",
+            "set_at": "0x23a4",
+            "signed": -2135162853,
+            "value": "0x80bc001b"
+          },
+          {
+            "at": "0x23b5",
+            "bits": 32,
+            "in": "0x1e00",
+            "set_at": "0x23a4",
+            "signed": -2135162852,
+            "value": "0x80bc001c"
+          },
+          {
+            "at": "0x23b5",
+            "bits": 32,
+            "in": "0x1e00",
+            "set_at": "0x23a4",
+            "signed": -2135162848,
+            "value": "0x80bc0020"
+          },
+          {
+            "at": "0x23b5",
+            "bits": 32,
+            "in": "0x1e00",
+            "set_at": "0x23a4",
+            "signed": -2135162846,
+            "value": "0x80bc0022"
+          },
+          {
+            "at": "0x23b5",
+            "bits": 32,
+            "in": "0x1e00",
+            "set_at": "0x23a4",
+            "signed": -2135162832,
+            "value": "0x80bc0030"
+          },
+          {
+            "at": "0x23b5",
+            "bits": 32,
+            "in": "0x1e00",
+            "set_at": "0x23a4",
+            "signed": -2135162831,
+            "value": "0x80bc0031"
+          },
+          {
+            "at": "0x23b5",
+            "bits": 32,
+            "in": "0x1e00",
+            "set_at": "0x23a4",
+            "signed": -2135162830,
+            "value": "0x80bc0032"
+          },
+          {
+            "at": "0x23b5",
+            "bits": 32,
+            "in": "0x1e00",
+            "set_at": "0x23a4",
+            "signed": -2135162625,
+            "value": "0x80bc00ff"
+          },
+          {
+            "at": "0x23b5",
+            "in": "0x1e00",
+            "none": "entry"
+          },
+          {
+            "at": "0x23b5",
+            "in": "0x1e00",
+            "none": "call",
+            "set_at": "0x2628"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
+      },
       "returns": [
         {
           "assumes": "the run followed one path, and a return on another may write another width. ⚠ A width of an instruction, not of the return type, in either direction: a 32-bit write also returns a 64-bit value whose upper half is zero, and an int32_t may be returned by a 64-bit write whose upper half its caller ignores (a fixture compiled from tiny.c, ABI-18). Nothing here tells a signed value from an unsigned one or a pointer from an integer. Nor does it tell a return value from scratch: a void function that last used eax for something else shows that width too. import_value says rax holds another module's value, as a stack-protector check leaves it. The ret is the function's own only as far as the export's st_size bounds it",
@@ -534,6 +782,35 @@
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
+      },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0x67a9",
+            "bits": 32,
+            "in": "0x6100",
+            "set_at": "0x6799",
+            "signed": 0,
+            "value": "0x0"
+          },
+          {
+            "at": "0x67a9",
+            "bits": 32,
+            "in": "0x6100",
+            "set_at": "0x6799",
+            "signed": -2135162876,
+            "value": "0x80bc0004"
+          },
+          {
+            "at": "0x67a9",
+            "in": "0x6100",
+            "none": "other",
+            "set_at": "0x675c"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
       },
       "returns": [
         {
@@ -678,6 +955,57 @@
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0xe113",
+            "bits": 32,
+            "in": "0xde90",
+            "set_at": "0xe105",
+            "signed": 0,
+            "value": "0x0"
+          },
+          {
+            "at": "0xe113",
+            "bits": 32,
+            "in": "0xde90",
+            "set_at": "0xe105",
+            "signed": -2135162878,
+            "value": "0x80bc0002"
+          },
+          {
+            "at": "0xe113",
+            "bits": 32,
+            "in": "0xde90",
+            "set_at": "0xe105",
+            "signed": -2135162871,
+            "value": "0x80bc0009"
+          },
+          {
+            "at": "0xe113",
+            "bits": 32,
+            "in": "0xde90",
+            "set_at": "0xe105",
+            "signed": -2135160903,
+            "value": "0x80bc07b9"
+          },
+          {
+            "at": "0xe113",
+            "in": "0xde90",
+            "none": "call",
+            "set_at": "0xdf6c"
+          },
+          {
+            "at": "0xe113",
+            "in": "0xde90",
+            "none": "load",
+            "set_at": "0xe0f6"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
+      },
       "uses": {
         "assumes": "the run followed one path, so an instruction it never reached is silence, not absence. ⚠ The probe's report keeps no order between these, so which of them came first is not recorded here: the sites are sorted by address, which is not the order they ran in. A value arriving at a syscall unmoved is counted only where FreeBSD's table says the syscall reads that position, and even then the function itself may never have touched it",
         "method": "sigprobe run of the callee: every instruction the run tied to an argument register's planted value. A read or a write through it as a pointer (the field's instruction), a move of it into another argument register before a call (the call), its arrival at a syscall (the syscall), the first instruction other than a move that read its value, in its own register or a copy a move made (ABI-130), and for a vector register the instruction that read it before anything wrote it",
@@ -803,6 +1131,51 @@
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0x1df1",
+            "bits": 32,
+            "in": "0x1d70",
+            "set_at": "0x1de9",
+            "signed": 0,
+            "value": "0x0"
+          },
+          {
+            "at": "0x1df1",
+            "bits": 32,
+            "in": "0x1d70",
+            "set_at": "0x1de9",
+            "signed": -2135162878,
+            "value": "0x80bc0002"
+          },
+          {
+            "at": "0x1df1",
+            "bits": 32,
+            "in": "0x1d70",
+            "set_at": "0x1de9",
+            "signed": -2135162871,
+            "value": "0x80bc0009"
+          },
+          {
+            "at": "0x1df1",
+            "bits": 32,
+            "in": "0x1d70",
+            "set_at": "0x1de9",
+            "signed": -2135162625,
+            "value": "0x80bc00ff"
+          },
+          {
+            "at": "0x1df1",
+            "in": "0x1d70",
+            "none": "other",
+            "set_at": "0x1dd3"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
+      },
       "returns": [
         {
           "assumes": "the run followed one path, and a return on another may write another width. ⚠ A width of an instruction, not of the return type, in either direction: a 32-bit write also returns a 64-bit value whose upper half is zero, and an int32_t may be returned by a 64-bit write whose upper half its caller ignores (a fixture compiled from tiny.c, ABI-18). Nothing here tells a signed value from an unsigned one or a pointer from an integer. Nor does it tell a return value from scratch: a void function that last used eax for something else shows that width too. import_value says rax holds another module's value, as a stack-protector check leaves it. The ret is the function's own only as far as the export's st_size bounds it",
@@ -878,6 +1251,25 @@
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
+      },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0xed94",
+            "in": "0xed40",
+            "none": "call",
+            "set_at": "0xed79"
+          },
+          {
+            "at": "0xed94",
+            "in": "0xed40",
+            "none": "load",
+            "set_at": "0xed82"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
       },
       "returns": [
         {
@@ -1012,6 +1404,25 @@
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0xdc7c",
+            "in": "0xdbd0",
+            "none": "call",
+            "set_at": "0xdc54"
+          },
+          {
+            "at": "0xdc7c",
+            "in": "0xdbd0",
+            "none": "load",
+            "set_at": "0xdc5b"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
+      },
       "uses": {
         "assumes": "the run followed one path, so an instruction it never reached is silence, not absence. ⚠ The probe's report keeps no order between these, so which of them came first is not recorded here: the sites are sorted by address, which is not the order they ran in. A value arriving at a syscall unmoved is counted only where FreeBSD's table says the syscall reads that position, and even then the function itself may never have touched it",
         "method": "sigprobe run of the callee: every instruction the run tied to an argument register's planted value. A read or a write through it as a pointer (the field's instruction), a move of it into another argument register before a call (the call), its arrival at a syscall (the syscall), the first instruction other than a move that read its value, in its own register or a copy a move made (ABI-130), and for a vector register the instruction that read it before anything wrote it",
@@ -1097,6 +1508,25 @@
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
+      },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0xeccd",
+            "in": "0xeba0",
+            "none": "call",
+            "set_at": "0xecac"
+          },
+          {
+            "at": "0xeccd",
+            "in": "0xeba0",
+            "none": "load",
+            "set_at": "0xecb5"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
       },
       "returns": [
         {
@@ -1273,6 +1703,25 @@
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
+      },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0xe796",
+            "in": "0xe6a0",
+            "none": "call",
+            "set_at": "0xe6d9"
+          },
+          {
+            "at": "0xe796",
+            "in": "0xe6a0",
+            "none": "other",
+            "set_at": "0xe775"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
       },
       "returns": [
         {
@@ -1484,6 +1933,25 @@
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0xde75",
+            "in": "0xdd90",
+            "none": "call",
+            "set_at": "0xde41"
+          },
+          {
+            "at": "0xde75",
+            "in": "0xdd90",
+            "none": "load",
+            "set_at": "0xde52"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
+      },
       "uses": {
         "assumes": "the run followed one path, so an instruction it never reached is silence, not absence. ⚠ The probe's report keeps no order between these, so which of them came first is not recorded here: the sites are sorted by address, which is not the order they ran in. A value arriving at a syscall unmoved is counted only where FreeBSD's table says the syscall reads that position, and even then the function itself may never have touched it",
         "method": "sigprobe run of the callee: every instruction the run tied to an argument register's planted value. A read or a write through it as a pointer (the field's instruction), a move of it into another argument register before a call (the call), its arrival at a syscall (the syscall), the first instruction other than a move that read its value, in its own register or a copy a move made (ABI-130), and for a vector register the instruction that read it before anything wrote it",
@@ -1563,6 +2031,25 @@
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
+      },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0xeb8a",
+            "in": "0xeac0",
+            "none": "call",
+            "set_at": "0xeb69"
+          },
+          {
+            "at": "0xeb8a",
+            "in": "0xeac0",
+            "none": "load",
+            "set_at": "0xeb72"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
       },
       "returns": [
         {
@@ -1694,6 +2181,25 @@
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
+      },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0xe7fb",
+            "in": "0xe7a0",
+            "none": "call",
+            "set_at": "0xe7e0"
+          },
+          {
+            "at": "0xe7fb",
+            "in": "0xe7a0",
+            "none": "load",
+            "set_at": "0xe7e9"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
       },
       "returns": [
         {
@@ -1827,6 +2333,61 @@
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
+      },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0x9a6b",
+            "bits": 32,
+            "in": "0x8ee0",
+            "set_at": "0x9a5a",
+            "signed": 0,
+            "value": "0x0"
+          },
+          {
+            "at": "0x9a6b",
+            "bits": 32,
+            "in": "0x8ee0",
+            "set_at": "0x9a5a",
+            "signed": -2135162876,
+            "value": "0x80bc0004"
+          },
+          {
+            "at": "0x9a6b",
+            "bits": 32,
+            "in": "0x8ee0",
+            "set_at": "0x9a5a",
+            "signed": -2135162872,
+            "value": "0x80bc0008"
+          },
+          {
+            "at": "0x9a6b",
+            "bits": 32,
+            "in": "0x8ee0",
+            "set_at": "0x9a5a",
+            "signed": -2135162864,
+            "value": "0x80bc0010"
+          },
+          {
+            "at": "0x9a6b",
+            "in": "0x8ee0",
+            "none": "entry"
+          },
+          {
+            "at": "0x9a6b",
+            "in": "0x8ee0",
+            "none": "call",
+            "set_at": "0x90ce"
+          },
+          {
+            "at": "0x9a6b",
+            "in": "0x8ee0",
+            "none": "paths"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
       },
       "returns": [
         {
@@ -2025,6 +2586,37 @@
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0x430c",
+            "bits": 32,
+            "in": "0x4230",
+            "set_at": "0x424f",
+            "signed": 0,
+            "value": "0x0"
+          },
+          {
+            "at": "0x430c",
+            "bits": 32,
+            "in": "0x4230",
+            "set_at": "0x4271",
+            "signed": -3,
+            "value": "0xfffffffd"
+          },
+          {
+            "at": "0x430c",
+            "bits": 32,
+            "in": "0x4230",
+            "set_at": "0x4303",
+            "signed": -2,
+            "value": "0xfffffffe"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
+      },
       "returns": [
         {
           "assumes": "the run followed one path, and a return on another may write another width. ⚠ A width of an instruction, not of the return type, in either direction: a 32-bit write also returns a 64-bit value whose upper half is zero, and an int32_t may be returned by a 64-bit write whose upper half its caller ignores (a fixture compiled from tiny.c, ABI-18). Nothing here tells a signed value from an unsigned one or a pointer from an integer. Nor does it tell a return value from scratch: a void function that last used eax for something else shows that width too. import_value says rax holds another module's value, as a stack-protector check leaves it. The ret is the function's own only as far as the export's st_size bounds it",
@@ -2098,6 +2690,25 @@
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
+      },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0xeaaa",
+            "in": "0xe9e0",
+            "none": "call",
+            "set_at": "0xea89"
+          },
+          {
+            "at": "0xeaaa",
+            "in": "0xe9e0",
+            "none": "load",
+            "set_at": "0xea92"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
       },
       "returns": [
         {
@@ -2282,6 +2893,54 @@
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0xd239",
+            "in": "0xd040",
+            "none": "indirect_jump"
+          },
+          {
+            "at": "0xd539",
+            "bits": 32,
+            "in": "0xd040",
+            "set_at": "0xd529",
+            "signed": -2135162878,
+            "value": "0x80bc0002"
+          },
+          {
+            "at": "0xd539",
+            "bits": 32,
+            "in": "0xd040",
+            "set_at": "0xd529",
+            "signed": -2135162871,
+            "value": "0x80bc0009"
+          },
+          {
+            "at": "0xd539",
+            "bits": 32,
+            "in": "0xd040",
+            "set_at": "0xd529",
+            "signed": -2135160903,
+            "value": "0x80bc07b9"
+          },
+          {
+            "at": "0xd539",
+            "in": "0xd040",
+            "none": "load",
+            "set_at": "0xd502"
+          },
+          {
+            "at": "0xd539",
+            "in": "0xd040",
+            "none": "other",
+            "set_at": "0xd086"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
+      },
       "returns": [
         {
           "assumes": "the run followed one path, and a return on another may write another width. ⚠ A width of an instruction, not of the return type, in either direction: a 32-bit write also returns a 64-bit value whose upper half is zero, and an int32_t may be returned by a 64-bit write whose upper half its caller ignores (a fixture compiled from tiny.c, ABI-18). Nothing here tells a signed value from an unsigned one or a pointer from an integer. Nor does it tell a return value from scratch: a void function that last used eax for something else shows that width too. import_value says rax holds another module's value, as a stack-protector check leaves it. The ret is the function's own only as far as the export's st_size bounds it",
@@ -2420,6 +3079,37 @@
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0x4219",
+            "bits": 32,
+            "in": "0x3f70",
+            "set_at": "0x41c1",
+            "signed": -3,
+            "value": "0xfffffffd"
+          },
+          {
+            "at": "0x4219",
+            "bits": 32,
+            "in": "0x3f70",
+            "set_at": "0x41cd",
+            "signed": 0,
+            "value": "0x0"
+          },
+          {
+            "at": "0x4219",
+            "bits": 32,
+            "in": "0x3f70",
+            "set_at": "0x41fd",
+            "signed": -3,
+            "value": "0xfffffffd"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
+      },
       "returns": [
         {
           "assumes": "the run followed one path, and a return on another may write another width. ⚠ A width of an instruction, not of the return type, in either direction: a 32-bit write also returns a 64-bit value whose upper half is zero, and an int32_t may be returned by a 64-bit write whose upper half its caller ignores (a fixture compiled from tiny.c, ABI-18). Nothing here tells a signed value from an unsigned one or a pointer from an integer. Nor does it tell a return value from scratch: a void function that last used eax for something else shows that width too. import_value says rax holds another module's value, as a stack-protector check leaves it. The ret is the function's own only as far as the export's st_size bounds it",
@@ -2514,6 +3204,25 @@
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0xe68e",
+            "in": "0xe5a0",
+            "none": "call",
+            "set_at": "0xe5db"
+          },
+          {
+            "at": "0xe68e",
+            "in": "0xe5a0",
+            "none": "other",
+            "set_at": "0xe66e"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
+      },
       "returns": [
         {
           "assumes": "the run followed one path, and a return on another may write another width. ⚠ A width of an instruction, not of the return type, in either direction: a 32-bit write also returns a 64-bit value whose upper half is zero, and an int32_t may be returned by a 64-bit write whose upper half its caller ignores (a fixture compiled from tiny.c, ABI-18). Nothing here tells a signed value from an unsigned one or a pointer from an integer. Nor does it tell a return value from scratch: a void function that last used eax for something else shows that width too. import_value says rax holds another module's value, as a stack-protector check leaves it. The ret is the function's own only as far as the export's st_size bounds it",
@@ -2555,6 +3264,37 @@
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
+      },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0x5cc2",
+            "bits": 32,
+            "in": "0x5b40",
+            "set_at": "0x5b72",
+            "signed": -2135162878,
+            "value": "0x80bc0002"
+          },
+          {
+            "at": "0x5cc2",
+            "bits": 32,
+            "in": "0x5b40",
+            "set_at": "0x5c60",
+            "signed": -2135162864,
+            "value": "0x80bc0010"
+          },
+          {
+            "at": "0x5cc2",
+            "bits": 32,
+            "in": "0x5b40",
+            "set_at": "0x5caf",
+            "signed": 0,
+            "value": "0x0"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
       },
       "returns": [
         {
@@ -2677,6 +3417,192 @@
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
+      },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0x63c",
+            "bits": 32,
+            "in": "0x5b0",
+            "set_at": "0x62b",
+            "signed": -2135162879,
+            "value": "0x80bc0001"
+          },
+          {
+            "at": "0x63c",
+            "bits": 32,
+            "in": "0x5b0",
+            "set_at": "0x62b",
+            "signed": -2135162874,
+            "value": "0x80bc0006"
+          },
+          {
+            "at": "0x63c",
+            "bits": 32,
+            "in": "0x5b0",
+            "set_at": "0x62b",
+            "signed": -2135162864,
+            "value": "0x80bc0010"
+          },
+          {
+            "at": "0x63c",
+            "bits": 32,
+            "in": "0x5b0",
+            "set_at": "0x62b",
+            "signed": -2135162863,
+            "value": "0x80bc0011"
+          },
+          {
+            "at": "0x63c",
+            "bits": 32,
+            "in": "0x5b0",
+            "set_at": "0x62b",
+            "signed": -2135162862,
+            "value": "0x80bc0012"
+          },
+          {
+            "at": "0x63c",
+            "bits": 32,
+            "in": "0x5b0",
+            "set_at": "0x62b",
+            "signed": -2135162861,
+            "value": "0x80bc0013"
+          },
+          {
+            "at": "0x63c",
+            "bits": 32,
+            "in": "0x5b0",
+            "set_at": "0x62b",
+            "signed": -2135162860,
+            "value": "0x80bc0014"
+          },
+          {
+            "at": "0x63c",
+            "bits": 32,
+            "in": "0x5b0",
+            "set_at": "0x62b",
+            "signed": -2135162859,
+            "value": "0x80bc0015"
+          },
+          {
+            "at": "0x63c",
+            "bits": 32,
+            "in": "0x5b0",
+            "set_at": "0x62b",
+            "signed": -2135162858,
+            "value": "0x80bc0016"
+          },
+          {
+            "at": "0x63c",
+            "bits": 32,
+            "in": "0x5b0",
+            "set_at": "0x62b",
+            "signed": -2135162857,
+            "value": "0x80bc0017"
+          },
+          {
+            "at": "0x63c",
+            "bits": 32,
+            "in": "0x5b0",
+            "set_at": "0x62b",
+            "signed": -2135162856,
+            "value": "0x80bc0018"
+          },
+          {
+            "at": "0x63c",
+            "bits": 32,
+            "in": "0x5b0",
+            "set_at": "0x62b",
+            "signed": -2135162855,
+            "value": "0x80bc0019"
+          },
+          {
+            "at": "0x63c",
+            "bits": 32,
+            "in": "0x5b0",
+            "set_at": "0x62b",
+            "signed": -2135162854,
+            "value": "0x80bc001a"
+          },
+          {
+            "at": "0x63c",
+            "bits": 32,
+            "in": "0x5b0",
+            "set_at": "0x62b",
+            "signed": -2135162853,
+            "value": "0x80bc001b"
+          },
+          {
+            "at": "0x63c",
+            "bits": 32,
+            "in": "0x5b0",
+            "set_at": "0x62b",
+            "signed": -2135162852,
+            "value": "0x80bc001c"
+          },
+          {
+            "at": "0x63c",
+            "bits": 32,
+            "in": "0x5b0",
+            "set_at": "0x62b",
+            "signed": -2135162848,
+            "value": "0x80bc0020"
+          },
+          {
+            "at": "0x63c",
+            "bits": 32,
+            "in": "0x5b0",
+            "set_at": "0x62b",
+            "signed": -2135162846,
+            "value": "0x80bc0022"
+          },
+          {
+            "at": "0x63c",
+            "bits": 32,
+            "in": "0x5b0",
+            "set_at": "0x62b",
+            "signed": -2135162832,
+            "value": "0x80bc0030"
+          },
+          {
+            "at": "0x63c",
+            "bits": 32,
+            "in": "0x5b0",
+            "set_at": "0x62b",
+            "signed": -2135162831,
+            "value": "0x80bc0031"
+          },
+          {
+            "at": "0x63c",
+            "bits": 32,
+            "in": "0x5b0",
+            "set_at": "0x62b",
+            "signed": -2135162830,
+            "value": "0x80bc0032"
+          },
+          {
+            "at": "0x63c",
+            "bits": 32,
+            "in": "0x5b0",
+            "set_at": "0x62b",
+            "signed": -2135162625,
+            "value": "0x80bc00ff"
+          },
+          {
+            "at": "0x63c",
+            "in": "0x5b0",
+            "none": "entry"
+          },
+          {
+            "at": "0x63c",
+            "in": "0x5b0",
+            "none": "call",
+            "set_at": "0xd6d"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
       },
       "returns": [
         {
@@ -2887,6 +3813,55 @@
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0xdd87",
+            "bits": 32,
+            "in": "0xdc90",
+            "set_at": "0xdd79",
+            "signed": -2135162878,
+            "value": "0x80bc0002"
+          },
+          {
+            "at": "0xdd87",
+            "bits": 32,
+            "in": "0xdc90",
+            "set_at": "0xdd79",
+            "signed": -2135162871,
+            "value": "0x80bc0009"
+          },
+          {
+            "at": "0xdd87",
+            "bits": 32,
+            "in": "0xdc90",
+            "set_at": "0xdd79",
+            "signed": -2135160903,
+            "value": "0x80bc07b9"
+          },
+          {
+            "at": "0xdd87",
+            "in": "0xdc90",
+            "none": "call",
+            "set_at": "0xdd57"
+          },
+          {
+            "at": "0xdd87",
+            "in": "0xdc90",
+            "none": "load",
+            "set_at": "0xdd60"
+          },
+          {
+            "at": "0xdd87",
+            "in": "0xdc90",
+            "none": "other",
+            "set_at": "0xdcc7"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
+      },
       "returns": [
         {
           "assumes": "the run followed one path, and a return on another may write another width. ⚠ A width of an instruction, not of the return type, in either direction: a 32-bit write also returns a 64-bit value whose upper half is zero, and an int32_t may be returned by a 64-bit write whose upper half its caller ignores (a fixture compiled from tiny.c, ABI-18). Nothing here tells a signed value from an unsigned one or a pointer from an integer. Nor does it tell a return value from scratch: a void function that last used eax for something else shows that width too. import_value says rax holds another module's value, as a stack-protector check leaves it. The ret is the function's own only as far as the export's st_size bounds it",
@@ -3020,6 +3995,43 @@
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0x1bb1",
+            "bits": 32,
+            "in": "0x1b30",
+            "set_at": "0x1bab",
+            "signed": -2135162878,
+            "value": "0x80bc0002"
+          },
+          {
+            "at": "0x1bb1",
+            "bits": 32,
+            "in": "0x1b30",
+            "set_at": "0x1bab",
+            "signed": -2135162831,
+            "value": "0x80bc0031"
+          },
+          {
+            "at": "0x1bb1",
+            "bits": 32,
+            "in": "0x1b30",
+            "set_at": "0x1bab",
+            "signed": -2135162625,
+            "value": "0x80bc00ff"
+          },
+          {
+            "at": "0x1bb1",
+            "in": "0x1b30",
+            "none": "call",
+            "set_at": "0x1b6e"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
+      },
       "returns": [
         {
           "assumes": "the run followed one path, and a return on another may write another width. ⚠ A width of an instruction, not of the return type, in either direction: a 32-bit write also returns a 64-bit value whose upper half is zero, and an int32_t may be returned by a 64-bit write whose upper half its caller ignores (a fixture compiled from tiny.c, ABI-18). Nothing here tells a signed value from an unsigned one or a pointer from an integer. Nor does it tell a return value from scratch: a void function that last used eax for something else shows that width too. import_value says rax holds another module's value, as a stack-protector check leaves it. The ret is the function's own only as far as the export's st_size bounds it",
@@ -3125,6 +4137,51 @@
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
+      },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0x1cd5",
+            "bits": 32,
+            "in": "0x1c50",
+            "set_at": "0x1ccf",
+            "signed": -2135162878,
+            "value": "0x80bc0002"
+          },
+          {
+            "at": "0x1cd5",
+            "bits": 32,
+            "in": "0x1c50",
+            "set_at": "0x1ccf",
+            "signed": -2135162832,
+            "value": "0x80bc0030"
+          },
+          {
+            "at": "0x1cd5",
+            "bits": 32,
+            "in": "0x1c50",
+            "set_at": "0x1ccf",
+            "signed": -2135162829,
+            "value": "0x80bc0033"
+          },
+          {
+            "at": "0x1cd5",
+            "bits": 32,
+            "in": "0x1c50",
+            "set_at": "0x1ccf",
+            "signed": -2135162625,
+            "value": "0x80bc00ff"
+          },
+          {
+            "at": "0x1cd5",
+            "in": "0x1c50",
+            "none": "call",
+            "set_at": "0x1cbc"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
       },
       "returns": [
         {
@@ -3232,6 +4289,57 @@
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0x1895",
+            "bits": 32,
+            "in": "0x1740",
+            "set_at": "0x1887",
+            "signed": -2135162878,
+            "value": "0x80bc0002"
+          },
+          {
+            "at": "0x1895",
+            "bits": 32,
+            "in": "0x1740",
+            "set_at": "0x1887",
+            "signed": -2135162832,
+            "value": "0x80bc0030"
+          },
+          {
+            "at": "0x1895",
+            "bits": 32,
+            "in": "0x1740",
+            "set_at": "0x1887",
+            "signed": -2135162831,
+            "value": "0x80bc0031"
+          },
+          {
+            "at": "0x1895",
+            "bits": 32,
+            "in": "0x1740",
+            "set_at": "0x1887",
+            "signed": -2135162625,
+            "value": "0x80bc00ff"
+          },
+          {
+            "at": "0x1895",
+            "in": "0x1740",
+            "none": "call",
+            "set_at": "0x1858"
+          },
+          {
+            "at": "0x1895",
+            "in": "0x1740",
+            "none": "call",
+            "set_at": "0x186a"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
+      },
       "returns": [
         {
           "assumes": "the run followed one path, and a return on another may write another width. ⚠ A width of an instruction, not of the return type, in either direction: a 32-bit write also returns a 64-bit value whose upper half is zero, and an int32_t may be returned by a 64-bit write whose upper half its caller ignores (a fixture compiled from tiny.c, ABI-18). Nothing here tells a signed value from an unsigned one or a pointer from an integer. Nor does it tell a return value from scratch: a void function that last used eax for something else shows that width too. import_value says rax holds another module's value, as a stack-protector check leaves it. The ret is the function's own only as far as the export's st_size bounds it",
@@ -3338,6 +4446,37 @@
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0x1b24",
+            "bits": 32,
+            "in": "0x1aa0",
+            "set_at": "0x1b1c",
+            "signed": 0,
+            "value": "0x0"
+          },
+          {
+            "at": "0x1b24",
+            "bits": 32,
+            "in": "0x1aa0",
+            "set_at": "0x1b1c",
+            "signed": -2135162878,
+            "value": "0x80bc0002"
+          },
+          {
+            "at": "0x1b24",
+            "bits": 32,
+            "in": "0x1aa0",
+            "set_at": "0x1b1c",
+            "signed": -2135162625,
+            "value": "0x80bc00ff"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
+      },
       "returns": [
         {
           "assumes": "the run followed one path, and a return on another may write another width. ⚠ A width of an instruction, not of the return type, in either direction: a 32-bit write also returns a 64-bit value whose upper half is zero, and an int32_t may be returned by a 64-bit write whose upper half its caller ignores (a fixture compiled from tiny.c, ABI-18). Nothing here tells a signed value from an unsigned one or a pointer from an integer. Nor does it tell a return value from scratch: a void function that last used eax for something else shows that width too. import_value says rax holds another module's value, as a stack-protector check leaves it. The ret is the function's own only as far as the export's st_size bounds it",
@@ -3379,6 +4518,59 @@
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
+      },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0x60ee",
+            "bits": 32,
+            "in": "0x5ff0",
+            "set_at": "0x6033",
+            "signed": -2135162871,
+            "value": "0x80bc0009"
+          },
+          {
+            "at": "0x60ee",
+            "bits": 32,
+            "in": "0x5ff0",
+            "set_at": "0x60c2",
+            "signed": -2135162625,
+            "value": "0x80bc00ff"
+          },
+          {
+            "at": "0x60ee",
+            "bits": 32,
+            "in": "0x5ff0",
+            "set_at": "0x60cf",
+            "signed": -2135162878,
+            "value": "0x80bc0002"
+          },
+          {
+            "at": "0x60ee",
+            "bits": 32,
+            "in": "0x5ff0",
+            "set_at": "0x60d6",
+            "signed": -2135162831,
+            "value": "0x80bc0031"
+          },
+          {
+            "at": "0x60ee",
+            "bits": 32,
+            "in": "0x5ff0",
+            "set_at": "0x60ef",
+            "signed": -2135162876,
+            "value": "0x80bc0004"
+          },
+          {
+            "at": "0x60ee",
+            "in": "0x5ff0",
+            "none": "load",
+            "set_at": "0x60c9"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
       },
       "returns": [
         {
@@ -3486,6 +4678,59 @@
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0x14d5",
+            "bits": 32,
+            "in": "0x1370",
+            "set_at": "0x14c6",
+            "signed": 0,
+            "value": "0x0"
+          },
+          {
+            "at": "0x14d5",
+            "bits": 32,
+            "in": "0x1370",
+            "set_at": "0x14c6",
+            "signed": -2135162878,
+            "value": "0x80bc0002"
+          },
+          {
+            "at": "0x14d5",
+            "bits": 32,
+            "in": "0x1370",
+            "set_at": "0x14c6",
+            "signed": -2135162871,
+            "value": "0x80bc0009"
+          },
+          {
+            "at": "0x14d5",
+            "bits": 32,
+            "in": "0x1370",
+            "set_at": "0x14c6",
+            "signed": -2135162832,
+            "value": "0x80bc0030"
+          },
+          {
+            "at": "0x14d5",
+            "bits": 32,
+            "in": "0x1370",
+            "set_at": "0x14c6",
+            "signed": -2135162625,
+            "value": "0x80bc00ff"
+          },
+          {
+            "at": "0x14d5",
+            "in": "0x1370",
+            "none": "other",
+            "set_at": "0x14a8"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
+      },
       "returns": [
         {
           "assumes": "the run followed one path, and a return on another may write another width. ⚠ A width of an instruction, not of the return type, in either direction: a 32-bit write also returns a 64-bit value whose upper half is zero, and an int32_t may be returned by a 64-bit write whose upper half its caller ignores (a fixture compiled from tiny.c, ABI-18). Nothing here tells a signed value from an unsigned one or a pointer from an integer. Nor does it tell a return value from scratch: a void function that last used eax for something else shows that width too. import_value says rax holds another module's value, as a stack-protector check leaves it. The ret is the function's own only as far as the export's st_size bounds it",
@@ -3544,6 +4789,18 @@
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
+      },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0x5ad",
+            "in": "0x590",
+            "none": "entry"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
       },
       "returns": [
         {
@@ -3709,6 +4966,44 @@
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0xa79d",
+            "in": "0xa160",
+            "none": "load",
+            "set_at": "0xa76c"
+          },
+          {
+            "at": "0xa9aa",
+            "in": "0xa160",
+            "none": "indirect_jump"
+          },
+          {
+            "at": "0xa9e1",
+            "in": "0xa160",
+            "none": "indirect_jump"
+          },
+          {
+            "at": "0xaa28",
+            "in": "0xa160",
+            "none": "indirect_jump"
+          },
+          {
+            "at": "0xaa70",
+            "in": "0xa160",
+            "none": "indirect_jump"
+          },
+          {
+            "at": "0xabc9",
+            "in": "0xa160",
+            "none": "indirect_jump"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
+      },
       "returns": [
         {
           "assumes": "the run followed one path, and a return on another may write another width. ⚠ A width of an instruction, not of the return type, in either direction: a 32-bit write also returns a 64-bit value whose upper half is zero, and an int32_t may be returned by a 64-bit write whose upper half its caller ignores (a fixture compiled from tiny.c, ABI-18). Nothing here tells a signed value from an unsigned one or a pointer from an integer. Nor does it tell a return value from scratch: a void function that last used eax for something else shows that width too. import_value says rax holds another module's value, as a stack-protector check leaves it. The ret is the function's own only as far as the export's st_size bounds it",
@@ -3871,6 +5166,25 @@
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0xdbbb",
+            "in": "0xdb30",
+            "none": "call",
+            "set_at": "0xdb9e"
+          },
+          {
+            "at": "0xdbbb",
+            "in": "0xdb30",
+            "none": "load",
+            "set_at": "0xdba5"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
+      },
       "uses": {
         "assumes": "the run followed one path, so an instruction it never reached is silence, not absence. ⚠ The probe's report keeps no order between these, so which of them came first is not recorded here: the sites are sorted by address, which is not the order they ran in. A value arriving at a syscall unmoved is counted only where FreeBSD's table says the syscall reads that position, and even then the function itself may never have touched it",
         "method": "sigprobe run of the callee: every instruction the run tied to an argument register's planted value. A read or a write through it as a pointer (the field's instruction), a move of it into another argument register before a call (the call), its arrival at a syscall (the syscall), the first instruction other than a move that read its value, in its own register or a copy a move made (ABI-130), and for a vector register the instruction that read it before anything wrote it",
@@ -3932,6 +5246,67 @@
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0x5f4f",
+            "bits": 32,
+            "in": "0x5e40",
+            "set_at": "0x5ea4",
+            "signed": -2135162878,
+            "value": "0x80bc0002"
+          },
+          {
+            "at": "0x5f4f",
+            "bits": 32,
+            "in": "0x5e40",
+            "set_at": "0x5eae",
+            "signed": -2135162831,
+            "value": "0x80bc0031"
+          },
+          {
+            "at": "0x5f4f",
+            "bits": 32,
+            "in": "0x5e40",
+            "set_at": "0x5ec1",
+            "signed": -2135162871,
+            "value": "0x80bc0009"
+          },
+          {
+            "at": "0x5f4f",
+            "bits": 32,
+            "in": "0x5e40",
+            "set_at": "0x5f35",
+            "signed": -2135162864,
+            "value": "0x80bc0010"
+          },
+          {
+            "at": "0x5f4f",
+            "bits": 32,
+            "in": "0x5e40",
+            "set_at": "0x5f50",
+            "signed": -2135162876,
+            "value": "0x80bc0004"
+          },
+          {
+            "at": "0x5f4f",
+            "bits": 32,
+            "in": "0x5e40",
+            "set_at": "0x5fdb",
+            "signed": -2135162625,
+            "value": "0x80bc00ff"
+          },
+          {
+            "at": "0x5f4f",
+            "in": "0x5e40",
+            "none": "load",
+            "set_at": "0x5f30"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
+      },
       "returns": [
         {
           "assumes": "the run followed one path, and a return on another may write another width. ⚠ A width of an instruction, not of the return type, in either direction: a 32-bit write also returns a 64-bit value whose upper half is zero, and an int32_t may be returned by a 64-bit write whose upper half its caller ignores (a fixture compiled from tiny.c, ABI-18). Nothing here tells a signed value from an unsigned one or a pointer from an integer. Nor does it tell a return value from scratch: a void function that last used eax for something else shows that width too. import_value says rax holds another module's value, as a stack-protector check leaves it. The ret is the function's own only as far as the export's st_size bounds it",
@@ -3989,6 +5364,85 @@
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
+      },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0x5083",
+            "bits": 32,
+            "in": "0x4fd0",
+            "set_at": "0x5072",
+            "signed": 0,
+            "value": "0x0"
+          },
+          {
+            "at": "0x5083",
+            "bits": 32,
+            "in": "0x4fd0",
+            "set_at": "0x5072",
+            "signed": -2135162879,
+            "value": "0x80bc0001"
+          },
+          {
+            "at": "0x5083",
+            "bits": 32,
+            "in": "0x4fd0",
+            "set_at": "0x5072",
+            "signed": -2135162876,
+            "value": "0x80bc0004"
+          },
+          {
+            "at": "0x5083",
+            "bits": 32,
+            "in": "0x4fd0",
+            "set_at": "0x5072",
+            "signed": -2135162872,
+            "value": "0x80bc0008"
+          },
+          {
+            "at": "0x5083",
+            "bits": 32,
+            "in": "0x4fd0",
+            "set_at": "0x5072",
+            "signed": -2135162864,
+            "value": "0x80bc0010"
+          },
+          {
+            "at": "0x5083",
+            "bits": 32,
+            "in": "0x4fd0",
+            "set_at": "0x5072",
+            "signed": -2135162859,
+            "value": "0x80bc0015"
+          },
+          {
+            "at": "0x5083",
+            "bits": 32,
+            "in": "0x4fd0",
+            "set_at": "0x5072",
+            "signed": -2135162846,
+            "value": "0x80bc0022"
+          },
+          {
+            "at": "0x5083",
+            "bits": 32,
+            "in": "0x4fd0",
+            "set_at": "0x5072",
+            "signed": -2135162831,
+            "value": "0x80bc0031"
+          },
+          {
+            "at": "0x5083",
+            "bits": 32,
+            "in": "0x4fd0",
+            "set_at": "0x5072",
+            "signed": -2135162830,
+            "value": "0x80bc0032"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
       },
       "returns": [
         {
@@ -4116,6 +5570,37 @@
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
+      },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0x4a9d",
+            "bits": 32,
+            "in": "0x4330",
+            "set_at": "0x4355",
+            "signed": -2135162831,
+            "value": "0x80bc0031"
+          },
+          {
+            "at": "0x4a9d",
+            "bits": 32,
+            "in": "0x4330",
+            "set_at": "0x4381",
+            "signed": -2135162832,
+            "value": "0x80bc0030"
+          },
+          {
+            "at": "0x4a9d",
+            "bits": 32,
+            "in": "0x4330",
+            "set_at": "0x4a81",
+            "signed": 0,
+            "value": "0x0"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
       },
       "returns": [
         {
@@ -4356,6 +5841,78 @@
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0xd03c",
+            "bits": 32,
+            "in": "0xcfb0",
+            "set_at": "0xd02f",
+            "signed": -2135162878,
+            "value": "0x80bc0002"
+          },
+          {
+            "at": "0xd03c",
+            "bits": 32,
+            "in": "0xcfb0",
+            "set_at": "0xd02f",
+            "signed": -2135162871,
+            "value": "0x80bc0009"
+          },
+          {
+            "at": "0xd03c",
+            "bits": 32,
+            "in": "0xcfb0",
+            "set_at": "0xd02f",
+            "signed": -2135160903,
+            "value": "0x80bc07b9"
+          },
+          {
+            "at": "0xd239",
+            "in": "0xd040",
+            "none": "indirect_jump"
+          },
+          {
+            "at": "0xd539",
+            "bits": 32,
+            "in": "0xd040",
+            "set_at": "0xd529",
+            "signed": -2135162878,
+            "value": "0x80bc0002"
+          },
+          {
+            "at": "0xd539",
+            "bits": 32,
+            "in": "0xd040",
+            "set_at": "0xd529",
+            "signed": -2135162871,
+            "value": "0x80bc0009"
+          },
+          {
+            "at": "0xd539",
+            "bits": 32,
+            "in": "0xd040",
+            "set_at": "0xd529",
+            "signed": -2135160903,
+            "value": "0x80bc07b9"
+          },
+          {
+            "at": "0xd539",
+            "in": "0xd040",
+            "none": "load",
+            "set_at": "0xd502"
+          },
+          {
+            "at": "0xd539",
+            "in": "0xd040",
+            "none": "other",
+            "set_at": "0xd086"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
+      },
       "returns": [
         {
           "assumes": "the run followed one path, and a return on another may write another width. ⚠ A width of an instruction, not of the return type, in either direction: a 32-bit write also returns a 64-bit value whose upper half is zero, and an int32_t may be returned by a 64-bit write whose upper half its caller ignores (a fixture compiled from tiny.c, ABI-18). Nothing here tells a signed value from an unsigned one or a pointer from an integer. Nor does it tell a return value from scratch: a void function that last used eax for something else shows that width too. import_value says rax holds another module's value, as a stack-protector check leaves it. The ret is the function's own only as far as the export's st_size bounds it",
@@ -4504,6 +6061,63 @@
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
+      },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0xced1",
+            "bits": 32,
+            "in": "0xce10",
+            "set_at": "0xcec3",
+            "signed": 0,
+            "value": "0x0"
+          },
+          {
+            "at": "0xced1",
+            "bits": 32,
+            "in": "0xce10",
+            "set_at": "0xcec3",
+            "signed": -2135162878,
+            "value": "0x80bc0002"
+          },
+          {
+            "at": "0xced1",
+            "bits": 32,
+            "in": "0xce10",
+            "set_at": "0xcec3",
+            "signed": -2135162871,
+            "value": "0x80bc0009"
+          },
+          {
+            "at": "0xced1",
+            "bits": 32,
+            "in": "0xce10",
+            "set_at": "0xcec3",
+            "signed": -2135160903,
+            "value": "0x80bc07b9"
+          },
+          {
+            "at": "0xced1",
+            "in": "0xce10",
+            "none": "call",
+            "set_at": "0xcf1d"
+          },
+          {
+            "at": "0xced1",
+            "in": "0xce10",
+            "none": "load",
+            "set_at": "0xcf4f"
+          },
+          {
+            "at": "0xced1",
+            "in": "0xce10",
+            "none": "other",
+            "set_at": "0xce4f"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
       },
       "returns": [
         {
@@ -4654,6 +6268,55 @@
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0xda31",
+            "bits": 32,
+            "in": "0xd7c0",
+            "set_at": "0xda21",
+            "signed": 0,
+            "value": "0x0"
+          },
+          {
+            "at": "0xda31",
+            "bits": 32,
+            "in": "0xd7c0",
+            "set_at": "0xda21",
+            "signed": -2135162878,
+            "value": "0x80bc0002"
+          },
+          {
+            "at": "0xda31",
+            "bits": 32,
+            "in": "0xd7c0",
+            "set_at": "0xda21",
+            "signed": -2135160903,
+            "value": "0x80bc07b9"
+          },
+          {
+            "at": "0xda31",
+            "in": "0xd7c0",
+            "none": "call",
+            "set_at": "0xd893"
+          },
+          {
+            "at": "0xda31",
+            "in": "0xd7c0",
+            "none": "load",
+            "set_at": "0xd9fd"
+          },
+          {
+            "at": "0xda31",
+            "in": "0xd7c0",
+            "none": "other",
+            "set_at": "0xd837"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
+      },
       "returns": [
         {
           "assumes": "the run followed one path, and a return on another may write another width. ⚠ A width of an instruction, not of the return type, in either direction: a 32-bit write also returns a 64-bit value whose upper half is zero, and an int32_t may be returned by a 64-bit write whose upper half its caller ignores (a fixture compiled from tiny.c, ABI-18). Nothing here tells a signed value from an unsigned one or a pointer from an integer. Nor does it tell a return value from scratch: a void function that last used eax for something else shows that width too. import_value says rax holds another module's value, as a stack-protector check leaves it. The ret is the function's own only as far as the export's st_size bounds it",
@@ -4803,6 +6466,69 @@
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0x8860",
+            "bits": 32,
+            "in": "0x8660",
+            "set_at": "0x884f",
+            "signed": -2135162878,
+            "value": "0x80bc0002"
+          },
+          {
+            "at": "0x8860",
+            "bits": 32,
+            "in": "0x8660",
+            "set_at": "0x884f",
+            "signed": -2135162876,
+            "value": "0x80bc0004"
+          },
+          {
+            "at": "0x8860",
+            "bits": 32,
+            "in": "0x8660",
+            "set_at": "0x884f",
+            "signed": -2135162871,
+            "value": "0x80bc0009"
+          },
+          {
+            "at": "0x8860",
+            "bits": 32,
+            "in": "0x8660",
+            "set_at": "0x884f",
+            "signed": -2135160903,
+            "value": "0x80bc07b9"
+          },
+          {
+            "at": "0x8860",
+            "in": "0x8660",
+            "none": "call",
+            "set_at": "0x875f"
+          },
+          {
+            "at": "0x8860",
+            "in": "0x8660",
+            "none": "call",
+            "set_at": "0x892e"
+          },
+          {
+            "at": "0x8860",
+            "in": "0x8660",
+            "none": "load",
+            "set_at": "0x897d"
+          },
+          {
+            "at": "0x8860",
+            "in": "0x8660",
+            "none": "other",
+            "set_at": "0x869a"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
+      },
       "returns": [
         {
           "assumes": "the run followed one path, and a return on another may write another width. ⚠ A width of an instruction, not of the return type, in either direction: a 32-bit write also returns a 64-bit value whose upper half is zero, and an int32_t may be returned by a 64-bit write whose upper half its caller ignores (a fixture compiled from tiny.c, ABI-18). Nothing here tells a signed value from an unsigned one or a pointer from an integer. Nor does it tell a return value from scratch: a void function that last used eax for something else shows that width too. import_value says rax holds another module's value, as a stack-protector check leaves it. The ret is the function's own only as far as the export's st_size bounds it",
@@ -4936,6 +6662,65 @@
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0x122b",
+            "bits": 32,
+            "in": "0x1090",
+            "set_at": "0x121a",
+            "signed": -2135162878,
+            "value": "0x80bc0002"
+          },
+          {
+            "at": "0x122b",
+            "bits": 32,
+            "in": "0x1090",
+            "set_at": "0x121a",
+            "signed": -2135162874,
+            "value": "0x80bc0006"
+          },
+          {
+            "at": "0x122b",
+            "bits": 32,
+            "in": "0x1090",
+            "set_at": "0x121a",
+            "signed": -2135162832,
+            "value": "0x80bc0030"
+          },
+          {
+            "at": "0x122b",
+            "bits": 32,
+            "in": "0x1090",
+            "set_at": "0x121a",
+            "signed": -2135162831,
+            "value": "0x80bc0031"
+          },
+          {
+            "at": "0x122b",
+            "bits": 32,
+            "in": "0x1090",
+            "set_at": "0x121a",
+            "signed": -2135162625,
+            "value": "0x80bc00ff"
+          },
+          {
+            "at": "0x122b",
+            "in": "0x1090",
+            "none": "call",
+            "set_at": "0x11f9"
+          },
+          {
+            "at": "0x122b",
+            "in": "0x1090",
+            "none": "call",
+            "set_at": "0x122c"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
+      },
       "returns": [
         {
           "assumes": "the run followed one path, and a return on another may write another width. ⚠ A width of an instruction, not of the return type, in either direction: a 32-bit write also returns a 64-bit value whose upper half is zero, and an int32_t may be returned by a 64-bit write whose upper half its caller ignores (a fixture compiled from tiny.c, ABI-18). Nothing here tells a signed value from an unsigned one or a pointer from an integer. Nor does it tell a return value from scratch: a void function that last used eax for something else shows that width too. import_value says rax holds another module's value, as a stack-protector check leaves it. The ret is the function's own only as far as the export's st_size bounds it",
@@ -5012,6 +6797,25 @@
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0xed34",
+            "in": "0xece0",
+            "none": "call",
+            "set_at": "0xed19"
+          },
+          {
+            "at": "0xed34",
+            "in": "0xece0",
+            "none": "load",
+            "set_at": "0xed22"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
+      },
       "returns": [
         {
           "assumes": "the run followed one path, and a return on another may write another width. ⚠ A width of an instruction, not of the return type, in either direction: a 32-bit write also returns a 64-bit value whose upper half is zero, and an int32_t may be returned by a 64-bit write whose upper half its caller ignores (a fixture compiled from tiny.c, ABI-18). Nothing here tells a signed value from an unsigned one or a pointer from an integer. Nor does it tell a return value from scratch: a void function that last used eax for something else shows that width too. import_value says rax holds another module's value, as a stack-protector check leaves it. The ret is the function's own only as far as the export's st_size bounds it",
@@ -5052,6 +6856,24 @@
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
+      },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0x53b",
+            "in": "0x510",
+            "none": "entry"
+          },
+          {
+            "at": "0x53b",
+            "in": "0x510",
+            "none": "call",
+            "set_at": "0x52e"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
       },
       "returns": [
         {
@@ -5172,6 +6994,63 @@
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0xc7fb",
+            "bits": 32,
+            "in": "0xc730",
+            "set_at": "0xc7ef",
+            "signed": 0,
+            "value": "0x0"
+          },
+          {
+            "at": "0xc7fb",
+            "bits": 32,
+            "in": "0xc730",
+            "set_at": "0xc7ef",
+            "signed": -2135162878,
+            "value": "0x80bc0002"
+          },
+          {
+            "at": "0xc7fb",
+            "bits": 32,
+            "in": "0xc730",
+            "set_at": "0xc7ef",
+            "signed": -2135162871,
+            "value": "0x80bc0009"
+          },
+          {
+            "at": "0xc7fb",
+            "bits": 32,
+            "in": "0xc730",
+            "set_at": "0xc7ef",
+            "signed": -2135160903,
+            "value": "0x80bc07b9"
+          },
+          {
+            "at": "0xc7fb",
+            "in": "0xc730",
+            "none": "call",
+            "set_at": "0xc859"
+          },
+          {
+            "at": "0xc7fb",
+            "in": "0xc730",
+            "none": "load",
+            "set_at": "0xc88b"
+          },
+          {
+            "at": "0xc7fb",
+            "in": "0xc730",
+            "none": "other",
+            "set_at": "0xc76c"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
+      },
       "returns": [
         {
           "assumes": "the run followed one path, and a return on another may write another width. ⚠ A width of an instruction, not of the return type, in either direction: a 32-bit write also returns a 64-bit value whose upper half is zero, and an int32_t may be returned by a 64-bit write whose upper half its caller ignores (a fixture compiled from tiny.c, ABI-18). Nothing here tells a signed value from an unsigned one or a pointer from an integer. Nor does it tell a return value from scratch: a void function that last used eax for something else shows that width too. import_value says rax holds another module's value, as a stack-protector check leaves it. The ret is the function's own only as far as the export's st_size bounds it",
@@ -5256,6 +7135,53 @@
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
+      },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0x5b29",
+            "bits": 32,
+            "in": "0x59f0",
+            "set_at": "0x5b19",
+            "signed": 0,
+            "value": "0x0"
+          },
+          {
+            "at": "0x5b29",
+            "bits": 32,
+            "in": "0x59f0",
+            "set_at": "0x5b19",
+            "signed": -2135162879,
+            "value": "0x80bc0001"
+          },
+          {
+            "at": "0x5b29",
+            "bits": 32,
+            "in": "0x59f0",
+            "set_at": "0x5b19",
+            "signed": -2135162872,
+            "value": "0x80bc0008"
+          },
+          {
+            "at": "0x5b29",
+            "bits": 32,
+            "in": "0x59f0",
+            "set_at": "0x5b19",
+            "signed": -2135162846,
+            "value": "0x80bc0022"
+          },
+          {
+            "at": "0x5b29",
+            "bits": 32,
+            "in": "0x59f0",
+            "set_at": "0x5b19",
+            "signed": -2135162831,
+            "value": "0x80bc0031"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
       },
       "returns": [
         {
@@ -5406,6 +7332,63 @@
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0xcd2d",
+            "bits": 32,
+            "in": "0xcc50",
+            "set_at": "0xcd1f",
+            "signed": 0,
+            "value": "0x0"
+          },
+          {
+            "at": "0xcd2d",
+            "bits": 32,
+            "in": "0xcc50",
+            "set_at": "0xcd1f",
+            "signed": -2135162878,
+            "value": "0x80bc0002"
+          },
+          {
+            "at": "0xcd2d",
+            "bits": 32,
+            "in": "0xcc50",
+            "set_at": "0xcd1f",
+            "signed": -2135162871,
+            "value": "0x80bc0009"
+          },
+          {
+            "at": "0xcd2d",
+            "bits": 32,
+            "in": "0xcc50",
+            "set_at": "0xcd1f",
+            "signed": -2135160903,
+            "value": "0x80bc07b9"
+          },
+          {
+            "at": "0xcd2d",
+            "in": "0xcc50",
+            "none": "call",
+            "set_at": "0xcd79"
+          },
+          {
+            "at": "0xcd2d",
+            "in": "0xcc50",
+            "none": "load",
+            "set_at": "0xcdab"
+          },
+          {
+            "at": "0xcd2d",
+            "in": "0xcc50",
+            "none": "other",
+            "set_at": "0xcc8f"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
+      },
       "returns": [
         {
           "assumes": "the run followed one path, and a return on another may write another width. ⚠ A width of an instruction, not of the return type, in either direction: a 32-bit write also returns a 64-bit value whose upper half is zero, and an int32_t may be returned by a 64-bit write whose upper half its caller ignores (a fixture compiled from tiny.c, ABI-18). Nothing here tells a signed value from an unsigned one or a pointer from an integer. Nor does it tell a return value from scratch: a void function that last used eax for something else shows that width too. import_value says rax holds another module's value, as a stack-protector check leaves it. The ret is the function's own only as far as the export's st_size bounds it",
@@ -5500,6 +7483,41 @@
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
+      },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0xe242",
+            "bits": 32,
+            "in": "0xe120",
+            "set_at": "0xe236",
+            "signed": 0,
+            "value": "0x0"
+          },
+          {
+            "at": "0xe242",
+            "bits": 32,
+            "in": "0xe120",
+            "set_at": "0xe236",
+            "signed": -2135162871,
+            "value": "0x80bc0009"
+          },
+          {
+            "at": "0xe242",
+            "in": "0xe120",
+            "none": "call",
+            "set_at": "0xe1bd"
+          },
+          {
+            "at": "0xe242",
+            "in": "0xe120",
+            "none": "load",
+            "set_at": "0xe225"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
       },
       "uses": {
         "assumes": "the run followed one path, so an instruction it never reached is silence, not absence. ⚠ The probe's report keeps no order between these, so which of them came first is not recorded here: the sites are sorted by address, which is not the order they ran in. A value arriving at a syscall unmoved is counted only where FreeBSD's table says the syscall reads that position, and even then the function itself may never have touched it",
@@ -5661,6 +7679,41 @@
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0xe41c",
+            "bits": 32,
+            "in": "0xe390",
+            "set_at": "0xe3c4",
+            "signed": -2135162829,
+            "value": "0x80bc0033"
+          },
+          {
+            "at": "0xe41c",
+            "bits": 32,
+            "in": "0xe390",
+            "set_at": "0xe407",
+            "signed": 0,
+            "value": "0x0"
+          },
+          {
+            "at": "0xe41c",
+            "in": "0xe390",
+            "none": "call",
+            "set_at": "0xe3f2"
+          },
+          {
+            "at": "0xe41c",
+            "in": "0xe390",
+            "none": "load",
+            "set_at": "0xe3f9"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
+      },
       "uses": {
         "assumes": "the run followed one path, so an instruction it never reached is silence, not absence. ⚠ The probe's report keeps no order between these, so which of them came first is not recorded here: the sites are sorted by address, which is not the order they ran in. A value arriving at a syscall unmoved is counted only where FreeBSD's table says the syscall reads that position, and even then the function itself may never have touched it",
         "method": "sigprobe run of the callee: every instruction the run tied to an argument register's planted value. A read or a write through it as a pointer (the field's instruction), a move of it into another argument register before a call (the call), its arrival at a syscall (the syscall), the first instruction other than a move that read its value, in its own register or a copy a move made (ABI-130), and for a vector register the instruction that read it before anything wrote it",
@@ -5779,6 +7832,51 @@
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
+      },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0x1d65",
+            "bits": 32,
+            "in": "0x1ce0",
+            "set_at": "0x1d5f",
+            "signed": -2135162878,
+            "value": "0x80bc0002"
+          },
+          {
+            "at": "0x1d65",
+            "bits": 32,
+            "in": "0x1ce0",
+            "set_at": "0x1d5f",
+            "signed": -2135162832,
+            "value": "0x80bc0030"
+          },
+          {
+            "at": "0x1d65",
+            "bits": 32,
+            "in": "0x1ce0",
+            "set_at": "0x1d5f",
+            "signed": -2135162829,
+            "value": "0x80bc0033"
+          },
+          {
+            "at": "0x1d65",
+            "bits": 32,
+            "in": "0x1ce0",
+            "set_at": "0x1d5f",
+            "signed": -2135162625,
+            "value": "0x80bc00ff"
+          },
+          {
+            "at": "0x1d65",
+            "in": "0x1ce0",
+            "none": "call",
+            "set_at": "0x1d4c"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
       },
       "returns": [
         {
@@ -5901,6 +7999,51 @@
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
+      },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0xd7bb",
+            "bits": 32,
+            "in": "0xd730",
+            "set_at": "0xd7af",
+            "signed": 0,
+            "value": "0x0"
+          },
+          {
+            "at": "0xd7bb",
+            "bits": 32,
+            "in": "0xd730",
+            "set_at": "0xd7af",
+            "signed": -2135162878,
+            "value": "0x80bc0002"
+          },
+          {
+            "at": "0xd7bb",
+            "bits": 32,
+            "in": "0xd730",
+            "set_at": "0xd7af",
+            "signed": -2135162871,
+            "value": "0x80bc0009"
+          },
+          {
+            "at": "0xd7bb",
+            "bits": 32,
+            "in": "0xd730",
+            "set_at": "0xd7af",
+            "signed": -2135160903,
+            "value": "0x80bc07b9"
+          },
+          {
+            "at": "0xd7bb",
+            "in": "0xd730",
+            "none": "other",
+            "set_at": "0xd753"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
       },
       "returns": [
         {
@@ -6040,6 +8183,19 @@
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0x500",
+            "in": "0x430",
+            "none": "load",
+            "set_at": "0x4ef"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
+      },
       "returns": [
         {
           "assumes": "the run followed one path, and a return on another may write another width. ⚠ A width of an instruction, not of the return type, in either direction: a 32-bit write also returns a 64-bit value whose upper half is zero, and an int32_t may be returned by a 64-bit write whose upper half its caller ignores (a fixture compiled from tiny.c, ABI-18). Nothing here tells a signed value from an unsigned one or a pointer from an integer. Nor does it tell a return value from scratch: a void function that last used eax for something else shows that width too. import_value says rax holds another module's value, as a stack-protector check leaves it. The ret is the function's own only as far as the export's st_size bounds it",
@@ -6081,6 +8237,67 @@
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
+      },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0x68ce",
+            "bits": 32,
+            "in": "0x67c0",
+            "set_at": "0x6807",
+            "signed": -2135162844,
+            "value": "0x80bc0024"
+          },
+          {
+            "at": "0x68ce",
+            "bits": 32,
+            "in": "0x67c0",
+            "set_at": "0x683f",
+            "signed": -2135162878,
+            "value": "0x80bc0002"
+          },
+          {
+            "at": "0x68ce",
+            "bits": 32,
+            "in": "0x67c0",
+            "set_at": "0x684f",
+            "signed": -2135162871,
+            "value": "0x80bc0009"
+          },
+          {
+            "at": "0x68ce",
+            "bits": 32,
+            "in": "0x67c0",
+            "set_at": "0x68aa",
+            "signed": -2135162625,
+            "value": "0x80bc00ff"
+          },
+          {
+            "at": "0x68ce",
+            "bits": 32,
+            "in": "0x67c0",
+            "set_at": "0x68b6",
+            "signed": -2135162864,
+            "value": "0x80bc0010"
+          },
+          {
+            "at": "0x68ce",
+            "bits": 32,
+            "in": "0x67c0",
+            "set_at": "0x68cf",
+            "signed": -2135162876,
+            "value": "0x80bc0004"
+          },
+          {
+            "at": "0x68ce",
+            "in": "0x67c0",
+            "none": "load",
+            "set_at": "0x68b1"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
       },
       "returns": [
         {
@@ -6204,6 +8421,63 @@
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0xcb5b",
+            "bits": 32,
+            "in": "0xca90",
+            "set_at": "0xcb4f",
+            "signed": 0,
+            "value": "0x0"
+          },
+          {
+            "at": "0xcb5b",
+            "bits": 32,
+            "in": "0xca90",
+            "set_at": "0xcb4f",
+            "signed": -2135162878,
+            "value": "0x80bc0002"
+          },
+          {
+            "at": "0xcb5b",
+            "bits": 32,
+            "in": "0xca90",
+            "set_at": "0xcb4f",
+            "signed": -2135162871,
+            "value": "0x80bc0009"
+          },
+          {
+            "at": "0xcb5b",
+            "bits": 32,
+            "in": "0xca90",
+            "set_at": "0xcb4f",
+            "signed": -2135160903,
+            "value": "0x80bc07b9"
+          },
+          {
+            "at": "0xcb5b",
+            "in": "0xca90",
+            "none": "call",
+            "set_at": "0xcbb9"
+          },
+          {
+            "at": "0xcb5b",
+            "in": "0xca90",
+            "none": "load",
+            "set_at": "0xcbeb"
+          },
+          {
+            "at": "0xcb5b",
+            "in": "0xca90",
+            "none": "other",
+            "set_at": "0xcacc"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
+      },
       "returns": [
         {
           "assumes": "the run followed one path, and a return on another may write another width. ⚠ A width of an instruction, not of the return type, in either direction: a 32-bit write also returns a 64-bit value whose upper half is zero, and an int32_t may be returned by a 64-bit write whose upper half its caller ignores (a fixture compiled from tiny.c, ABI-18). Nothing here tells a signed value from an unsigned one or a pointer from an integer. Nor does it tell a return value from scratch: a void function that last used eax for something else shows that width too. import_value says rax holds another module's value, as a stack-protector check leaves it. The ret is the function's own only as far as the export's st_size bounds it",
@@ -6273,6 +8547,21 @@
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
       },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0x2855",
+            "bits": 32,
+            "in": "0x2850",
+            "set_at": "0x2850",
+            "signed": -2135162625,
+            "value": "0x80bc00ff"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
+      },
       "returns": [
         {
           "assumes": "the run followed one path, and a return on another may write another width. ⚠ A width of an instruction, not of the return type, in either direction: a 32-bit write also returns a 64-bit value whose upper half is zero, and an int32_t may be returned by a 64-bit write whose upper half its caller ignores (a fixture compiled from tiny.c, ABI-18). Nothing here tells a signed value from an unsigned one or a pointer from an integer. Nor does it tell a return value from scratch: a void function that last used eax for something else shows that width too. import_value says rax holds another module's value, as a stack-protector check leaves it. The ret is the function's own only as far as the export's st_size bounds it",
@@ -6331,6 +8620,45 @@
         "static_size_pattern": "sigprobe reported a size read out of the instruction stream rather than watched happening (arg0 size 1 width 4 at 0x4310). This schema carries observed extents only, and plan.md records that a callee validating a size field is not how this API is built: 0 of 56 in libSceIme",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
+      },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0x4219",
+            "bits": 32,
+            "in": "0x3f70",
+            "set_at": "0x41c1",
+            "signed": -3,
+            "value": "0xfffffffd"
+          },
+          {
+            "at": "0x4219",
+            "bits": 32,
+            "in": "0x3f70",
+            "set_at": "0x41cd",
+            "signed": 0,
+            "value": "0x0"
+          },
+          {
+            "at": "0x4219",
+            "bits": 32,
+            "in": "0x3f70",
+            "set_at": "0x41fd",
+            "signed": -3,
+            "value": "0xfffffffd"
+          },
+          {
+            "at": "0x4324",
+            "bits": 32,
+            "in": "0x4310",
+            "set_at": "0x4322",
+            "signed": 0,
+            "value": "0x0"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
       },
       "returns": [
         {
@@ -6497,6 +8825,45 @@
         "stack_ceiling": "no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00) was reached: nothing bounds the stack arguments from above",
         "variadic_fixed_count": "this says variadic or not and NOT how many fixed parameters come before the ellipsis: open and fcntl both spill all eight and both take two. ⚠ Nor is the callee-side arity floor the fixed count for a variadic function — the register save area stores the integer argument registers, so they are all 'used'",
         "variadic_scope": "this reads the prologue clang emitted for Sony's build, so it is a fact about that build rather than about the declared interface. A function variadic in a header that never touches its varargs could in principle compile without a save area; no instance was found and none was looked for"
+      },
+      "returned_values": {
+        "assumes": "each path is one the code can take: which of them a caller's arguments select is not read, so a constant here may be one no call returns. A value a callee left, or one read from memory, is no constant here, whatever it is. A call leaves the caller-saved registers as its callee chose (System V) and keeps the others. These are the values that occur and where, not what they mean",
+        "exits": [
+          {
+            "at": "0x19e5",
+            "bits": 32,
+            "in": "0x18a0",
+            "set_at": "0x18b1",
+            "signed": -2135162831,
+            "value": "0x80bc0031"
+          },
+          {
+            "at": "0x19e5",
+            "bits": 32,
+            "in": "0x18a0",
+            "set_at": "0x18db",
+            "signed": -2135162863,
+            "value": "0x80bc0011"
+          },
+          {
+            "at": "0x19e5",
+            "bits": 32,
+            "in": "0x18a0",
+            "set_at": "0x195f",
+            "signed": -2135162859,
+            "value": "0x80bc0015"
+          },
+          {
+            "at": "0x19e5",
+            "bits": 32,
+            "in": "0x18a0",
+            "set_at": "0x19c8",
+            "signed": 0,
+            "value": "0x0"
+          }
+        ],
+        "method": "read from the instruction stream, not from a run: the function's code over its extent (its st_size, else the .eh_frame entry starting there) and the code of every function a direct jump out of it lands at the start of (a tail jump, as sdk_gates reads one), at most 64 functions; from each ret reachable from the entry, every path walked back, splitting where several instructions lead to one, until rax is settled (the last instruction that wrote it: a constant moved, xor'ed or computed from constants, or a call, a load, an address, an instruction not followed) or the path reaches the entry. No instruction twice on one path, at most 256 paths per ret and 4096 instructions per path (\"paths\" where a bound cut the walk). An indirect jump, and a direct jump to where no function starts, are ways out whose value is not read",
+        "task": "ATL-86"
       },
       "returns": [
         {
@@ -13052,7 +15419,7 @@
       "name": "orbatlas",
       "note": "every number in this file: atlas-probe runs each function, atlas-image reads the SCE tables for the exports and their addresses, atlas-measure loops, aggregates and writes. The revision is the digest of those sources (crates/atlas-measure/build.rs), not of a git tree",
       "report_schema": "orbatlas-probe/1",
-      "revision": "sha256:828aff419013095c236e8d171747c3584ec29ff733a6e6603f8f1c9679cd232c"
+      "revision": "sha256:3c2f373607a693a6d8c4963ce629517965a19a6f1b7b326f72e0f94199a4a7c5"
     },
     {
       "name": "x86jit",

@@ -37,7 +37,7 @@
       "rule": "an image with a relocation applied nowhere is not run; in one whose other relocations are all applied, a call site is left out when a run its readings come from read an unapplied relocation's word, and every other site counts",
       "task": "ABI-95"
     },
-    "unreadable": ["sce_sys/about/right.sprx: no string table"]
+    "unreadable": ["sce_sys/about/right.sprx: malformed image: no DT_SCE_STRTAB in the dynamic section"]
   },
   "functions": {
     "JO4yuTuMoKI": {
@@ -69,6 +69,30 @@
           "image_sha256": "6764938b23539d29c936bca9880fc4a774e7b0099ce31c7e8c4b0f8bd0befb80",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x1e7633e",
+                "bits": 32,
+                "jump": {
+                  "at": "0x1e76340",
+                  "condition": "jne",
+                  "target": "0x1e76345"
+                },
+                "offset": "0x0",
+                "register": "rcx",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x1e76345",
+                "end": "overwritten"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x1e76337",
@@ -84,6 +108,25 @@
       "not_established": {
         "ceiling": "1 call site(s) counted and none bounds the register arguments below 6: at a first call nothing is clobbered, and a register that may hold a forwarded argument is not evidence against one (decision-7)",
         "float_ceiling": "1 call site(s) counted and none bounds the vector argument registers below 8: at a first call nothing is clobbered, and an untouched register may hold a forwarded argument"
+      },
+      "result_compares": {
+        "assumes": "each path is one the code can take. A compare says the result was tested against the constant where the jump reads it, not what the constant means; an ordering jump (jl, ja) tests a range the constant bounds. A table a switch reads is not followed, so the values its cases take are not here",
+        "compared": 1,
+        "incomplete": 0,
+        "method": "read from the caller's code after the call, not from the run: from the instruction after each call site a run reached, every path through the caller's function (its .eh_frame extent), both ways at each conditional jump, the result held in rax and in every register it is moved into, until it is overwritten, a call or a ret takes it, a switch reads it (an indirect jump, or memory indexed by it), or the path leaves the function or comes back onto itself. A compare is a cmp of a holder with an immediate, a test of one with itself, or an add, sub, inc or dec of one whose flags a conditional jump reads, each with that jump. No instruction twice on a path, at most 256 paths and 4096 instructions per path (complete false where a bound cut the walk)",
+        "sites": 1,
+        "source": "1 call site(s) of retail title CUSA03173, decrypted, eboot.bin and sce_module",
+        "switch": 0,
+        "task": "ATL-86",
+        "unread": 0,
+        "values": [
+          {
+            "bits": 32,
+            "signed": 0,
+            "sites": 1,
+            "value": "0x0"
+          }
+        ]
       },
       "return_use": {
         "address": 0,
@@ -175,6 +218,16 @@
           "image_sha256": "6764938b23539d29c936bca9880fc4a774e7b0099ce31c7e8c4b0f8bd0befb80",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0xcb8853",
+                "end": "overwritten"
+              }
+            ]
+          },
           "result_use": {
             "at": "0xcb8853",
             "by": "overwritten"
@@ -195,6 +248,18 @@
         }
       },
       "not_established": {},
+      "result_compares": {
+        "assumes": "each path is one the code can take. A compare says the result was tested against the constant where the jump reads it, not what the constant means; an ordering jump (jl, ja) tests a range the constant bounds. A table a switch reads is not followed, so the values its cases take are not here",
+        "compared": 0,
+        "incomplete": 0,
+        "method": "read from the caller's code after the call, not from the run: from the instruction after each call site a run reached, every path through the caller's function (its .eh_frame extent), both ways at each conditional jump, the result held in rax and in every register it is moved into, until it is overwritten, a call or a ret takes it, a switch reads it (an indirect jump, or memory indexed by it), or the path leaves the function or comes back onto itself. A compare is a cmp of a holder with an immediate, a test of one with itself, or an add, sub, inc or dec of one whose flags a conditional jump reads, each with that jump. No instruction twice on a path, at most 256 paths and 4096 instructions per path (complete false where a bound cut the walk)",
+        "sites": 1,
+        "source": "1 call site(s) of retail title CUSA03173, decrypted, eboot.bin and sce_module",
+        "switch": 0,
+        "task": "ATL-86",
+        "unread": 0,
+        "values": []
+      },
       "return_use": {
         "address": 0,
         "assumes": "each caller was compiled against Sony's prototype. ⚠ A read shows the width this caller uses, and a caller may use fewer bits than the callee returns; the widest read bounds the return from below and never gives its type. An extension is one compiler's reading of one caller's declaration, and an address use says the caller treats it as a pointer",
@@ -242,36 +307,225 @@
       }
     },
     "obuxdTiwkF8": {
-      "assumptions": {},
-      "callers": [],
-      "not_established": {
-        "ceiling": "SDK-gated (sdk_gates): no call site of retail title CUSA03173, decrypted, eboot.bin and sce_module is in an image whose SDK selects the declared arm, so nothing bounds the declared arm's arity from above; the other sites are under sdk_arms",
-        "float_ceiling": "no call site in the caller corpus (retail title CUSA03173, decrypted, eboot.bin and sce_module) was reached: nothing bounds the float arguments from above",
-        "stack_ceiling": "no call site in the caller corpus (retail title CUSA03173, decrypted, eboot.bin and sce_module) was reached: nothing bounds the stack arguments from above"
+      "arity": {
+        "ceiling": {
+          "assumes": "each caller was compiled against Sony's prototype and type-checked against it, so a register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer register arguments only: a seventh argument would go on the stack, which nothing here reads",
+          "callers": ["eboot.bin:fn_9fd380:0x9fd445"],
+          "method": "the caller run to each call site in both import-return modes, and the argument registers read at the call: 1 + the highest position not holding the clobber marker an earlier emulated call left (decision-7). A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
+          "source": "1 call site(s) in 1 caller image(s) of retail title CUSA03173, decrypted, eboot.bin and sce_module",
+          "task": "ABI-7",
+          "value": 2
+        }
       },
-      "sdk_arms": {
-        "arms": [
+      "assumptions": {
+        "ceiling_from_first_call": false
+      },
+      "call_constants": {
+        "arguments": [
           {
-            "callers": ["eboot.bin:fn_9fd1b0:0x9fd2b9", "eboot.bin:fn_9fd380:0x9fd445"],
-            "ceiling": {
-              "assumes": "each caller was compiled against Sony's prototype and type-checked against it, so a register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer register arguments only: a seventh argument would go on the stack, which nothing here reads",
-              "callers": ["eboot.bin:fn_9fd380:0x9fd445"],
-              "method": "the caller run to each call site in both import-return modes, and the argument registers read at the call: 1 + the highest position not holding the clobber marker an earlier emulated call left (decision-7). A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
-              "source": "1 call site(s) in 1 caller image(s) of retail title CUSA03173, decrypted, eboot.bin and sce_module",
-              "task": "ABI-7",
-              "value": 2
-            },
-            "not_established": null,
-            "sdk": {
-              "below": "0x04000000",
-              "from": null
-            }
+            "position": 0,
+            "values": [
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "eboot.bin:fn_9fd380:0x9fd445",
+                    "image_sha256": "6764938b23539d29c936bca9880fc4a774e7b0099ce31c7e8c4b0f8bd0befb80",
+                    "internal": false,
+                    "load": "0x9fd43d"
+                  }
+                ],
+                "value": "0xe"
+              }
+            ]
           }
         ],
-        "assumes": "that a process runs the arm its own image's SDK selects. A module has no process param: it runs in whichever process loaded it, so its sites count toward no arm",
-        "method": "each caller image's SDK read from its process param as libkernel's sceKernelGetCompiledSdkVersion reads it (the block PT_SCE_PROCPARAM maps: a size of at least 0x14, ORBI at +8, a word other than 0 at +0xc, the SDK at +0x10); a site counts toward the arm whose interval holds its image's SDK, and each arm's ceiling is decision-7's over its own sites alone. The record's own callers and ceilings are the declared arm's",
-        "no_arm": [],
-        "task": "ABI-121"
+        "assumes": "the run followed one path, so a constant another path passes is not seen. A value computed, read from memory, passed on or narrower than 32 bits is no constant here and is not recorded: an argument with no value listed is silence, not a claim that it varies. What the value means is not measured",
+        "method": "the caller run to each call site, as for callers[] and flows: at the call, an integer argument register the caller's own code loaded with a constant (a mov of an immediate, or a zeroing xor or sub of the register with itself, at 32 or 64 bits, or a mov from a register holding one) and nothing wrote since. The value is the register's at the call; bits is the width the load wrote, and a 32-bit load zero-extends",
+        "task": "ABI-160"
+      },
+      "callers": [
+        {
+          "accepted": true,
+          "after": ["hcuQgD53UxM", "uBPlr0lbuiI", "C4UgDHHPvdw"],
+          "arg_address": [false, true, false, false, false, false],
+          "arg_writers": [
+            {
+              "at": "0x9fd43d",
+              "bits": 32,
+              "by": "instruction",
+              "source_bits": null
+            },
+            {
+              "at": "0x9fd442",
+              "bits": 64,
+              "by": "instruction",
+              "source_bits": null
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            }
+          ],
+          "arg_zero": [false, false, false, false, false, false],
+          "before": ["C4UgDHHPvdw", "Nd91WaWmG2w", "kJlYH5uMAWI"],
+          "first_call": false,
+          "float_sound_ceiling": 0,
+          "id": "eboot.bin:fn_9fd380:0x9fd445",
+          "if_nothing_forwarded": 2,
+          "image_sha256": "6764938b23539d29c936bca9880fc4a774e7b0099ce31c7e8c4b0f8bd0befb80",
+          "modes_agree": true,
+          "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x9fd44a",
+                "bits": 32,
+                "jump": {
+                  "at": "0x9fd44c",
+                  "condition": "js",
+                  "target": "0x9fd45f"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x9fd44e",
+                "end": "overwritten"
+              },
+              {
+                "at": "0x9fd462",
+                "end": "call"
+              }
+            ]
+          },
+          "result_use": {
+            "address": false,
+            "at": "0x9fd44a",
+            "bits": 32,
+            "by": "read",
+            "extend": null
+          },
+          "sdk": "0x02000071",
+          "sound_ceiling": 2,
+          "stack_written": 0
+        }
+      ],
+      "float_arity": {
+        "ceiling": {
+          "assumes": "each caller was compiled against Sony's prototype, so a vector register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the eight vector argument registers only: a ninth float argument would go on the stack",
+          "callers": ["eboot.bin:fn_9fd380:0x9fd445"],
+          "method": "the caller run to each call site in both import-return modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the clobber marker an earlier emulated call left there (decision-7, applied to the vector registers). A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
+          "source": "1 call site(s) in 1 caller image(s) of retail title CUSA03173, decrypted, eboot.bin and sce_module",
+          "task": "ABI-38",
+          "value": 0
+        }
+      },
+      "not_established": {},
+      "result_compares": {
+        "assumes": "each path is one the code can take. A compare says the result was tested against the constant where the jump reads it, not what the constant means; an ordering jump (jl, ja) tests a range the constant bounds. A table a switch reads is not followed, so the values its cases take are not here",
+        "compared": 1,
+        "incomplete": 0,
+        "method": "read from the caller's code after the call, not from the run: from the instruction after each call site a run reached, every path through the caller's function (its .eh_frame extent), both ways at each conditional jump, the result held in rax and in every register it is moved into, until it is overwritten, a call or a ret takes it, a switch reads it (an indirect jump, or memory indexed by it), or the path leaves the function or comes back onto itself. A compare is a cmp of a holder with an immediate, a test of one with itself, or an add, sub, inc or dec of one whose flags a conditional jump reads, each with that jump. No instruction twice on a path, at most 256 paths and 4096 instructions per path (complete false where a bound cut the walk)",
+        "sites": 1,
+        "source": "1 call site(s) of retail title CUSA03173, decrypted, eboot.bin and sce_module",
+        "switch": 0,
+        "task": "ATL-86",
+        "unread": 0,
+        "values": [
+          {
+            "bits": 32,
+            "signed": 0,
+            "sites": 1,
+            "value": "0x0"
+          }
+        ]
+      },
+      "return_use": {
+        "address": 0,
+        "assumes": "each caller was compiled against Sony's prototype. ⚠ A read shows the width this caller uses, and a caller may use fewer bits than the callee returns; the widest read bounds the return from below and never gives its type. An extension is one compiler's reading of one caller's declaration, and an address use says the caller treats it as a pointer",
+        "call_before": 0,
+        "method": "each caller run to its call site, the call emulated, and the caller's own code followed to its first use of rax: a read (its width, whether sign- or zero-extended, whether as an address), a write before any read, a return with it unread, or another call first. Counted over the call sites reached",
+        "overwritten": 0,
+        "reads": {
+          "32": 1
+        },
+        "returned": 0,
+        "sign_extended": 0,
+        "sites": 1,
+        "source": "1 call site(s) of retail title CUSA03173, decrypted, eboot.bin and sce_module",
+        "task": "ABI-28",
+        "widest_read": 32,
+        "zero_extended": 0
+      },
+      "stack_arity": {
+        "ceiling": {
+          "assumes": "each caller was compiled against Sony's prototype, and a callee may overwrite its stack arguments, so a caller writes them again before every call: an eightbyte it did not write since its previous call is no argument. ⚠ A local the caller wrote there counts too, which only raises the bound",
+          "callers": ["eboot.bin:fn_9fd380:0x9fd445"],
+          "method": "the caller run to each call site in both import-return modes, and the eightbytes above rsp at the call that the caller's own code wrote since its previous call, pushes included: 1 + the highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such site's",
+          "source": "1 call site(s) in 1 caller image(s) of retail title CUSA03173, decrypted, eboot.bin and sce_module",
+          "task": "ABI-31",
+          "value": 0
+        }
+      },
+      "usage": {
+        "after": [
+          {
+            "count": 1,
+            "nid": "C4UgDHHPvdw",
+            "sample": "eboot.bin:fn_9fd380:0x9fd445"
+          },
+          {
+            "count": 1,
+            "nid": "hcuQgD53UxM",
+            "sample": "eboot.bin:fn_9fd380:0x9fd445"
+          },
+          {
+            "count": 1,
+            "nid": "uBPlr0lbuiI",
+            "sample": "eboot.bin:fn_9fd380:0x9fd445"
+          }
+        ],
+        "assumes": "the run takes one path through each caller, the one the probe's emulated returns and any plant led it down, so an import on another path is missing and one the probe's values alone led to may be present. A window counts imports the caller and what it called in its own image did, by NID; a call through a pointer the probe could not follow is not in it. A neighbour is order in one run, not a dependency between the two functions",
+        "before": [
+          {
+            "count": 1,
+            "nid": "C4UgDHHPvdw",
+            "sample": "eboot.bin:fn_9fd380:0x9fd445"
+          },
+          {
+            "count": 1,
+            "nid": "Nd91WaWmG2w",
+            "sample": "eboot.bin:fn_9fd380:0x9fd445"
+          },
+          {
+            "count": 1,
+            "nid": "kJlYH5uMAWI",
+            "sample": "eboot.bin:fn_9fd380:0x9fd445"
+          }
+        ],
+        "distinct": {
+          "after": 3,
+          "before": 3
+        },
+        "method": "each caller run to its call site, every call through one of the caller's imports recorded in run order; per site, the imports its run called just before and just after it, within the window. Aggregated over the corpus's call sites: per NID, how many sites had it in their window, and the first such site",
+        "sites": 1,
+        "source": "1 call site(s) in 1 caller image(s) of retail title CUSA03173, decrypted, eboot.bin and sce_module",
+        "task": "ABI-54",
+        "window": 3
       }
     },
     "uBPlr0lbuiI": {
@@ -325,6 +579,34 @@
           "image_sha256": "6764938b23539d29c936bca9880fc4a774e7b0099ce31c7e8c4b0f8bd0befb80",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x9fd3fa",
+                "bits": 32,
+                "jump": {
+                  "at": "0x9fd3fc",
+                  "condition": "js",
+                  "target": "0x9fd47b"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x9fd47d",
+                "end": "overwritten"
+              },
+              {
+                "at": "0x9fd40a",
+                "end": "call"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x9fd3fa",
@@ -362,6 +644,34 @@
           "image_sha256": "6764938b23539d29c936bca9880fc4a774e7b0099ce31c7e8c4b0f8bd0befb80",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x1c41737",
+                "bits": 32,
+                "jump": {
+                  "at": "0x1c41739",
+                  "condition": "jne",
+                  "target": "0x1c41756"
+                },
+                "offset": "0x0",
+                "register": "rcx",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x1c4173b",
+                "end": "overwritten"
+              },
+              {
+                "at": "0x1c41756",
+                "end": "overwritten"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x1c41730",
@@ -385,6 +695,25 @@
         }
       },
       "not_established": {},
+      "result_compares": {
+        "assumes": "each path is one the code can take. A compare says the result was tested against the constant where the jump reads it, not what the constant means; an ordering jump (jl, ja) tests a range the constant bounds. A table a switch reads is not followed, so the values its cases take are not here",
+        "compared": 2,
+        "incomplete": 0,
+        "method": "read from the caller's code after the call, not from the run: from the instruction after each call site a run reached, every path through the caller's function (its .eh_frame extent), both ways at each conditional jump, the result held in rax and in every register it is moved into, until it is overwritten, a call or a ret takes it, a switch reads it (an indirect jump, or memory indexed by it), or the path leaves the function or comes back onto itself. A compare is a cmp of a holder with an immediate, a test of one with itself, or an add, sub, inc or dec of one whose flags a conditional jump reads, each with that jump. No instruction twice on a path, at most 256 paths and 4096 instructions per path (complete false where a bound cut the walk)",
+        "sites": 2,
+        "source": "2 call site(s) of retail title CUSA03173, decrypted, eboot.bin and sce_module",
+        "switch": 0,
+        "task": "ATL-86",
+        "unread": 0,
+        "values": [
+          {
+            "bits": 32,
+            "signed": 0,
+            "sites": 2,
+            "value": "0x0"
+          }
+        ]
+      },
       "return_use": {
         "address": 0,
         "assumes": "each caller was compiled against Sony's prototype. ⚠ A read shows the width this caller uses, and a caller may use fewer bits than the callee returns; the widest read bounds the return from below and never gives its type. An extension is one compiler's reading of one caller's declaration, and an address use says the caller treats it as a pointer",
@@ -480,6 +809,27 @@
         "function_nid": "JO4yuTuMoKI"
       }
     },
+    "libSceNetCtl:obuxdTiwkF8:arg1": {
+      "caller_writes": {
+        "assumes": "what a caller wrote before passing a pointer is what that caller passes, on the path the run took. ⚠ A neighbouring local of the caller's is indistinguishable from a field, so a write here may belong to another object; one many callers agree on is stronger. Never a size: nothing here says where the object ends. Callers: retail title CUSA03173, decrypted, eboot.bin and sce_module",
+        "method": "each caller run to its call site with every instruction's writes recorded; for an argument register pointing at the caller's stack or module, every write into the 512 bytes after the pointer that no later write wholly covered, as the bytes held it at the call. Aggregated over call sites by offset and width",
+        "sites": 1,
+        "task": "ABI-24",
+        "writes": [
+          {
+            "import_value": true,
+            "offset": 256,
+            "sites": 1,
+            "values": ["00482a3900000000"],
+            "width": 8
+          }
+        ]
+      },
+      "from": {
+        "arg": 1,
+        "function_nid": "obuxdTiwkF8"
+      }
+    },
     "libSceNetCtl:uBPlr0lbuiI:arg0": {
       "caller_writes": {
         "assumes": "what a caller wrote before passing a pointer is what that caller passes, on the path the run took. ⚠ A neighbouring local of the caller's is indistinguishable from a field, so a write here may belong to another object; one many callers agree on is stronger. Never a size: nothing here says where the object ends. Callers: retail title CUSA03173, decrypted, eboot.bin and sce_module",
@@ -518,7 +868,7 @@
   "tools": [
     {
       "name": "orbatlas",
-      "revision": "sha256:828aff419013095c236e8d171747c3584ec29ff733a6e6603f8f1c9679cd232c"
+      "revision": "sha256:3c2f373607a693a6d8c4963ce629517965a19a6f1b7b326f72e0f94199a4a7c5"
     }
   ]
 }

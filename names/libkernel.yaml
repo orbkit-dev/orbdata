@@ -13,15 +13,19 @@ library: "libkernel"
 
 functions:
 - function: "sceKernelStat"
+  ready: true
   returns: "int"
   params:
   - {"name": "path", "type": "char *", "sources": [{"for": ["name", "type"], "kind": "freebsd", "commit": "5ed7eb0d97ba4436218e810f61bd059acba984c2", "at": "sys/kern/syscalls.master:366"}]}
-  - {"name": "ub", "type": "struct stat *", "sources": [{"for": ["name", "type"], "kind": "freebsd", "commit": "5ed7eb0d97ba4436218e810f61bd059acba984c2", "at": "sys/kern/syscalls.master:366"}]}
+  - {"name": "ub", "type": "struct stat *", "sources": [{"for": ["name"], "kind": "reading", "image": "libkernel.sprx", "at": "0x163d4"}, {"for": ["type"], "kind": "reading", "image": "libkernel.sprx", "at": "0x163d4"}], "note": "name and type proposed from FreeBSD's lib/libc/sys/stat.2:45 at FreeBSD 11 @ 5ed7eb0d97ba (BSD licence), matched by the errno-wrapper template: every argument goes to stat (ABI-43), agreeing with the measurement (decision-15), its `restrict` left out (no C++ keyword; the pointer is passed the same), accepted by a person; name and type proposed from FreeBSD's lib/libc/sys/stat.2:46 at FreeBSD 9 @ 4e26149e5c0c (BSD licence), matched by the errno-wrapper template: every argument goes to stat (ABI-43), agreeing with the measurement (decision-15), accepted by a person"}
+  see_also: ["stat(2)"]
+  carry:
+  - {"section": "DESCRIPTION", "paragraphs": ["6bc41e75", "c78a3957", "cb15637f", "1644e111", "6732f21a", "e20132c3", "8917be6f", "0e573b59", "75b444b2"]}
+  - {"section": "ERRORS", "errors": ["EACCES", "EIO", "ELOOP", "ENAMETOOLONG", "ENOENT", "ENOTDIR", "EIO#2"]}
   sources:
   - {"for": ["returns"], "kind": "freebsd", "commit": "5ed7eb0d97ba4436218e810f61bd059acba984c2", "at": "sys/kern/syscalls.master:366"}
   note: "Prototype copied from FreeBSD sys/kern/syscalls.master at 5ed7eb0d97ba, syscall 188: `int stat(char *path, struct stat *ub);` Measured (ABI-5): sceKernelStat reaches syscall 188 and only it, moves no argument before it, and its floor equals the syscall's arity. ⚠ That is evidence about the shape of the interface, not its behaviour: whether Sony changed what the syscall does behind the same number is not measured. `struct stat` is FreeBSD's; its layout comes from the platform headers, not from here."
 - function: "sceKernelFstat"
-  ready: true
   returns: "int"
   params:
   - {"name": "fd", "type": "int", "sources": [{"for": ["name", "type"], "kind": "freebsd", "commit": "5ed7eb0d97ba4436218e810f61bd059acba984c2", "at": "sys/kern/syscalls.master:367"}]}
@@ -38,22 +42,34 @@ functions:
   params:
   - {"name": "addr", "type": "void *", "sources": [{"for": ["name", "type"], "kind": "freebsd", "commit": "5ed7eb0d97ba4436218e810f61bd059acba984c2", "at": "sys/kern/syscalls.master:177"}]}
   - {"name": "len", "type": "size_t", "sources": [{"for": ["name", "type"], "kind": "freebsd", "commit": "5ed7eb0d97ba4436218e810f61bd059acba984c2", "at": "sys/kern/syscalls.master:177"}]}
+  carry:
+  - {"section": "DESCRIPTION", "paragraphs": ["5a461c0b"]}
   sources:
   - {"for": ["returns"], "kind": "freebsd", "commit": "5ed7eb0d97ba4436218e810f61bd059acba984c2", "at": "sys/kern/syscalls.master:177"}
   note: "Prototype copied from FreeBSD sys/kern/syscalls.master at 5ed7eb0d97ba, syscall 73: `int munmap(void *addr, size_t len);` Measured (ABI-5): sceKernelMunmap reaches syscall 73 and only it, moves no argument before it, and its floor equals the syscall's arity. ⚠ That is evidence about the shape of the interface, not its behaviour: whether Sony changed what the syscall does behind the same number is not measured."
 - function: "sceKernelRename"
+  ready: true
   returns: "int"
   params:
   - {"name": "from", "type": "const char *", "sources": [{"for": ["name", "type"], "kind": "freebsd", "commit": "5ed7eb0d97ba", "at": "lib/libc/sys/rename.2:42"}, {"for": ["name", "type"], "kind": "freebsd", "commit": "4e26149e5c0c", "at": "lib/libc/sys/rename.2:42"}, {"for": ["name", "type"], "kind": "argument-flow", "chain": "argument 0 of sceKernelRename reaches parameter 0 of rename, whole, at 0x162e4, unmoved, an argument because it is below the measured floor 2 (measured/libkernel.json flows, ABI-53); that parameter is from from FreeBSD's lib/libc/sys/rename.2:42 at FreeBSD 11 @ 5ed7eb0d97ba, agreeing with its measurement"}, {"for": ["name", "type"], "kind": "argument-flow", "chain": "argument 0 of sceKernelRename reaches parameter 0 of rename, whole, at 0x162e4, unmoved, an argument because it is below the measured floor 2 (measured/libkernel.json flows, ABI-53); that parameter is from from FreeBSD's lib/libc/sys/rename.2:42 at FreeBSD 9 @ 4e26149e5c0c, agreeing with its measurement"}, {"for": ["name"], "kind": "argument-flow", "chain": "argument 0 of sceKernelRename reaches parameter 0 of rename, whole, at 0x162e4, unmoved, an argument because it is below the measured floor 2 (measured/libkernel.json flows, ABI-53); then argument 0 of rename reaches parameter 0 of syscall 128, whole, at 0xdba, unmoved, an argument because it is below the measured floor 2 (measured/libkernel.json flows, ABI-53); that parameter is from from FreeBSD's sys/kern/syscalls.master:270 at 5ed7eb0d97ba"}, {"for": ["name"], "kind": "argument-flow", "chain": "argument 0 of sceKernelRename reaches parameter 0 of syscall 128, whole, at 0xdba, unmoved, an argument because it is below the measured floor 2 (measured/libkernel.json flows, ABI-53); that parameter is from from FreeBSD's sys/kern/syscalls.master:270 at 5ed7eb0d97ba"}], "note": "name and type proposed from FreeBSD's lib/libc/sys/rename.2:42 at FreeBSD 11 @ 5ed7eb0d97ba (BSD licence), matched by the errno-wrapper template: every argument goes to rename (ABI-43), agreeing with the measurement (decision-15), accepted by a person name and type proposed from FreeBSD's lib/libc/sys/rename.2:42 at FreeBSD 9 @ 4e26149e5c0c (BSD licence), matched by the errno-wrapper template: every argument goes to rename (ABI-43), agreeing with the measurement (decision-15), accepted by a person"}
   - {"name": "to", "type": "const char *", "sources": [{"for": ["name", "type"], "kind": "freebsd", "commit": "5ed7eb0d97ba", "at": "lib/libc/sys/rename.2:42"}, {"for": ["name", "type"], "kind": "freebsd", "commit": "4e26149e5c0c", "at": "lib/libc/sys/rename.2:42"}, {"for": ["name", "type"], "kind": "argument-flow", "chain": "argument 1 of sceKernelRename reaches parameter 1 of rename, whole, at 0x162e4, unmoved, an argument because it is below the measured floor 2 (measured/libkernel.json flows, ABI-53); that parameter is to from FreeBSD's lib/libc/sys/rename.2:42 at FreeBSD 11 @ 5ed7eb0d97ba, agreeing with its measurement"}, {"for": ["name", "type"], "kind": "argument-flow", "chain": "argument 1 of sceKernelRename reaches parameter 1 of rename, whole, at 0x162e4, unmoved, an argument because it is below the measured floor 2 (measured/libkernel.json flows, ABI-53); that parameter is to from FreeBSD's lib/libc/sys/rename.2:42 at FreeBSD 9 @ 4e26149e5c0c, agreeing with its measurement"}, {"for": ["name"], "kind": "argument-flow", "chain": "argument 1 of sceKernelRename reaches parameter 1 of rename, whole, at 0x162e4, unmoved, an argument because it is below the measured floor 2 (measured/libkernel.json flows, ABI-53); then argument 1 of rename reaches parameter 1 of syscall 128, whole, at 0xdba, unmoved, an argument because it is below the measured floor 2 (measured/libkernel.json flows, ABI-53); that parameter is to from FreeBSD's sys/kern/syscalls.master:270 at 5ed7eb0d97ba"}, {"for": ["name"], "kind": "argument-flow", "chain": "argument 1 of sceKernelRename reaches parameter 1 of syscall 128, whole, at 0xdba, unmoved, an argument because it is below the measured floor 2 (measured/libkernel.json flows, ABI-53); that parameter is to from FreeBSD's sys/kern/syscalls.master:270 at 5ed7eb0d97ba"}], "note": "name and type proposed from FreeBSD's lib/libc/sys/rename.2:42 at FreeBSD 11 @ 5ed7eb0d97ba (BSD licence), matched by the errno-wrapper template: every argument goes to rename (ABI-43), agreeing with the measurement (decision-15), accepted by a person name and type proposed from FreeBSD's lib/libc/sys/rename.2:42 at FreeBSD 9 @ 4e26149e5c0c (BSD licence), matched by the errno-wrapper template: every argument goes to rename (ABI-43), agreeing with the measurement (decision-15), accepted by a person"}
   arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "reading", "image": "libkernel", "at": "0x162e4"}]}
+  see_also: ["rename(2)"]
+  carry:
+  - {"section": "DESCRIPTION", "paragraphs": ["4d83b9aa", "9f13c7d9", "cd6a0e4b", "3e0cacff"]}
+  - {"section": "ERRORS", "errors": ["ENAMETOOLONG", "ENOENT", "EACCES", "EACCES#2", "EACCES#3", "EPERM", "EPERM#2", "EPERM#3", "EPERM#4", "EPERM#5", "ELOOP", "ENOTDIR", "ENOTDIR#2", "EISDIR", "EXDEV", "ENOSPC", "EDQUOT", "EIO", "EROFS", "EFAULT", "EINVAL", "ENOTEMPTY", "ECAPMODE", "ECAPMODE#2"]}
   sources:
   - {"for": ["returns"], "kind": "freebsd", "commit": "5ed7eb0d97ba4436218e810f61bd059acba984c2", "at": "sys/kern/syscalls.master:270"}
   note: "Prototype copied from FreeBSD sys/kern/syscalls.master at 5ed7eb0d97ba, syscall 128: `int rename(char *from, char *to);` Measured (ABI-5): sceKernelRename reaches syscall 128 and only it, moves no argument before it, and its floor equals the syscall's arity. ⚠ That is evidence about the shape of the interface, not its behaviour: whether Sony changed what the syscall does behind the same number is not measured."
 - function: "sceKernelRmdir"
+  ready: true
   returns: "int"
   params:
   - {"name": "path", "type": "char *", "sources": [{"for": ["name", "type"], "kind": "freebsd", "commit": "5ed7eb0d97ba4436218e810f61bd059acba984c2", "at": "sys/kern/syscalls.master:281"}]}
+  see_also: ["rmdir(2)"]
+  carry:
+  - {"section": "DESCRIPTION", "paragraphs": ["d7a2cb42"]}
+  - {"section": "ERRORS", "errors": ["ENOTDIR", "ENAMETOOLONG", "ENOENT", "ELOOP", "ENOTEMPTY", "EACCES", "EACCES#2", "EPERM", "EPERM#2", "EPERM#3", "EINVAL", "EBUSY", "EIO", "EROFS", "EFAULT"]}
   sources:
   - {"for": ["returns"], "kind": "freebsd", "commit": "5ed7eb0d97ba4436218e810f61bd059acba984c2", "at": "sys/kern/syscalls.master:281"}
   note: "Prototype copied from FreeBSD sys/kern/syscalls.master at 5ed7eb0d97ba, syscall 137: `int rmdir(char *path);` Measured (ABI-5): sceKernelRmdir reaches syscall 137 and only it, moves no argument before it, and its floor equals the syscall's arity. ⚠ That is evidence about the shape of the interface, not its behaviour: whether Sony changed what the syscall does behind the same number is not measured."
@@ -62,6 +78,10 @@ functions:
   returns: "int"
   params:
   - {"name": "path", "type": "char *", "sources": [{"for": ["name", "type"], "kind": "freebsd", "commit": "5ed7eb0d97ba4436218e810f61bd059acba984c2", "at": "sys/kern/syscalls.master:78"}]}
+  see_also: ["unlink(2)"]
+  carry:
+  - {"section": "DESCRIPTION", "paragraphs": ["eec4537d"]}
+  - {"section": "ERRORS", "errors": ["ENOTDIR", "EISDIR", "ENAMETOOLONG", "ENOENT", "EACCES", "EACCES#2", "ELOOP", "EPERM", "EPERM#2", "EPERM#3", "EPERM#4", "EIO", "EROFS", "EFAULT", "ENOSPC"]}
   sources:
   - {"for": ["returns"], "kind": "freebsd", "commit": "5ed7eb0d97ba4436218e810f61bd059acba984c2", "at": "sys/kern/syscalls.master:78"}
   note: "Prototype copied from FreeBSD sys/kern/syscalls.master at 5ed7eb0d97ba, syscall 10: `int unlink(char *path);` Measured (ABI-5): sceKernelUnlink reaches syscall 10 and only it, moves no argument before it, and its floor equals the syscall's arity. ⚠ That is evidence about the shape of the interface, not its behaviour: whether Sony changed what the syscall does behind the same number is not measured."
@@ -79,6 +99,37 @@ functions:
   sources:
   - {"for": ["returns"], "kind": "reading", "image": "libkernel.sprx", "at": "0x14da5"}
   - {"for": ["doc"], "kind": "reading", "image": "libkernel.sprx", "at": "0x14d70"}
+- function: "sceKernelGetDirectMemorySize"
+  ready: true
+  returns: "size_t"
+  doc: "Returns the total size of direct memory in bytes. Initializes the direct memory subsystem on first use. Initialization failures may terminate the process via exit(1)."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "reading", "image": "libkernel.sprx", "at": "0x16fd0"}]}
+  returns_doc: "Direct memory size in bytes."
+  sources:
+  - {"for": ["returns"], "kind": "reading", "image": "libkernel.sprx", "at": "0x170f8"}
+  - {"for": ["doc"], "kind": "reading", "image": "libkernel.sprx", "at": "0x170f8"}
+  - {"for": ["returns_doc"], "kind": "reading", "image": "libkernel.sprx", "at": "0x170f8"}
+- function: "sceKernelGetProcessTimeCounterFrequency"
+  ready: true
+  returns: "uint64_t"
+  doc: "Returns the frequency of the process time counter in hertz (Hz). The frequency is retrieved from the system's machdep.tsc_freq parameter and cached for subsequent calls."
+  params: []
+  see_also: ["sceKernelGetProcessTimeCounter(3)"]
+  sources:
+  - {"for": ["returns"], "kind": "reading", "image": "libkernel.sprx", "at": "0x1a751"}
+  - {"for": ["doc"], "kind": "reading", "image": "libkernel.sprx", "at": "0x1a751"}
+- function: "sceKernelGetProcessTimeCounter"
+  ready: true
+  returns: "uint64_t"
+  doc: "Returns the elapsed time relative to a process-specific TSC baseline, expressed in processor timestamp counter ticks. The function reads the current timestamp counter using the RDTSC instruction and subtracts a baseline value obtained from the kern.proc.ptc sysctl. The returned value can be converted to seconds using the frequency reported by sceKernelGetProcessTimeCounterFrequency()."
+  params: []
+  returns_doc: "Number of elapsed TSC ticks as a 64-bit unsigned integer."
+  see_also: ["sceKernelGetProcessTimeCounterFrequency(3)"]
+  sources:
+  - {"for": ["returns"], "kind": "reading", "image": "libkernel.sprx", "at": "0x1a707"}
+  - {"for": ["doc"], "kind": "reading", "image": "libkernel.sprx", "at": "0x1a707"}
+  - {"for": ["returns_doc"], "kind": "reading", "image": "libkernel.sprx", "at": "0x1a707"}
 
 constants:
 - set: "clockid_t"

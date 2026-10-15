@@ -57,7 +57,7 @@
       "rule": "an image with a relocation applied nowhere is not run; in one whose other relocations are all applied, a call site is left out when a run its readings come from read an unapplied relocation's word, and every other site counts",
       "task": "ABI-95"
     },
-    "unreadable": ["sce_sys/about/right.sprx: no string table"]
+    "unreadable": ["sce_sys/about/right.sprx: malformed image: no DT_SCE_STRTAB in the dynamic section"]
   },
   "functions": {
     "JO4yuTuMoKI": {
@@ -99,6 +99,34 @@
           "image_sha256": "ac57585f2b8bac3289e12a29191c423f27ff844ee641b79fc5f2df55aaef6407",
           "modes_agree": null,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x46aa0",
+                "bits": 32,
+                "jump": {
+                  "at": "0x46aa2",
+                  "condition": "js",
+                  "target": "0x46ad7"
+                },
+                "offset": "0x0",
+                "register": "rbx",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x46ac6",
+                "end": "call"
+              },
+              {
+                "at": "0x46ada",
+                "end": "call"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x46a9e",
@@ -146,6 +174,34 @@
           "image_sha256": "ac57585f2b8bac3289e12a29191c423f27ff844ee641b79fc5f2df55aaef6407",
           "modes_agree": null,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x46b89",
+                "bits": 32,
+                "jump": {
+                  "at": "0x46b8b",
+                  "condition": "js",
+                  "target": "0x47029"
+                },
+                "offset": "0x0",
+                "register": "rbx",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x46b9d",
+                "end": "call"
+              },
+              {
+                "at": "0x4702c",
+                "end": "call"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x46b87",
@@ -162,6 +218,25 @@
         "ceiling": "2 call site(s) examined, 2 reached, and none counted: a later call must be reached in both import-return modes and agree (decision-7)",
         "float_ceiling": "2 call site(s) reached, and none counted: a later call must be reached in both import-return modes and agree (decision-7)",
         "stack_ceiling": "2 call site(s) reached, and none counted: a later call must be reached in both import-return modes and agree"
+      },
+      "result_compares": {
+        "assumes": "each path is one the code can take. A compare says the result was tested against the constant where the jump reads it, not what the constant means; an ordering jump (jl, ja) tests a range the constant bounds. A table a switch reads is not followed, so the values its cases take are not here",
+        "compared": 2,
+        "incomplete": 0,
+        "method": "read from the caller's code after the call, not from the run: from the instruction after each call site a run reached, every path through the caller's function (its .eh_frame extent), both ways at each conditional jump, the result held in rax and in every register it is moved into, until it is overwritten, a call or a ret takes it, a switch reads it (an indirect jump, or memory indexed by it), or the path leaves the function or comes back onto itself. A compare is a cmp of a holder with an immediate, a test of one with itself, or an add, sub, inc or dec of one whose flags a conditional jump reads, each with that jump. No instruction twice on a path, at most 256 paths and 4096 instructions per path (complete false where a bound cut the walk)",
+        "sites": 2,
+        "source": "2 call site(s) of retail title CUSA05952, decrypted, eboot.bin and sce_module",
+        "switch": 0,
+        "task": "ATL-86",
+        "unread": 0,
+        "values": [
+          {
+            "bits": 32,
+            "signed": 0,
+            "sites": 2,
+            "value": "0x0"
+          }
+        ]
       },
       "return_use": {
         "address": 0,
@@ -262,6 +337,34 @@
           "image_sha256": "ac57585f2b8bac3289e12a29191c423f27ff844ee641b79fc5f2df55aaef6407",
           "modes_agree": null,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x464c9",
+                "bits": 32,
+                "jump": {
+                  "at": "0x464cb",
+                  "condition": "jne",
+                  "target": "0x46583"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x464d1",
+                "end": "overwritten"
+              },
+              {
+                "at": "0x46587",
+                "end": "returned"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x464c9",
@@ -278,6 +381,25 @@
         "ceiling": "1 call site(s) examined, 1 reached, and none counted: a later call must be reached in both import-return modes and agree (decision-7)",
         "float_ceiling": "1 call site(s) reached, and none counted: a later call must be reached in both import-return modes and agree (decision-7)",
         "stack_ceiling": "1 call site(s) reached, and none counted: a later call must be reached in both import-return modes and agree"
+      },
+      "result_compares": {
+        "assumes": "each path is one the code can take. A compare says the result was tested against the constant where the jump reads it, not what the constant means; an ordering jump (jl, ja) tests a range the constant bounds. A table a switch reads is not followed, so the values its cases take are not here",
+        "compared": 1,
+        "incomplete": 0,
+        "method": "read from the caller's code after the call, not from the run: from the instruction after each call site a run reached, every path through the caller's function (its .eh_frame extent), both ways at each conditional jump, the result held in rax and in every register it is moved into, until it is overwritten, a call or a ret takes it, a switch reads it (an indirect jump, or memory indexed by it), or the path leaves the function or comes back onto itself. A compare is a cmp of a holder with an immediate, a test of one with itself, or an add, sub, inc or dec of one whose flags a conditional jump reads, each with that jump. No instruction twice on a path, at most 256 paths and 4096 instructions per path (complete false where a bound cut the walk)",
+        "sites": 1,
+        "source": "1 call site(s) of retail title CUSA05952, decrypted, eboot.bin and sce_module",
+        "switch": 0,
+        "task": "ATL-86",
+        "unread": 0,
+        "values": [
+          {
+            "bits": 32,
+            "signed": 0,
+            "sites": 1,
+            "value": "0x0"
+          }
+        ]
       },
       "return_use": {
         "address": 0,
@@ -359,6 +481,15 @@
           "image_sha256": "b82574d15fa8314e632729c2cbf7d41fa797b4cd9b56c730c892bd5140578d9a",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [],
+            "complete": true,
+            "ends": [
+              {
+                "end": "path_ends"
+              }
+            ]
+          },
           "result_use": null,
           "sdk": "0x04008061",
           "sound_ceiling": 0,
@@ -376,6 +507,18 @@
         }
       },
       "not_established": {},
+      "result_compares": {
+        "assumes": "each path is one the code can take. A compare says the result was tested against the constant where the jump reads it, not what the constant means; an ordering jump (jl, ja) tests a range the constant bounds. A table a switch reads is not followed, so the values its cases take are not here",
+        "compared": 0,
+        "incomplete": 0,
+        "method": "read from the caller's code after the call, not from the run: from the instruction after each call site a run reached, every path through the caller's function (its .eh_frame extent), both ways at each conditional jump, the result held in rax and in every register it is moved into, until it is overwritten, a call or a ret takes it, a switch reads it (an indirect jump, or memory indexed by it), or the path leaves the function or comes back onto itself. A compare is a cmp of a holder with an immediate, a test of one with itself, or an add, sub, inc or dec of one whose flags a conditional jump reads, each with that jump. No instruction twice on a path, at most 256 paths and 4096 instructions per path (complete false where a bound cut the walk)",
+        "sites": 1,
+        "source": "1 call site(s) of retail title CUSA05952, decrypted, eboot.bin and sce_module",
+        "switch": 0,
+        "task": "ATL-86",
+        "unread": 0,
+        "values": []
+      },
       "stack_arity": {
         "ceiling": {
           "assumes": "each caller was compiled against Sony's prototype, and a callee may overwrite its stack arguments, so a caller writes them again before every call: an eightbyte it did not write since its previous call is no argument. ⚠ A local the caller wrote there counts too, which only raises the bound",
@@ -429,6 +572,38 @@
           "image_sha256": "ac57585f2b8bac3289e12a29191c423f27ff844ee641b79fc5f2df55aaef6407",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x12e35",
+                "bits": 32,
+                "jump": {
+                  "at": "0x12e37",
+                  "condition": "jne",
+                  "target": "0x12e52"
+                },
+                "offset": "0x0",
+                "register": "rbx",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x12e4b",
+                "end": "call"
+              },
+              {
+                "at": "0x12e68",
+                "end": "call"
+              },
+              {
+                "at": "0x12e67",
+                "end": "returned"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x12e33",
@@ -444,6 +619,25 @@
       "not_established": {
         "ceiling": "1 call site(s) counted and none bounds the register arguments below 6: at a first call nothing is clobbered, and a register that may hold a forwarded argument is not evidence against one (decision-7)",
         "float_ceiling": "1 call site(s) counted and none bounds the vector argument registers below 8: at a first call nothing is clobbered, and an untouched register may hold a forwarded argument"
+      },
+      "result_compares": {
+        "assumes": "each path is one the code can take. A compare says the result was tested against the constant where the jump reads it, not what the constant means; an ordering jump (jl, ja) tests a range the constant bounds. A table a switch reads is not followed, so the values its cases take are not here",
+        "compared": 1,
+        "incomplete": 0,
+        "method": "read from the caller's code after the call, not from the run: from the instruction after each call site a run reached, every path through the caller's function (its .eh_frame extent), both ways at each conditional jump, the result held in rax and in every register it is moved into, until it is overwritten, a call or a ret takes it, a switch reads it (an indirect jump, or memory indexed by it), or the path leaves the function or comes back onto itself. A compare is a cmp of a holder with an immediate, a test of one with itself, or an add, sub, inc or dec of one whose flags a conditional jump reads, each with that jump. No instruction twice on a path, at most 256 paths and 4096 instructions per path (complete false where a bound cut the walk)",
+        "sites": 1,
+        "source": "1 call site(s) of retail title CUSA05952, decrypted, eboot.bin and sce_module",
+        "switch": 0,
+        "task": "ATL-86",
+        "unread": 0,
+        "values": [
+          {
+            "bits": 32,
+            "signed": 0,
+            "sites": 1,
+            "value": "0x0"
+          }
+        ]
       },
       "return_use": {
         "address": 0,
@@ -504,6 +698,16 @@
           "image_sha256": "ac57585f2b8bac3289e12a29191c423f27ff844ee641b79fc5f2df55aaef6407",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x10fcb",
+                "end": "call"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x10fc5",
@@ -519,6 +723,18 @@
       "not_established": {
         "ceiling": "1 call site(s) counted and none bounds the register arguments below 6: at a first call nothing is clobbered, and a register that may hold a forwarded argument is not evidence against one (decision-7)",
         "float_ceiling": "1 call site(s) counted and none bounds the vector argument registers below 8: at a first call nothing is clobbered, and an untouched register may hold a forwarded argument"
+      },
+      "result_compares": {
+        "assumes": "each path is one the code can take. A compare says the result was tested against the constant where the jump reads it, not what the constant means; an ordering jump (jl, ja) tests a range the constant bounds. A table a switch reads is not followed, so the values its cases take are not here",
+        "compared": 0,
+        "incomplete": 0,
+        "method": "read from the caller's code after the call, not from the run: from the instruction after each call site a run reached, every path through the caller's function (its .eh_frame extent), both ways at each conditional jump, the result held in rax and in every register it is moved into, until it is overwritten, a call or a ret takes it, a switch reads it (an indirect jump, or memory indexed by it), or the path leaves the function or comes back onto itself. A compare is a cmp of a holder with an immediate, a test of one with itself, or an add, sub, inc or dec of one whose flags a conditional jump reads, each with that jump. No instruction twice on a path, at most 256 paths and 4096 instructions per path (complete false where a bound cut the walk)",
+        "sites": 1,
+        "source": "1 call site(s) of retail title CUSA05952, decrypted, eboot.bin and sce_module",
+        "switch": 0,
+        "task": "ATL-86",
+        "unread": 0,
+        "values": []
       },
       "return_use": {
         "address": 0,
@@ -601,13 +817,68 @@
                 "sites": [
                   {
                     "bits": 32,
+                    "id": "sce_module/libSceNpToolkit.prx:fn_46b20:0x46b9d",
+                    "image_sha256": "ac57585f2b8bac3289e12a29191c423f27ff844ee641b79fc5f2df55aaef6407",
+                    "internal": false,
+                    "load": "0x46b98"
+                  }
+                ],
+                "value": "0x1"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "sce_module/libSceNpToolkit.prx:fn_46b20:0x46bc4",
+                    "image_sha256": "ac57585f2b8bac3289e12a29191c423f27ff844ee641b79fc5f2df55aaef6407",
+                    "internal": false,
+                    "load": "0x46bb9"
+                  }
+                ],
+                "value": "0x2"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "sce_module/libSceNpToolkit.prx:fn_46b20:0x46bf9",
+                    "image_sha256": "ac57585f2b8bac3289e12a29191c423f27ff844ee641b79fc5f2df55aaef6407",
+                    "internal": false,
+                    "load": "0x46be1"
+                  }
+                ],
+                "value": "0x3"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
                     "id": "eboot.bin:fn_6c0eb0:0x6c0ed6",
                     "image_sha256": "b82574d15fa8314e632729c2cbf7d41fa797b4cd9b56c730c892bd5140578d9a",
                     "internal": false,
                     "load": "0x6c0eca"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "sce_module/libSceNpToolkit.prx:fn_46b20:0x46c20",
+                    "image_sha256": "ac57585f2b8bac3289e12a29191c423f27ff844ee641b79fc5f2df55aaef6407",
+                    "internal": false,
+                    "load": "0x46c15"
                   }
                 ],
                 "value": "0x4"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "sce_module/libSceNpToolkit.prx:fn_46b20:0x46d35",
+                    "image_sha256": "ac57585f2b8bac3289e12a29191c423f27ff844ee641b79fc5f2df55aaef6407",
+                    "internal": false,
+                    "load": "0x46d30"
+                  }
+                ],
+                "value": "0xb"
               },
               {
                 "sites": [
@@ -617,9 +888,28 @@
                     "image_sha256": "b82574d15fa8314e632729c2cbf7d41fa797b4cd9b56c730c892bd5140578d9a",
                     "internal": false,
                     "load": "0xc66215"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "sce_module/libSceNpToolkit.prx:fn_46b20:0x46d5c",
+                    "image_sha256": "ac57585f2b8bac3289e12a29191c423f27ff844ee641b79fc5f2df55aaef6407",
+                    "internal": false,
+                    "load": "0x46d51"
                   }
                 ],
                 "value": "0xc"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "sce_module/libSceNpToolkit.prx:fn_46b20:0x46dee",
+                    "image_sha256": "ac57585f2b8bac3289e12a29191c423f27ff844ee641b79fc5f2df55aaef6407",
+                    "internal": false,
+                    "load": "0x46d91"
+                  }
+                ],
+                "value": "0xd"
               },
               {
                 "sites": [
@@ -636,9 +926,83 @@
                     "image_sha256": "b82574d15fa8314e632729c2cbf7d41fa797b4cd9b56c730c892bd5140578d9a",
                     "internal": false,
                     "load": "0xc6687d"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "sce_module/libSceNpToolkit.prx:fn_46a10:0x46a61",
+                    "image_sha256": "ac57585f2b8bac3289e12a29191c423f27ff844ee641b79fc5f2df55aaef6407",
+                    "internal": false,
+                    "load": "0x46a5c"
+                  },
+                  {
+                    "bits": 32,
+                    "id": "sce_module/libSceNpToolkit.prx:fn_46b20:0x46e49",
+                    "image_sha256": "ac57585f2b8bac3289e12a29191c423f27ff844ee641b79fc5f2df55aaef6407",
+                    "internal": false,
+                    "load": "0x46e24"
                   }
                 ],
                 "value": "0xe"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "sce_module/libSceNpToolkit.prx:fn_46b20:0x46e74",
+                    "image_sha256": "ac57585f2b8bac3289e12a29191c423f27ff844ee641b79fc5f2df55aaef6407",
+                    "internal": false,
+                    "load": "0x46e67"
+                  }
+                ],
+                "value": "0xf"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "sce_module/libSceNpToolkit.prx:fn_46b20:0x46e9f",
+                    "image_sha256": "ac57585f2b8bac3289e12a29191c423f27ff844ee641b79fc5f2df55aaef6407",
+                    "internal": false,
+                    "load": "0x46e92"
+                  }
+                ],
+                "value": "0x10"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "sce_module/libSceNpToolkit.prx:fn_46b20:0x46eca",
+                    "image_sha256": "ac57585f2b8bac3289e12a29191c423f27ff844ee641b79fc5f2df55aaef6407",
+                    "internal": false,
+                    "load": "0x46ebd"
+                  }
+                ],
+                "value": "0x11"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "sce_module/libSceNpToolkit.prx:fn_46b20:0x46ef5",
+                    "image_sha256": "ac57585f2b8bac3289e12a29191c423f27ff844ee641b79fc5f2df55aaef6407",
+                    "internal": false,
+                    "load": "0x46ee8"
+                  }
+                ],
+                "value": "0x12"
+              },
+              {
+                "sites": [
+                  {
+                    "bits": 32,
+                    "id": "sce_module/libSceNpToolkit.prx:fn_46b20:0x46f20",
+                    "image_sha256": "ac57585f2b8bac3289e12a29191c423f27ff844ee641b79fc5f2df55aaef6407",
+                    "internal": false,
+                    "load": "0x46f13"
+                  }
+                ],
+                "value": "0x13"
               }
             ]
           }
@@ -679,6 +1043,16 @@
           "image_sha256": "b82574d15fa8314e632729c2cbf7d41fa797b4cd9b56c730c892bd5140578d9a",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x6c0ee5",
+                "end": "overwritten"
+              }
+            ]
+          },
           "result_use": {
             "at": "0x6c0ee5",
             "by": "overwritten"
@@ -718,6 +1092,34 @@
           "image_sha256": "b82574d15fa8314e632729c2cbf7d41fa797b4cd9b56c730c892bd5140578d9a",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0xc66226",
+                "bits": 32,
+                "jump": {
+                  "at": "0xc66228",
+                  "condition": "jne",
+                  "target": "0xc66380"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0xc6622e",
+                "end": "overwritten"
+              },
+              {
+                "at": "0xc6638c",
+                "end": "call"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0xc66226",
@@ -768,6 +1170,34 @@
           "image_sha256": "b82574d15fa8314e632729c2cbf7d41fa797b4cd9b56c730c892bd5140578d9a",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0xc66391",
+                "bits": 32,
+                "jump": {
+                  "at": "0xc66393",
+                  "condition": "je",
+                  "target": "0xc66432"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0xc66399",
+                "end": "overwritten"
+              },
+              {
+                "at": "0xc66447",
+                "end": "call"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0xc66391",
@@ -818,6 +1248,34 @@
           "image_sha256": "b82574d15fa8314e632729c2cbf7d41fa797b4cd9b56c730c892bd5140578d9a",
           "modes_agree": true,
           "planted": "reads through a pointer argument return a pointer to another object, whose methods return 0",
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0xc66887",
+                "bits": 32,
+                "jump": {
+                  "at": "0xc66889",
+                  "condition": "je",
+                  "target": "0xc668b9"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0xc66892",
+                "end": "overwritten"
+              },
+              {
+                "at": "0xc668b9",
+                "end": "overwritten"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0xc66887",
@@ -826,6 +1284,1106 @@
             "extend": null
           },
           "sdk": "0x04008061",
+          "sound_ceiling": 2,
+          "stack_written": 0
+        },
+        {
+          "accepted": false,
+          "after": ["JO4yuTuMoKI", "uBPlr0lbuiI"],
+          "arg_address": [false, true, false, false, false, false],
+          "arg_writers": [
+            {
+              "at": "0x46a5c",
+              "bits": 32,
+              "by": "instruction",
+              "source_bits": null
+            },
+            {
+              "at": "0x46a55",
+              "bits": 64,
+              "by": "instruction",
+              "source_bits": null
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            }
+          ],
+          "arg_zero": [false, false, false, false, false, false],
+          "before": ["uBPlr0lbuiI"],
+          "first_call": false,
+          "float_sound_ceiling": 0,
+          "id": "sce_module/libSceNpToolkit.prx:fn_46a10:0x46a61",
+          "if_nothing_forwarded": 2,
+          "image_sha256": "ac57585f2b8bac3289e12a29191c423f27ff844ee641b79fc5f2df55aaef6407",
+          "modes_agree": null,
+          "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x46a68",
+                "bits": 32,
+                "jump": {
+                  "at": "0x46a6a",
+                  "condition": "js",
+                  "target": "0x46ad7"
+                },
+                "offset": "0x0",
+                "register": "rbx",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x46a99",
+                "end": "call"
+              },
+              {
+                "at": "0x46ada",
+                "end": "call"
+              }
+            ]
+          },
+          "result_use": {
+            "address": false,
+            "at": "0x46a66",
+            "bits": 32,
+            "by": "read",
+            "extend": null
+          },
+          "sdk": "unknown",
+          "sound_ceiling": 2,
+          "stack_written": 0
+        },
+        {
+          "accepted": false,
+          "after": ["obuxdTiwkF8", "obuxdTiwkF8", "obuxdTiwkF8"],
+          "arg_address": [false, true, false, false, false, false],
+          "arg_writers": [
+            {
+              "at": "0x46b98",
+              "bits": 32,
+              "by": "instruction",
+              "source_bits": null
+            },
+            {
+              "at": "0x46b91",
+              "bits": 64,
+              "by": "instruction",
+              "source_bits": null
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            }
+          ],
+          "arg_zero": [false, false, false, false, false, false],
+          "before": ["uBPlr0lbuiI", "JO4yuTuMoKI"],
+          "first_call": false,
+          "float_sound_ceiling": 0,
+          "id": "sce_module/libSceNpToolkit.prx:fn_46b20:0x46b9d",
+          "if_nothing_forwarded": 2,
+          "image_sha256": "ac57585f2b8bac3289e12a29191c423f27ff844ee641b79fc5f2df55aaef6407",
+          "modes_agree": null,
+          "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x46ba4",
+                "bits": 32,
+                "jump": {
+                  "at": "0x46ba6",
+                  "condition": "js",
+                  "target": "0x47029"
+                },
+                "offset": "0x0",
+                "register": "rbx",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x46bc4",
+                "end": "call"
+              },
+              {
+                "at": "0x4702c",
+                "end": "call"
+              }
+            ]
+          },
+          "result_use": {
+            "address": false,
+            "at": "0x46ba2",
+            "bits": 32,
+            "by": "read",
+            "extend": null
+          },
+          "sdk": "unknown",
+          "sound_ceiling": 2,
+          "stack_written": 0
+        },
+        {
+          "accepted": false,
+          "after": ["obuxdTiwkF8", "obuxdTiwkF8", "obuxdTiwkF8"],
+          "arg_address": [false, true, false, false, false, false],
+          "arg_writers": [
+            {
+              "at": "0x46bb9",
+              "bits": 32,
+              "by": "instruction",
+              "source_bits": null
+            },
+            {
+              "at": "0x46bb2",
+              "bits": 64,
+              "by": "instruction",
+              "source_bits": null
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            }
+          ],
+          "arg_zero": [false, false, false, false, false, false],
+          "before": ["uBPlr0lbuiI", "JO4yuTuMoKI", "obuxdTiwkF8"],
+          "first_call": false,
+          "float_sound_ceiling": 0,
+          "id": "sce_module/libSceNpToolkit.prx:fn_46b20:0x46bc4",
+          "if_nothing_forwarded": 2,
+          "image_sha256": "ac57585f2b8bac3289e12a29191c423f27ff844ee641b79fc5f2df55aaef6407",
+          "modes_agree": null,
+          "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x46bcb",
+                "bits": 32,
+                "jump": {
+                  "at": "0x46bcd",
+                  "condition": "js",
+                  "target": "0x47029"
+                },
+                "offset": "0x0",
+                "register": "rbx",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x46bf9",
+                "end": "call"
+              },
+              {
+                "at": "0x4702c",
+                "end": "call"
+              }
+            ]
+          },
+          "result_use": {
+            "address": false,
+            "at": "0x46bc9",
+            "bits": 32,
+            "by": "read",
+            "extend": null
+          },
+          "sdk": "unknown",
+          "sound_ceiling": 2,
+          "stack_written": 3
+        },
+        {
+          "accepted": false,
+          "after": ["obuxdTiwkF8", "obuxdTiwkF8", "obuxdTiwkF8"],
+          "arg_address": [false, true, false, false, false, false],
+          "arg_writers": [
+            {
+              "at": "0x46be1",
+              "bits": 32,
+              "by": "instruction",
+              "source_bits": null
+            },
+            {
+              "at": "0x46bda",
+              "bits": 64,
+              "by": "instruction",
+              "source_bits": null
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            }
+          ],
+          "arg_zero": [false, false, false, false, false, false],
+          "before": ["JO4yuTuMoKI", "obuxdTiwkF8", "obuxdTiwkF8"],
+          "first_call": false,
+          "float_sound_ceiling": 0,
+          "id": "sce_module/libSceNpToolkit.prx:fn_46b20:0x46bf9",
+          "if_nothing_forwarded": 2,
+          "image_sha256": "ac57585f2b8bac3289e12a29191c423f27ff844ee641b79fc5f2df55aaef6407",
+          "modes_agree": null,
+          "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x46c00",
+                "bits": 32,
+                "jump": {
+                  "at": "0x46c02",
+                  "condition": "js",
+                  "target": "0x47029"
+                },
+                "offset": "0x0",
+                "register": "rbx",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x46c20",
+                "end": "call"
+              },
+              {
+                "at": "0x4702c",
+                "end": "call"
+              }
+            ]
+          },
+          "result_use": {
+            "address": false,
+            "at": "0x46bfe",
+            "bits": 32,
+            "by": "read",
+            "extend": null
+          },
+          "sdk": "unknown",
+          "sound_ceiling": 2,
+          "stack_written": 4
+        },
+        {
+          "accepted": false,
+          "after": ["obuxdTiwkF8", "obuxdTiwkF8", "obuxdTiwkF8"],
+          "arg_address": [false, true, false, false, false, false],
+          "arg_writers": [
+            {
+              "at": "0x46c15",
+              "bits": 32,
+              "by": "instruction",
+              "source_bits": null
+            },
+            {
+              "at": "0x46c0e",
+              "bits": 64,
+              "by": "instruction",
+              "source_bits": null
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            }
+          ],
+          "arg_zero": [false, false, false, false, false, false],
+          "before": ["obuxdTiwkF8", "obuxdTiwkF8", "obuxdTiwkF8"],
+          "first_call": false,
+          "float_sound_ceiling": 0,
+          "id": "sce_module/libSceNpToolkit.prx:fn_46b20:0x46c20",
+          "if_nothing_forwarded": 2,
+          "image_sha256": "ac57585f2b8bac3289e12a29191c423f27ff844ee641b79fc5f2df55aaef6407",
+          "modes_agree": null,
+          "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x46c27",
+                "bits": 32,
+                "jump": {
+                  "at": "0x46c29",
+                  "condition": "js",
+                  "target": "0x47029"
+                },
+                "offset": "0x0",
+                "register": "rbx",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x46c54",
+                "end": "call"
+              },
+              {
+                "at": "0x46d35",
+                "end": "call"
+              },
+              {
+                "at": "0x4702c",
+                "end": "call"
+              }
+            ]
+          },
+          "result_use": {
+            "address": false,
+            "at": "0x46c25",
+            "bits": 32,
+            "by": "read",
+            "extend": null
+          },
+          "sdk": "unknown",
+          "sound_ceiling": 2,
+          "stack_written": 5
+        },
+        {
+          "accepted": false,
+          "after": ["obuxdTiwkF8", "obuxdTiwkF8", "obuxdTiwkF8"],
+          "arg_address": [false, true, false, false, false, false],
+          "arg_writers": [
+            {
+              "at": "0x46d30",
+              "bits": 32,
+              "by": "instruction",
+              "source_bits": null
+            },
+            {
+              "at": "0x46d29",
+              "bits": 64,
+              "by": "instruction",
+              "source_bits": null
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            }
+          ],
+          "arg_zero": [false, false, false, false, false, false],
+          "before": ["obuxdTiwkF8", "obuxdTiwkF8", "obuxdTiwkF8"],
+          "first_call": false,
+          "float_sound_ceiling": 0,
+          "id": "sce_module/libSceNpToolkit.prx:fn_46b20:0x46d35",
+          "if_nothing_forwarded": 2,
+          "image_sha256": "ac57585f2b8bac3289e12a29191c423f27ff844ee641b79fc5f2df55aaef6407",
+          "modes_agree": null,
+          "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x46d3c",
+                "bits": 32,
+                "jump": {
+                  "at": "0x46d3e",
+                  "condition": "js",
+                  "target": "0x47029"
+                },
+                "offset": "0x0",
+                "register": "rbx",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x46d5c",
+                "end": "call"
+              },
+              {
+                "at": "0x4702c",
+                "end": "call"
+              }
+            ]
+          },
+          "result_use": {
+            "address": false,
+            "at": "0x46d3a",
+            "bits": 32,
+            "by": "read",
+            "extend": null
+          },
+          "sdk": "unknown",
+          "sound_ceiling": 2,
+          "stack_written": 5
+        },
+        {
+          "accepted": false,
+          "after": ["obuxdTiwkF8", "obuxdTiwkF8", "obuxdTiwkF8"],
+          "arg_address": [false, true, false, false, false, false],
+          "arg_writers": [
+            {
+              "at": "0x46d51",
+              "bits": 32,
+              "by": "instruction",
+              "source_bits": null
+            },
+            {
+              "at": "0x46d4a",
+              "bits": 64,
+              "by": "instruction",
+              "source_bits": null
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            }
+          ],
+          "arg_zero": [false, false, false, false, false, false],
+          "before": ["obuxdTiwkF8", "obuxdTiwkF8", "obuxdTiwkF8"],
+          "first_call": false,
+          "float_sound_ceiling": 0,
+          "id": "sce_module/libSceNpToolkit.prx:fn_46b20:0x46d5c",
+          "if_nothing_forwarded": 2,
+          "image_sha256": "ac57585f2b8bac3289e12a29191c423f27ff844ee641b79fc5f2df55aaef6407",
+          "modes_agree": null,
+          "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x46d63",
+                "bits": 32,
+                "jump": {
+                  "at": "0x46d65",
+                  "condition": "js",
+                  "target": "0x47029"
+                },
+                "offset": "0x0",
+                "register": "rbx",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x46dee",
+                "end": "call"
+              },
+              {
+                "at": "0x4702c",
+                "end": "call"
+              }
+            ]
+          },
+          "result_use": {
+            "address": false,
+            "at": "0x46d61",
+            "bits": 32,
+            "by": "read",
+            "extend": null
+          },
+          "sdk": "unknown",
+          "sound_ceiling": 2,
+          "stack_written": 11
+        },
+        {
+          "accepted": false,
+          "after": ["obuxdTiwkF8", "obuxdTiwkF8", "obuxdTiwkF8"],
+          "arg_address": [false, true, false, false, false, false],
+          "arg_writers": [
+            {
+              "at": "0x46d91",
+              "bits": 32,
+              "by": "instruction",
+              "source_bits": null
+            },
+            {
+              "at": "0x46d8a",
+              "bits": 64,
+              "by": "instruction",
+              "source_bits": null
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            }
+          ],
+          "arg_zero": [false, false, false, false, false, false],
+          "before": ["obuxdTiwkF8", "obuxdTiwkF8", "obuxdTiwkF8"],
+          "first_call": false,
+          "float_sound_ceiling": 5,
+          "id": "sce_module/libSceNpToolkit.prx:fn_46b20:0x46dee",
+          "if_nothing_forwarded": 2,
+          "image_sha256": "ac57585f2b8bac3289e12a29191c423f27ff844ee641b79fc5f2df55aaef6407",
+          "modes_agree": null,
+          "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x46df5",
+                "bits": 32,
+                "jump": {
+                  "at": "0x46df7",
+                  "condition": "js",
+                  "target": "0x47029"
+                },
+                "offset": "0x0",
+                "register": "rbx",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x46e49",
+                "end": "call"
+              },
+              {
+                "at": "0x4702c",
+                "end": "call"
+              }
+            ]
+          },
+          "result_use": {
+            "address": false,
+            "at": "0x46df3",
+            "bits": 32,
+            "by": "read",
+            "extend": null
+          },
+          "sdk": "unknown",
+          "sound_ceiling": 2,
+          "stack_written": 16
+        },
+        {
+          "accepted": false,
+          "after": ["obuxdTiwkF8", "obuxdTiwkF8", "obuxdTiwkF8"],
+          "arg_address": [false, true, false, false, false, false],
+          "arg_writers": [
+            {
+              "at": "0x46e24",
+              "bits": 32,
+              "by": "instruction",
+              "source_bits": null
+            },
+            {
+              "at": "0x46e1d",
+              "bits": 64,
+              "by": "instruction",
+              "source_bits": null
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            }
+          ],
+          "arg_zero": [false, false, false, false, false, false],
+          "before": ["obuxdTiwkF8", "obuxdTiwkF8", "obuxdTiwkF8"],
+          "first_call": false,
+          "float_sound_ceiling": 4,
+          "id": "sce_module/libSceNpToolkit.prx:fn_46b20:0x46e49",
+          "if_nothing_forwarded": 2,
+          "image_sha256": "ac57585f2b8bac3289e12a29191c423f27ff844ee641b79fc5f2df55aaef6407",
+          "modes_agree": null,
+          "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x46e50",
+                "bits": 32,
+                "jump": {
+                  "at": "0x46e52",
+                  "condition": "js",
+                  "target": "0x47029"
+                },
+                "offset": "0x0",
+                "register": "rbx",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x46e74",
+                "end": "call"
+              },
+              {
+                "at": "0x4702c",
+                "end": "call"
+              }
+            ]
+          },
+          "result_use": {
+            "address": false,
+            "at": "0x46e4e",
+            "bits": 32,
+            "by": "read",
+            "extend": null
+          },
+          "sdk": "unknown",
+          "sound_ceiling": 2,
+          "stack_written": 0
+        },
+        {
+          "accepted": false,
+          "after": ["obuxdTiwkF8", "obuxdTiwkF8", "obuxdTiwkF8"],
+          "arg_address": [false, true, false, false, false, false],
+          "arg_writers": [
+            {
+              "at": "0x46e67",
+              "bits": 32,
+              "by": "instruction",
+              "source_bits": null
+            },
+            {
+              "at": "0x46e60",
+              "bits": 64,
+              "by": "instruction",
+              "source_bits": null
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            }
+          ],
+          "arg_zero": [false, false, false, false, false, false],
+          "before": ["obuxdTiwkF8", "obuxdTiwkF8", "obuxdTiwkF8"],
+          "first_call": false,
+          "float_sound_ceiling": 1,
+          "id": "sce_module/libSceNpToolkit.prx:fn_46b20:0x46e74",
+          "if_nothing_forwarded": 2,
+          "image_sha256": "ac57585f2b8bac3289e12a29191c423f27ff844ee641b79fc5f2df55aaef6407",
+          "modes_agree": null,
+          "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x46e7b",
+                "bits": 32,
+                "jump": {
+                  "at": "0x46e7d",
+                  "condition": "js",
+                  "target": "0x47029"
+                },
+                "offset": "0x0",
+                "register": "rbx",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x46e9f",
+                "end": "call"
+              },
+              {
+                "at": "0x4702c",
+                "end": "call"
+              }
+            ]
+          },
+          "result_use": {
+            "address": false,
+            "at": "0x46e79",
+            "bits": 32,
+            "by": "read",
+            "extend": null
+          },
+          "sdk": "unknown",
+          "sound_ceiling": 2,
+          "stack_written": 0
+        },
+        {
+          "accepted": false,
+          "after": ["obuxdTiwkF8", "obuxdTiwkF8", "obuxdTiwkF8"],
+          "arg_address": [false, true, false, false, false, false],
+          "arg_writers": [
+            {
+              "at": "0x46e92",
+              "bits": 32,
+              "by": "instruction",
+              "source_bits": null
+            },
+            {
+              "at": "0x46e8b",
+              "bits": 64,
+              "by": "instruction",
+              "source_bits": null
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            }
+          ],
+          "arg_zero": [false, false, false, false, false, false],
+          "before": ["obuxdTiwkF8", "obuxdTiwkF8", "obuxdTiwkF8"],
+          "first_call": false,
+          "float_sound_ceiling": 1,
+          "id": "sce_module/libSceNpToolkit.prx:fn_46b20:0x46e9f",
+          "if_nothing_forwarded": 2,
+          "image_sha256": "ac57585f2b8bac3289e12a29191c423f27ff844ee641b79fc5f2df55aaef6407",
+          "modes_agree": null,
+          "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x46ea6",
+                "bits": 32,
+                "jump": {
+                  "at": "0x46ea8",
+                  "condition": "js",
+                  "target": "0x47029"
+                },
+                "offset": "0x0",
+                "register": "rbx",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x46eca",
+                "end": "call"
+              },
+              {
+                "at": "0x4702c",
+                "end": "call"
+              }
+            ]
+          },
+          "result_use": {
+            "address": false,
+            "at": "0x46ea4",
+            "bits": 32,
+            "by": "read",
+            "extend": null
+          },
+          "sdk": "unknown",
+          "sound_ceiling": 2,
+          "stack_written": 0
+        },
+        {
+          "accepted": false,
+          "after": ["obuxdTiwkF8", "obuxdTiwkF8", "uBPlr0lbuiI"],
+          "arg_address": [false, true, false, false, false, false],
+          "arg_writers": [
+            {
+              "at": "0x46ebd",
+              "bits": 32,
+              "by": "instruction",
+              "source_bits": null
+            },
+            {
+              "at": "0x46eb6",
+              "bits": 64,
+              "by": "instruction",
+              "source_bits": null
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            }
+          ],
+          "arg_zero": [false, false, false, false, false, false],
+          "before": ["obuxdTiwkF8", "obuxdTiwkF8", "obuxdTiwkF8"],
+          "first_call": false,
+          "float_sound_ceiling": 1,
+          "id": "sce_module/libSceNpToolkit.prx:fn_46b20:0x46eca",
+          "if_nothing_forwarded": 2,
+          "image_sha256": "ac57585f2b8bac3289e12a29191c423f27ff844ee641b79fc5f2df55aaef6407",
+          "modes_agree": null,
+          "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x46ed1",
+                "bits": 32,
+                "jump": {
+                  "at": "0x46ed3",
+                  "condition": "js",
+                  "target": "0x47029"
+                },
+                "offset": "0x0",
+                "register": "rbx",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x46ef5",
+                "end": "call"
+              },
+              {
+                "at": "0x4702c",
+                "end": "call"
+              }
+            ]
+          },
+          "result_use": {
+            "address": false,
+            "at": "0x46ecf",
+            "bits": 32,
+            "by": "read",
+            "extend": null
+          },
+          "sdk": "unknown",
+          "sound_ceiling": 2,
+          "stack_written": 0
+        },
+        {
+          "accepted": false,
+          "after": ["obuxdTiwkF8", "uBPlr0lbuiI", "Q3VBxCXhUHs"],
+          "arg_address": [false, true, false, false, false, false],
+          "arg_writers": [
+            {
+              "at": "0x46ee8",
+              "bits": 32,
+              "by": "instruction",
+              "source_bits": null
+            },
+            {
+              "at": "0x46ee1",
+              "bits": 64,
+              "by": "instruction",
+              "source_bits": null
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            }
+          ],
+          "arg_zero": [false, false, false, false, false, false],
+          "before": ["obuxdTiwkF8", "obuxdTiwkF8", "obuxdTiwkF8"],
+          "first_call": false,
+          "float_sound_ceiling": 1,
+          "id": "sce_module/libSceNpToolkit.prx:fn_46b20:0x46ef5",
+          "if_nothing_forwarded": 2,
+          "image_sha256": "ac57585f2b8bac3289e12a29191c423f27ff844ee641b79fc5f2df55aaef6407",
+          "modes_agree": null,
+          "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x46efc",
+                "bits": 32,
+                "jump": {
+                  "at": "0x46efe",
+                  "condition": "js",
+                  "target": "0x47029"
+                },
+                "offset": "0x0",
+                "register": "rbx",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x46f20",
+                "end": "call"
+              },
+              {
+                "at": "0x4702c",
+                "end": "call"
+              }
+            ]
+          },
+          "result_use": {
+            "address": false,
+            "at": "0x46efa",
+            "bits": 32,
+            "by": "read",
+            "extend": null
+          },
+          "sdk": "unknown",
+          "sound_ceiling": 2,
+          "stack_written": 0
+        },
+        {
+          "accepted": false,
+          "after": ["uBPlr0lbuiI", "Q3VBxCXhUHs"],
+          "arg_address": [false, true, false, false, false, false],
+          "arg_writers": [
+            {
+              "at": "0x46f13",
+              "bits": 32,
+              "by": "instruction",
+              "source_bits": null
+            },
+            {
+              "at": "0x46f0c",
+              "bits": 64,
+              "by": "instruction",
+              "source_bits": null
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            },
+            {
+              "by": "emulated_call"
+            }
+          ],
+          "arg_zero": [false, false, false, false, false, false],
+          "before": ["obuxdTiwkF8", "obuxdTiwkF8", "obuxdTiwkF8"],
+          "first_call": false,
+          "float_sound_ceiling": 1,
+          "id": "sce_module/libSceNpToolkit.prx:fn_46b20:0x46f20",
+          "if_nothing_forwarded": 2,
+          "image_sha256": "ac57585f2b8bac3289e12a29191c423f27ff844ee641b79fc5f2df55aaef6407",
+          "modes_agree": null,
+          "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x46f27",
+                "bits": 32,
+                "jump": {
+                  "at": "0x46f29",
+                  "condition": "js",
+                  "target": "0x47029"
+                },
+                "offset": "0x0",
+                "register": "rbx",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x46f50",
+                "end": "call"
+              },
+              {
+                "at": "0x47010",
+                "end": "call"
+              },
+              {
+                "at": "0x4702c",
+                "end": "call"
+              }
+            ]
+          },
+          "result_use": {
+            "address": false,
+            "at": "0x46f25",
+            "bits": 32,
+            "by": "read",
+            "extend": null
+          },
+          "sdk": "unknown",
           "sound_ceiling": 2,
           "stack_written": 0
         }
@@ -840,8 +2398,25 @@
           "value": 0
         }
       },
-      "not_established": {
-        "sdk_arm": "21 call site(s) of retail title CUSA05952, decrypted, eboot.bin and sce_module are in images with no process param (a module has none), so they count toward no SDK arm of this gated function and bound nothing here (decision-29 §5): sdk_arms.no_arm"
+      "not_established": {},
+      "result_compares": {
+        "assumes": "each path is one the code can take. A compare says the result was tested against the constant where the jump reads it, not what the constant means; an ordering jump (jl, ja) tests a range the constant bounds. A table a switch reads is not followed, so the values its cases take are not here",
+        "compared": 17,
+        "incomplete": 0,
+        "method": "read from the caller's code after the call, not from the run: from the instruction after each call site a run reached, every path through the caller's function (its .eh_frame extent), both ways at each conditional jump, the result held in rax and in every register it is moved into, until it is overwritten, a call or a ret takes it, a switch reads it (an indirect jump, or memory indexed by it), or the path leaves the function or comes back onto itself. A compare is a cmp of a holder with an immediate, a test of one with itself, or an add, sub, inc or dec of one whose flags a conditional jump reads, each with that jump. No instruction twice on a path, at most 256 paths and 4096 instructions per path (complete false where a bound cut the walk)",
+        "sites": 18,
+        "source": "18 call site(s) of retail title CUSA05952, decrypted, eboot.bin and sce_module",
+        "switch": 0,
+        "task": "ATL-86",
+        "unread": 0,
+        "values": [
+          {
+            "bits": 32,
+            "signed": 0,
+            "sites": 17,
+            "value": "0x0"
+          }
+        ]
       },
       "return_use": {
         "address": 0,
@@ -850,54 +2425,15 @@
         "method": "each caller run to its call site, the call emulated, and the caller's own code followed to its first use of rax: a read (its width, whether sign- or zero-extended, whether as an address), a write before any read, a return with it unread, or another call first. Counted over the call sites reached",
         "overwritten": 1,
         "reads": {
-          "32": 3
+          "32": 17
         },
         "returned": 0,
         "sign_extended": 0,
-        "sites": 4,
-        "source": "4 call site(s) of retail title CUSA05952, decrypted, eboot.bin and sce_module",
+        "sites": 18,
+        "source": "18 call site(s) of retail title CUSA05952, decrypted, eboot.bin and sce_module",
         "task": "ABI-28",
         "widest_read": 32,
         "zero_extended": 0
-      },
-      "sdk_arms": {
-        "arms": [
-          {
-            "callers": [],
-            "ceiling": null,
-            "not_established": "no call site in the caller corpus (retail title CUSA05952, decrypted, eboot.bin and sce_module): nothing bounds the arity from above",
-            "sdk": {
-              "below": "0x04000000",
-              "from": null
-            }
-          }
-        ],
-        "assumes": "that a process runs the arm its own image's SDK selects. A module has no process param: it runs in whichever process loaded it, so its sites count toward no arm",
-        "method": "each caller image's SDK read from its process param as libkernel's sceKernelGetCompiledSdkVersion reads it (the block PT_SCE_PROCPARAM maps: a size of at least 0x14, ORBI at +8, a word other than 0 at +0xc, the SDK at +0x10); a site counts toward the arm whose interval holds its image's SDK, and each arm's ceiling is decision-7's over its own sites alone. The record's own callers and ceilings are the declared arm's",
-        "no_arm": [
-          "sce_module/libSceNpToolkit.prx:fn_46a10:0x46a61",
-          "sce_module/libSceNpToolkit.prx:fn_46b20:0x46b9d",
-          "sce_module/libSceNpToolkit.prx:fn_46b20:0x46bc4",
-          "sce_module/libSceNpToolkit.prx:fn_46b20:0x46bf9",
-          "sce_module/libSceNpToolkit.prx:fn_46b20:0x46c20",
-          "sce_module/libSceNpToolkit.prx:fn_46b20:0x46c54",
-          "sce_module/libSceNpToolkit.prx:fn_46b20:0x46c89",
-          "sce_module/libSceNpToolkit.prx:fn_46b20:0x46cc0",
-          "sce_module/libSceNpToolkit.prx:fn_46b20:0x46ce7",
-          "sce_module/libSceNpToolkit.prx:fn_46b20:0x46d0e",
-          "sce_module/libSceNpToolkit.prx:fn_46b20:0x46d35",
-          "sce_module/libSceNpToolkit.prx:fn_46b20:0x46d5c",
-          "sce_module/libSceNpToolkit.prx:fn_46b20:0x46dee",
-          "sce_module/libSceNpToolkit.prx:fn_46b20:0x46e49",
-          "sce_module/libSceNpToolkit.prx:fn_46b20:0x46e74",
-          "sce_module/libSceNpToolkit.prx:fn_46b20:0x46e9f",
-          "sce_module/libSceNpToolkit.prx:fn_46b20:0x46eca",
-          "sce_module/libSceNpToolkit.prx:fn_46b20:0x46ef5",
-          "sce_module/libSceNpToolkit.prx:fn_46b20:0x46f20",
-          "sce_module/libSceNpToolkit.prx:fn_46b20:0x46f50",
-          "sce_module/libSceNpToolkit.prx:fn_46b20:0x46fe2"
-        ],
-        "task": "ABI-121"
       },
       "stack_arity": {
         "ceiling": {
@@ -917,31 +2453,56 @@
       "usage": {
         "after": [
           {
+            "count": 13,
+            "nid": "obuxdTiwkF8",
+            "sample": "eboot.bin:fn_c661f0:0xc66221"
+          },
+          {
+            "count": 4,
+            "nid": "uBPlr0lbuiI",
+            "sample": "sce_module/libSceNpToolkit.prx:fn_46a10:0x46a61"
+          },
+          {
+            "count": 2,
+            "nid": "Q3VBxCXhUHs",
+            "sample": "sce_module/libSceNpToolkit.prx:fn_46b20:0x46ef5"
+          },
+          {
             "count": 2,
             "nid": "WkkeywLJcgU",
             "sample": "eboot.bin:fn_c661f0:0xc66221"
           },
           {
             "count": 1,
-            "nid": "obuxdTiwkF8",
-            "sample": "eboot.bin:fn_c661f0:0xc66221"
+            "nid": "JO4yuTuMoKI",
+            "sample": "sce_module/libSceNpToolkit.prx:fn_46a10:0x46a61"
           }
         ],
         "assumes": "the run takes one path through each caller, the one the probe's emulated returns and any plant led it down, so an import on another path is missing and one the probe's values alone led to may be present. A window counts imports the caller and what it called in its own image did, by NID; a call through a pointer the probe could not follow is not in it. A neighbour is order in one run, not a dependency between the two functions",
         "before": [
           {
-            "count": 1,
+            "count": 13,
             "nid": "obuxdTiwkF8",
             "sample": "eboot.bin:fn_c661f0:0xc6638c"
+          },
+          {
+            "count": 3,
+            "nid": "JO4yuTuMoKI",
+            "sample": "sce_module/libSceNpToolkit.prx:fn_46b20:0x46b9d"
+          },
+          {
+            "count": 3,
+            "nid": "uBPlr0lbuiI",
+            "sample": "sce_module/libSceNpToolkit.prx:fn_46a10:0x46a61"
           }
         ],
         "distinct": {
-          "after": 2,
-          "before": 1
+          "after": 5,
+          "before": 3
         },
         "method": "each caller run to its call site, every call through one of the caller's imports recorded in run order; per site, the imports its run called just before and just after it, within the window. Aggregated over the corpus's call sites: per NID, how many sites had it in their window, and the first such site",
-        "sites": 4,
-        "source": "4 call site(s) in 1 caller image(s) of retail title CUSA05952, decrypted, eboot.bin and sce_module",
+        "sites": 18,
+        "source": "18 call site(s) in 2 caller image(s) of retail title CUSA05952, decrypted, eboot.bin and sce_module",
         "task": "ABI-54",
         "window": 3
       }
@@ -975,6 +2536,34 @@
           "image_sha256": "ac57585f2b8bac3289e12a29191c423f27ff844ee641b79fc5f2df55aaef6407",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x46a4d",
+                "bits": 32,
+                "jump": {
+                  "at": "0x46a4f",
+                  "condition": "jne",
+                  "target": "0x46ad7"
+                },
+                "offset": "0x0",
+                "register": "rbx",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x46a61",
+                "end": "call"
+              },
+              {
+                "at": "0x46ada",
+                "end": "call"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x46a4b",
@@ -1012,6 +2601,34 @@
           "image_sha256": "ac57585f2b8bac3289e12a29191c423f27ff844ee641b79fc5f2df55aaef6407",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x46b5d",
+                "bits": 32,
+                "jump": {
+                  "at": "0x46b5f",
+                  "condition": "jne",
+                  "target": "0x47029"
+                },
+                "offset": "0x0",
+                "register": "rbx",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x46b82",
+                "end": "call"
+              },
+              {
+                "at": "0x4702c",
+                "end": "call"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x46b5b",
@@ -1027,6 +2644,25 @@
       "not_established": {
         "ceiling": "2 call site(s) counted and none bounds the register arguments below 6: at a first call nothing is clobbered, and a register that may hold a forwarded argument is not evidence against one (decision-7)",
         "float_ceiling": "2 call site(s) counted and none bounds the vector argument registers below 8: at a first call nothing is clobbered, and an untouched register may hold a forwarded argument"
+      },
+      "result_compares": {
+        "assumes": "each path is one the code can take. A compare says the result was tested against the constant where the jump reads it, not what the constant means; an ordering jump (jl, ja) tests a range the constant bounds. A table a switch reads is not followed, so the values its cases take are not here",
+        "compared": 2,
+        "incomplete": 0,
+        "method": "read from the caller's code after the call, not from the run: from the instruction after each call site a run reached, every path through the caller's function (its .eh_frame extent), both ways at each conditional jump, the result held in rax and in every register it is moved into, until it is overwritten, a call or a ret takes it, a switch reads it (an indirect jump, or memory indexed by it), or the path leaves the function or comes back onto itself. A compare is a cmp of a holder with an immediate, a test of one with itself, or an add, sub, inc or dec of one whose flags a conditional jump reads, each with that jump. No instruction twice on a path, at most 256 paths and 4096 instructions per path (complete false where a bound cut the walk)",
+        "sites": 2,
+        "source": "2 call site(s) of retail title CUSA05952, decrypted, eboot.bin and sce_module",
+        "switch": 0,
+        "task": "ATL-86",
+        "unread": 0,
+        "values": [
+          {
+            "bits": 32,
+            "signed": 0,
+            "sites": 2,
+            "value": "0x0"
+          }
+        ]
       },
       "return_use": {
         "address": 0,
@@ -1120,14 +2756,14 @@
       "caller_writes": {
         "assumes": "what a caller wrote before passing a pointer is what that caller passes, on the path the run took. ⚠ A neighbouring local of the caller's is indistinguishable from a field, so a write here may belong to another object; one many callers agree on is stronger. Never a size: nothing here says where the object ends. Callers: retail title CUSA05952, decrypted, eboot.bin and sce_module",
         "method": "each caller run to its call site with every instruction's writes recorded; for an argument register pointing at the caller's stack or module, every write into the 512 bytes after the pointer that no later write wholly covered, as the bytes held it at the call. Aggregated over call sites by offset and width",
-        "sites": 4,
+        "sites": 18,
         "task": "ABI-24",
         "writes": [
           {
             "import_value": true,
             "offset": 256,
-            "sites": 4,
-            "values": ["0058323900000000"],
+            "sites": 18,
+            "values": ["0058323900000000", "00f80e3900000000"],
             "width": 8
           }
         ]
@@ -1162,7 +2798,7 @@
   "tools": [
     {
       "name": "orbatlas",
-      "revision": "sha256:828aff419013095c236e8d171747c3584ec29ff733a6e6603f8f1c9679cd232c"
+      "revision": "sha256:3c2f373607a693a6d8c4963ce629517965a19a6f1b7b326f72e0f94199a4a7c5"
     }
   ]
 }

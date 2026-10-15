@@ -1,0 +1,26 @@
+# Names and types for libSceImeDialog. WRITTEN BY A PERSON. ⚠ It holds no measurements — those are
+# measured/libSceImeDialog.json, and `atlas-cli check` refuses this file the moment it contradicts one.
+schema: "orbatlas-names/1"
+library: "libSceImeDialog"
+
+functions:
+- function: "sceImeDialogGetStatus"
+  ready: true
+  returns: "SceImeDialogStatus"
+  doc: "Retrieves the current status of the on-screen keyboard (IME dialog). The function also processes pending IME events, invokes registered callbacks when applicable, and advances the internal dialog state machine."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "reading", "image": "libSceImeDialog.sprx", "at": "0x2370"}]}
+  returns_doc: "Returns SCE_IME_DIALOG_STATUS_NONE, SCE_IME_DIALOG_STATUS_RUNNING, or SCE_IME_DIALOG_STATUS_FINISHED to indicate the current dialog state."
+  sources:
+  - {"for": ["returns"], "kind": "measurement", "fact": "it returns a 32-bit value: most callers read rax at 32 bits (1 call site(s) of system modules, /system/common/lib, firmware 11.00, ABI-28), and every ret the run reached follows a 32-bit write by the function's own code (ABI-18)"}
+  - {"for": ["doc"], "kind": "reading", "image": "libSceImeDialog.sprx", "at": "0x2370"}
+  - {"for": ["returns_doc"], "kind": "reading", "image": "libSceImeDialog.sprx", "at": "0x2370"}
+
+constants:
+- set: "SceImeDialogStatus"
+  kind: "enum"
+  values:
+  - {"value": 0, "name": "SCE_IME_DIALOG_STATUS_NONE", "sources": [{"for": ["value"], "kind": "reading", "image": "libSceImeDialog.sprx", "at": "0x239d"}], "note": "sceImeDialogGetStatus returns 0 when nothing is initialized"}
+  - {"value": 1, "name": "SCE_IME_DIALOG_STATUS_RUNNING", "sources": [{"for": ["value"], "kind": "reading", "image": "libSceInjectedBundle.sprx", "at": "0x7c7a"}], "note": "Games usually loop around value 1."}
+  - {"value": 2, "name": "SCE_IME_DIALOG_STATUS_FINISHED", "sources": [{"for": ["value"], "kind": "reading", "image": "libSceInjectedBundle.sprx", "at": "0x7c84"}], "note": "Games check for 2 and then readback result"}
+  base: "int32_t"

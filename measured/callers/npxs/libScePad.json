@@ -111,6 +111,34 @@
           "image_sha256": "21fad72ab3a2abde74d5da704977b560d4fe15179e74d03f2d5468bb7ba755f4",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x1881f9",
+                "bits": 32,
+                "jump": {
+                  "at": "0x1881fb",
+                  "condition": "jns",
+                  "target": "0x18825e"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x18825e",
+                "end": "overwritten"
+              },
+              {
+                "at": "0x18821b",
+                "end": "call"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x1881f9",
@@ -134,6 +162,25 @@
         }
       },
       "not_established": {},
+      "result_compares": {
+        "assumes": "each path is one the code can take. A compare says the result was tested against the constant where the jump reads it, not what the constant means; an ordering jump (jl, ja) tests a range the constant bounds. A table a switch reads is not followed, so the values its cases take are not here",
+        "compared": 1,
+        "incomplete": 0,
+        "method": "read from the caller's code after the call, not from the run: from the instruction after each call site a run reached, every path through the caller's function (its .eh_frame extent), both ways at each conditional jump, the result held in rax and in every register it is moved into, until it is overwritten, a call or a ret takes it, a switch reads it (an indirect jump, or memory indexed by it), or the path leaves the function or comes back onto itself. A compare is a cmp of a holder with an immediate, a test of one with itself, or an add, sub, inc or dec of one whose flags a conditional jump reads, each with that jump. No instruction twice on a path, at most 256 paths and 4096 instructions per path (complete false where a bound cut the walk)",
+        "sites": 1,
+        "source": "1 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "switch": 0,
+        "task": "ATL-86",
+        "unread": 0,
+        "values": [
+          {
+            "bits": 32,
+            "signed": 0,
+            "sites": 1,
+            "value": "0x0"
+          }
+        ]
+      },
       "return_use": {
         "address": 0,
         "assumes": "each caller was compiled against Sony's prototype. ⚠ A read shows the width this caller uses, and a caller may use fewer bits than the callee returns; the widest read bounds the return from below and never gives its type. An extension is one compiler's reading of one caller's declaration, and an address use says the caller treats it as a pointer",
@@ -228,6 +275,34 @@
           "image_sha256": "f32d288ccc419741149a2aa3f09b27ec2b029b21dd171245909a4cfad20ad473",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x270e1",
+                "bits": 32,
+                "jump": {
+                  "at": "0x270e3",
+                  "condition": "je",
+                  "target": "0x271af"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x270fd",
+                "end": "call"
+              },
+              {
+                "at": "0x271b3",
+                "end": "returned"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x270df",
@@ -265,6 +340,16 @@
           "image_sha256": "256705246b8b7f7da4bb52cd930a631fcb4d9edf1e32bc1c1b7e7df041705c95",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x5aa0",
+                "end": "returned"
+              }
+            ]
+          },
           "result_use": {
             "at": "0x5aa0",
             "by": "returned"
@@ -309,6 +394,20 @@
           "image_sha256": "a386ff90ac98d28c7210aac58e95a716c7c71f59082a31ae786337d0d6a1ba71",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x1dcf0",
+                "end": "call"
+              },
+              {
+                "at": "0x1dcf5",
+                "end": "call"
+              }
+            ]
+          },
           "result_use": {
             "by": "call_before",
             "call_at": "0x1dcf0"
@@ -353,6 +452,16 @@
           "image_sha256": "a386ff90ac98d28c7210aac58e95a716c7c71f59082a31ae786337d0d6a1ba71",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x1dcf5",
+                "end": "call"
+              }
+            ]
+          },
           "result_use": {
             "by": "call_before",
             "call_at": "0x1dcf5"
@@ -373,6 +482,25 @@
         }
       },
       "not_established": {},
+      "result_compares": {
+        "assumes": "each path is one the code can take. A compare says the result was tested against the constant where the jump reads it, not what the constant means; an ordering jump (jl, ja) tests a range the constant bounds. A table a switch reads is not followed, so the values its cases take are not here",
+        "compared": 1,
+        "incomplete": 0,
+        "method": "read from the caller's code after the call, not from the run: from the instruction after each call site a run reached, every path through the caller's function (its .eh_frame extent), both ways at each conditional jump, the result held in rax and in every register it is moved into, until it is overwritten, a call or a ret takes it, a switch reads it (an indirect jump, or memory indexed by it), or the path leaves the function or comes back onto itself. A compare is a cmp of a holder with an immediate, a test of one with itself, or an add, sub, inc or dec of one whose flags a conditional jump reads, each with that jump. No instruction twice on a path, at most 256 paths and 4096 instructions per path (complete false where a bound cut the walk)",
+        "sites": 4,
+        "source": "4 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "switch": 0,
+        "task": "ATL-86",
+        "unread": 0,
+        "values": [
+          {
+            "bits": 32,
+            "signed": 0,
+            "sites": 1,
+            "value": "0x0"
+          }
+        ]
+      },
       "return_use": {
         "address": 0,
         "assumes": "each caller was compiled against Sony's prototype. ⚠ A read shows the width this caller uses, and a caller may use fewer bits than the callee returns; the widest read bounds the return from below and never gives its type. An extension is one compiler's reading of one caller's declaration, and an address use says the caller treats it as a pointer",
@@ -496,6 +624,38 @@
           "image_sha256": "21fad72ab3a2abde74d5da704977b560d4fe15179e74d03f2d5468bb7ba755f4",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x178f79",
+                "bits": 32,
+                "jump": {
+                  "at": "0x178f7b",
+                  "condition": "jns",
+                  "target": "0x178fdc"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x178f99",
+                "end": "call"
+              },
+              {
+                "at": "0x178ff0",
+                "end": "call"
+              },
+              {
+                "at": "0x178fef",
+                "end": "returned"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x178f77",
@@ -519,6 +679,25 @@
         }
       },
       "not_established": {},
+      "result_compares": {
+        "assumes": "each path is one the code can take. A compare says the result was tested against the constant where the jump reads it, not what the constant means; an ordering jump (jl, ja) tests a range the constant bounds. A table a switch reads is not followed, so the values its cases take are not here",
+        "compared": 1,
+        "incomplete": 0,
+        "method": "read from the caller's code after the call, not from the run: from the instruction after each call site a run reached, every path through the caller's function (its .eh_frame extent), both ways at each conditional jump, the result held in rax and in every register it is moved into, until it is overwritten, a call or a ret takes it, a switch reads it (an indirect jump, or memory indexed by it), or the path leaves the function or comes back onto itself. A compare is a cmp of a holder with an immediate, a test of one with itself, or an add, sub, inc or dec of one whose flags a conditional jump reads, each with that jump. No instruction twice on a path, at most 256 paths and 4096 instructions per path (complete false where a bound cut the walk)",
+        "sites": 1,
+        "source": "1 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "switch": 0,
+        "task": "ATL-86",
+        "unread": 0,
+        "values": [
+          {
+            "bits": 32,
+            "signed": 0,
+            "sites": 1,
+            "value": "0x0"
+          }
+        ]
+      },
       "return_use": {
         "address": 0,
         "assumes": "each caller was compiled against Sony's prototype. ⚠ A read shows the width this caller uses, and a caller may use fewer bits than the callee returns; the widest read bounds the return from below and never gives its type. An extension is one compiler's reading of one caller's declaration, and an address use says the caller treats it as a pointer",
@@ -642,6 +821,16 @@
           "image_sha256": "21fad72ab3a2abde74d5da704977b560d4fe15179e74d03f2d5468bb7ba755f4",
           "modes_agree": null,
           "planted": null,
+          "result_compared": {
+            "compared": [],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x66b0",
+                "end": "call"
+              }
+            ]
+          },
           "result_use": {
             "by": "call_before",
             "call_at": "0x66b0"
@@ -676,6 +865,34 @@
           "image_sha256": "a386ff90ac98d28c7210aac58e95a716c7c71f59082a31ae786337d0d6a1ba71",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x1de1c",
+                "bits": 32,
+                "jump": {
+                  "at": "0x1de1e",
+                  "condition": "jns",
+                  "target": "0x1de51"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x1de32",
+                "end": "call"
+              },
+              {
+                "at": "0x1de5e",
+                "end": "call"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x1de1c",
@@ -691,6 +908,25 @@
       "not_established": {
         "ceiling": "1 call site(s) counted and none bounds the register arguments below 6: at a first call nothing is clobbered, and a register that may hold a forwarded argument is not evidence against one (decision-7)",
         "float_ceiling": "1 call site(s) counted and none bounds the vector argument registers below 8: at a first call nothing is clobbered, and an untouched register may hold a forwarded argument"
+      },
+      "result_compares": {
+        "assumes": "each path is one the code can take. A compare says the result was tested against the constant where the jump reads it, not what the constant means; an ordering jump (jl, ja) tests a range the constant bounds. A table a switch reads is not followed, so the values its cases take are not here",
+        "compared": 1,
+        "incomplete": 0,
+        "method": "read from the caller's code after the call, not from the run: from the instruction after each call site a run reached, every path through the caller's function (its .eh_frame extent), both ways at each conditional jump, the result held in rax and in every register it is moved into, until it is overwritten, a call or a ret takes it, a switch reads it (an indirect jump, or memory indexed by it), or the path leaves the function or comes back onto itself. A compare is a cmp of a holder with an immediate, a test of one with itself, or an add, sub, inc or dec of one whose flags a conditional jump reads, each with that jump. No instruction twice on a path, at most 256 paths and 4096 instructions per path (complete false where a bound cut the walk)",
+        "sites": 2,
+        "source": "2 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "switch": 0,
+        "task": "ATL-86",
+        "unread": 0,
+        "values": [
+          {
+            "bits": 32,
+            "signed": 0,
+            "sites": 1,
+            "value": "0x0"
+          }
+        ]
       },
       "return_use": {
         "address": 0,
@@ -785,6 +1021,34 @@
           "image_sha256": "21fad72ab3a2abde74d5da704977b560d4fe15179e74d03f2d5468bb7ba755f4",
           "modes_agree": true,
           "planted": "reads through a pointer argument return 1",
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x1acd90",
+                "bits": 32,
+                "jump": {
+                  "at": "0x1acd92",
+                  "condition": "jle",
+                  "target": "0x1ace55"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x1ace5c",
+                "end": "overwritten"
+              },
+              {
+                "at": "0x1acda4",
+                "end": "call"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x1acd90",
@@ -822,6 +1086,26 @@
           "image_sha256": "21fad72ab3a2abde74d5da704977b560d4fe15179e74d03f2d5468bb7ba755f4",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x1ace8c",
+                "bits": 32,
+                "jump": null,
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x1ace8e",
+                "end": "overwritten"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x1ace8c",
@@ -837,6 +1121,25 @@
       "not_established": {
         "ceiling": "2 call site(s) counted and none bounds the register arguments below 6: at a first call nothing is clobbered, and a register that may hold a forwarded argument is not evidence against one (decision-7)",
         "float_ceiling": "2 call site(s) counted and none bounds the vector argument registers below 8: at a first call nothing is clobbered, and an untouched register may hold a forwarded argument"
+      },
+      "result_compares": {
+        "assumes": "each path is one the code can take. A compare says the result was tested against the constant where the jump reads it, not what the constant means; an ordering jump (jl, ja) tests a range the constant bounds. A table a switch reads is not followed, so the values its cases take are not here",
+        "compared": 2,
+        "incomplete": 0,
+        "method": "read from the caller's code after the call, not from the run: from the instruction after each call site a run reached, every path through the caller's function (its .eh_frame extent), both ways at each conditional jump, the result held in rax and in every register it is moved into, until it is overwritten, a call or a ret takes it, a switch reads it (an indirect jump, or memory indexed by it), or the path leaves the function or comes back onto itself. A compare is a cmp of a holder with an immediate, a test of one with itself, or an add, sub, inc or dec of one whose flags a conditional jump reads, each with that jump. No instruction twice on a path, at most 256 paths and 4096 instructions per path (complete false where a bound cut the walk)",
+        "sites": 2,
+        "source": "2 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "switch": 0,
+        "task": "ATL-86",
+        "unread": 0,
+        "values": [
+          {
+            "bits": 32,
+            "signed": 0,
+            "sites": 2,
+            "value": "0x0"
+          }
+        ]
       },
       "return_use": {
         "address": 0,
@@ -920,6 +1223,20 @@
           "image_sha256": "789513bba1c271b31eda0f84c582270670d0d9bef09b48b40319abed36caa807",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x1095c3",
+                "end": "call"
+              },
+              {
+                "at": "0x1095c2",
+                "end": "returned"
+              }
+            ]
+          },
           "result_use": {
             "at": "0x1095c2",
             "by": "returned"
@@ -932,6 +1249,18 @@
       "not_established": {
         "ceiling": "1 call site(s) counted and none bounds the register arguments below 6: at a first call nothing is clobbered, and a register that may hold a forwarded argument is not evidence against one (decision-7)",
         "float_ceiling": "1 call site(s) counted and none bounds the vector argument registers below 8: at a first call nothing is clobbered, and an untouched register may hold a forwarded argument"
+      },
+      "result_compares": {
+        "assumes": "each path is one the code can take. A compare says the result was tested against the constant where the jump reads it, not what the constant means; an ordering jump (jl, ja) tests a range the constant bounds. A table a switch reads is not followed, so the values its cases take are not here",
+        "compared": 0,
+        "incomplete": 0,
+        "method": "read from the caller's code after the call, not from the run: from the instruction after each call site a run reached, every path through the caller's function (its .eh_frame extent), both ways at each conditional jump, the result held in rax and in every register it is moved into, until it is overwritten, a call or a ret takes it, a switch reads it (an indirect jump, or memory indexed by it), or the path leaves the function or comes back onto itself. A compare is a cmp of a holder with an immediate, a test of one with itself, or an add, sub, inc or dec of one whose flags a conditional jump reads, each with that jump. No instruction twice on a path, at most 256 paths and 4096 instructions per path (complete false where a bound cut the walk)",
+        "sites": 1,
+        "source": "1 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "switch": 0,
+        "task": "ATL-86",
+        "unread": 0,
+        "values": []
       },
       "return_use": {
         "address": 0,
@@ -1026,6 +1355,20 @@
           "image_sha256": "789513bba1c271b31eda0f84c582270670d0d9bef09b48b40319abed36caa807",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0xce703",
+                "end": "overwritten"
+              },
+              {
+                "at": "0xce738",
+                "end": "call"
+              }
+            ]
+          },
           "result_use": {
             "by": "call_before",
             "call_at": "0xce738"
@@ -1038,6 +1381,18 @@
       "not_established": {
         "ceiling": "1 call site(s) counted and none bounds the register arguments below 6: at a first call nothing is clobbered, and a register that may hold a forwarded argument is not evidence against one (decision-7)",
         "float_ceiling": "1 call site(s) counted and none bounds the vector argument registers below 8: at a first call nothing is clobbered, and an untouched register may hold a forwarded argument"
+      },
+      "result_compares": {
+        "assumes": "each path is one the code can take. A compare says the result was tested against the constant where the jump reads it, not what the constant means; an ordering jump (jl, ja) tests a range the constant bounds. A table a switch reads is not followed, so the values its cases take are not here",
+        "compared": 0,
+        "incomplete": 0,
+        "method": "read from the caller's code after the call, not from the run: from the instruction after each call site a run reached, every path through the caller's function (its .eh_frame extent), both ways at each conditional jump, the result held in rax and in every register it is moved into, until it is overwritten, a call or a ret takes it, a switch reads it (an indirect jump, or memory indexed by it), or the path leaves the function or comes back onto itself. A compare is a cmp of a holder with an immediate, a test of one with itself, or an add, sub, inc or dec of one whose flags a conditional jump reads, each with that jump. No instruction twice on a path, at most 256 paths and 4096 instructions per path (complete false where a bound cut the walk)",
+        "sites": 1,
+        "source": "1 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "switch": 0,
+        "task": "ATL-86",
+        "unread": 0,
+        "values": []
       },
       "return_use": {
         "address": 0,
@@ -1121,6 +1476,30 @@
           "image_sha256": "789513bba1c271b31eda0f84c582270670d0d9bef09b48b40319abed36caa807",
           "modes_agree": null,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x2ffdb6",
+                "bits": 32,
+                "jump": {
+                  "at": "0x2ffdb8",
+                  "condition": "jns",
+                  "target": "0x2ffdc4"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x2ffdc7",
+                "end": "call"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x2ffdb6",
@@ -1171,6 +1550,30 @@
           "image_sha256": "789513bba1c271b31eda0f84c582270670d0d9bef09b48b40319abed36caa807",
           "modes_agree": null,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x2ffdfa",
+                "bits": 32,
+                "jump": {
+                  "at": "0x2ffdfc",
+                  "condition": "jns",
+                  "target": "0x2ffe08"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x2ffe0b",
+                "end": "call"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x2ffdfa",
@@ -1221,6 +1624,30 @@
           "image_sha256": "789513bba1c271b31eda0f84c582270670d0d9bef09b48b40319abed36caa807",
           "modes_agree": null,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x2ffe40",
+                "bits": 32,
+                "jump": {
+                  "at": "0x2ffe42",
+                  "condition": "jns",
+                  "target": "0x2ffe4e"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x2ffe51",
+                "end": "call"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x2ffe40",
@@ -1271,6 +1698,30 @@
           "image_sha256": "789513bba1c271b31eda0f84c582270670d0d9bef09b48b40319abed36caa807",
           "modes_agree": null,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x2ffe89",
+                "bits": 32,
+                "jump": {
+                  "at": "0x2ffe8b",
+                  "condition": "jns",
+                  "target": "0x2ffd50"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x2ffd53",
+                "end": "call"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x2ffe89",
@@ -1287,6 +1738,25 @@
         "ceiling": "4 call site(s) examined, 4 reached, and none counted: a later call must be reached in both import-return modes and agree (decision-7)",
         "float_ceiling": "4 call site(s) reached, and none counted: a later call must be reached in both import-return modes and agree (decision-7)",
         "stack_ceiling": "4 call site(s) reached, and none counted: a later call must be reached in both import-return modes and agree"
+      },
+      "result_compares": {
+        "assumes": "each path is one the code can take. A compare says the result was tested against the constant where the jump reads it, not what the constant means; an ordering jump (jl, ja) tests a range the constant bounds. A table a switch reads is not followed, so the values its cases take are not here",
+        "compared": 4,
+        "incomplete": 0,
+        "method": "read from the caller's code after the call, not from the run: from the instruction after each call site a run reached, every path through the caller's function (its .eh_frame extent), both ways at each conditional jump, the result held in rax and in every register it is moved into, until it is overwritten, a call or a ret takes it, a switch reads it (an indirect jump, or memory indexed by it), or the path leaves the function or comes back onto itself. A compare is a cmp of a holder with an immediate, a test of one with itself, or an add, sub, inc or dec of one whose flags a conditional jump reads, each with that jump. No instruction twice on a path, at most 256 paths and 4096 instructions per path (complete false where a bound cut the walk)",
+        "sites": 4,
+        "source": "4 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "switch": 0,
+        "task": "ATL-86",
+        "unread": 0,
+        "values": [
+          {
+            "bits": 32,
+            "signed": 0,
+            "sites": 4,
+            "value": "0x0"
+          }
+        ]
       },
       "return_use": {
         "address": 0,
@@ -1415,6 +1885,34 @@
           "image_sha256": "21fad72ab3a2abde74d5da704977b560d4fe15179e74d03f2d5468bb7ba755f4",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x17c1a1",
+                "bits": 32,
+                "jump": {
+                  "at": "0x17c1a3",
+                  "condition": "jns",
+                  "target": "0x17c1d8"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x17c1c1",
+                "end": "call"
+              },
+              {
+                "at": "0x17c1e1",
+                "end": "call"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x17c19f",
@@ -1438,6 +1936,25 @@
         }
       },
       "not_established": {},
+      "result_compares": {
+        "assumes": "each path is one the code can take. A compare says the result was tested against the constant where the jump reads it, not what the constant means; an ordering jump (jl, ja) tests a range the constant bounds. A table a switch reads is not followed, so the values its cases take are not here",
+        "compared": 1,
+        "incomplete": 0,
+        "method": "read from the caller's code after the call, not from the run: from the instruction after each call site a run reached, every path through the caller's function (its .eh_frame extent), both ways at each conditional jump, the result held in rax and in every register it is moved into, until it is overwritten, a call or a ret takes it, a switch reads it (an indirect jump, or memory indexed by it), or the path leaves the function or comes back onto itself. A compare is a cmp of a holder with an immediate, a test of one with itself, or an add, sub, inc or dec of one whose flags a conditional jump reads, each with that jump. No instruction twice on a path, at most 256 paths and 4096 instructions per path (complete false where a bound cut the walk)",
+        "sites": 1,
+        "source": "1 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "switch": 0,
+        "task": "ATL-86",
+        "unread": 0,
+        "values": [
+          {
+            "bits": 32,
+            "signed": 0,
+            "sites": 1,
+            "value": "0x0"
+          }
+        ]
+      },
       "return_use": {
         "address": 0,
         "assumes": "each caller was compiled against Sony's prototype. ⚠ A read shows the width this caller uses, and a caller may use fewer bits than the callee returns; the widest read bounds the return from below and never gives its type. An extension is one compiler's reading of one caller's declaration, and an address use says the caller treats it as a pointer",
@@ -1554,6 +2071,38 @@
           "image_sha256": "789513bba1c271b31eda0f84c582270670d0d9bef09b48b40319abed36caa807",
           "modes_agree": true,
           "planted": "reads through a pointer argument return all ones",
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x109366",
+                "bits": 32,
+                "jump": {
+                  "at": "0x109368",
+                  "condition": "js",
+                  "target": "0x109370"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x109379",
+                "end": "call"
+              },
+              {
+                "at": "0x10939a",
+                "end": "call"
+              },
+              {
+                "at": "0x109399",
+                "end": "returned"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x109363",
@@ -1577,6 +2126,25 @@
         }
       },
       "not_established": {},
+      "result_compares": {
+        "assumes": "each path is one the code can take. A compare says the result was tested against the constant where the jump reads it, not what the constant means; an ordering jump (jl, ja) tests a range the constant bounds. A table a switch reads is not followed, so the values its cases take are not here",
+        "compared": 1,
+        "incomplete": 0,
+        "method": "read from the caller's code after the call, not from the run: from the instruction after each call site a run reached, every path through the caller's function (its .eh_frame extent), both ways at each conditional jump, the result held in rax and in every register it is moved into, until it is overwritten, a call or a ret takes it, a switch reads it (an indirect jump, or memory indexed by it), or the path leaves the function or comes back onto itself. A compare is a cmp of a holder with an immediate, a test of one with itself, or an add, sub, inc or dec of one whose flags a conditional jump reads, each with that jump. No instruction twice on a path, at most 256 paths and 4096 instructions per path (complete false where a bound cut the walk)",
+        "sites": 1,
+        "source": "1 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "switch": 0,
+        "task": "ATL-86",
+        "unread": 0,
+        "values": [
+          {
+            "bits": 32,
+            "signed": 0,
+            "sites": 1,
+            "value": "0x0"
+          }
+        ]
+      },
       "return_use": {
         "address": 0,
         "assumes": "each caller was compiled against Sony's prototype. ⚠ A read shows the width this caller uses, and a caller may use fewer bits than the callee returns; the widest read bounds the return from below and never gives its type. An extension is one compiler's reading of one caller's declaration, and an address use says the caller treats it as a pointer",
@@ -1660,6 +2228,34 @@
           "image_sha256": "789513bba1c271b31eda0f84c582270670d0d9bef09b48b40319abed36caa807",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x109430",
+                "bits": 32,
+                "jump": {
+                  "at": "0x109432",
+                  "condition": "js",
+                  "target": "0x10943b"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x109444",
+                "end": "call"
+              },
+              {
+                "at": "0x109456",
+                "end": "returned"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x10942d",
@@ -1675,6 +2271,25 @@
       "not_established": {
         "ceiling": "1 call site(s) counted and none bounds the register arguments below 6: at a first call nothing is clobbered, and a register that may hold a forwarded argument is not evidence against one (decision-7)",
         "float_ceiling": "1 call site(s) counted and none bounds the vector argument registers below 8: at a first call nothing is clobbered, and an untouched register may hold a forwarded argument"
+      },
+      "result_compares": {
+        "assumes": "each path is one the code can take. A compare says the result was tested against the constant where the jump reads it, not what the constant means; an ordering jump (jl, ja) tests a range the constant bounds. A table a switch reads is not followed, so the values its cases take are not here",
+        "compared": 1,
+        "incomplete": 0,
+        "method": "read from the caller's code after the call, not from the run: from the instruction after each call site a run reached, every path through the caller's function (its .eh_frame extent), both ways at each conditional jump, the result held in rax and in every register it is moved into, until it is overwritten, a call or a ret takes it, a switch reads it (an indirect jump, or memory indexed by it), or the path leaves the function or comes back onto itself. A compare is a cmp of a holder with an immediate, a test of one with itself, or an add, sub, inc or dec of one whose flags a conditional jump reads, each with that jump. No instruction twice on a path, at most 256 paths and 4096 instructions per path (complete false where a bound cut the walk)",
+        "sites": 1,
+        "source": "1 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "switch": 0,
+        "task": "ATL-86",
+        "unread": 0,
+        "values": [
+          {
+            "bits": 32,
+            "signed": 0,
+            "sites": 1,
+            "value": "0x0"
+          }
+        ]
       },
       "return_use": {
         "address": 0,
@@ -1752,6 +2367,34 @@
           "image_sha256": "f32d288ccc419741149a2aa3f09b27ec2b029b21dd171245909a4cfad20ad473",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x274a7",
+                "bits": 32,
+                "jump": {
+                  "at": "0x274a9",
+                  "condition": "je",
+                  "target": "0x27573"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x27573",
+                "end": "overwritten"
+              },
+              {
+                "at": "0x274cc",
+                "end": "call"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x274a7",
@@ -1794,6 +2437,38 @@
           "image_sha256": "f32d288ccc419741149a2aa3f09b27ec2b029b21dd171245909a4cfad20ad473",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x27f26",
+                "bits": 32,
+                "jump": {
+                  "at": "0x27f28",
+                  "condition": "je",
+                  "target": "0x28011"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x27f4c",
+                "end": "call"
+              },
+              {
+                "at": "0x2801f",
+                "end": "call"
+              },
+              {
+                "at": "0x280f7",
+                "end": "call"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x27f26",
@@ -1809,6 +2484,25 @@
       "not_established": {
         "ceiling": "2 call site(s) counted and none bounds the register arguments below 6: at a first call nothing is clobbered, and a register that may hold a forwarded argument is not evidence against one (decision-7)",
         "float_ceiling": "2 call site(s) counted and none bounds the vector argument registers below 8: at a first call nothing is clobbered, and an untouched register may hold a forwarded argument"
+      },
+      "result_compares": {
+        "assumes": "each path is one the code can take. A compare says the result was tested against the constant where the jump reads it, not what the constant means; an ordering jump (jl, ja) tests a range the constant bounds. A table a switch reads is not followed, so the values its cases take are not here",
+        "compared": 2,
+        "incomplete": 0,
+        "method": "read from the caller's code after the call, not from the run: from the instruction after each call site a run reached, every path through the caller's function (its .eh_frame extent), both ways at each conditional jump, the result held in rax and in every register it is moved into, until it is overwritten, a call or a ret takes it, a switch reads it (an indirect jump, or memory indexed by it), or the path leaves the function or comes back onto itself. A compare is a cmp of a holder with an immediate, a test of one with itself, or an add, sub, inc or dec of one whose flags a conditional jump reads, each with that jump. No instruction twice on a path, at most 256 paths and 4096 instructions per path (complete false where a bound cut the walk)",
+        "sites": 2,
+        "source": "2 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "switch": 0,
+        "task": "ATL-86",
+        "unread": 0,
+        "values": [
+          {
+            "bits": 32,
+            "signed": 0,
+            "sites": 2,
+            "value": "0x0"
+          }
+        ]
       },
       "return_use": {
         "address": 0,
@@ -1920,6 +2614,34 @@
           "image_sha256": "21fad72ab3a2abde74d5da704977b560d4fe15179e74d03f2d5468bb7ba755f4",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0xab",
+                "bits": 32,
+                "jump": {
+                  "at": "0xad",
+                  "condition": "jne",
+                  "target": "0xe5"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0xfa",
+                "end": "call"
+              },
+              {
+                "at": "0xf9",
+                "end": "returned"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0xab",
@@ -1957,6 +2679,34 @@
           "image_sha256": "21fad72ab3a2abde74d5da704977b560d4fe15179e74d03f2d5468bb7ba755f4",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x64bb",
+                "bits": 32,
+                "jump": {
+                  "at": "0x64bd",
+                  "condition": "jne",
+                  "target": "0x6578"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": false,
+            "ends": [
+              {
+                "at": "0x6679",
+                "end": "call"
+              },
+              {
+                "at": "0x6590",
+                "end": "returned"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x64bb",
@@ -1999,6 +2749,16 @@
           "image_sha256": "a386ff90ac98d28c7210aac58e95a716c7c71f59082a31ae786337d0d6a1ba71",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x1e020",
+                "end": "call"
+              }
+            ]
+          },
           "result_use": {
             "by": "call_before",
             "call_at": "0x1e020"
@@ -2046,6 +2806,34 @@
           "image_sha256": "a386ff90ac98d28c7210aac58e95a716c7c71f59082a31ae786337d0d6a1ba71",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x1e025",
+                "bits": 32,
+                "jump": {
+                  "at": "0x1e027",
+                  "condition": "js",
+                  "target": "0x1e15f"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x1e044",
+                "end": "call"
+              },
+              {
+                "at": "0x1e163",
+                "end": "returned"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x1e025",
@@ -2088,6 +2876,15 @@
           "image_sha256": "a386ff90ac98d28c7210aac58e95a716c7c71f59082a31ae786337d0d6a1ba71",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [],
+            "complete": true,
+            "ends": [
+              {
+                "end": "path_ends"
+              }
+            ]
+          },
           "result_use": null,
           "sdk": "0x11008001",
           "sound_ceiling": 6,
@@ -2119,6 +2916,26 @@
           "image_sha256": "63b2348c2ecbe945a6fc0e5a36aefbfe8a94a2ad119a082130f46a456891c2f3",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x875e",
+                "bits": 32,
+                "jump": null,
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x8763",
+                "end": "overwritten"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x875e",
@@ -2142,6 +2959,25 @@
         }
       },
       "not_established": {},
+      "result_compares": {
+        "assumes": "each path is one the code can take. A compare says the result was tested against the constant where the jump reads it, not what the constant means; an ordering jump (jl, ja) tests a range the constant bounds. A table a switch reads is not followed, so the values its cases take are not here",
+        "compared": 4,
+        "incomplete": 1,
+        "method": "read from the caller's code after the call, not from the run: from the instruction after each call site a run reached, every path through the caller's function (its .eh_frame extent), both ways at each conditional jump, the result held in rax and in every register it is moved into, until it is overwritten, a call or a ret takes it, a switch reads it (an indirect jump, or memory indexed by it), or the path leaves the function or comes back onto itself. A compare is a cmp of a holder with an immediate, a test of one with itself, or an add, sub, inc or dec of one whose flags a conditional jump reads, each with that jump. No instruction twice on a path, at most 256 paths and 4096 instructions per path (complete false where a bound cut the walk)",
+        "sites": 6,
+        "source": "6 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "switch": 0,
+        "task": "ATL-86",
+        "unread": 0,
+        "values": [
+          {
+            "bits": 32,
+            "signed": 0,
+            "sites": 4,
+            "value": "0x0"
+          }
+        ]
+      },
       "return_use": {
         "address": 0,
         "assumes": "each caller was compiled against Sony's prototype. ⚠ A read shows the width this caller uses, and a caller may use fewer bits than the callee returns; the widest read bounds the return from below and never gives its type. An extension is one compiler's reading of one caller's declaration, and an address use says the caller treats it as a pointer",
@@ -2243,6 +3079,34 @@
           "image_sha256": "21fad72ab3a2abde74d5da704977b560d4fe15179e74d03f2d5468bb7ba755f4",
           "modes_agree": null,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x188125",
+                "bits": 32,
+                "jump": {
+                  "at": "0x188127",
+                  "condition": "je",
+                  "target": "0x18815e"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x18815e",
+                "end": "overwritten"
+              },
+              {
+                "at": "0x188147",
+                "end": "call"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x188125",
@@ -2259,6 +3123,25 @@
         "ceiling": "1 call site(s) examined, 1 reached, and none counted: a later call must be reached in both import-return modes and agree (decision-7)",
         "float_ceiling": "1 call site(s) reached, and none counted: a later call must be reached in both import-return modes and agree (decision-7)",
         "stack_ceiling": "1 call site(s) reached, and none counted: a later call must be reached in both import-return modes and agree"
+      },
+      "result_compares": {
+        "assumes": "each path is one the code can take. A compare says the result was tested against the constant where the jump reads it, not what the constant means; an ordering jump (jl, ja) tests a range the constant bounds. A table a switch reads is not followed, so the values its cases take are not here",
+        "compared": 1,
+        "incomplete": 0,
+        "method": "read from the caller's code after the call, not from the run: from the instruction after each call site a run reached, every path through the caller's function (its .eh_frame extent), both ways at each conditional jump, the result held in rax and in every register it is moved into, until it is overwritten, a call or a ret takes it, a switch reads it (an indirect jump, or memory indexed by it), or the path leaves the function or comes back onto itself. A compare is a cmp of a holder with an immediate, a test of one with itself, or an add, sub, inc or dec of one whose flags a conditional jump reads, each with that jump. No instruction twice on a path, at most 256 paths and 4096 instructions per path (complete false where a bound cut the walk)",
+        "sites": 1,
+        "source": "1 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "switch": 0,
+        "task": "ATL-86",
+        "unread": 0,
+        "values": [
+          {
+            "bits": 32,
+            "signed": 0,
+            "sites": 1,
+            "value": "0x0"
+          }
+        ]
       },
       "return_use": {
         "address": 0,
@@ -2354,6 +3237,20 @@
           "image_sha256": "21fad72ab3a2abde74d5da704977b560d4fe15179e74d03f2d5468bb7ba755f4",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x37e998",
+                "end": "call"
+              },
+              {
+                "at": "0x37e997",
+                "end": "returned"
+              }
+            ]
+          },
           "result_use": {
             "at": "0x37e997",
             "by": "returned"
@@ -2398,6 +3295,16 @@
           "image_sha256": "21fad72ab3a2abde74d5da704977b560d4fe15179e74d03f2d5468bb7ba755f4",
           "modes_agree": null,
           "planted": "reads through a pointer argument return 1",
+          "result_compared": {
+            "compared": [],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x543d29",
+                "end": "overwritten"
+              }
+            ]
+          },
           "result_use": {
             "at": "0x543d29",
             "by": "overwritten"
@@ -2418,6 +3325,18 @@
         }
       },
       "not_established": {},
+      "result_compares": {
+        "assumes": "each path is one the code can take. A compare says the result was tested against the constant where the jump reads it, not what the constant means; an ordering jump (jl, ja) tests a range the constant bounds. A table a switch reads is not followed, so the values its cases take are not here",
+        "compared": 0,
+        "incomplete": 0,
+        "method": "read from the caller's code after the call, not from the run: from the instruction after each call site a run reached, every path through the caller's function (its .eh_frame extent), both ways at each conditional jump, the result held in rax and in every register it is moved into, until it is overwritten, a call or a ret takes it, a switch reads it (an indirect jump, or memory indexed by it), or the path leaves the function or comes back onto itself. A compare is a cmp of a holder with an immediate, a test of one with itself, or an add, sub, inc or dec of one whose flags a conditional jump reads, each with that jump. No instruction twice on a path, at most 256 paths and 4096 instructions per path (complete false where a bound cut the walk)",
+        "sites": 2,
+        "source": "2 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "switch": 0,
+        "task": "ATL-86",
+        "unread": 0,
+        "values": []
+      },
       "return_use": {
         "address": 0,
         "assumes": "each caller was compiled against Sony's prototype. ⚠ A read shows the width this caller uses, and a caller may use fewer bits than the callee returns; the widest read bounds the return from below and never gives its type. An extension is one compiler's reading of one caller's declaration, and an address use says the caller treats it as a pointer",
@@ -2524,6 +3443,34 @@
           "image_sha256": "f32d288ccc419741149a2aa3f09b27ec2b029b21dd171245909a4cfad20ad473",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x27284",
+                "bits": 32,
+                "jump": {
+                  "at": "0x27286",
+                  "condition": "je",
+                  "target": "0x27356"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x27364",
+                "end": "overwritten"
+              },
+              {
+                "at": "0x272aa",
+                "end": "call"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x27284",
@@ -2574,6 +3521,38 @@
           "image_sha256": "b6b596299e54401db54c99ae725862a7602ab940b68eedc0ef5eded2a3fce98b",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x2cf3",
+                "bits": 32,
+                "jump": {
+                  "at": "0x2cf5",
+                  "condition": "js",
+                  "target": "0x2d00"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x2cf7",
+                "end": "overwritten"
+              },
+              {
+                "at": "0x2d14",
+                "end": "call"
+              },
+              {
+                "at": "0x2d13",
+                "end": "returned"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x2cf3",
@@ -2624,6 +3603,55 @@
           "image_sha256": "b6b596299e54401db54c99ae725862a7602ab940b68eedc0ef5eded2a3fce98b",
           "modes_agree": true,
           "planted": "reads through a pointer argument return a pointer to another object, whose methods return 0",
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0xb324",
+                "bits": 32,
+                "jump": {
+                  "at": "0xb32d",
+                  "condition": "js",
+                  "target": "0xb3cd"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              },
+              {
+                "at": "0xb375",
+                "bits": 32,
+                "jump": {
+                  "at": "0xb38e",
+                  "condition": "je",
+                  "target": "0xb3bd"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0xb377",
+                "end": "overwritten"
+              },
+              {
+                "at": "0xb3cd",
+                "end": "overwritten"
+              },
+              {
+                "at": "0xb3d9",
+                "end": "overwritten"
+              },
+              {
+                "at": "0xb2af",
+                "end": "call"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0xb324",
@@ -2674,6 +3702,38 @@
           "image_sha256": "63b2348c2ecbe945a6fc0e5a36aefbfe8a94a2ad119a082130f46a456891c2f3",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x8713",
+                "bits": 32,
+                "jump": {
+                  "at": "0x8715",
+                  "condition": "js",
+                  "target": "0x8720"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x8717",
+                "end": "overwritten"
+              },
+              {
+                "at": "0x8734",
+                "end": "call"
+              },
+              {
+                "at": "0x8733",
+                "end": "returned"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x8713",
@@ -2724,6 +3784,55 @@
           "image_sha256": "63b2348c2ecbe945a6fc0e5a36aefbfe8a94a2ad119a082130f46a456891c2f3",
           "modes_agree": true,
           "planted": "reads through a pointer argument return a pointer to another object, whose methods return 0",
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x13f84",
+                "bits": 32,
+                "jump": {
+                  "at": "0x13f8d",
+                  "condition": "js",
+                  "target": "0x1402d"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              },
+              {
+                "at": "0x13fd5",
+                "bits": 32,
+                "jump": {
+                  "at": "0x13fee",
+                  "condition": "je",
+                  "target": "0x1401d"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x13fd7",
+                "end": "overwritten"
+              },
+              {
+                "at": "0x1402d",
+                "end": "overwritten"
+              },
+              {
+                "at": "0x14039",
+                "end": "overwritten"
+              },
+              {
+                "at": "0x13f0f",
+                "end": "call"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x13f84",
@@ -2752,6 +3861,25 @@
         }
       },
       "not_established": {},
+      "result_compares": {
+        "assumes": "each path is one the code can take. A compare says the result was tested against the constant where the jump reads it, not what the constant means; an ordering jump (jl, ja) tests a range the constant bounds. A table a switch reads is not followed, so the values its cases take are not here",
+        "compared": 5,
+        "incomplete": 0,
+        "method": "read from the caller's code after the call, not from the run: from the instruction after each call site a run reached, every path through the caller's function (its .eh_frame extent), both ways at each conditional jump, the result held in rax and in every register it is moved into, until it is overwritten, a call or a ret takes it, a switch reads it (an indirect jump, or memory indexed by it), or the path leaves the function or comes back onto itself. A compare is a cmp of a holder with an immediate, a test of one with itself, or an add, sub, inc or dec of one whose flags a conditional jump reads, each with that jump. No instruction twice on a path, at most 256 paths and 4096 instructions per path (complete false where a bound cut the walk)",
+        "sites": 5,
+        "source": "5 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "switch": 0,
+        "task": "ATL-86",
+        "unread": 0,
+        "values": [
+          {
+            "bits": 32,
+            "signed": 0,
+            "sites": 5,
+            "value": "0x0"
+          }
+        ]
+      },
       "return_use": {
         "address": 0,
         "assumes": "each caller was compiled against Sony's prototype. ⚠ A read shows the width this caller uses, and a caller may use fewer bits than the callee returns; the widest read bounds the return from below and never gives its type. An extension is one compiler's reading of one caller's declaration, and an address use says the caller treats it as a pointer",
@@ -2870,6 +3998,34 @@
           "image_sha256": "f32d288ccc419741149a2aa3f09b27ec2b029b21dd171245909a4cfad20ad473",
           "modes_agree": null,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x2874e",
+                "bits": 32,
+                "jump": {
+                  "at": "0x28750",
+                  "condition": "je",
+                  "target": "0x28812"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x28773",
+                "end": "call"
+              },
+              {
+                "at": "0x28814",
+                "end": "call"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x2874e",
@@ -2914,6 +4070,34 @@
           "image_sha256": "b6b596299e54401db54c99ae725862a7602ab940b68eedc0ef5eded2a3fce98b",
           "modes_agree": null,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x2e84",
+                "bits": 32,
+                "jump": {
+                  "at": "0x2e86",
+                  "condition": "jne",
+                  "target": "0x2eb9"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x2e8c",
+                "end": "call"
+              },
+              {
+                "at": "0x2ebd",
+                "end": "returned"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x2e84",
@@ -2958,6 +4142,34 @@
           "image_sha256": "a386ff90ac98d28c7210aac58e95a716c7c71f59082a31ae786337d0d6a1ba71",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x1ddb6",
+                "bits": 32,
+                "jump": {
+                  "at": "0x1ddb8",
+                  "condition": "js",
+                  "target": "0x1dddb"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x1ddbd",
+                "end": "call"
+              },
+              {
+                "at": "0x1dde1",
+                "end": "returned"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x1ddb6",
@@ -3002,6 +4214,34 @@
           "image_sha256": "789513bba1c271b31eda0f84c582270670d0d9bef09b48b40319abed36caa807",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0xbc37",
+                "bits": 32,
+                "jump": {
+                  "at": "0xbc39",
+                  "condition": "js",
+                  "target": "0xbc89"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0xbc3b",
+                "end": "call"
+              },
+              {
+                "at": "0xbc8f",
+                "end": "returned"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0xbc37",
@@ -3046,6 +4286,34 @@
           "image_sha256": "63b2348c2ecbe945a6fc0e5a36aefbfe8a94a2ad119a082130f46a456891c2f3",
           "modes_agree": null,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x88b4",
+                "bits": 32,
+                "jump": {
+                  "at": "0x88b6",
+                  "condition": "jne",
+                  "target": "0x88e9"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x88bc",
+                "end": "call"
+              },
+              {
+                "at": "0x88ed",
+                "end": "returned"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x88b4",
@@ -3069,6 +4337,25 @@
         }
       },
       "not_established": {},
+      "result_compares": {
+        "assumes": "each path is one the code can take. A compare says the result was tested against the constant where the jump reads it, not what the constant means; an ordering jump (jl, ja) tests a range the constant bounds. A table a switch reads is not followed, so the values its cases take are not here",
+        "compared": 5,
+        "incomplete": 0,
+        "method": "read from the caller's code after the call, not from the run: from the instruction after each call site a run reached, every path through the caller's function (its .eh_frame extent), both ways at each conditional jump, the result held in rax and in every register it is moved into, until it is overwritten, a call or a ret takes it, a switch reads it (an indirect jump, or memory indexed by it), or the path leaves the function or comes back onto itself. A compare is a cmp of a holder with an immediate, a test of one with itself, or an add, sub, inc or dec of one whose flags a conditional jump reads, each with that jump. No instruction twice on a path, at most 256 paths and 4096 instructions per path (complete false where a bound cut the walk)",
+        "sites": 5,
+        "source": "5 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "switch": 0,
+        "task": "ATL-86",
+        "unread": 0,
+        "values": [
+          {
+            "bits": 32,
+            "signed": 0,
+            "sites": 5,
+            "value": "0x0"
+          }
+        ]
+      },
       "return_use": {
         "address": 0,
         "assumes": "each caller was compiled against Sony's prototype. ⚠ A read shows the width this caller uses, and a caller may use fewer bits than the callee returns; the widest read bounds the return from below and never gives its type. An extension is one compiler's reading of one caller's declaration, and an address use says the caller treats it as a pointer",
@@ -3226,6 +4513,34 @@
           "image_sha256": "21fad72ab3a2abde74d5da704977b560d4fe15179e74d03f2d5468bb7ba755f4",
           "modes_agree": true,
           "planted": "reads through a pointer argument return 1",
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x8ef04",
+                "bits": 64,
+                "jump": {
+                  "at": "0x8ef0a",
+                  "condition": "jb",
+                  "target": "0x8ef1c"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 600000001,
+                "value": "0x23c34601"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x8ef42",
+                "end": "call"
+              },
+              {
+                "at": "0x8ef68",
+                "end": "call"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x8ef04",
@@ -3241,6 +4556,25 @@
       "not_established": {
         "ceiling": "1 call site(s) counted and none bounds the register arguments below 6: at a first call nothing is clobbered, and a register that may hold a forwarded argument is not evidence against one (decision-7)",
         "float_ceiling": "1 call site(s) counted and none bounds the vector argument registers below 8: at a first call nothing is clobbered, and an untouched register may hold a forwarded argument"
+      },
+      "result_compares": {
+        "assumes": "each path is one the code can take. A compare says the result was tested against the constant where the jump reads it, not what the constant means; an ordering jump (jl, ja) tests a range the constant bounds. A table a switch reads is not followed, so the values its cases take are not here",
+        "compared": 1,
+        "incomplete": 0,
+        "method": "read from the caller's code after the call, not from the run: from the instruction after each call site a run reached, every path through the caller's function (its .eh_frame extent), both ways at each conditional jump, the result held in rax and in every register it is moved into, until it is overwritten, a call or a ret takes it, a switch reads it (an indirect jump, or memory indexed by it), or the path leaves the function or comes back onto itself. A compare is a cmp of a holder with an immediate, a test of one with itself, or an add, sub, inc or dec of one whose flags a conditional jump reads, each with that jump. No instruction twice on a path, at most 256 paths and 4096 instructions per path (complete false where a bound cut the walk)",
+        "sites": 1,
+        "source": "1 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "switch": 0,
+        "task": "ATL-86",
+        "unread": 0,
+        "values": [
+          {
+            "bits": 64,
+            "signed": 600000001,
+            "sites": 1,
+            "value": "0x23c34601"
+          }
+        ]
       },
       "return_use": {
         "address": 0,
@@ -3366,6 +4700,16 @@
           "image_sha256": "789513bba1c271b31eda0f84c582270670d0d9bef09b48b40319abed36caa807",
           "modes_agree": true,
           "planted": "reads through a pointer argument return 1",
+          "result_compared": {
+            "compared": [],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0xce6f2",
+                "end": "call"
+              }
+            ]
+          },
           "result_use": {
             "by": "call_before",
             "call_at": "0xce6f2"
@@ -3410,6 +4754,16 @@
           "image_sha256": "789513bba1c271b31eda0f84c582270670d0d9bef09b48b40319abed36caa807",
           "modes_agree": true,
           "planted": "reads through a pointer argument return all ones",
+          "result_compared": {
+            "compared": [],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0xceb04",
+                "end": "returned"
+              }
+            ]
+          },
           "result_use": {
             "at": "0xceb04",
             "by": "returned"
@@ -3461,6 +4815,16 @@
           "image_sha256": "789513bba1c271b31eda0f84c582270670d0d9bef09b48b40319abed36caa807",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0xceb6f",
+                "end": "returned"
+              }
+            ]
+          },
           "result_use": {
             "at": "0xceb6f",
             "by": "returned"
@@ -3481,6 +4845,18 @@
         }
       },
       "not_established": {},
+      "result_compares": {
+        "assumes": "each path is one the code can take. A compare says the result was tested against the constant where the jump reads it, not what the constant means; an ordering jump (jl, ja) tests a range the constant bounds. A table a switch reads is not followed, so the values its cases take are not here",
+        "compared": 0,
+        "incomplete": 0,
+        "method": "read from the caller's code after the call, not from the run: from the instruction after each call site a run reached, every path through the caller's function (its .eh_frame extent), both ways at each conditional jump, the result held in rax and in every register it is moved into, until it is overwritten, a call or a ret takes it, a switch reads it (an indirect jump, or memory indexed by it), or the path leaves the function or comes back onto itself. A compare is a cmp of a holder with an immediate, a test of one with itself, or an add, sub, inc or dec of one whose flags a conditional jump reads, each with that jump. No instruction twice on a path, at most 256 paths and 4096 instructions per path (complete false where a bound cut the walk)",
+        "sites": 3,
+        "source": "3 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "switch": 0,
+        "task": "ATL-86",
+        "unread": 0,
+        "values": []
+      },
       "return_use": {
         "address": 0,
         "assumes": "each caller was compiled against Sony's prototype. ⚠ A read shows the width this caller uses, and a caller may use fewer bits than the callee returns; the widest read bounds the return from below and never gives its type. An extension is one compiler's reading of one caller's declaration, and an address use says the caller treats it as a pointer",
@@ -3655,6 +5031,47 @@
           "image_sha256": "b6b596299e54401db54c99ae725862a7602ab940b68eedc0ef5eded2a3fce98b",
           "modes_agree": true,
           "planted": "reads through a pointer argument return a pointer to another object, whose methods return 0",
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0xca7e",
+                "bits": 32,
+                "jump": {
+                  "at": "0xca80",
+                  "condition": "jle",
+                  "target": "0xcaa1"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              },
+              {
+                "at": "0xca9a",
+                "bits": 64,
+                "jump": {
+                  "at": "0xca9d",
+                  "condition": "jne",
+                  "target": "0xca90"
+                },
+                "offset": "0x0",
+                "register": "rcx",
+                "signed": 1,
+                "value": "0x1"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0xcaa1",
+                "end": "overwritten"
+              },
+              {
+                "at": "0xcaa3",
+                "end": "overwritten"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0xca7e",
@@ -3708,6 +5125,20 @@
           "image_sha256": "256705246b8b7f7da4bb52cd930a631fcb4d9edf1e32bc1c1b7e7df041705c95",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x5123",
+                "end": "overwritten"
+              },
+              {
+                "at": "0x51c3",
+                "end": "overwritten"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x5110",
@@ -3761,6 +5192,47 @@
           "image_sha256": "63b2348c2ecbe945a6fc0e5a36aefbfe8a94a2ad119a082130f46a456891c2f3",
           "modes_agree": true,
           "planted": "reads through a pointer argument return a pointer to another object, whose methods return 0",
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x156de",
+                "bits": 32,
+                "jump": {
+                  "at": "0x156e0",
+                  "condition": "jle",
+                  "target": "0x15701"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              },
+              {
+                "at": "0x156fa",
+                "bits": 64,
+                "jump": {
+                  "at": "0x156fd",
+                  "condition": "jne",
+                  "target": "0x156f0"
+                },
+                "offset": "0x0",
+                "register": "rcx",
+                "signed": 1,
+                "value": "0x1"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x15701",
+                "end": "overwritten"
+              },
+              {
+                "at": "0x15703",
+                "end": "overwritten"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x156de",
@@ -3788,6 +5260,31 @@
         }
       },
       "not_established": {},
+      "result_compares": {
+        "assumes": "each path is one the code can take. A compare says the result was tested against the constant where the jump reads it, not what the constant means; an ordering jump (jl, ja) tests a range the constant bounds. A table a switch reads is not followed, so the values its cases take are not here",
+        "compared": 2,
+        "incomplete": 0,
+        "method": "read from the caller's code after the call, not from the run: from the instruction after each call site a run reached, every path through the caller's function (its .eh_frame extent), both ways at each conditional jump, the result held in rax and in every register it is moved into, until it is overwritten, a call or a ret takes it, a switch reads it (an indirect jump, or memory indexed by it), or the path leaves the function or comes back onto itself. A compare is a cmp of a holder with an immediate, a test of one with itself, or an add, sub, inc or dec of one whose flags a conditional jump reads, each with that jump. No instruction twice on a path, at most 256 paths and 4096 instructions per path (complete false where a bound cut the walk)",
+        "sites": 3,
+        "source": "3 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "switch": 0,
+        "task": "ATL-86",
+        "unread": 0,
+        "values": [
+          {
+            "bits": 32,
+            "signed": 0,
+            "sites": 2,
+            "value": "0x0"
+          },
+          {
+            "bits": 64,
+            "signed": 1,
+            "sites": 2,
+            "value": "0x1"
+          }
+        ]
+      },
       "return_use": {
         "address": 0,
         "assumes": "each caller was compiled against Sony's prototype. ⚠ A read shows the width this caller uses, and a caller may use fewer bits than the callee returns; the widest read bounds the return from below and never gives its type. An extension is one compiler's reading of one caller's declaration, and an address use says the caller treats it as a pointer",
@@ -3899,6 +5396,20 @@
           "image_sha256": "21fad72ab3a2abde74d5da704977b560d4fe15179e74d03f2d5468bb7ba755f4",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0xfac30",
+                "end": "call"
+              },
+              {
+                "at": "0xfac2f",
+                "end": "returned"
+              }
+            ]
+          },
           "result_use": {
             "at": "0xfac2f",
             "by": "returned"
@@ -3919,6 +5430,18 @@
         }
       },
       "not_established": {},
+      "result_compares": {
+        "assumes": "each path is one the code can take. A compare says the result was tested against the constant where the jump reads it, not what the constant means; an ordering jump (jl, ja) tests a range the constant bounds. A table a switch reads is not followed, so the values its cases take are not here",
+        "compared": 0,
+        "incomplete": 0,
+        "method": "read from the caller's code after the call, not from the run: from the instruction after each call site a run reached, every path through the caller's function (its .eh_frame extent), both ways at each conditional jump, the result held in rax and in every register it is moved into, until it is overwritten, a call or a ret takes it, a switch reads it (an indirect jump, or memory indexed by it), or the path leaves the function or comes back onto itself. A compare is a cmp of a holder with an immediate, a test of one with itself, or an add, sub, inc or dec of one whose flags a conditional jump reads, each with that jump. No instruction twice on a path, at most 256 paths and 4096 instructions per path (complete false where a bound cut the walk)",
+        "sites": 1,
+        "source": "1 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "switch": 0,
+        "task": "ATL-86",
+        "unread": 0,
+        "values": []
+      },
       "return_use": {
         "address": 0,
         "assumes": "each caller was compiled against Sony's prototype. ⚠ A read shows the width this caller uses, and a caller may use fewer bits than the callee returns; the widest read bounds the return from below and never gives its type. An extension is one compiler's reading of one caller's declaration, and an address use says the caller treats it as a pointer",
@@ -4007,6 +5530,34 @@
           "image_sha256": "f32d288ccc419741149a2aa3f09b27ec2b029b21dd171245909a4cfad20ad473",
           "modes_agree": null,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x280fc",
+                "bits": 32,
+                "jump": {
+                  "at": "0x280fe",
+                  "condition": "je",
+                  "target": "0x281c1"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x28122",
+                "end": "call"
+              },
+              {
+                "at": "0x281cf",
+                "end": "call"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x280fc",
@@ -4023,6 +5574,25 @@
         "ceiling": "3 call site(s) examined, 1 reached, and none counted: a later call must be reached in both import-return modes and agree (decision-7)",
         "float_ceiling": "1 call site(s) reached, and none counted: a later call must be reached in both import-return modes and agree (decision-7)",
         "stack_ceiling": "1 call site(s) reached, and none counted: a later call must be reached in both import-return modes and agree"
+      },
+      "result_compares": {
+        "assumes": "each path is one the code can take. A compare says the result was tested against the constant where the jump reads it, not what the constant means; an ordering jump (jl, ja) tests a range the constant bounds. A table a switch reads is not followed, so the values its cases take are not here",
+        "compared": 1,
+        "incomplete": 0,
+        "method": "read from the caller's code after the call, not from the run: from the instruction after each call site a run reached, every path through the caller's function (its .eh_frame extent), both ways at each conditional jump, the result held in rax and in every register it is moved into, until it is overwritten, a call or a ret takes it, a switch reads it (an indirect jump, or memory indexed by it), or the path leaves the function or comes back onto itself. A compare is a cmp of a holder with an immediate, a test of one with itself, or an add, sub, inc or dec of one whose flags a conditional jump reads, each with that jump. No instruction twice on a path, at most 256 paths and 4096 instructions per path (complete false where a bound cut the walk)",
+        "sites": 1,
+        "source": "1 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "switch": 0,
+        "task": "ATL-86",
+        "unread": 0,
+        "values": [
+          {
+            "bits": 32,
+            "signed": 0,
+            "sites": 1,
+            "value": "0x0"
+          }
+        ]
       },
       "return_use": {
         "address": 0,
@@ -4107,6 +5677,34 @@
           "image_sha256": "f32d288ccc419741149a2aa3f09b27ec2b029b21dd171245909a4cfad20ad473",
           "modes_agree": null,
           "planted": "reads through a pointer argument return 1",
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x28024",
+                "bits": 32,
+                "jump": {
+                  "at": "0x28026",
+                  "condition": "je",
+                  "target": "0x280e9"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x2804a",
+                "end": "call"
+              },
+              {
+                "at": "0x280f7",
+                "end": "call"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x28024",
@@ -4123,6 +5721,25 @@
         "ceiling": "3 call site(s) examined, 1 reached, and none counted: a later call must be reached in both import-return modes and agree (decision-7)",
         "float_ceiling": "1 call site(s) reached, and none counted: a later call must be reached in both import-return modes and agree (decision-7)",
         "stack_ceiling": "1 call site(s) reached, and none counted: a later call must be reached in both import-return modes and agree"
+      },
+      "result_compares": {
+        "assumes": "each path is one the code can take. A compare says the result was tested against the constant where the jump reads it, not what the constant means; an ordering jump (jl, ja) tests a range the constant bounds. A table a switch reads is not followed, so the values its cases take are not here",
+        "compared": 1,
+        "incomplete": 0,
+        "method": "read from the caller's code after the call, not from the run: from the instruction after each call site a run reached, every path through the caller's function (its .eh_frame extent), both ways at each conditional jump, the result held in rax and in every register it is moved into, until it is overwritten, a call or a ret takes it, a switch reads it (an indirect jump, or memory indexed by it), or the path leaves the function or comes back onto itself. A compare is a cmp of a holder with an immediate, a test of one with itself, or an add, sub, inc or dec of one whose flags a conditional jump reads, each with that jump. No instruction twice on a path, at most 256 paths and 4096 instructions per path (complete false where a bound cut the walk)",
+        "sites": 1,
+        "source": "1 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "switch": 0,
+        "task": "ATL-86",
+        "unread": 0,
+        "values": [
+          {
+            "bits": 32,
+            "signed": 0,
+            "sites": 1,
+            "value": "0x0"
+          }
+        ]
       },
       "return_use": {
         "address": 0,
@@ -4215,6 +5832,34 @@
           "image_sha256": "f32d288ccc419741149a2aa3f09b27ec2b029b21dd171245909a4cfad20ad473",
           "modes_agree": null,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x281d4",
+                "bits": 32,
+                "jump": {
+                  "at": "0x281d6",
+                  "condition": "je",
+                  "target": "0x28299"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x2829c",
+                "end": "overwritten"
+              },
+              {
+                "at": "0x281fa",
+                "end": "call"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x281d4",
@@ -4231,6 +5876,25 @@
         "ceiling": "3 call site(s) examined, 1 reached, and none counted: a later call must be reached in both import-return modes and agree (decision-7)",
         "float_ceiling": "1 call site(s) reached, and none counted: a later call must be reached in both import-return modes and agree (decision-7)",
         "stack_ceiling": "1 call site(s) reached, and none counted: a later call must be reached in both import-return modes and agree"
+      },
+      "result_compares": {
+        "assumes": "each path is one the code can take. A compare says the result was tested against the constant where the jump reads it, not what the constant means; an ordering jump (jl, ja) tests a range the constant bounds. A table a switch reads is not followed, so the values its cases take are not here",
+        "compared": 1,
+        "incomplete": 0,
+        "method": "read from the caller's code after the call, not from the run: from the instruction after each call site a run reached, every path through the caller's function (its .eh_frame extent), both ways at each conditional jump, the result held in rax and in every register it is moved into, until it is overwritten, a call or a ret takes it, a switch reads it (an indirect jump, or memory indexed by it), or the path leaves the function or comes back onto itself. A compare is a cmp of a holder with an immediate, a test of one with itself, or an add, sub, inc or dec of one whose flags a conditional jump reads, each with that jump. No instruction twice on a path, at most 256 paths and 4096 instructions per path (complete false where a bound cut the walk)",
+        "sites": 1,
+        "source": "1 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "switch": 0,
+        "task": "ATL-86",
+        "unread": 0,
+        "values": [
+          {
+            "bits": 32,
+            "signed": 0,
+            "sites": 1,
+            "value": "0x0"
+          }
+        ]
       },
       "return_use": {
         "address": 0,
@@ -4440,6 +6104,34 @@
           "image_sha256": "f32d288ccc419741149a2aa3f09b27ec2b029b21dd171245909a4cfad20ad473",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x271f9",
+                "bits": 32,
+                "jump": {
+                  "at": "0x271fb",
+                  "condition": "js",
+                  "target": "0x27384"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x2727f",
+                "end": "call"
+              },
+              {
+                "at": "0x2739f",
+                "end": "call"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x271f6",
@@ -4492,6 +6184,38 @@
           "image_sha256": "b6b596299e54401db54c99ae725862a7602ab940b68eedc0ef5eded2a3fce98b",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x2cdd",
+                "bits": 32,
+                "jump": {
+                  "at": "0x2cdf",
+                  "condition": "js",
+                  "target": "0x2d00"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x2cee",
+                "end": "call"
+              },
+              {
+                "at": "0x2d14",
+                "end": "call"
+              },
+              {
+                "at": "0x2d13",
+                "end": "returned"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x2cdd",
@@ -4544,6 +6268,16 @@
           "image_sha256": "256705246b8b7f7da4bb52cd930a631fcb4d9edf1e32bc1c1b7e7df041705c95",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x5088",
+                "end": "overwritten"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x5082",
@@ -4596,6 +6330,38 @@
           "image_sha256": "63b2348c2ecbe945a6fc0e5a36aefbfe8a94a2ad119a082130f46a456891c2f3",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x86fd",
+                "bits": 32,
+                "jump": {
+                  "at": "0x86ff",
+                  "condition": "js",
+                  "target": "0x8720"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x870e",
+                "end": "call"
+              },
+              {
+                "at": "0x8734",
+                "end": "call"
+              },
+              {
+                "at": "0x8733",
+                "end": "returned"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x86fd",
@@ -4611,6 +6377,25 @@
       "not_established": {
         "ceiling": "4 call site(s) counted and none bounds the register arguments below 6: at a first call nothing is clobbered, and a register that may hold a forwarded argument is not evidence against one (decision-7)",
         "float_ceiling": "4 call site(s) counted and none bounds the vector argument registers below 8: at a first call nothing is clobbered, and an untouched register may hold a forwarded argument"
+      },
+      "result_compares": {
+        "assumes": "each path is one the code can take. A compare says the result was tested against the constant where the jump reads it, not what the constant means; an ordering jump (jl, ja) tests a range the constant bounds. A table a switch reads is not followed, so the values its cases take are not here",
+        "compared": 3,
+        "incomplete": 0,
+        "method": "read from the caller's code after the call, not from the run: from the instruction after each call site a run reached, every path through the caller's function (its .eh_frame extent), both ways at each conditional jump, the result held in rax and in every register it is moved into, until it is overwritten, a call or a ret takes it, a switch reads it (an indirect jump, or memory indexed by it), or the path leaves the function or comes back onto itself. A compare is a cmp of a holder with an immediate, a test of one with itself, or an add, sub, inc or dec of one whose flags a conditional jump reads, each with that jump. No instruction twice on a path, at most 256 paths and 4096 instructions per path (complete false where a bound cut the walk)",
+        "sites": 4,
+        "source": "4 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "switch": 0,
+        "task": "ATL-86",
+        "unread": 0,
+        "values": [
+          {
+            "bits": 32,
+            "signed": 0,
+            "sites": 3,
+            "value": "0x0"
+          }
+        ]
       },
       "return_use": {
         "address": 0,
@@ -4714,6 +6499,38 @@
           "image_sha256": "f32d288ccc419741149a2aa3f09b27ec2b029b21dd171245909a4cfad20ad473",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x27df0",
+                "bits": 32,
+                "jump": {
+                  "at": "0x27df2",
+                  "condition": "je",
+                  "target": "0x27eba"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x27e13",
+                "end": "call"
+              },
+              {
+                "at": "0x27ed0",
+                "end": "call"
+              },
+              {
+                "at": "0x27ecf",
+                "end": "returned"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x27dee",
@@ -4729,6 +6546,25 @@
       "not_established": {
         "ceiling": "1 call site(s) counted and none bounds the register arguments below 6: at a first call nothing is clobbered, and a register that may hold a forwarded argument is not evidence against one (decision-7)",
         "float_ceiling": "1 call site(s) counted and none bounds the vector argument registers below 8: at a first call nothing is clobbered, and an untouched register may hold a forwarded argument"
+      },
+      "result_compares": {
+        "assumes": "each path is one the code can take. A compare says the result was tested against the constant where the jump reads it, not what the constant means; an ordering jump (jl, ja) tests a range the constant bounds. A table a switch reads is not followed, so the values its cases take are not here",
+        "compared": 1,
+        "incomplete": 0,
+        "method": "read from the caller's code after the call, not from the run: from the instruction after each call site a run reached, every path through the caller's function (its .eh_frame extent), both ways at each conditional jump, the result held in rax and in every register it is moved into, until it is overwritten, a call or a ret takes it, a switch reads it (an indirect jump, or memory indexed by it), or the path leaves the function or comes back onto itself. A compare is a cmp of a holder with an immediate, a test of one with itself, or an add, sub, inc or dec of one whose flags a conditional jump reads, each with that jump. No instruction twice on a path, at most 256 paths and 4096 instructions per path (complete false where a bound cut the walk)",
+        "sites": 1,
+        "source": "1 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "switch": 0,
+        "task": "ATL-86",
+        "unread": 0,
+        "values": [
+          {
+            "bits": 32,
+            "signed": 0,
+            "sites": 1,
+            "value": "0x0"
+          }
+        ]
       },
       "return_use": {
         "address": 0,
@@ -4857,6 +6693,34 @@
           "image_sha256": "21fad72ab3a2abde74d5da704977b560d4fe15179e74d03f2d5468bb7ba755f4",
           "modes_agree": null,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x1b3df1",
+                "bits": 32,
+                "jump": {
+                  "at": "0x1b3df3",
+                  "condition": "jns",
+                  "target": "0x1b3e30"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x1b3e30",
+                "end": "overwritten"
+              },
+              {
+                "at": "0x1b3e14",
+                "end": "call"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x1b3df1",
@@ -4907,6 +6771,34 @@
           "image_sha256": "21fad72ab3a2abde74d5da704977b560d4fe15179e74d03f2d5468bb7ba755f4",
           "modes_agree": null,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x1b3f72",
+                "bits": 32,
+                "jump": {
+                  "at": "0x1b3f74",
+                  "condition": "je",
+                  "target": "0x1b3f4e"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x1b3f4e",
+                "end": "overwritten"
+              },
+              {
+                "at": "0x1b3f94",
+                "end": "call"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x1b3f72",
@@ -4923,6 +6815,25 @@
         "ceiling": "3 call site(s) examined, 2 reached, and none counted: a later call must be reached in both import-return modes and agree (decision-7)",
         "float_ceiling": "2 call site(s) reached, and none counted: a later call must be reached in both import-return modes and agree (decision-7)",
         "stack_ceiling": "2 call site(s) reached, and none counted: a later call must be reached in both import-return modes and agree"
+      },
+      "result_compares": {
+        "assumes": "each path is one the code can take. A compare says the result was tested against the constant where the jump reads it, not what the constant means; an ordering jump (jl, ja) tests a range the constant bounds. A table a switch reads is not followed, so the values its cases take are not here",
+        "compared": 2,
+        "incomplete": 0,
+        "method": "read from the caller's code after the call, not from the run: from the instruction after each call site a run reached, every path through the caller's function (its .eh_frame extent), both ways at each conditional jump, the result held in rax and in every register it is moved into, until it is overwritten, a call or a ret takes it, a switch reads it (an indirect jump, or memory indexed by it), or the path leaves the function or comes back onto itself. A compare is a cmp of a holder with an immediate, a test of one with itself, or an add, sub, inc or dec of one whose flags a conditional jump reads, each with that jump. No instruction twice on a path, at most 256 paths and 4096 instructions per path (complete false where a bound cut the walk)",
+        "sites": 2,
+        "source": "2 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "switch": 0,
+        "task": "ATL-86",
+        "unread": 0,
+        "values": [
+          {
+            "bits": 32,
+            "signed": 0,
+            "sites": 2,
+            "value": "0x0"
+          }
+        ]
       },
       "return_use": {
         "address": 0,
@@ -5026,6 +6937,34 @@
           "image_sha256": "21fad72ab3a2abde74d5da704977b560d4fe15179e74d03f2d5468bb7ba755f4",
           "modes_agree": true,
           "planted": null,
+          "result_compared": {
+            "compared": [
+              {
+                "at": "0x187419",
+                "bits": 32,
+                "jump": {
+                  "at": "0x18741b",
+                  "condition": "jns",
+                  "target": "0x18749c"
+                },
+                "offset": "0x0",
+                "register": "rax",
+                "signed": 0,
+                "value": "0x0"
+              }
+            ],
+            "complete": true,
+            "ends": [
+              {
+                "at": "0x18749c",
+                "end": "overwritten"
+              },
+              {
+                "at": "0x18743b",
+                "end": "call"
+              }
+            ]
+          },
           "result_use": {
             "address": false,
             "at": "0x187419",
@@ -5049,6 +6988,25 @@
         }
       },
       "not_established": {},
+      "result_compares": {
+        "assumes": "each path is one the code can take. A compare says the result was tested against the constant where the jump reads it, not what the constant means; an ordering jump (jl, ja) tests a range the constant bounds. A table a switch reads is not followed, so the values its cases take are not here",
+        "compared": 1,
+        "incomplete": 0,
+        "method": "read from the caller's code after the call, not from the run: from the instruction after each call site a run reached, every path through the caller's function (its .eh_frame extent), both ways at each conditional jump, the result held in rax and in every register it is moved into, until it is overwritten, a call or a ret takes it, a switch reads it (an indirect jump, or memory indexed by it), or the path leaves the function or comes back onto itself. A compare is a cmp of a holder with an immediate, a test of one with itself, or an add, sub, inc or dec of one whose flags a conditional jump reads, each with that jump. No instruction twice on a path, at most 256 paths and 4096 instructions per path (complete false where a bound cut the walk)",
+        "sites": 1,
+        "source": "1 call site(s) of Sony's applications, /system_ex/app, firmware 11.00",
+        "switch": 0,
+        "task": "ATL-86",
+        "unread": 0,
+        "values": [
+          {
+            "bits": 32,
+            "signed": 0,
+            "sites": 1,
+            "value": "0x0"
+          }
+        ]
+      },
       "return_use": {
         "address": 0,
         "assumes": "each caller was compiled against Sony's prototype. ⚠ A read shows the width this caller uses, and a caller may use fewer bits than the callee returns; the widest read bounds the return from below and never gives its type. An extension is one compiler's reading of one caller's declaration, and an address use says the caller treats it as a pointer",
@@ -5434,7 +7392,7 @@
   "tools": [
     {
       "name": "orbatlas",
-      "revision": "sha256:828aff419013095c236e8d171747c3584ec29ff733a6e6603f8f1c9679cd232c"
+      "revision": "sha256:3c2f373607a693a6d8c4963ce629517965a19a6f1b7b326f72e0f94199a4a7c5"
     }
   ]
 }
