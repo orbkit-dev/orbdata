@@ -1,0 +1,800 @@
+{
+  "digest": "3af1189e2cce86f48515373396d7daf6adcd4de80dc11994bce3695d1c85f61e",
+  "kind": "structures",
+  "library": "libScePad",
+  "methods": {
+    "06099973a85b": "write extent of the accesses above: the highest offset written plus the width of that write. An extent, not a sizeof",
+    "0c6093a400d5": "access extent of the accesses above: the highest offset any access reached, a read, a write or an execute, plus the width of that access. An extent, not a sizeof",
+    "1397b01e0aff": "what a caller wrote before passing a pointer is what that caller passes, on the path the run took. ⚠ A neighbouring local of the caller's is indistinguishable from a field, so a write here may belong to another object; one many callers agree on is stronger. Never a size: nothing here says where the object ends. Callers: system modules, /system/common/lib, PS5 firmware 7.00",
+    "3aba566b230e": "the object begins at the pointer the function was given, and every access the run made through it lies inside it, so this bounds the structure from below. ⚠ Only from below: a read shows the object reaches that far, never where it ends, so this is never asserted as a size",
+    "568ce544c4b9": "each caller run to its call site with every instruction's writes recorded; for an argument register pointing at the caller's stack or module, every write into the 512 bytes after the pointer that no later write wholly covered, as the bytes held it at the call. Aggregated over call sites by offset and width",
+    "ef73e97721bf": "sigprobe: one access through this pointer argument, aimed at a trapped region (reproduce)",
+    "fb5f6a49aef7": "the object begins at the pointer the function was given, and the call wrote every field it had a value for. A field this call had no value for is not written and does not extend the extent, so this bounds the structure from below"
+  },
+  "schema": "orbatlas/2",
+  "structures": {
+    "libScePad:5Wf4q349s+Q:arg1": {
+      "access_extent": {
+        "assumes": "3aba566b230e",
+        "bytes": 128,
+        "method": "0c6093a400d5",
+        "task": "ABI-151"
+      },
+      "accesses": [
+        {
+          "access": "write",
+          "at": "0x1632",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 0,
+          "task": "ABI-1",
+          "width": 32,
+          "zero": true
+        },
+        {
+          "access": "write",
+          "at": "0x16ad",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 4,
+          "task": "ABI-1",
+          "width": 4,
+          "zero": false
+        },
+        {
+          "access": "write",
+          "at": "0x16b6",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 12,
+          "task": "ABI-1",
+          "width": 4,
+          "zero": true
+        },
+        {
+          "access": "write",
+          "at": "0x16bf",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 24,
+          "task": "ABI-1",
+          "width": 4,
+          "zero": false
+        },
+        {
+          "access": "write",
+          "at": "0x16c8",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 32,
+          "task": "ABI-1",
+          "width": 4,
+          "zero": false
+        },
+        {
+          "access": "write",
+          "at": "0x1698",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 32,
+          "task": "ABI-1",
+          "width": 32,
+          "zero": true
+        },
+        {
+          "access": "write",
+          "at": "0x1691",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 64,
+          "task": "ABI-1",
+          "width": 32,
+          "zero": true
+        },
+        {
+          "access": "write",
+          "at": "0x1638",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 96,
+          "task": "ABI-1",
+          "width": 32,
+          "zero": true
+        }
+      ],
+      "from": {
+        "arg": 1,
+        "function_nid": "5Wf4q349s+Q"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "reads": "write_extent is how far the call wrote: a field the function only reads does not extend it, and access_extent, which reads extend, is kept apart. A structure larger than either is not excluded"
+      },
+      "write_extent": {
+        "assumes": "fb5f6a49aef7",
+        "bytes": 128,
+        "method": "06099973a85b",
+        "task": "ABI-1"
+      }
+    },
+    "libScePad:Q66U8FdrMaw:arg1": {
+      "accesses": [],
+      "caller_writes": {
+        "assumes": "1397b01e0aff",
+        "method": "568ce544c4b9",
+        "sites": 1,
+        "task": "ABI-24",
+        "writes": [
+          {
+            "offset": 0,
+            "sites": 1,
+            "values": ["ffffffffffffffff"],
+            "width": 8
+          },
+          {
+            "offset": 8,
+            "sites": 1,
+            "values": ["00000000"],
+            "width": 4
+          },
+          {
+            "import_value": true,
+            "offset": 16,
+            "sites": 1,
+            "values": ["00b8023900000000"],
+            "width": 8
+          }
+        ]
+      },
+      "from": {
+        "arg": 1,
+        "function_nid": "Q66U8FdrMaw"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "size": "no access through this argument was seen in the callee, so nothing bounds its size; caller_writes lists what callers wrote there"
+      }
+    },
+    "libScePad:Ql4q5ePNaw0:arg1": {
+      "access_extent": {
+        "assumes": "3aba566b230e",
+        "bytes": 2,
+        "method": "0c6093a400d5",
+        "task": "ABI-151"
+      },
+      "accesses": [
+        {
+          "access": "read",
+          "at": "0x10dbf",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 0,
+          "task": "ABI-1",
+          "width": 2,
+          "zero": null
+        }
+      ],
+      "from": {
+        "arg": 1,
+        "function_nid": "Ql4q5ePNaw0"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "write_extent": "no write through this argument was seen, so there is no write extent. access_extent is a lower bound of the size and nothing here bounds it from above. A read extent needs the page-boundary search (ABI-9)"
+      }
+    },
+    "libScePad:Ql4q5ePNaw0:arg2": {
+      "access_extent": {
+        "assumes": "3aba566b230e",
+        "bytes": 1,
+        "method": "0c6093a400d5",
+        "task": "ABI-151"
+      },
+      "accesses": [
+        {
+          "access": "write",
+          "at": "0x10da4",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 0,
+          "task": "ABI-1",
+          "width": 1,
+          "zero": true
+        }
+      ],
+      "from": {
+        "arg": 2,
+        "function_nid": "Ql4q5ePNaw0"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "reads": "write_extent is how far the call wrote: a field the function only reads does not extend it, and access_extent, which reads extend, is kept apart. A structure larger than either is not excluded"
+      },
+      "write_extent": {
+        "assumes": "fb5f6a49aef7",
+        "bytes": 1,
+        "method": "06099973a85b",
+        "task": "ABI-1"
+      }
+    },
+    "libScePad:TABucyiW6AQ:arg2": {
+      "access_extent": {
+        "assumes": "3aba566b230e",
+        "bytes": 128,
+        "method": "0c6093a400d5",
+        "task": "ABI-151"
+      },
+      "accesses": [
+        {
+          "access": "write",
+          "at": "0x13e37",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 0,
+          "task": "ABI-1",
+          "width": 32,
+          "zero": true
+        },
+        {
+          "access": "write",
+          "at": "0x13e4a",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 4,
+          "task": "ABI-1",
+          "width": 2,
+          "zero": false
+        },
+        {
+          "access": "write",
+          "at": "0x13e50",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 8,
+          "task": "ABI-1",
+          "width": 2,
+          "zero": false
+        },
+        {
+          "access": "write",
+          "at": "0x13e64",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 28,
+          "task": "ABI-1",
+          "width": 4,
+          "zero": false
+        },
+        {
+          "access": "write",
+          "at": "0x13e45",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 32,
+          "task": "ABI-1",
+          "width": 32,
+          "zero": true
+        },
+        {
+          "access": "write",
+          "at": "0x13e70",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 40,
+          "task": "ABI-1",
+          "width": 4,
+          "zero": false
+        },
+        {
+          "access": "write",
+          "at": "0x13e3b",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 64,
+          "task": "ABI-1",
+          "width": 32,
+          "zero": true
+        },
+        {
+          "access": "write",
+          "at": "0x13e56",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 76,
+          "task": "ABI-1",
+          "width": 4,
+          "zero": true
+        },
+        {
+          "access": "write",
+          "at": "0x13e5d",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 84,
+          "task": "ABI-1",
+          "width": 4,
+          "zero": false
+        },
+        {
+          "access": "write",
+          "at": "0x13e6b",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 96,
+          "task": "ABI-1",
+          "width": 8,
+          "zero": false
+        },
+        {
+          "access": "write",
+          "at": "0x13e40",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 96,
+          "task": "ABI-1",
+          "width": 32,
+          "zero": true
+        }
+      ],
+      "from": {
+        "arg": 2,
+        "function_nid": "TABucyiW6AQ"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "reads": "write_extent is how far the call wrote: a field the function only reads does not extend it, and access_extent, which reads extend, is kept apart. A structure larger than either is not excluded"
+      },
+      "write_extent": {
+        "assumes": "fb5f6a49aef7",
+        "bytes": 128,
+        "method": "06099973a85b",
+        "task": "ABI-1"
+      }
+    },
+    "libScePad:VtPK5EOspW8:arg1": {
+      "access_extent": {
+        "assumes": "3aba566b230e",
+        "bytes": 4,
+        "method": "0c6093a400d5",
+        "task": "ABI-151"
+      },
+      "accesses": [
+        {
+          "access": "read",
+          "at": "0x1093d",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 0,
+          "task": "ABI-1",
+          "width": 4,
+          "zero": null
+        }
+      ],
+      "from": {
+        "arg": 1,
+        "function_nid": "VtPK5EOspW8"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "write_extent": "no write through this argument was seen, so there is no write extent. access_extent is a lower bound of the size and nothing here bounds it from above. A read extent needs the page-boundary search (ABI-9)"
+      }
+    },
+    "libScePad:VtPK5EOspW8:arg2": {
+      "access_extent": {
+        "assumes": "3aba566b230e",
+        "bytes": 2,
+        "method": "0c6093a400d5",
+        "task": "ABI-151"
+      },
+      "accesses": [
+        {
+          "access": "write",
+          "at": "0x10920",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 0,
+          "task": "ABI-1",
+          "width": 2,
+          "zero": true
+        }
+      ],
+      "from": {
+        "arg": 2,
+        "function_nid": "VtPK5EOspW8"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "reads": "write_extent is how far the call wrote: a field the function only reads does not extend it, and access_extent, which reads extend, is kept apart. A structure larger than either is not excluded"
+      },
+      "write_extent": {
+        "assumes": "fb5f6a49aef7",
+        "bytes": 2,
+        "method": "06099973a85b",
+        "task": "ABI-1"
+      }
+    },
+    "libScePad:YndgXqQVV7c:arg1": {
+      "access_extent": {
+        "assumes": "3aba566b230e",
+        "bytes": 120,
+        "method": "0c6093a400d5",
+        "task": "ABI-151"
+      },
+      "accesses": [
+        {
+          "access": "write",
+          "at": "0x1684",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 0,
+          "task": "ABI-1",
+          "width": 32,
+          "zero": true
+        },
+        {
+          "access": "write",
+          "at": "0x16ad",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 4,
+          "task": "ABI-1",
+          "width": 4,
+          "zero": false
+        },
+        {
+          "access": "write",
+          "at": "0x16b6",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 12,
+          "task": "ABI-1",
+          "width": 4,
+          "zero": true
+        },
+        {
+          "access": "write",
+          "at": "0x16bf",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 24,
+          "task": "ABI-1",
+          "width": 4,
+          "zero": false
+        },
+        {
+          "access": "write",
+          "at": "0x16c8",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 32,
+          "task": "ABI-1",
+          "width": 4,
+          "zero": false
+        },
+        {
+          "access": "write",
+          "at": "0x1698",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 32,
+          "task": "ABI-1",
+          "width": 32,
+          "zero": true
+        },
+        {
+          "access": "write",
+          "at": "0x1691",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 64,
+          "task": "ABI-1",
+          "width": 32,
+          "zero": true
+        },
+        {
+          "access": "write",
+          "at": "0x168a",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 88,
+          "task": "ABI-1",
+          "width": 32,
+          "zero": true
+        }
+      ],
+      "from": {
+        "arg": 1,
+        "function_nid": "YndgXqQVV7c"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "reads": "write_extent is how far the call wrote: a field the function only reads does not extend it, and access_extent, which reads extend, is kept apart. A structure larger than either is not excluded"
+      },
+      "write_extent": {
+        "assumes": "fb5f6a49aef7",
+        "bytes": 120,
+        "method": "06099973a85b",
+        "task": "ABI-1"
+      }
+    },
+    "libScePad:hGbf2QTBmqc:arg1": {
+      "access_extent": {
+        "assumes": "3aba566b230e",
+        "bytes": 48,
+        "method": "0c6093a400d5",
+        "task": "ABI-151"
+      },
+      "accesses": [
+        {
+          "access": "write",
+          "at": "0x852f",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 0,
+          "task": "ABI-1",
+          "width": 32,
+          "zero": true
+        },
+        {
+          "access": "write",
+          "at": "0x8524",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 16,
+          "task": "ABI-1",
+          "width": 32,
+          "zero": true
+        }
+      ],
+      "from": {
+        "arg": 1,
+        "function_nid": "hGbf2QTBmqc"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "reads": "write_extent is how far the call wrote: a field the function only reads does not extend it, and access_extent, which reads extend, is kept apart. A structure larger than either is not excluded"
+      },
+      "write_extent": {
+        "assumes": "fb5f6a49aef7",
+        "bytes": 48,
+        "method": "06099973a85b",
+        "task": "ABI-1"
+      }
+    },
+    "libScePad:iA-DdobUen8:arg1": {
+      "access_extent": {
+        "assumes": "3aba566b230e",
+        "bytes": 104,
+        "method": "0c6093a400d5",
+        "task": "ABI-151"
+      },
+      "accesses": [
+        {
+          "access": "write",
+          "at": "0x13cd0",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 0,
+          "task": "ABI-1",
+          "width": 32,
+          "zero": true
+        },
+        {
+          "access": "write",
+          "at": "0x13ce6",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 4,
+          "task": "ABI-1",
+          "width": 2,
+          "zero": false
+        },
+        {
+          "access": "write",
+          "at": "0x13cec",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 24,
+          "task": "ABI-1",
+          "width": 4,
+          "zero": false
+        },
+        {
+          "access": "write",
+          "at": "0x13cd9",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 32,
+          "task": "ABI-1",
+          "width": 32,
+          "zero": true
+        },
+        {
+          "access": "write",
+          "at": "0x13cd4",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 64,
+          "task": "ABI-1",
+          "width": 32,
+          "zero": true
+        },
+        {
+          "access": "write",
+          "at": "0x13cde",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 96,
+          "task": "ABI-1",
+          "width": 8,
+          "zero": true
+        }
+      ],
+      "from": {
+        "arg": 1,
+        "function_nid": "iA-DdobUen8"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "reads": "write_extent is how far the call wrote: a field the function only reads does not extend it, and access_extent, which reads extend, is kept apart. A structure larger than either is not excluded"
+      },
+      "write_extent": {
+        "assumes": "fb5f6a49aef7",
+        "bytes": 104,
+        "method": "06099973a85b",
+        "task": "ABI-1"
+      }
+    },
+    "libScePad:iHuOWdvQVpg:arg1": {
+      "accesses": [],
+      "caller_writes": {
+        "assumes": "1397b01e0aff",
+        "method": "568ce544c4b9",
+        "sites": 2,
+        "task": "ABI-24",
+        "writes": [
+          {
+            "offset": 0,
+            "sites": 2,
+            "values": ["00"],
+            "width": 1
+          },
+          {
+            "offset": 0,
+            "sites": 1,
+            "values": ["00000000"],
+            "width": 4
+          },
+          {
+            "offset": 1,
+            "sites": 2,
+            "values": ["00"],
+            "width": 1
+          },
+          {
+            "offset": 2,
+            "sites": 2,
+            "values": ["00"],
+            "width": 1
+          },
+          {
+            "import_value": true,
+            "offset": 8,
+            "sites": 2,
+            "values": ["00b8023900000000"],
+            "width": 8
+          }
+        ]
+      },
+      "from": {
+        "arg": 1,
+        "function_nid": "iHuOWdvQVpg"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "size": "no access through this argument was seen in the callee, so nothing bounds its size; caller_writes lists what callers wrote there"
+      }
+    },
+    "libScePad:vtIU85W8xpY:arg1": {
+      "access_extent": {
+        "assumes": "3aba566b230e",
+        "bytes": 2,
+        "method": "0c6093a400d5",
+        "task": "ABI-151"
+      },
+      "accesses": [
+        {
+          "access": "read",
+          "at": "0x1086f",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 0,
+          "task": "ABI-1",
+          "width": 2,
+          "zero": null
+        }
+      ],
+      "from": {
+        "arg": 1,
+        "function_nid": "vtIU85W8xpY"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "write_extent": "no write through this argument was seen, so there is no write extent. access_extent is a lower bound of the size and nothing here bounds it from above. A read extent needs the page-boundary search (ABI-9)"
+      }
+    },
+    "libScePad:vtIU85W8xpY:arg2": {
+      "access_extent": {
+        "assumes": "3aba566b230e",
+        "bytes": 1,
+        "method": "0c6093a400d5",
+        "task": "ABI-151"
+      },
+      "accesses": [
+        {
+          "access": "write",
+          "at": "0x10854",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 0,
+          "task": "ABI-1",
+          "width": 1,
+          "zero": true
+        }
+      ],
+      "from": {
+        "arg": 2,
+        "function_nid": "vtIU85W8xpY"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "reads": "write_extent is how far the call wrote: a field the function only reads does not extend it, and access_extent, which reads extend, is kept apart. A structure larger than either is not excluded"
+      },
+      "write_extent": {
+        "assumes": "fb5f6a49aef7",
+        "bytes": 1,
+        "method": "06099973a85b",
+        "task": "ABI-1"
+      }
+    },
+    "libScePad:ybhL4IoyGZA:arg1": {
+      "accesses": [],
+      "caller_writes": {
+        "assumes": "1397b01e0aff",
+        "method": "568ce544c4b9",
+        "sites": 1,
+        "task": "ABI-24",
+        "writes": [
+          {
+            "offset": 0,
+            "sites": 1,
+            "values": ["0000000000000000000000000000000000000000000000000000000000000000"],
+            "width": 32
+          }
+        ]
+      },
+      "from": {
+        "arg": 1,
+        "function_nid": "ybhL4IoyGZA"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "size": "no access through this argument was seen in the callee, so nothing bounds its size; caller_writes lists what callers wrote there"
+      }
+    }
+  }
+}

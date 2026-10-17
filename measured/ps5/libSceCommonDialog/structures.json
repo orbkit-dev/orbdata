@@ -1,0 +1,873 @@
+{
+  "digest": "3af1189e2cce86f48515373396d7daf6adcd4de80dc11994bce3695d1c85f61e",
+  "kind": "structures",
+  "library": "libSceCommonDialog",
+  "methods": {
+    "06099973a85b": "write extent of the accesses above: the highest offset written plus the width of that write. An extent, not a sizeof",
+    "0c6093a400d5": "access extent of the accesses above: the highest offset any access reached, a read, a write or an execute, plus the width of that access. An extent, not a sizeof",
+    "1397b01e0aff": "what a caller wrote before passing a pointer is what that caller passes, on the path the run took. ⚠ A neighbouring local of the caller's is indistinguishable from a field, so a write here may belong to another object; one many callers agree on is stronger. Never a size: nothing here says where the object ends. Callers: system modules, /system/common/lib, PS5 firmware 7.00",
+    "3aba566b230e": "the object begins at the pointer the function was given, and every access the run made through it lies inside it, so this bounds the structure from below. ⚠ Only from below: a read shows the object reaches that far, never where it ends, so this is never asserted as a size",
+    "568ce544c4b9": "each caller run to its call site with every instruction's writes recorded; for an argument register pointing at the caller's stack or module, every write into the 512 bytes after the pointer that no later write wholly covered, as the bytes held it at the call. Aggregated over call sites by offset and width",
+    "ef73e97721bf": "sigprobe: one access through this pointer argument, aimed at a trapped region (reproduce)",
+    "fb5f6a49aef7": "the object begins at the pointer the function was given, and the call wrote every field it had a value for. A field this call had no value for is not written and does not extend the extent, so this bounds the structure from below"
+  },
+  "schema": "orbatlas/2",
+  "structures": {
+    "libSceCommonDialog:+UyKxWAnqIU:arg0": {
+      "access_extent": {
+        "assumes": "3aba566b230e",
+        "bytes": 16,
+        "method": "0c6093a400d5",
+        "task": "ABI-151"
+      },
+      "accesses": [
+        {
+          "access": "write",
+          "at": "0x13d1",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 0,
+          "task": "ABI-1",
+          "width": 8,
+          "zero": false
+        },
+        {
+          "access": "read",
+          "at": "0x13d4",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 8,
+          "task": "ABI-1",
+          "width": 8,
+          "zero": null
+        }
+      ],
+      "from": {
+        "arg": 0,
+        "function_nid": "+UyKxWAnqIU"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "reads": "write_extent is how far the call wrote: a field the function only reads does not extend it, and access_extent, which reads extend, is kept apart. A structure larger than either is not excluded"
+      },
+      "write_extent": {
+        "assumes": "fb5f6a49aef7",
+        "bytes": 8,
+        "method": "06099973a85b",
+        "task": "ABI-1"
+      }
+    },
+    "libSceCommonDialog:6TIMpGvsrC4:arg0": {
+      "access_extent": {
+        "assumes": "3aba566b230e",
+        "bytes": 16,
+        "method": "0c6093a400d5",
+        "task": "ABI-151"
+      },
+      "accesses": [
+        {
+          "access": "write",
+          "at": "0x13d1",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 0,
+          "task": "ABI-1",
+          "width": 8,
+          "zero": false
+        },
+        {
+          "access": "read",
+          "at": "0x13d4",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 8,
+          "task": "ABI-1",
+          "width": 8,
+          "zero": null
+        }
+      ],
+      "from": {
+        "arg": 0,
+        "function_nid": "6TIMpGvsrC4"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "reads": "write_extent is how far the call wrote: a field the function only reads does not extend it, and access_extent, which reads extend, is kept apart. A structure larger than either is not excluded"
+      },
+      "write_extent": {
+        "assumes": "fb5f6a49aef7",
+        "bytes": 8,
+        "method": "06099973a85b",
+        "task": "ABI-1"
+      }
+    },
+    "libSceCommonDialog:6ljeTSi+fjs:arg0": {
+      "access_extent": {
+        "assumes": "3aba566b230e",
+        "bytes": 16,
+        "method": "0c6093a400d5",
+        "task": "ABI-151"
+      },
+      "accesses": [
+        {
+          "access": "read",
+          "at": "0x15a0",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 8,
+          "task": "ABI-1",
+          "width": 8,
+          "zero": null
+        }
+      ],
+      "from": {
+        "arg": 0,
+        "function_nid": "6ljeTSi+fjs"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "write_extent": "no write through this argument was seen, so there is no write extent. access_extent is a lower bound of the size and nothing here bounds it from above. A read extent needs the page-boundary search (ABI-9)"
+      }
+    },
+    "libSceCommonDialog:70niEKUAnZ0:arg0": {
+      "access_extent": {
+        "assumes": "3aba566b230e",
+        "bytes": 16,
+        "method": "0c6093a400d5",
+        "task": "ABI-151"
+      },
+      "accesses": [
+        {
+          "access": "read",
+          "at": "0x1524",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 8,
+          "task": "ABI-1",
+          "width": 8,
+          "zero": null
+        }
+      ],
+      "from": {
+        "arg": 0,
+        "function_nid": "70niEKUAnZ0"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "write_extent": "no write through this argument was seen, so there is no write extent. access_extent is a lower bound of the size and nothing here bounds it from above. A read extent needs the page-boundary search (ABI-9)"
+      }
+    },
+    "libSceCommonDialog:87GekE1nowg:arg0": {
+      "access_extent": {
+        "assumes": "3aba566b230e",
+        "bytes": 16,
+        "method": "0c6093a400d5",
+        "task": "ABI-151"
+      },
+      "accesses": [
+        {
+          "access": "read",
+          "at": "0x1544",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 8,
+          "task": "ABI-1",
+          "width": 8,
+          "zero": null
+        }
+      ],
+      "from": {
+        "arg": 0,
+        "function_nid": "87GekE1nowg"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "write_extent": "no write through this argument was seen, so there is no write extent. access_extent is a lower bound of the size and nothing here bounds it from above. A read extent needs the page-boundary search (ABI-9)"
+      }
+    },
+    "libSceCommonDialog:8q7icGBWIrA:arg0": {
+      "access_extent": {
+        "assumes": "3aba566b230e",
+        "bytes": 16,
+        "method": "0c6093a400d5",
+        "task": "ABI-151"
+      },
+      "accesses": [
+        {
+          "access": "read",
+          "at": "0x1660",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 8,
+          "task": "ABI-1",
+          "width": 8,
+          "zero": null
+        }
+      ],
+      "from": {
+        "arg": 0,
+        "function_nid": "8q7icGBWIrA"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "write_extent": "no write through this argument was seen, so there is no write extent. access_extent is a lower bound of the size and nothing here bounds it from above. A read extent needs the page-boundary search (ABI-9)"
+      }
+    },
+    "libSceCommonDialog:C-EZ3PkhibQ:arg0": {
+      "access_extent": {
+        "assumes": "3aba566b230e",
+        "bytes": 16,
+        "method": "0c6093a400d5",
+        "task": "ABI-151"
+      },
+      "accesses": [
+        {
+          "access": "read",
+          "at": "0x1470",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 8,
+          "task": "ABI-1",
+          "width": 8,
+          "zero": null
+        }
+      ],
+      "from": {
+        "arg": 0,
+        "function_nid": "C-EZ3PkhibQ"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "write_extent": "no write through this argument was seen, so there is no write extent. access_extent is a lower bound of the size and nothing here bounds it from above. A read extent needs the page-boundary search (ABI-9)"
+      }
+    },
+    "libSceCommonDialog:CwCzG0nnLg8:arg0": {
+      "access_extent": {
+        "assumes": "3aba566b230e",
+        "bytes": 16,
+        "method": "0c6093a400d5",
+        "task": "ABI-151"
+      },
+      "accesses": [
+        {
+          "access": "read",
+          "at": "0x1493",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 8,
+          "task": "ABI-1",
+          "width": 8,
+          "zero": null
+        }
+      ],
+      "from": {
+        "arg": 0,
+        "function_nid": "CwCzG0nnLg8"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "write_extent": "no write through this argument was seen, so there is no write extent. access_extent is a lower bound of the size and nothing here bounds it from above. A read extent needs the page-boundary search (ABI-9)"
+      }
+    },
+    "libSceCommonDialog:I+tdxsCap08:arg0": {
+      "access_extent": {
+        "assumes": "3aba566b230e",
+        "bytes": 16,
+        "method": "0c6093a400d5",
+        "task": "ABI-151"
+      },
+      "accesses": [
+        {
+          "access": "read",
+          "at": "0x1580",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 8,
+          "task": "ABI-1",
+          "width": 8,
+          "zero": null
+        }
+      ],
+      "from": {
+        "arg": 0,
+        "function_nid": "I+tdxsCap08"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "write_extent": "no write through this argument was seen, so there is no write extent. access_extent is a lower bound of the size and nothing here bounds it from above. A read extent needs the page-boundary search (ABI-9)"
+      }
+    },
+    "libSceCommonDialog:QXFsLON5QWw:arg0": {
+      "access_extent": {
+        "assumes": "3aba566b230e",
+        "bytes": 44,
+        "method": "0c6093a400d5",
+        "task": "ABI-151"
+      },
+      "accesses": [
+        {
+          "access": "write",
+          "at": "0x12c3",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 0,
+          "task": "ABI-1",
+          "width": 8,
+          "zero": false
+        },
+        {
+          "access": "write",
+          "at": "0x12c6",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 8,
+          "task": "ABI-1",
+          "width": 32,
+          "zero": true
+        },
+        {
+          "access": "write",
+          "at": "0x12cb",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 40,
+          "task": "ABI-1",
+          "width": 4,
+          "zero": true
+        }
+      ],
+      "from": {
+        "arg": 0,
+        "function_nid": "QXFsLON5QWw"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "reads": "write_extent is how far the call wrote: a field the function only reads does not extend it, and access_extent, which reads extend, is kept apart. A structure larger than either is not excluded"
+      },
+      "write_extent": {
+        "assumes": "fb5f6a49aef7",
+        "bytes": 44,
+        "method": "06099973a85b",
+        "task": "ABI-1"
+      }
+    },
+    "libSceCommonDialog:SDpCfY9uB0g:arg0": {
+      "access_extent": {
+        "assumes": "3aba566b230e",
+        "bytes": 16,
+        "method": "0c6093a400d5",
+        "task": "ABI-151"
+      },
+      "accesses": [
+        {
+          "access": "read",
+          "at": "0x1604",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 8,
+          "task": "ABI-1",
+          "width": 8,
+          "zero": null
+        }
+      ],
+      "from": {
+        "arg": 0,
+        "function_nid": "SDpCfY9uB0g"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "write_extent": "no write through this argument was seen, so there is no write extent. access_extent is a lower bound of the size and nothing here bounds it from above. A read extent needs the page-boundary search (ABI-9)"
+      }
+    },
+    "libSceCommonDialog:SDpCfY9uB0g:arg1": {
+      "accesses": [],
+      "caller_writes": {
+        "assumes": "1397b01e0aff",
+        "method": "568ce544c4b9",
+        "sites": 8,
+        "task": "ABI-24",
+        "writes": [
+          {
+            "offset": 0,
+            "sites": 8,
+            "values": ["00"],
+            "width": 1
+          },
+          {
+            "offset": 1,
+            "sites": 2,
+            "values": ["00"],
+            "width": 1
+          },
+          {
+            "offset": 1,
+            "sites": 6,
+            "values": ["0000000000000000", "0000a1a200000000", "0001000000000000"],
+            "width": 8
+          },
+          {
+            "offset": 1,
+            "sites": 2,
+            "values": ["00000000000000000000000000000000"],
+            "width": 16
+          },
+          {
+            "offset": 2,
+            "sites": 4,
+            "values": ["00", "01"],
+            "width": 1
+          },
+          {
+            "offset": 3,
+            "sites": 4,
+            "values": ["00", "a1"],
+            "width": 1
+          },
+          {
+            "offset": 4,
+            "sites": 4,
+            "values": ["00", "a2"],
+            "width": 1
+          },
+          {
+            "offset": 9,
+            "sites": 6,
+            "values": ["0000000000000000"],
+            "width": 8
+          },
+          {
+            "offset": 17,
+            "sites": 2,
+            "values": ["00a1a20000000000"],
+            "width": 8
+          },
+          {
+            "import_value": true,
+            "offset": 33,
+            "sites": 8,
+            "values": ["0038003900000000", "00b8003900000000"],
+            "width": 8
+          }
+        ]
+      },
+      "from": {
+        "arg": 1,
+        "function_nid": "SDpCfY9uB0g"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "size": "no access through this argument was seen in the callee, so nothing bounds its size; caller_writes lists what callers wrote there"
+      }
+    },
+    "libSceCommonDialog:SDpCfY9uB0g:arg2": {
+      "accesses": [],
+      "caller_writes": {
+        "assumes": "1397b01e0aff",
+        "method": "568ce544c4b9",
+        "sites": 8,
+        "task": "ABI-24",
+        "writes": [
+          {
+            "offset": 0,
+            "sites": 2,
+            "values": ["00"],
+            "width": 1
+          },
+          {
+            "offset": 0,
+            "sites": 8,
+            "values": ["0000000000000000", "0000a1a200000000", "0001000000000000", "00a1a20000000000"],
+            "width": 8
+          },
+          {
+            "offset": 1,
+            "sites": 4,
+            "values": ["00", "01"],
+            "width": 1
+          },
+          {
+            "offset": 2,
+            "sites": 4,
+            "values": ["00", "a1"],
+            "width": 1
+          },
+          {
+            "offset": 3,
+            "sites": 4,
+            "values": ["00", "a2"],
+            "width": 1
+          },
+          {
+            "offset": 8,
+            "sites": 6,
+            "values": ["0000000000000000"],
+            "width": 8
+          },
+          {
+            "import_value": true,
+            "offset": 16,
+            "sites": 2,
+            "values": ["00b8003900000000"],
+            "width": 8
+          },
+          {
+            "import_value": true,
+            "offset": 32,
+            "sites": 6,
+            "values": ["0038003900000000"],
+            "width": 8
+          }
+        ]
+      },
+      "from": {
+        "arg": 2,
+        "function_nid": "SDpCfY9uB0g"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "size": "no access through this argument was seen in the callee, so nothing bounds its size; caller_writes lists what callers wrote there"
+      }
+    },
+    "libSceCommonDialog:SDpCfY9uB0g:arg3": {
+      "accesses": [],
+      "caller_writes": {
+        "assumes": "1397b01e0aff",
+        "method": "568ce544c4b9",
+        "sites": 8,
+        "task": "ABI-24",
+        "writes": [
+          {
+            "offset": 0,
+            "sites": 2,
+            "values": ["00000000000000000000000000000000"],
+            "width": 16
+          },
+          {
+            "import_value": true,
+            "offset": 16,
+            "sites": 8,
+            "values": ["0038003900000000", "00a1a20000000000"],
+            "width": 8
+          },
+          {
+            "import_value": true,
+            "offset": 32,
+            "sites": 2,
+            "values": ["00b8003900000000"],
+            "width": 8
+          }
+        ]
+      },
+      "from": {
+        "arg": 3,
+        "function_nid": "SDpCfY9uB0g"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "size": "no access through this argument was seen in the callee, so nothing bounds its size; caller_writes lists what callers wrote there"
+      }
+    },
+    "libSceCommonDialog:Zaa6fhiKQDE:arg0": {
+      "access_extent": {
+        "assumes": "3aba566b230e",
+        "bytes": 16,
+        "method": "0c6093a400d5",
+        "task": "ABI-151"
+      },
+      "accesses": [
+        {
+          "access": "read",
+          "at": "0x14be",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 8,
+          "task": "ABI-1",
+          "width": 8,
+          "zero": null
+        }
+      ],
+      "from": {
+        "arg": 0,
+        "function_nid": "Zaa6fhiKQDE"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "write_extent": "no write through this argument was seen, so there is no write extent. access_extent is a lower bound of the size and nothing here bounds it from above. A read extent needs the page-boundary search (ABI-9)"
+      }
+    },
+    "libSceCommonDialog:aUS4PgJye98:arg0": {
+      "access_extent": {
+        "assumes": "3aba566b230e",
+        "bytes": 16,
+        "method": "0c6093a400d5",
+        "task": "ABI-151"
+      },
+      "accesses": [
+        {
+          "access": "read",
+          "at": "0x1620",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 8,
+          "task": "ABI-1",
+          "width": 8,
+          "zero": null
+        }
+      ],
+      "from": {
+        "arg": 0,
+        "function_nid": "aUS4PgJye98"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "write_extent": "no write through this argument was seen, so there is no write extent. access_extent is a lower bound of the size and nothing here bounds it from above. A read extent needs the page-boundary search (ABI-9)"
+      }
+    },
+    "libSceCommonDialog:afLdI6i0lQw:arg0": {
+      "access_extent": {
+        "assumes": "3aba566b230e",
+        "bytes": 48,
+        "method": "0c6093a400d5",
+        "task": "ABI-151"
+      },
+      "accesses": [
+        {
+          "access": "read",
+          "at": "0x115b",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 44,
+          "task": "ABI-1",
+          "width": 4,
+          "zero": null
+        }
+      ],
+      "from": {
+        "arg": 0,
+        "function_nid": "afLdI6i0lQw"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "write_extent": "no write through this argument was seen, so there is no write extent. access_extent is a lower bound of the size and nothing here bounds it from above. A read extent needs the page-boundary search (ABI-9)"
+      }
+    },
+    "libSceCommonDialog:bUCx72-9f0g:arg0": {
+      "access_extent": {
+        "assumes": "3aba566b230e",
+        "bytes": 16,
+        "method": "0c6093a400d5",
+        "task": "ABI-151"
+      },
+      "accesses": [
+        {
+          "access": "read",
+          "at": "0x1560",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 8,
+          "task": "ABI-1",
+          "width": 8,
+          "zero": null
+        }
+      ],
+      "from": {
+        "arg": 0,
+        "function_nid": "bUCx72-9f0g"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "write_extent": "no write through this argument was seen, so there is no write extent. access_extent is a lower bound of the size and nothing here bounds it from above. A read extent needs the page-boundary search (ABI-9)"
+      }
+    },
+    "libSceCommonDialog:mVRnPerBcK0:arg0": {
+      "access_extent": {
+        "assumes": "3aba566b230e",
+        "bytes": 16,
+        "method": "0c6093a400d5",
+        "task": "ABI-151"
+      },
+      "accesses": [
+        {
+          "access": "read",
+          "at": "0x15e0",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 8,
+          "task": "ABI-1",
+          "width": 8,
+          "zero": null
+        }
+      ],
+      "from": {
+        "arg": 0,
+        "function_nid": "mVRnPerBcK0"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "write_extent": "no write through this argument was seen, so there is no write extent. access_extent is a lower bound of the size and nothing here bounds it from above. A read extent needs the page-boundary search (ABI-9)"
+      }
+    },
+    "libSceCommonDialog:mVRnPerBcK0:arg1": {
+      "accesses": [],
+      "caller_writes": {
+        "assumes": "1397b01e0aff",
+        "method": "568ce544c4b9",
+        "sites": 8,
+        "task": "ABI-24",
+        "writes": [
+          {
+            "import_value": true,
+            "offset": 16,
+            "sites": 8,
+            "values": ["0038003900000000", "00b8003900000000"],
+            "width": 8
+          }
+        ]
+      },
+      "from": {
+        "arg": 1,
+        "function_nid": "mVRnPerBcK0"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "size": "no access through this argument was seen in the callee, so nothing bounds its size; caller_writes lists what callers wrote there"
+      }
+    },
+    "libSceCommonDialog:mdJgdwoM0Mo:arg0": {
+      "access_extent": {
+        "assumes": "3aba566b230e",
+        "bytes": 16,
+        "method": "0c6093a400d5",
+        "task": "ABI-151"
+      },
+      "accesses": [
+        {
+          "access": "read",
+          "at": "0x1430",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 8,
+          "task": "ABI-1",
+          "width": 8,
+          "zero": null
+        }
+      ],
+      "from": {
+        "arg": 0,
+        "function_nid": "mdJgdwoM0Mo"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "write_extent": "no write through this argument was seen, so there is no write extent. access_extent is a lower bound of the size and nothing here bounds it from above. A read extent needs the page-boundary search (ABI-9)"
+      }
+    },
+    "libSceCommonDialog:v4+gzuTkv6k:arg0": {
+      "access_extent": {
+        "assumes": "3aba566b230e",
+        "bytes": 16,
+        "method": "0c6093a400d5",
+        "task": "ABI-151"
+      },
+      "accesses": [
+        {
+          "access": "read",
+          "at": "0x14e3",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 8,
+          "task": "ABI-1",
+          "width": 8,
+          "zero": null
+        }
+      ],
+      "from": {
+        "arg": 0,
+        "function_nid": "v4+gzuTkv6k"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "write_extent": "no write through this argument was seen, so there is no write extent. access_extent is a lower bound of the size and nothing here bounds it from above. A read extent needs the page-boundary search (ABI-9)"
+      }
+    },
+    "libSceCommonDialog:xZtXq554Lbg:arg0": {
+      "access_extent": {
+        "assumes": "3aba566b230e",
+        "bytes": 16,
+        "method": "0c6093a400d5",
+        "task": "ABI-151"
+      },
+      "accesses": [
+        {
+          "access": "read",
+          "at": "0x1500",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 8,
+          "task": "ABI-1",
+          "width": 8,
+          "zero": null
+        }
+      ],
+      "from": {
+        "arg": 0,
+        "function_nid": "xZtXq554Lbg"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "write_extent": "no write through this argument was seen, so there is no write extent. access_extent is a lower bound of the size and nothing here bounds it from above. A read extent needs the page-boundary search (ABI-9)"
+      }
+    },
+    "libSceCommonDialog:yxjgDvqUbGQ:arg0": {
+      "access_extent": {
+        "assumes": "3aba566b230e",
+        "bytes": 16,
+        "method": "0c6093a400d5",
+        "task": "ABI-151"
+      },
+      "accesses": [
+        {
+          "access": "read",
+          "at": "0x15c0",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 8,
+          "task": "ABI-1",
+          "width": 8,
+          "zero": null
+        }
+      ],
+      "from": {
+        "arg": 0,
+        "function_nid": "yxjgDvqUbGQ"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "write_extent": "no write through this argument was seen, so there is no write extent. access_extent is a lower bound of the size and nothing here bounds it from above. A read extent needs the page-boundary search (ABI-9)"
+      }
+    }
+  }
+}

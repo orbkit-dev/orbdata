@@ -1,0 +1,80 @@
+{
+  "digest": "3af1189e2cce86f48515373396d7daf6adcd4de80dc11994bce3695d1c85f61e",
+  "kind": "structures",
+  "library": "libSceKeyboard",
+  "methods": {
+    "06099973a85b": "write extent of the accesses above: the highest offset written plus the width of that write. An extent, not a sizeof",
+    "0c6093a400d5": "access extent of the accesses above: the highest offset any access reached, a read, a write or an execute, plus the width of that access. An extent, not a sizeof",
+    "3aba566b230e": "the object begins at the pointer the function was given, and every access the run made through it lies inside it, so this bounds the structure from below. ⚠ Only from below: a read shows the object reaches that far, never where it ends, so this is never asserted as a size",
+    "ef73e97721bf": "sigprobe: one access through this pointer argument, aimed at a trapped region (reproduce)",
+    "fb5f6a49aef7": "the object begins at the pointer the function was given, and the call wrote every field it had a value for. A field this call had no value for is not written and does not extend the extent, so this bounds the structure from below"
+  },
+  "schema": "orbatlas/2",
+  "structures": {
+    "libSceKeyboard:6HpE68bzX6M:arg1": {
+      "access_extent": {
+        "assumes": "3aba566b230e",
+        "bytes": 96,
+        "method": "0c6093a400d5",
+        "task": "ABI-151"
+      },
+      "accesses": [
+        {
+          "access": "write",
+          "at": "0x959",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 0,
+          "task": "ABI-1",
+          "width": 32,
+          "zero": true
+        },
+        {
+          "access": "write",
+          "at": "0x967",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 20,
+          "task": "ABI-1",
+          "width": 4,
+          "zero": false
+        },
+        {
+          "access": "write",
+          "at": "0x962",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 32,
+          "task": "ABI-1",
+          "width": 32,
+          "zero": true
+        },
+        {
+          "access": "write",
+          "at": "0x95d",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 64,
+          "task": "ABI-1",
+          "width": 32,
+          "zero": true
+        }
+      ],
+      "from": {
+        "arg": 1,
+        "function_nid": "6HpE68bzX6M"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "reads": "write_extent is how far the call wrote: a field the function only reads does not extend it, and access_extent, which reads extend, is kept apart. A structure larger than either is not excluded"
+      },
+      "write_extent": {
+        "assumes": "fb5f6a49aef7",
+        "bytes": 96,
+        "method": "06099973a85b",
+        "task": "ABI-1"
+      }
+    }
+  }
+}

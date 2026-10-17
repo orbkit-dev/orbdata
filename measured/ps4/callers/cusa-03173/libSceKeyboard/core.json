@@ -1,0 +1,55 @@
+{
+  "budget": 100000,
+  "callee": {
+    "firmware": "11.00",
+    "image_sha256": "a9cea7d71d2f2f43fb4dfa136fef9fec4372d010f8eccd2169986045469dd0bf",
+    "measured": "measured/ps4/libSceKeyboard/"
+  },
+  "corpus": {
+    "decision": "decision-13",
+    "id": "cusa-03173",
+    "images": 9,
+    "name": "retail title CUSA03173, decrypted, eboot.bin and sce_module",
+    "relocations": {
+      "images": [
+        {
+          "applied_nowhere": 0,
+          "excluded_sites": [],
+          "image": "sce_module/libSceFios2.prx",
+          "image_sha256": "3b8eb4d5a5c5a7b381d8d0610077e6cd404c29695a686274802f6b2737f6bf22",
+          "not_applied_by_type": {
+            "16": 3
+          },
+          "refused": false
+        },
+        {
+          "applied_nowhere": 0,
+          "excluded_sites": [],
+          "image": "sce_module/libc.prx",
+          "image_sha256": "4378b47f46f1d856824a6f971db1a0c3f41833b77f49d2fba9538f667a139166",
+          "not_applied_by_type": {
+            "16": 14
+          },
+          "refused": false
+        }
+      ],
+      "method": "050d5e306414",
+      "rule": "an image with a relocation applied nowhere is not run; in one whose other relocations are all applied, a call site is left out when a run its readings come from read an unapplied relocation's word, and every other site counts",
+      "task": "ABI-95"
+    },
+    "unreadable": ["sce_sys/about/right.sprx: malformed image: no DT_SCE_STRTAB in the dynamic section"]
+  },
+  "digest": "ec83494e50e503b82a67ba60d8502a0c6be8165baacbfb1df5a187068ef70609",
+  "functions": {},
+  "kind": "core",
+  "library": "libSceKeyboard",
+  "methods": {
+    "050d5e306414": "each caller image's relocations applied as atlas-probe applies them; a relocation of a type it does not apply, or of one it applies that lands nowhere (a symbol past its import region, or a target nothing maps), leaves the file's bytes where a loader would have written a word, and every run watches reads of those words"
+  },
+  "schema": "orbatlas-callers/2",
+  "tools": [
+    {
+      "name": "orbatlas"
+    }
+  ]
+}

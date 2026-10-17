@@ -1,0 +1,745 @@
+{
+  "digest": "3af1189e2cce86f48515373396d7daf6adcd4de80dc11994bce3695d1c85f61e",
+  "kind": "structures",
+  "library": "libSceCamera",
+  "methods": {
+    "06099973a85b": "write extent of the accesses above: the highest offset written plus the width of that write. An extent, not a sizeof",
+    "0c6093a400d5": "access extent of the accesses above: the highest offset any access reached, a read, a write or an execute, plus the width of that access. An extent, not a sizeof",
+    "1397b01e0aff": "what a caller wrote before passing a pointer is what that caller passes, on the path the run took. ⚠ A neighbouring local of the caller's is indistinguishable from a field, so a write here may belong to another object; one many callers agree on is stronger. Never a size: nothing here says where the object ends. Callers: system modules, /system/common/lib, PS5 firmware 7.00",
+    "3aba566b230e": "the object begins at the pointer the function was given, and every access the run made through it lies inside it, so this bounds the structure from below. ⚠ Only from below: a read shows the object reaches that far, never where it ends, so this is never asserted as a size",
+    "568ce544c4b9": "each caller run to its call site with every instruction's writes recorded; for an argument register pointing at the caller's stack or module, every write into the 512 bytes after the pointer that no later write wholly covered, as the bytes held it at the call. Aggregated over call sites by offset and width",
+    "63c3971eeb36": "sigprobe run of the callee: a call passing a printf-style format string from the module, and in the argument a conversion of it consumes, a field's contents as for field_flows; the word written before that conversion",
+    "b8666301f107": "as field_flows. The word is text in the string beside the conversion that prints the field, not a name anything checked: that a log names what it prints is how people write logs, not a measurement",
+    "bbed3da70690": "the run followed one path, and read every field as 0, so a path taken only for another value is not seen. A value that went through the stack, or through arithmetic, is not followed: an absent edge is silence. What the callee does with the value is its own measurement, not this one",
+    "ea4e5a346d0f": "sigprobe run of the callee: at each call and syscall the run reached, which argument register held what a load through this pointer argument read, carried there by moves alone, and at what width; the call's target named as for flows (ABI-53)",
+    "ef73e97721bf": "sigprobe: one access through this pointer argument, aimed at a trapped region (reproduce)",
+    "fb5f6a49aef7": "the object begins at the pointer the function was given, and the call wrote every field it had a value for. A field this call had no value for is not written and does not extend the extent, so this bounds the structure from below"
+  },
+  "schema": "orbatlas/2",
+  "structures": {
+    "libSceCamera:2dBOiluwiMw:arg0": {
+      "access_extent": {
+        "assumes": "3aba566b230e",
+        "bytes": 4,
+        "method": "0c6093a400d5",
+        "task": "ABI-151"
+      },
+      "accesses": [
+        {
+          "access": "read",
+          "at": "0xa729",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 0,
+          "task": "ABI-1",
+          "width": 4,
+          "zero": null
+        }
+      ],
+      "caller_writes": {
+        "assumes": "1397b01e0aff",
+        "method": "568ce544c4b9",
+        "sites": 3,
+        "task": "ABI-24",
+        "writes": [
+          {
+            "offset": 0,
+            "sites": 2,
+            "values": ["10000000"],
+            "width": 4
+          },
+          {
+            "offset": 0,
+            "sites": 1,
+            "values": ["10000000000000000000000000000000"],
+            "width": 16
+          },
+          {
+            "offset": 4,
+            "sites": 2,
+            "values": ["0000000000000000"],
+            "width": 8
+          },
+          {
+            "offset": 12,
+            "sites": 2,
+            "values": ["00000000"],
+            "width": 4
+          },
+          {
+            "import_value": true,
+            "offset": 16,
+            "sites": 2,
+            "values": ["0088003900000000"],
+            "width": 8
+          }
+        ]
+      },
+      "field_flows": {
+        "assumes": "bbed3da70690",
+        "edges": [
+          {
+            "at": "0xa74b",
+            "bits": 32,
+            "callee_position": 2,
+            "library": "libSceLibcInternal",
+            "nid": "hcuQgD53UxM",
+            "offset": 0,
+            "read_at": "0xa729",
+            "target": "0x21940",
+            "to": "import",
+            "width": 4
+          }
+        ],
+        "method": "ea4e5a346d0f",
+        "task": "ABI-77"
+      },
+      "field_logs": {
+        "assumes": "b8666301f107",
+        "logs": [
+          {
+            "at": "0xa74b",
+            "bits": 32,
+            "offset": 0,
+            "read_at": "0xa729",
+            "string": "%s struct version error. sizeThis = %d(%ld)\n",
+            "string_position": 0,
+            "value_position": 2,
+            "width": 4,
+            "word": "sizeThis"
+          }
+        ],
+        "method": "63c3971eeb36",
+        "task": "ABI-77"
+      },
+      "from": {
+        "arg": 0,
+        "function_nid": "2dBOiluwiMw"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "write_extent": "no write through this argument was seen, so there is no write extent. access_extent is a lower bound of the size and nothing here bounds it from above. A read extent needs the page-boundary search (ABI-9)"
+      }
+    },
+    "libSceCamera:5Oie5RArfWs:arg1": {
+      "accesses": [],
+      "caller_writes": {
+        "assumes": "1397b01e0aff",
+        "method": "568ce544c4b9",
+        "sites": 2,
+        "task": "ABI-24",
+        "writes": [
+          {
+            "import_value": true,
+            "offset": 264,
+            "sites": 2,
+            "values": ["0088003900000000"],
+            "width": 8
+          }
+        ]
+      },
+      "from": {
+        "arg": 1,
+        "function_nid": "5Oie5RArfWs"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "size": "no access through this argument was seen in the callee, so nothing bounds its size; caller_writes lists what callers wrote there"
+      }
+    },
+    "libSceCamera:B260o9pSzM8:arg0": {
+      "accesses": [],
+      "caller_writes": {
+        "assumes": "1397b01e0aff",
+        "method": "568ce544c4b9",
+        "sites": 1,
+        "task": "ABI-24",
+        "writes": [
+          {
+            "offset": 0,
+            "sites": 1,
+            "values": ["00000000"],
+            "width": 4
+          },
+          {
+            "import_value": true,
+            "offset": 4,
+            "sites": 1,
+            "values": ["00b8023900000000"],
+            "width": 8
+          }
+        ]
+      },
+      "from": {
+        "arg": 0,
+        "function_nid": "B260o9pSzM8"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "size": "no access through this argument was seen in the callee, so nothing bounds its size; caller_writes lists what callers wrote there"
+      }
+    },
+    "libSceCamera:BTUze28HY6k:arg1": {
+      "access_extent": {
+        "assumes": "3aba566b230e",
+        "bytes": 4,
+        "method": "0c6093a400d5",
+        "task": "ABI-151"
+      },
+      "accesses": [
+        {
+          "access": "read",
+          "at": "0xa769",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 0,
+          "task": "ABI-1",
+          "width": 4,
+          "zero": null
+        }
+      ],
+      "field_flows": {
+        "assumes": "bbed3da70690",
+        "edges": [
+          {
+            "at": "0xa788",
+            "bits": 32,
+            "callee_position": 2,
+            "library": "libSceLibcInternal",
+            "nid": "hcuQgD53UxM",
+            "offset": 0,
+            "read_at": "0xa769",
+            "target": "0x21940",
+            "to": "import",
+            "width": 4
+          }
+        ],
+        "method": "ea4e5a346d0f",
+        "task": "ABI-77"
+      },
+      "field_logs": {
+        "assumes": "b8666301f107",
+        "logs": [
+          {
+            "at": "0xa788",
+            "bits": 32,
+            "offset": 0,
+            "read_at": "0xa769",
+            "string": "%s struct version error. sizeThis = %d(%ld)\n",
+            "string_position": 0,
+            "value_position": 2,
+            "width": 4,
+            "word": "sizeThis"
+          }
+        ],
+        "method": "63c3971eeb36",
+        "task": "ABI-77"
+      },
+      "from": {
+        "arg": 1,
+        "function_nid": "BTUze28HY6k"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "write_extent": "no write through this argument was seen, so there is no write extent. access_extent is a lower bound of the size and nothing here bounds it from above. A read extent needs the page-boundary search (ABI-9)"
+      }
+    },
+    "libSceCamera:IAz2HgZQWzE:arg0": {
+      "access_extent": {
+        "assumes": "3aba566b230e",
+        "bytes": 4,
+        "method": "0c6093a400d5",
+        "task": "ABI-151"
+      },
+      "accesses": [
+        {
+          "access": "read",
+          "at": "0xa589",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 0,
+          "task": "ABI-1",
+          "width": 4,
+          "zero": null
+        }
+      ],
+      "field_flows": {
+        "assumes": "bbed3da70690",
+        "edges": [
+          {
+            "at": "0xa59f",
+            "bits": 32,
+            "callee_position": 1,
+            "library": "libSceLibcInternal",
+            "nid": "hcuQgD53UxM",
+            "offset": 0,
+            "read_at": "0xa589",
+            "target": "0x21940",
+            "to": "import",
+            "width": 4
+          }
+        ],
+        "method": "ea4e5a346d0f",
+        "task": "ABI-77"
+      },
+      "field_logs": {
+        "assumes": "b8666301f107",
+        "logs": [
+          {
+            "at": "0xa59f",
+            "bits": 32,
+            "offset": 0,
+            "read_at": "0xa589",
+            "string": "sceCameraGetVrCaptureInfoForVrTracker struct version error. sizeThis = %d\n",
+            "string_position": 0,
+            "value_position": 1,
+            "width": 4,
+            "word": "sizeThis"
+          }
+        ],
+        "method": "63c3971eeb36",
+        "task": "ABI-77"
+      },
+      "from": {
+        "arg": 0,
+        "function_nid": "IAz2HgZQWzE"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "write_extent": "no write through this argument was seen, so there is no write extent. access_extent is a lower bound of the size and nothing here bounds it from above. A read extent needs the page-boundary search (ABI-9)"
+      }
+    },
+    "libSceCamera:LEMk5cTHKEA:arg1": {
+      "accesses": [],
+      "caller_writes": {
+        "assumes": "1397b01e0aff",
+        "method": "568ce544c4b9",
+        "sites": 1,
+        "task": "ABI-24",
+        "writes": [
+          {
+            "by_callee": true,
+            "offset": 244,
+            "sites": 1,
+            "values": ["c0c0c0c0"],
+            "width": 4
+          },
+          {
+            "by_callee": true,
+            "offset": 252,
+            "sites": 1,
+            "values": ["01010000"],
+            "width": 4
+          }
+        ]
+      },
+      "from": {
+        "arg": 1,
+        "function_nid": "LEMk5cTHKEA"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "size": "no access through this argument was seen in the callee, so nothing bounds its size; caller_writes lists what callers wrote there"
+      }
+    },
+    "libSceCamera:LEMk5cTHKEA:arg3": {
+      "accesses": [],
+      "caller_writes": {
+        "assumes": "1397b01e0aff",
+        "method": "568ce544c4b9",
+        "sites": 3,
+        "task": "ABI-24",
+        "writes": [
+          {
+            "by_callee": true,
+            "offset": 4,
+            "sites": 3,
+            "values": ["00"],
+            "width": 1
+          },
+          {
+            "by_callee": true,
+            "offset": 5,
+            "sites": 3,
+            "values": ["00"],
+            "width": 1
+          },
+          {
+            "by_callee": true,
+            "offset": 6,
+            "sites": 3,
+            "values": ["00"],
+            "width": 1
+          },
+          {
+            "by_callee": true,
+            "offset": 7,
+            "sites": 3,
+            "values": ["00"],
+            "width": 1
+          },
+          {
+            "by_callee": true,
+            "offset": 8,
+            "sites": 3,
+            "values": ["00"],
+            "width": 1
+          },
+          {
+            "by_callee": true,
+            "offset": 9,
+            "sites": 3,
+            "values": ["00"],
+            "width": 1
+          },
+          {
+            "by_callee": true,
+            "offset": 10,
+            "sites": 3,
+            "values": ["00"],
+            "width": 1
+          },
+          {
+            "by_callee": true,
+            "offset": 11,
+            "sites": 3,
+            "values": ["00"],
+            "width": 1
+          },
+          {
+            "by_callee": true,
+            "offset": 12,
+            "sites": 3,
+            "values": ["00"],
+            "width": 1
+          },
+          {
+            "by_callee": true,
+            "offset": 13,
+            "sites": 3,
+            "values": ["00"],
+            "width": 1
+          },
+          {
+            "by_callee": true,
+            "offset": 14,
+            "sites": 3,
+            "values": ["00"],
+            "width": 1
+          },
+          {
+            "by_callee": true,
+            "offset": 15,
+            "sites": 3,
+            "values": ["00"],
+            "width": 1
+          },
+          {
+            "by_callee": true,
+            "offset": 16,
+            "sites": 3,
+            "values": ["00"],
+            "width": 1
+          },
+          {
+            "by_callee": true,
+            "offset": 17,
+            "sites": 3,
+            "values": ["00"],
+            "width": 1
+          },
+          {
+            "by_callee": true,
+            "offset": 18,
+            "sites": 3,
+            "values": ["00"],
+            "width": 1
+          },
+          {
+            "by_callee": true,
+            "offset": 19,
+            "sites": 3,
+            "values": ["00"],
+            "width": 1
+          },
+          {
+            "by_callee": true,
+            "offset": 20,
+            "sites": 3,
+            "values": ["00"],
+            "width": 1
+          },
+          {
+            "by_callee": true,
+            "offset": 21,
+            "sites": 3,
+            "values": ["00"],
+            "width": 1
+          },
+          {
+            "by_callee": true,
+            "offset": 22,
+            "sites": 3,
+            "values": ["00"],
+            "width": 1
+          },
+          {
+            "by_callee": true,
+            "offset": 64,
+            "sites": 2,
+            "values": ["01000000"],
+            "width": 4
+          },
+          {
+            "import_value": true,
+            "offset": 64,
+            "sites": 1,
+            "values": ["0088003900000000"],
+            "width": 8
+          },
+          {
+            "import_value": true,
+            "offset": 112,
+            "sites": 1,
+            "values": ["0088003900000000"],
+            "width": 8
+          },
+          {
+            "by_callee": true,
+            "offset": 356,
+            "sites": 1,
+            "values": ["c0c0c0c0"],
+            "width": 4
+          },
+          {
+            "by_callee": true,
+            "offset": 364,
+            "sites": 1,
+            "values": ["01010000"],
+            "width": 4
+          }
+        ]
+      },
+      "from": {
+        "arg": 3,
+        "function_nid": "LEMk5cTHKEA"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "size": "no access through this argument was seen in the callee, so nothing bounds its size; caller_writes lists what callers wrote there"
+      }
+    },
+    "libSceCamera:RHYJ7GKOSMg:arg0": {
+      "access_extent": {
+        "assumes": "3aba566b230e",
+        "bytes": 4,
+        "method": "0c6093a400d5",
+        "task": "ABI-151"
+      },
+      "accesses": [
+        {
+          "access": "read",
+          "at": "0xed8a",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 0,
+          "task": "ABI-1",
+          "width": 4,
+          "zero": null
+        }
+      ],
+      "from": {
+        "arg": 0,
+        "function_nid": "RHYJ7GKOSMg"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "write_extent": "no write through this argument was seen, so there is no write extent. access_extent is a lower bound of the size and nothing here bounds it from above. A read extent needs the page-boundary search (ABI-9)"
+      }
+    },
+    "libSceCamera:ULxbwqiYYuU:arg0": {
+      "accesses": [],
+      "caller_writes": {
+        "assumes": "1397b01e0aff",
+        "method": "568ce544c4b9",
+        "sites": 1,
+        "task": "ABI-24",
+        "writes": [
+          {
+            "import_value": true,
+            "offset": 16,
+            "sites": 1,
+            "values": ["00b8023900000000"],
+            "width": 8
+          }
+        ]
+      },
+      "from": {
+        "arg": 0,
+        "function_nid": "ULxbwqiYYuU"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "size": "no access through this argument was seen in the callee, so nothing bounds its size; caller_writes lists what callers wrote there"
+      }
+    },
+    "libSceCamera:bpet5OSAr1E:arg0": {
+      "access_extent": {
+        "assumes": "3aba566b230e",
+        "bytes": 4,
+        "method": "0c6093a400d5",
+        "task": "ABI-151"
+      },
+      "accesses": [
+        {
+          "access": "write",
+          "at": "0x7eeb",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 0,
+          "task": "ABI-1",
+          "width": 4,
+          "zero": true
+        }
+      ],
+      "caller_writes": {
+        "assumes": "1397b01e0aff",
+        "method": "568ce544c4b9",
+        "sites": 1,
+        "task": "ABI-24",
+        "writes": [
+          {
+            "offset": 0,
+            "sites": 1,
+            "values": ["00000000"],
+            "width": 4
+          },
+          {
+            "import_value": true,
+            "offset": 4,
+            "sites": 1,
+            "values": ["00b8023900000000"],
+            "width": 8
+          }
+        ]
+      },
+      "from": {
+        "arg": 0,
+        "function_nid": "bpet5OSAr1E"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "reads": "write_extent is how far the call wrote: a field the function only reads does not extend it, and access_extent, which reads extend, is kept apart. A structure larger than either is not excluded"
+      },
+      "write_extent": {
+        "assumes": "fb5f6a49aef7",
+        "bytes": 4,
+        "method": "06099973a85b",
+        "task": "ABI-1"
+      }
+    },
+    "libSceCamera:hHA1frlMxYE:arg1": {
+      "accesses": [],
+      "caller_writes": {
+        "assumes": "1397b01e0aff",
+        "method": "568ce544c4b9",
+        "sites": 3,
+        "task": "ABI-24",
+        "writes": [
+          {
+            "import_value": true,
+            "offset": 264,
+            "sites": 3,
+            "values": ["0088003900000000", "00b8023900000000"],
+            "width": 8
+          }
+        ]
+      },
+      "from": {
+        "arg": 1,
+        "function_nid": "hHA1frlMxYE"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "size": "no access through this argument was seen in the callee, so nothing bounds its size; caller_writes lists what callers wrote there"
+      }
+    },
+    "libSceCamera:n+rFeP1XXyM:arg0": {
+      "access_extent": {
+        "assumes": "3aba566b230e",
+        "bytes": 4,
+        "method": "0c6093a400d5",
+        "task": "ABI-151"
+      },
+      "accesses": [
+        {
+          "access": "read",
+          "at": "0xa4c0",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 0,
+          "task": "ABI-1",
+          "width": 4,
+          "zero": null
+        }
+      ],
+      "field_flows": {
+        "assumes": "bbed3da70690",
+        "edges": [
+          {
+            "at": "0xa4fc",
+            "bits": 32,
+            "callee_position": 1,
+            "library": "libSceLibcInternal",
+            "nid": "hcuQgD53UxM",
+            "offset": 0,
+            "read_at": "0xa4c0",
+            "target": "0x21940",
+            "to": "import",
+            "width": 4
+          }
+        ],
+        "method": "ea4e5a346d0f",
+        "task": "ABI-77"
+      },
+      "field_logs": {
+        "assumes": "b8666301f107",
+        "logs": [
+          {
+            "at": "0xa4fc",
+            "bits": 32,
+            "offset": 0,
+            "read_at": "0xa4c0",
+            "string": "SceCameraConfig struct version error. sizeThis = %d\n",
+            "string_position": 0,
+            "value_position": 1,
+            "width": 4,
+            "word": "sizeThis"
+          }
+        ],
+        "method": "63c3971eeb36",
+        "task": "ABI-77"
+      },
+      "from": {
+        "arg": 0,
+        "function_nid": "n+rFeP1XXyM"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "write_extent": "no write through this argument was seen, so there is no write extent. access_extent is a lower bound of the size and nothing here bounds it from above. A read extent needs the page-boundary search (ABI-9)"
+      }
+    }
+  }
+}
