@@ -1,11 +1,11 @@
 {
-  "digest": "71890dd93bd25138840336134c5b8e3d377b812abb9c38700b46ccbaaedbf0c7",
+  "digest": "26903d9f718186d6f95bec0a7b8f6f929762b2a4e7b4b6c93a8249b635f20975",
   "image": "Sce.Vsh.SQLiteAux.dll.sprx",
   "kernel": {
     "calls": {
       "assumes": "86d93fdbcc70",
       "found": [],
-      "method": "28e11edb1250",
+      "method": "e7edb7cd7351",
       "not_read": [],
       "task": "ATL-88.23"
     },
@@ -200,15 +200,14 @@
     "syscalls": {
       "assumes": "8e8d68bcb6ae",
       "found": [],
-      "method": "20e7a74f4328",
+      "method": "25dc2aee9daa",
       "not_read": [],
       "task": "ATL-88.24"
     }
   },
   "kind": "kernel",
   "methods": {
-    "20e7a74f4328": "every syscall instruction of every function start of the image (each .eh_frame start and each function export's address, over its extent) that is not a stub's own (the third instruction of a start stubs lists): the function decoded linearly, every path from its first instruction to the syscall that never goes back (at most 64), and rax read at 64 bits in the state just before it, as calls reads a position: a constant below 0x80000000 is the number; anything else a reason (not-a-number for a constant at or above it). Numbers and reasons are grouped with how many paths give each",
-    "28e11edb1250": "every call, tail call and indirect call of a function of the watched table (atlas-measure's kernel::watched, decision-27 D6: a libc row's positions from its FreeBSD 11 manual page, a sceKernel or scePthread row's six argument registers read as whatever they hold) that atlas-image's call sites find in the image, through an import or of its own export: the function holding the site (its .eh_frame extent) decoded linearly, every path from its first instruction to the site that never goes back (at most 64, decision-27 D8), each path's registers and frame slots evaluated from the function's entry, and each listed position read out of the state just before the site: a constant, a string in a segment that is not writable, an int-array on the stack or in read-only data, which call's result it is, an ioctl command decoded by ioccom.h; anything else a reason. Values and reasons are grouped with how many paths give each. A function with an indirect jump is not read (decision-27 D7); a jmp through an import's GOT slot or a data word its relocation fills is a tail call, which leaves the function, not an indirect jump (decision-29 point 2); nor is a site with more paths than the limit, none, or no function",
+    "25dc2aee9daa": "every syscall instruction of every function start of the image (each .eh_frame start and each function export's address, over its extent) that is not a stub's own (the third instruction of a start stubs lists): the function decoded linearly, every path from its first instruction to the syscall that never goes back (merged and counted as calls walks them, decision-30), and rax read at 64 bits in each state just before it, as calls reads a position: a constant below 0x80000000 is the number; anything else a reason (not-a-number for a constant at or above it). Numbers and reasons are grouped with how many paths give each",
     "2fa5bc2fd8d0": "every site atlas-image's call sites find of each import of the image (a linear decode of each executable segment from its first byte), counted by class: call (a direct call of its PLT entry), tail (a direct jmp to it), indirect (a call or jmp through its GOT slot, or through a data word its relocation fills), ref (any other rip-relative reference to one of those). An import with no site is listed with zeros",
     "3863032ee38b": "every function start of the image, each .eh_frame start and each function export's address, read as an export's syscall stub is read (crate::wrappers::stub_number, ATL-68): its first twelve bytes exactly 48 c7 c0 <imm32> 49 89 ca 0f 05 (mov rax,imm32; mov r10,rcx; syscall), the number being the imm32 below 0x80000000. Read, not run",
     "484ec4de219c": "a string in a writable segment may change at run time and is not listed; a reference computed at run time, or from another image, is not seen; a string the decode reads a reference to inside data it took for code may gain a false reference. Which call a string reaches is not read here: calls says what reaches a watched function",
@@ -218,7 +217,8 @@
     "88d35ecbe014": "a site in data the linear decode read as code is a false positive this cannot rule out, and code past where the decode lost step may hold sites it does not see; what is passed at a site is not read here, and which of an import's exports it reaches is the exporting image's own measurement",
     "8964b186eba9": "every function start of the image, read over its extent (its .eh_frame range, else the export's st_size) as a library file reads an export's stub calls (crate::wrappers::read_stub_calls, ps4-abi ABI-85): with no backward branch and no indirect jump in it, every direct call whose target is a stub as stubs reads one, and the argument registers that reach it unchanged in one of the two exact forms that reading names (untouched, or saved in a callee-saved register and restored right before the call). A function with no such call is not listed; one the reading refuses is listed in not_read with the first of its rules it fails",
     "8e8d68bcb6ae": "that the code is the function's and is entered at its start; each path is a way the code can go and which is taken is not known; a path around a loop is not read; a call returns, writes rax and keeps the callee-saved registers (System V). Only the number: which syscall it is and what its arguments are is not measured here (decision-20)",
-    "b400073791f3": "every C string of the image's segments that are not writable (1 to 256 bytes of printable ASCII and a NUL, inside the segment's file bytes) that starts with one of the listed prefixes (decision-27 D5), where a string starts (the segment's first byte or a byte after a NUL), and each such string starting inside another that something refers to (decision-28 point 11); with every instruction whose rip-relative operand is its address (atlas-image's call sites, a linear decode of each executable segment: code) and every data word an R_X86_64_RELATIVE relocation fills with it (data)"
+    "b400073791f3": "every C string of the image's segments that are not writable (1 to 256 bytes of printable ASCII and a NUL, inside the segment's file bytes) that starts with one of the listed prefixes (decision-27 D5), where a string starts (the segment's first byte or a byte after a NUL), and each such string starting inside another that something refers to (decision-28 point 11); with every instruction whose rip-relative operand is its address (atlas-image's call sites, a linear decode of each executable segment: code) and every data word an R_X86_64_RELATIVE relocation fills with it (data)",
+    "e7edb7cd7351": "every call, tail call and indirect call of a function of the watched table (atlas-measure's kernel::watched, decision-27 D6: a libc row's positions from its FreeBSD 11 manual page, a sceKernel or scePthread row's six argument registers read as whatever they hold) that atlas-image's call sites find in the image, through an import or of its own export: the function holding the site (its .eh_frame extent) decoded linearly, every path from its first instruction to the site that never goes back, each path's registers and frame slots evaluated from the function's entry, walked once in address order with the paths that reach an instruction in equal states merged and counted (at most 512 distinct states at an instruction, decision-30), and each listed position read out of each state just before the site: a constant, a string in a segment that is not writable, an int-array on the stack or in read-only data, which call's result it is, an ioctl command decoded by ioccom.h; anything else a reason. Values and reasons are grouped with how many paths give each. A function with an indirect jump is not read (decision-27 D7); a jmp through an import's GOT slot or a data word its relocation fills is a tail call, which leaves the function, not an indirect jump (decision-29 point 2); nor is a site with more distinct states than the limit at an instruction on the way, no path, or no function"
   },
   "schema": "orbatlas-image/2"
 }
