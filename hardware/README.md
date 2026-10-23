@@ -73,3 +73,20 @@ stem, because the file on the console adds the deploy minute and date.
 - ⚠ The `sce.abi9 imeinit` line after the searches is the harness author's prediction, and the data
   refuted it. It is not a conclusion.
 - Everything after `   <- ` on a line is the author's prose, not data. The parser discards it.
+
+## Whose console, and what was removed
+
+- Every run here ran on the owner's own PlayStation 4 (firmware 11.00), with test packages built
+  from the owner's own sources. Nothing was taken from anybody else's console.
+- The console's user id is the only identifying value a run sees. It is replaced by `<user>` in every
+  klog, record and measurement (orbatlas decision-14); `ingest-klog` and the data's validator refuse
+  a file that holds one unmasked. No serial number, account id, MAC or IP address is recorded.
+- A klog is almost entirely the harness's own output. The few lines the system printed in the same
+  window (the shell reporting the active user, the launcher starting the package) are kept only where
+  a record leans on them, as short status messages.
+
+## Licence
+
+The records and the harness's output are the owner's and fall under this repository's licence
+(`LICENSE`, the Unlicense). The system lines quoted in a klog are the console's own output, not the
+owner's: no licence is given for them, and they are kept only as a factual record of a run.

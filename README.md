@@ -22,3 +22,22 @@ directories.
 Open it with orbatlas: `orbatlas <this directory>`, or name it as `project = "<path>"` in
 `~/.config/orbatlas/config.toml`. Building orbatlas, the configuration file, the store and the
 command line are in [orbatlas's README](https://github.com/orbkit-dev/orbatlas#readme).
+
+## Licence
+
+What the owner wrote and measured here (`measured/`, `names/`, `annotations/`, `sets/`, the
+records in `hardware/`) is released under the Unlicense (`LICENSE`): use it for anything, no
+conditions.
+
+Not covered, because it is not the owner's to license:
+
+- `external/` holds facts collected by others, each with its own terms: `external/ps4libdoc/` is
+  [ps4libdoc](https://github.com/idc/ps4libdoc)'s export list (credited in its README; it states no
+  licence), `external/freebsd-man/` holds lines of FreeBSD's manual pages under their BSD notices.
+- the few system lines quoted in `hardware/*.klog` are the console's own output, kept as a record
+  (`hardware/README.md`).
+- the names of Sony's functions, structures and constants are facts of the interface they belong
+  to; this repository claims nothing in them.
+
+This project is not affiliated with or endorsed by Sony Interactive Entertainment.
+"PlayStation" is a trademark of Sony Interactive Entertainment Inc.
