@@ -90,3 +90,14 @@ stem, because the file on the console adds the deploy minute and date.
 The records and the harness's output are the owner's and fall under this repository's licence
 (`LICENSE`, the Unlicense). The system lines quoted in a klog are the console's own output, not the
 owner's: no licence is given for them, and they are kept only as a factual record of a run.
+
+## Prior art
+
+Recording what test programs print on the real hardware, and publishing that output as the
+reference other implementations are checked against, is long-standing practice in console
+emulation: [pspautotests](https://github.com/hrydgard/pspautotests) (PSP, the `.expected` files
+PPSSPP is tested against), [ps3autotests](https://github.com/RPCS3/ps3autotests) (PS3, RPCS3),
+[HardwareTests](https://github.com/PCSX2/HardwareTests) (PS2, PCSX2),
+[hwtests](https://github.com/dolphin-emu/hwtests) (GameCube and Wii, Dolphin) and
+[mooneye-test-suite](https://github.com/Gekkio/mooneye-test-suite) (Game Boy). A run here is the
+same idea: the program's source is named, its expected result written down, and its output kept.
