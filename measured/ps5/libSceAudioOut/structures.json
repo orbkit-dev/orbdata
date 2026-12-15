@@ -4,10 +4,10 @@
   "library": "libSceAudioOut",
   "methods": {
     "0c6093a400d5": "access extent of the accesses above: the highest offset any access reached, a read, a write or an execute, plus the width of that access. An extent, not a sizeof",
-    "1397b01e0aff": "what a caller wrote before passing a pointer is what that caller passes, on the path the run took. ⚠ A neighbouring local of the caller's is indistinguishable from a field, so a write here may belong to another object; one many callers agree on is stronger. Never a size: nothing here says where the object ends. Callers: system modules, /system/common/lib, PS5 firmware 7.00",
     "3aba566b230e": "the object begins at the pointer the function was given, and every access the run made through it lies inside it, so this bounds the structure from below. ⚠ Only from below: a read shows the object reaches that far, never where it ends, so this is never asserted as a size",
     "568ce544c4b9": "each caller run to its call site with every instruction's writes recorded; for an argument register pointing at the caller's stack or module, every write into the 512 bytes after the pointer that no later write wholly covered, as the bytes held it at the call. Aggregated over call sites by offset and width",
-    "ef73e97721bf": "sigprobe: one access through this pointer argument, aimed at a trapped region (reproduce)"
+    "ef73e97721bf": "sigprobe: one access through this pointer argument, aimed at a trapped region (reproduce)",
+    "eff494ef4626": "what a caller wrote before passing a pointer is what that caller passes, on the path the run took. ⚠ A neighbouring local of the caller's is indistinguishable from a field, so a write here may belong to another object; one many callers agree on is stronger. Never a size: nothing here says where the object ends. Callers: system modules, /system/common/lib, PS5 firmware 13.60"
   },
   "schema": "orbatlas/2",
   "structures": {
@@ -21,7 +21,7 @@
       "accesses": [
         {
           "access": "read",
-          "at": "0x1a056",
+          "at": "0x1bbd2",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 8,
@@ -43,7 +43,7 @@
     "libSceAudioOut:WOfIge9NmBA:arg1": {
       "accesses": [],
       "caller_writes": {
-        "assumes": "1397b01e0aff",
+        "assumes": "eff494ef4626",
         "method": "568ce544c4b9",
         "sites": 2,
         "task": "ABI-24",
@@ -83,9 +83,9 @@
     "libSceAudioOut:b+uAV89IlxE:arg2": {
       "accesses": [],
       "caller_writes": {
-        "assumes": "1397b01e0aff",
+        "assumes": "eff494ef4626",
         "method": "568ce544c4b9",
-        "sites": 6,
+        "sites": 5,
         "task": "ABI-24",
         "writes": [
           {
@@ -96,7 +96,7 @@
           },
           {
             "offset": 0,
-            "sites": 3,
+            "sites": 2,
             "values": ["0000000000000000000000000000000000000000000000000000000000000000"],
             "width": 32
           },
@@ -110,7 +110,7 @@
           {
             "import_value": true,
             "offset": 32,
-            "sites": 3,
+            "sites": 2,
             "values": ["0038003900000000"],
             "width": 8
           }
@@ -136,7 +136,7 @@
       "accesses": [
         {
           "access": "read",
-          "at": "0x3dc0",
+          "at": "0x3d60",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 0,
@@ -146,7 +146,7 @@
         },
         {
           "access": "read",
-          "at": "0x3e64",
+          "at": "0x3de9",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 0,
@@ -156,7 +156,7 @@
         },
         {
           "access": "read",
-          "at": "0x3de9",
+          "at": "0x3d84",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 4,
@@ -166,7 +166,7 @@
         },
         {
           "access": "read",
-          "at": "0x3e0a",
+          "at": "0x3d97",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 8,
@@ -176,7 +176,7 @@
         },
         {
           "access": "read",
-          "at": "0x3e1f",
+          "at": "0x3daa",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 12,
@@ -186,7 +186,7 @@
         },
         {
           "access": "read",
-          "at": "0x3e68",
+          "at": "0x3ded",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 12,
@@ -196,7 +196,7 @@
         },
         {
           "access": "read",
-          "at": "0x3e34",
+          "at": "0x3dbd",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 16,
@@ -206,7 +206,7 @@
         },
         {
           "access": "read",
-          "at": "0x3e49",
+          "at": "0x3dd0",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 20,
@@ -216,7 +216,7 @@
         },
         {
           "access": "read",
-          "at": "0x3e5e",
+          "at": "0x3de3",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 24,
@@ -233,45 +233,6 @@
       "not_established": {
         "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
         "write_extent": "no write through this argument was seen, so there is no write extent. access_extent is a lower bound of the size and nothing here bounds it from above. A read extent needs the page-boundary search (ABI-9)"
-      }
-    },
-    "libSceAudioOut:oPLghhAWgMM:arg3": {
-      "accesses": [],
-      "caller_writes": {
-        "assumes": "1397b01e0aff",
-        "method": "568ce544c4b9",
-        "sites": 1,
-        "task": "ABI-24",
-        "writes": [
-          {
-            "offset": 0,
-            "sites": 1,
-            "values": ["00000000000000000000000000000000"],
-            "width": 16
-          },
-          {
-            "offset": 12,
-            "sites": 1,
-            "values": ["00000000000000000000000000000000"],
-            "width": 16
-          },
-          {
-            "import_value": true,
-            "offset": 40,
-            "sites": 1,
-            "values": ["0038003900000000"],
-            "width": 8
-          }
-        ]
-      },
-      "from": {
-        "arg": 3,
-        "function_nid": "oPLghhAWgMM"
-      },
-      "holes": [],
-      "not_established": {
-        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
-        "size": "no access through this argument was seen in the callee, so nothing bounds its size; caller_writes lists what callers wrote there"
       }
     }
   }

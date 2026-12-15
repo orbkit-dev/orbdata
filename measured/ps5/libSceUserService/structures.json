@@ -5,10 +5,10 @@
   "methods": {
     "06099973a85b": "write extent of the accesses above: the highest offset written plus the width of that write. An extent, not a sizeof",
     "0c6093a400d5": "access extent of the accesses above: the highest offset any access reached, a read, a write or an execute, plus the width of that access. An extent, not a sizeof",
-    "1397b01e0aff": "what a caller wrote before passing a pointer is what that caller passes, on the path the run took. ⚠ A neighbouring local of the caller's is indistinguishable from a field, so a write here may belong to another object; one many callers agree on is stronger. Never a size: nothing here says where the object ends. Callers: system modules, /system/common/lib, PS5 firmware 7.00",
     "3aba566b230e": "the object begins at the pointer the function was given, and every access the run made through it lies inside it, so this bounds the structure from below. ⚠ Only from below: a read shows the object reaches that far, never where it ends, so this is never asserted as a size",
     "568ce544c4b9": "each caller run to its call site with every instruction's writes recorded; for an argument register pointing at the caller's stack or module, every write into the 512 bytes after the pointer that no later write wholly covered, as the bytes held it at the call. Aggregated over call sites by offset and width",
     "ef73e97721bf": "sigprobe: one access through this pointer argument, aimed at a trapped region (reproduce)",
+    "eff494ef4626": "what a caller wrote before passing a pointer is what that caller passes, on the path the run took. ⚠ A neighbouring local of the caller's is indistinguishable from a field, so a write here may belong to another object; one many callers agree on is stronger. Never a size: nothing here says where the object ends. Callers: system modules, /system/common/lib, PS5 firmware 13.60",
     "fb5f6a49aef7": "the object begins at the pointer the function was given, and the call wrote every field it had a value for. A field this call had no value for is not written and does not extend the extent, so this bounds the structure from below"
   },
   "schema": "orbatlas/2",
@@ -16,7 +16,7 @@
     "libSceUserService:5EiQCnL2G1Y:arg0": {
       "accesses": [],
       "caller_writes": {
-        "assumes": "1397b01e0aff",
+        "assumes": "eff494ef4626",
         "method": "568ce544c4b9",
         "sites": 18,
         "task": "ABI-24",
@@ -25,14 +25,14 @@
             "by_callee": true,
             "offset": 0,
             "sites": 1,
-            "values": ["0050733a02000000"],
+            "values": ["0030753a02000000"],
             "width": 8
           },
           {
             "import_value": true,
             "offset": 80,
             "sites": 18,
-            "values": ["0038003900000000", "0048003900000000", "0058003900000000", "0078003900000000"],
+            "values": ["0038003900000000", "0048003900000000", "0078003900000000"],
             "width": 8
           }
         ]
@@ -50,7 +50,7 @@
     "libSceUserService:6dfDreosXGY:arg1": {
       "accesses": [],
       "caller_writes": {
-        "assumes": "1397b01e0aff",
+        "assumes": "eff494ef4626",
         "method": "568ce544c4b9",
         "sites": 13,
         "task": "ABI-24",
@@ -62,30 +62,17 @@
             "width": 8
           },
           {
-            "offset": 0,
-            "sites": 8,
-            "values": ["00000000000000000000000000000000"],
-            "width": 16
-          },
-          {
             "offset": 8,
-            "sites": 10,
+            "sites": 2,
             "values": ["00"],
             "width": 1
           },
           {
             "import_value": true,
             "offset": 8,
-            "sites": 1,
-            "values": ["0038003900000000"],
+            "sites": 9,
+            "values": ["0000000000000000", "0038003900000000"],
             "width": 8
-          },
-          {
-            "by_callee": true,
-            "offset": 15,
-            "sites": 8,
-            "values": ["00"],
-            "width": 1
           },
           {
             "offset": 16,
@@ -96,72 +83,36 @@
           {
             "offset": 24,
             "sites": 8,
-            "values": ["00000000000000000f00000000000000"],
+            "values": ["0f00000000000000"],
+            "width": 8
+          },
+          {
+            "offset": 32,
+            "sites": 4,
+            "values": ["7363655f62755f00"],
+            "width": 8
+          },
+          {
+            "offset": 32,
+            "sites": 4,
+            "values": ["7363655f62755f00000000000000000007000000000000000f00000000000000"],
+            "width": 32
+          },
+          {
+            "offset": 40,
+            "sites": 4,
+            "values": ["00000000000000000700000000000000"],
             "width": 16
           },
           {
-            "offset": 48,
-            "sites": 8,
-            "values": ["00000000000000000000000000000000"],
-            "width": 16
+            "offset": 56,
+            "sites": 4,
+            "values": ["0f00000000000000"],
+            "width": 8
           },
           {
             "offset": 64,
             "sites": 8,
-            "values": ["0000000000000000", "0700000000000000"],
-            "width": 8
-          },
-          {
-            "offset": 72,
-            "sites": 8,
-            "values": ["0700000000000000", "0f00000000000000"],
-            "width": 8
-          },
-          {
-            "offset": 80,
-            "sites": 4,
-            "values": ["0f00000000000000"],
-            "width": 8
-          },
-          {
-            "offset": 80,
-            "sites": 4,
-            "values": ["00000000000000000000000000000000"],
-            "width": 16
-          },
-          {
-            "offset": 88,
-            "sites": 4,
-            "values": ["00"],
-            "width": 1
-          },
-          {
-            "offset": 96,
-            "sites": 4,
-            "values": ["00"],
-            "width": 1
-          },
-          {
-            "offset": 96,
-            "sites": 4,
-            "values": ["0000000000000000"],
-            "width": 8
-          },
-          {
-            "offset": 104,
-            "sites": 4,
-            "values": ["0700000000000000"],
-            "width": 8
-          },
-          {
-            "offset": 112,
-            "sites": 4,
-            "values": ["0f00000000000000"],
-            "width": 8
-          },
-          {
-            "offset": 128,
-            "sites": 4,
             "values": ["00"],
             "width": 1
           }
@@ -180,7 +131,7 @@
     "libSceUserService:CdWp0oHWGr0:arg0": {
       "accesses": [],
       "caller_writes": {
-        "assumes": "1397b01e0aff",
+        "assumes": "eff494ef4626",
         "method": "568ce544c4b9",
         "sites": 2,
         "task": "ABI-24",
@@ -193,9 +144,10 @@
           },
           {
             "by_callee": true,
+            "import_value": true,
             "offset": 4,
-            "sites": 1,
-            "values": ["00000000ffffffff"],
+            "sites": 2,
+            "values": ["00000000ffffffff", "0038003900000000"],
             "width": 8
           },
           {
@@ -217,13 +169,6 @@
             "width": 32
           },
           {
-            "import_value": true,
-            "offset": 28,
-            "sites": 1,
-            "values": ["0038003900000000"],
-            "width": 8
-          },
-          {
             "offset": 52,
             "sites": 1,
             "values": ["0000000000000000000000000000000000000000000000000000000000000000"],
@@ -242,14 +187,14 @@
             "width": 32
           },
           {
-            "offset": 148,
+            "offset": 140,
             "sites": 1,
-            "values": ["0000000000000000"],
-            "width": 8
+            "values": ["0000000000000000000000000000000000000000000000000000000000000000"],
+            "width": 32
           },
           {
             "import_value": true,
-            "offset": 156,
+            "offset": 180,
             "sites": 1,
             "values": ["0088003900000000"],
             "width": 8
@@ -276,7 +221,7 @@
       "accesses": [
         {
           "access": "write",
-          "at": "0xa927",
+          "at": "0xacb7",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 0,
@@ -304,7 +249,7 @@
     "libSceUserService:Ta52bXx5Tek:arg1": {
       "accesses": [],
       "caller_writes": {
-        "assumes": "1397b01e0aff",
+        "assumes": "eff494ef4626",
         "method": "568ce544c4b9",
         "sites": 1,
         "task": "ABI-24",
@@ -337,7 +282,7 @@
     "libSceUserService:eNb53LQJmIM:arg0": {
       "accesses": [],
       "caller_writes": {
-        "assumes": "1397b01e0aff",
+        "assumes": "eff494ef4626",
         "method": "568ce544c4b9",
         "sites": 1,
         "task": "ABI-24",
@@ -363,7 +308,7 @@
     "libSceUserService:fPhymKNvK-A:arg0": {
       "accesses": [],
       "caller_writes": {
-        "assumes": "1397b01e0aff",
+        "assumes": "eff494ef4626",
         "method": "568ce544c4b9",
         "sites": 3,
         "task": "ABI-24",
@@ -463,43 +408,43 @@
           {
             "offset": 440,
             "sites": 1,
-            "values": ["000000000000000000000000000000000000000000000000bb88021000000000"],
+            "values": ["0000000000000000000000000000000000000000000000009e81021000000000"],
             "width": 32
           },
           {
             "offset": 464,
             "sites": 1,
-            "values": ["bb88021000000000"],
+            "values": ["9e81021000000000"],
             "width": 8
           },
           {
             "offset": 472,
             "sites": 1,
-            "values": ["bb88021000000000"],
+            "values": ["9e81021000000000"],
             "width": 8
           },
           {
             "offset": 480,
             "sites": 1,
-            "values": ["e0ed0f3800000000"],
+            "values": ["00ee0f3800000000"],
             "width": 8
           },
           {
             "offset": 488,
             "sites": 1,
-            "values": ["c0ed0f3800000000"],
+            "values": ["e0ed0f3800000000"],
             "width": 8
           },
           {
             "offset": 496,
             "sites": 1,
-            "values": ["a0ed0f3800000000"],
+            "values": ["c0ed0f3800000000"],
             "width": 8
           },
           {
             "offset": 504,
             "sites": 1,
-            "values": ["4986021000000000"],
+            "values": ["8b89021000000000"],
             "width": 8
           }
         ]
@@ -524,7 +469,7 @@
       "accesses": [
         {
           "access": "read",
-          "at": "0x2735",
+          "at": "0x2855",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 0,
@@ -546,7 +491,7 @@
     "libSceUserService:uAPBw-7641s:arg0": {
       "accesses": [],
       "caller_writes": {
-        "assumes": "1397b01e0aff",
+        "assumes": "eff494ef4626",
         "method": "568ce544c4b9",
         "sites": 1,
         "task": "ABI-24",

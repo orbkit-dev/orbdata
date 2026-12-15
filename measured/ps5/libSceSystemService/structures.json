@@ -5,10 +5,10 @@
   "methods": {
     "06099973a85b": "write extent of the accesses above: the highest offset written plus the width of that write. An extent, not a sizeof",
     "0c6093a400d5": "access extent of the accesses above: the highest offset any access reached, a read, a write or an execute, plus the width of that access. An extent, not a sizeof",
-    "1397b01e0aff": "what a caller wrote before passing a pointer is what that caller passes, on the path the run took. ⚠ A neighbouring local of the caller's is indistinguishable from a field, so a write here may belong to another object; one many callers agree on is stronger. Never a size: nothing here says where the object ends. Callers: system modules, /system/common/lib, PS5 firmware 7.00",
     "3aba566b230e": "the object begins at the pointer the function was given, and every access the run made through it lies inside it, so this bounds the structure from below. ⚠ Only from below: a read shows the object reaches that far, never where it ends, so this is never asserted as a size",
     "568ce544c4b9": "each caller run to its call site with every instruction's writes recorded; for an argument register pointing at the caller's stack or module, every write into the 512 bytes after the pointer that no later write wholly covered, as the bytes held it at the call. Aggregated over call sites by offset and width",
     "ef73e97721bf": "sigprobe: one access through this pointer argument, aimed at a trapped region (reproduce)",
+    "eff494ef4626": "what a caller wrote before passing a pointer is what that caller passes, on the path the run took. ⚠ A neighbouring local of the caller's is indistinguishable from a field, so a write here may belong to another object; one many callers agree on is stronger. Never a size: nothing here says where the object ends. Callers: system modules, /system/common/lib, PS5 firmware 13.60",
     "fb5f6a49aef7": "the object begins at the pointer the function was given, and the call wrote every field it had a value for. A field this call had no value for is not written and does not extend the extent, so this bounds the structure from below"
   },
   "schema": "orbatlas/2",
@@ -16,29 +16,29 @@
     "libSceSystemService:0cl8SuwosPQ:arg2": {
       "accesses": [],
       "caller_writes": {
-        "assumes": "1397b01e0aff",
+        "assumes": "eff494ef4626",
         "method": "568ce544c4b9",
-        "sites": 2,
+        "sites": 3,
         "task": "ABI-24",
         "writes": [
           {
             "offset": 0,
-            "sites": 2,
-            "values": ["60ea0f3800000000", "70ea0f3800000000"],
+            "sites": 3,
+            "values": ["90ea0f3800000000", "a0ea0f3800000000"],
             "width": 8
           },
           {
             "offset": 0,
-            "sites": 2,
+            "sites": 3,
             "values": [
-              "60ea0f3800000000000000000000000000000000000000000000000000000000",
-              "70ea0f3800000000000000000000000000000000000000000000000000000000"
+              "90ea0f3800000000000000000000000000000000000000000000000000000000",
+              "a0ea0f3800000000000000000000000000000000000000000000000000000000"
             ],
             "width": 32
           },
           {
             "offset": 16,
-            "sites": 2,
+            "sites": 3,
             "values": ["0000000000000000000000000000000000000000000000000000000000000000"],
             "width": 32
           }
@@ -64,7 +64,7 @@
       "accesses": [
         {
           "access": "read",
-          "at": "0x5890",
+          "at": "0x53a6",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 4,
@@ -74,7 +74,7 @@
         },
         {
           "access": "read",
-          "at": "0x58b0",
+          "at": "0x53d4",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 12,
@@ -84,7 +84,7 @@
         },
         {
           "access": "read",
-          "at": "0x58b8",
+          "at": "0x53dc",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 24,
@@ -94,7 +94,7 @@
         },
         {
           "access": "read",
-          "at": "0x58c0",
+          "at": "0x53e4",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 32,
@@ -104,7 +104,7 @@
         },
         {
           "access": "read",
-          "at": "0x58cb",
+          "at": "0x53ef",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 68,
@@ -114,9 +114,9 @@
         }
       ],
       "caller_writes": {
-        "assumes": "1397b01e0aff",
+        "assumes": "eff494ef4626",
         "method": "568ce544c4b9",
-        "sites": 2,
+        "sites": 3,
         "task": "ABI-24",
         "writes": [
           {
@@ -124,6 +124,12 @@
             "sites": 2,
             "values": ["90000000"],
             "width": 4
+          },
+          {
+            "offset": 0,
+            "sites": 1,
+            "values": ["900000000000000001000000ffffffff"],
+            "width": 16
           },
           {
             "offset": 0,
@@ -145,21 +151,27 @@
           },
           {
             "offset": 16,
-            "sites": 2,
+            "sites": 1,
             "values": ["00000000"],
             "width": 4
           },
           {
             "offset": 16,
-            "sites": 1,
+            "sites": 2,
             "values": ["0000000000000000000000000000000000000000000000000000000000000000"],
             "width": 32
           },
           {
             "offset": 24,
-            "sites": 2,
+            "sites": 1,
             "values": ["0000000000000000"],
             "width": 8
+          },
+          {
+            "offset": 32,
+            "sites": 1,
+            "values": ["00000000"],
+            "width": 4
           },
           {
             "offset": 32,
@@ -168,8 +180,14 @@
             "width": 32
           },
           {
+            "offset": 36,
+            "sites": 3,
+            "values": ["00"],
+            "width": 1
+          },
+          {
             "offset": 48,
-            "sites": 1,
+            "sites": 2,
             "values": ["0000000000000000000000000000000000000000000000000000000000000000"],
             "width": 32
           },
@@ -180,8 +198,14 @@
             "width": 32
           },
           {
-            "offset": 80,
+            "offset": 68,
             "sites": 1,
+            "values": ["00000000"],
+            "width": 4
+          },
+          {
+            "offset": 80,
+            "sites": 2,
             "values": ["0000000000000000000000000000000000000000000000000000000000000000"],
             "width": 32
           },
@@ -193,20 +217,20 @@
           },
           {
             "offset": 112,
-            "sites": 2,
+            "sites": 3,
             "values": ["0000000000000000000000000000000000000000000000000000000000000000"],
             "width": 32
           },
           {
             "import_value": true,
             "offset": 296,
-            "sites": 1,
-            "values": ["0078013900000000"],
+            "sites": 2,
+            "values": ["0078063900000000", "00a8003900000000"],
             "width": 8
           },
           {
             "import_value": true,
-            "offset": 320,
+            "offset": 304,
             "sites": 1,
             "values": ["00a8033900000000"],
             "width": 8
@@ -226,7 +250,7 @@
     "libSceSystemService:1n37q1Bvc5Y:arg0": {
       "accesses": [],
       "caller_writes": {
-        "assumes": "1397b01e0aff",
+        "assumes": "eff494ef4626",
         "method": "568ce544c4b9",
         "sites": 2,
         "task": "ABI-24",
@@ -270,9 +294,9 @@
           },
           {
             "import_value": true,
-            "offset": 160,
+            "offset": 144,
             "sites": 1,
-            "values": ["00d80f3900000000"],
+            "values": ["0048123900000000"],
             "width": 8
           }
         ]
@@ -297,7 +321,7 @@
       "accesses": [
         {
           "access": "write",
-          "at": "0x14007",
+          "at": "0x13c17",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 0,
@@ -306,6 +330,399 @@
           "zero": true
         }
       ],
+      "caller_writes": {
+        "assumes": "eff494ef4626",
+        "method": "568ce544c4b9",
+        "sites": 4,
+        "task": "ABI-24",
+        "writes": [
+          {
+            "offset": 0,
+            "sites": 4,
+            "values": ["00"],
+            "width": 1
+          },
+          {
+            "by_callee": true,
+            "offset": 0,
+            "sites": 2,
+            "values": ["00ffffffffffffff"],
+            "width": 8
+          },
+          {
+            "by_callee": true,
+            "offset": 1,
+            "sites": 2,
+            "values": ["0000803700000000000080370000000000008037000000000000803700000000"],
+            "width": 32
+          },
+          {
+            "by_callee": true,
+            "offset": 8,
+            "sites": 2,
+            "values": ["0000000000000000"],
+            "width": 8
+          },
+          {
+            "by_callee": true,
+            "offset": 16,
+            "sites": 2,
+            "values": ["0000000000000000"],
+            "width": 8
+          },
+          {
+            "by_callee": true,
+            "offset": 24,
+            "sites": 2,
+            "values": ["01"],
+            "width": 1
+          },
+          {
+            "offset": 32,
+            "sites": 2,
+            "values": ["ffffffffffffffff0000000000000000"],
+            "width": 16
+          },
+          {
+            "by_callee": true,
+            "offset": 33,
+            "sites": 2,
+            "values": ["0000803700000000000080370000000000008037000000000000803700000000"],
+            "width": 32
+          },
+          {
+            "offset": 41,
+            "sites": 2,
+            "values": ["00000000000000000000000000000001"],
+            "width": 16
+          },
+          {
+            "by_callee": true,
+            "offset": 65,
+            "sites": 2,
+            "values": ["ffffffffffffffff"],
+            "width": 8
+          },
+          {
+            "offset": 72,
+            "sites": 2,
+            "values": ["38e72d1000000000", "48e7461000000000"],
+            "width": 8
+          },
+          {
+            "by_callee": true,
+            "offset": 73,
+            "sites": 2,
+            "values": ["0000000000000000"],
+            "width": 8
+          },
+          {
+            "by_callee": true,
+            "offset": 80,
+            "sites": 2,
+            "values": ["a00e471000000000", "c8fc2d1000000000"],
+            "width": 8
+          },
+          {
+            "by_callee": true,
+            "offset": 81,
+            "sites": 2,
+            "values": ["0000000000000000"],
+            "width": 8
+          },
+          {
+            "by_callee": true,
+            "offset": 88,
+            "sites": 2,
+            "values": ["00"],
+            "width": 1
+          },
+          {
+            "by_callee": true,
+            "offset": 89,
+            "sites": 2,
+            "values": ["01"],
+            "width": 1
+          },
+          {
+            "by_callee": true,
+            "offset": 96,
+            "sites": 2,
+            "values": ["00000000000000000000000000000000"],
+            "width": 16
+          },
+          {
+            "offset": 97,
+            "sites": 2,
+            "values": ["98e72d1000000000", "a8e7461000000000"],
+            "width": 8
+          },
+          {
+            "by_callee": true,
+            "offset": 105,
+            "sites": 2,
+            "values": ["a00e471000000000", "c8fc2d1000000000"],
+            "width": 8
+          },
+          {
+            "offset": 112,
+            "sites": 2,
+            "values": ["58e72d1000000000", "68e7461000000000"],
+            "width": 8
+          },
+          {
+            "by_callee": true,
+            "offset": 113,
+            "sites": 2,
+            "values": ["00"],
+            "width": 1
+          },
+          {
+            "by_callee": true,
+            "offset": 120,
+            "sites": 2,
+            "values": ["2010471000000000", "48fe2d1000000000"],
+            "width": 8
+          },
+          {
+            "by_callee": true,
+            "offset": 121,
+            "sites": 2,
+            "values": ["00000000000000000000000000000000"],
+            "width": 16
+          },
+          {
+            "by_callee": true,
+            "offset": 128,
+            "sites": 2,
+            "values": ["0000000000000000"],
+            "width": 8
+          },
+          {
+            "by_callee": true,
+            "offset": 136,
+            "sites": 2,
+            "values": ["2010471000000000", "48fe2d1000000000"],
+            "width": 8
+          },
+          {
+            "offset": 137,
+            "sites": 2,
+            "values": ["b8e72d1000000000", "c8e7461000000000"],
+            "width": 8
+          },
+          {
+            "by_callee": true,
+            "offset": 144,
+            "sites": 2,
+            "values": ["0000000000000000"],
+            "width": 8
+          },
+          {
+            "offset": 145,
+            "sites": 2,
+            "values": ["00"],
+            "width": 1
+          },
+          {
+            "offset": 152,
+            "sites": 2,
+            "values": ["0000000000000000"],
+            "width": 8
+          },
+          {
+            "by_callee": true,
+            "offset": 153,
+            "sites": 2,
+            "values": ["2010471000000000", "48fe2d1000000000"],
+            "width": 8
+          },
+          {
+            "offset": 159,
+            "sites": 2,
+            "values": ["00000000"],
+            "width": 4
+          },
+          {
+            "by_callee": true,
+            "offset": 161,
+            "sites": 2,
+            "values": ["0000000000000000"],
+            "width": 8
+          },
+          {
+            "offset": 164,
+            "sites": 2,
+            "values": ["00000000"],
+            "width": 4
+          },
+          {
+            "offset": 167,
+            "sites": 2,
+            "values": ["00000000"],
+            "width": 4
+          },
+          {
+            "by_callee": true,
+            "offset": 169,
+            "sites": 2,
+            "values": ["2010471000000000", "48fe2d1000000000"],
+            "width": 8
+          },
+          {
+            "offset": 176,
+            "sites": 2,
+            "values": ["0000000000000000"],
+            "width": 8
+          },
+          {
+            "by_callee": true,
+            "offset": 177,
+            "sites": 2,
+            "values": ["0000000000000000"],
+            "width": 8
+          },
+          {
+            "offset": 184,
+            "sites": 2,
+            "values": ["00000000"],
+            "width": 4
+          },
+          {
+            "offset": 185,
+            "sites": 2,
+            "values": ["00"],
+            "width": 1
+          },
+          {
+            "offset": 188,
+            "sites": 2,
+            "values": ["0000"],
+            "width": 2
+          },
+          {
+            "offset": 189,
+            "sites": 2,
+            "values": ["00000000000000000000000000000000"],
+            "width": 16
+          },
+          {
+            "offset": 192,
+            "sites": 2,
+            "values": ["78e72d1000000000", "88e7461000000000"],
+            "width": 8
+          },
+          {
+            "offset": 200,
+            "sites": 2,
+            "values": ["00000000000000000000000000000000"],
+            "width": 16
+          },
+          {
+            "offset": 205,
+            "sites": 2,
+            "values": ["0000"],
+            "width": 2
+          },
+          {
+            "by_callee": true,
+            "offset": 209,
+            "sites": 2,
+            "values": ["a00e471000000000", "c8fc2d1000000000"],
+            "width": 8
+          },
+          {
+            "offset": 216,
+            "sites": 2,
+            "values": ["0000000000000000"],
+            "width": 8
+          },
+          {
+            "by_callee": true,
+            "offset": 217,
+            "sites": 2,
+            "values": ["00"],
+            "width": 1
+          },
+          {
+            "offset": 224,
+            "sites": 2,
+            "values": ["02000000"],
+            "width": 4
+          },
+          {
+            "by_callee": true,
+            "offset": 225,
+            "sites": 2,
+            "values": ["00000000000000000000000000000000"],
+            "width": 16
+          },
+          {
+            "offset": 228,
+            "sites": 2,
+            "values": ["0202"],
+            "width": 2
+          },
+          {
+            "offset": 232,
+            "sites": 2,
+            "values": ["00000000000000000000000000000000"],
+            "width": 16
+          },
+          {
+            "offset": 241,
+            "sites": 2,
+            "values": ["0000000000000000"],
+            "width": 8
+          },
+          {
+            "offset": 245,
+            "sites": 2,
+            "values": ["0000000000000000"],
+            "width": 8
+          },
+          {
+            "offset": 249,
+            "sites": 2,
+            "values": ["00000000"],
+            "width": 4
+          },
+          {
+            "by_callee": true,
+            "offset": 256,
+            "sites": 2,
+            "values": ["0000803700000000000080370000000000008037000000000000803700000000"],
+            "width": 32
+          },
+          {
+            "offset": 257,
+            "sites": 2,
+            "values": ["00008037"],
+            "width": 4
+          },
+          {
+            "import_value": true,
+            "offset": 265,
+            "sites": 2,
+            "values": ["0058013900000000"],
+            "width": 8
+          },
+          {
+            "by_callee": true,
+            "offset": 288,
+            "sites": 2,
+            "values": ["0000803700000000000080370000000000008037000000000000803700000000"],
+            "width": 32
+          },
+          {
+            "import_value": true,
+            "offset": 320,
+            "sites": 2,
+            "values": ["0058013900000000"],
+            "width": 8
+          }
+        ]
+      },
       "from": {
         "arg": 0,
         "function_nid": "Getl+RqEhVQ"
@@ -332,7 +749,7 @@
       "accesses": [
         {
           "access": "write",
-          "at": "0x3037",
+          "at": "0x31bd",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 0,
@@ -342,7 +759,7 @@
         },
         {
           "access": "write",
-          "at": "0x303d",
+          "at": "0x31c3",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 8,
@@ -377,7 +794,7 @@
       "accesses": [
         {
           "access": "write",
-          "at": "0x235f",
+          "at": "0x2498",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 0,
@@ -387,7 +804,7 @@
         },
         {
           "access": "write",
-          "at": "0x2367",
+          "at": "0x24a3",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 8,
@@ -428,7 +845,7 @@
       "accesses": [
         {
           "access": "read",
-          "at": "0x3edf",
+          "at": "0x3d8e",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 0,
@@ -457,7 +874,7 @@
       "accesses": [
         {
           "access": "read",
-          "at": "0x1a6f",
+          "at": "0x1b05",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 0,
@@ -486,7 +903,7 @@
       "accesses": [
         {
           "access": "read",
-          "at": "0x52a0",
+          "at": "0x4dc0",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 4,
@@ -496,7 +913,7 @@
         },
         {
           "access": "read",
-          "at": "0x52a6",
+          "at": "0x4dc6",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 8,
@@ -506,7 +923,7 @@
         },
         {
           "access": "read",
-          "at": "0x52ac",
+          "at": "0x4dcc",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 16,
@@ -535,7 +952,7 @@
       "accesses": [
         {
           "access": "write",
-          "at": "0x2eae",
+          "at": "0x302e",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 0,
@@ -545,7 +962,7 @@
         },
         {
           "access": "write",
-          "at": "0x2ea4",
+          "at": "0x3024",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 8,
@@ -555,7 +972,7 @@
         },
         {
           "access": "write",
-          "at": "0x2eb5",
+          "at": "0x3035",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 12,
@@ -565,7 +982,7 @@
         },
         {
           "access": "write",
-          "at": "0x2ea9",
+          "at": "0x3029",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 32,
@@ -600,7 +1017,7 @@
       "accesses": [
         {
           "access": "write",
-          "at": "0x691",
+          "at": "0x692",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 0,
@@ -610,7 +1027,7 @@
         },
         {
           "access": "write",
-          "at": "0x65e",
+          "at": "0x670",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 0,
@@ -620,7 +1037,7 @@
         },
         {
           "access": "write",
-          "at": "0x6c3",
+          "at": "0x6ca",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 4,
@@ -630,7 +1047,7 @@
         },
         {
           "access": "write",
-          "at": "0x659",
+          "at": "0x66b",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 32,
@@ -640,7 +1057,7 @@
         },
         {
           "access": "write",
-          "at": "0x654",
+          "at": "0x666",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 64,
@@ -650,7 +1067,7 @@
         },
         {
           "access": "write",
-          "at": "0x64f",
+          "at": "0x661",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 96,
@@ -660,7 +1077,7 @@
         },
         {
           "access": "write",
-          "at": "0x662",
+          "at": "0x674",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 128,
@@ -670,16 +1087,138 @@
         }
       ],
       "caller_writes": {
-        "assumes": "1397b01e0aff",
+        "assumes": "eff494ef4626",
         "method": "568ce544c4b9",
-        "sites": 2,
+        "sites": 4,
         "task": "ABI-24",
         "writes": [
+          {
+            "offset": 0,
+            "sites": 1,
+            "values": ["0000000000000000000000000000000000000000000000000000000000000000"],
+            "width": 32
+          },
+          {
+            "offset": 32,
+            "sites": 1,
+            "values": ["0000000000000000000000000000000000000000000000000000000000000000"],
+            "width": 32
+          },
+          {
+            "offset": 64,
+            "sites": 1,
+            "values": ["0000000000000000000000000000000000000000000000000000000000000000"],
+            "width": 32
+          },
+          {
+            "offset": 96,
+            "sites": 1,
+            "values": ["0000000000000000000000000000000000000000000000000000000000000000"],
+            "width": 32
+          },
+          {
+            "offset": 128,
+            "sites": 1,
+            "values": ["0000000000000000"],
+            "width": 8
+          },
           {
             "import_value": true,
             "offset": 136,
             "sites": 2,
-            "values": ["00b8023900000000", "00e8003900000000"],
+            "values": ["00a8023900000000", "00e8003900000000"],
+            "width": 8
+          },
+          {
+            "import_value": true,
+            "offset": 144,
+            "sites": 1,
+            "values": ["0048123900000000"],
+            "width": 8
+          },
+          {
+            "by_callee": true,
+            "offset": 160,
+            "sites": 1,
+            "values": ["0000000000000000"],
+            "width": 8
+          },
+          {
+            "by_callee": true,
+            "offset": 168,
+            "sites": 1,
+            "values": ["00000000"],
+            "width": 4
+          },
+          {
+            "by_callee": true,
+            "offset": 172,
+            "sites": 1,
+            "values": ["00000000"],
+            "width": 4
+          },
+          {
+            "by_callee": true,
+            "offset": 176,
+            "sites": 1,
+            "values": ["00000000"],
+            "width": 4
+          },
+          {
+            "by_callee": true,
+            "offset": 180,
+            "sites": 1,
+            "values": ["00000000"],
+            "width": 4
+          },
+          {
+            "by_callee": true,
+            "offset": 184,
+            "sites": 1,
+            "values": ["0000000000000000"],
+            "width": 8
+          },
+          {
+            "by_callee": true,
+            "offset": 192,
+            "sites": 1,
+            "values": ["0000000000000000"],
+            "width": 8
+          },
+          {
+            "by_callee": true,
+            "offset": 200,
+            "sites": 1,
+            "values": ["00000000"],
+            "width": 4
+          },
+          {
+            "by_callee": true,
+            "offset": 208,
+            "sites": 1,
+            "values": ["00000000000000000000000000000000"],
+            "width": 16
+          },
+          {
+            "by_callee": true,
+            "offset": 224,
+            "sites": 1,
+            "values": ["0000000000000000"],
+            "width": 8
+          },
+          {
+            "by_callee": true,
+            "offset": 368,
+            "sites": 1,
+            "values": ["78000000"],
+            "width": 4
+          },
+          {
+            "by_callee": true,
+            "import_value": true,
+            "offset": 376,
+            "sites": 1,
+            "values": ["0038013900000000"],
             "width": 8
           }
         ]
@@ -710,7 +1249,7 @@
       "accesses": [
         {
           "access": "read",
-          "at": "0x3d80",
+          "at": "0x3c3e",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 0,
@@ -732,23 +1271,23 @@
     "libSceSystemService:t5ShV0jWEFE:arg0": {
       "accesses": [],
       "caller_writes": {
-        "assumes": "1397b01e0aff",
+        "assumes": "eff494ef4626",
         "method": "568ce544c4b9",
-        "sites": 4,
+        "sites": 6,
         "task": "ABI-24",
         "writes": [
           {
             "import_value": true,
-            "offset": 144,
-            "sites": 2,
-            "values": ["0078013900000000", "00a8033900000000"],
+            "offset": 140,
+            "sites": 3,
+            "values": ["0078063900000000", "00a8003900000000", "00a8033900000000"],
             "width": 8
           },
           {
             "import_value": true,
-            "offset": 152,
-            "sites": 2,
-            "values": ["0078013900000000", "00a8033900000000"],
+            "offset": 148,
+            "sites": 3,
+            "values": ["0078063900000000", "00a8003900000000", "00a8033900000000"],
             "width": 8
           }
         ]
@@ -773,7 +1312,7 @@
       "accesses": [
         {
           "access": "read",
-          "at": "0x2eeb",
+          "at": "0x306a",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 16,
@@ -802,7 +1341,7 @@
       "accesses": [
         {
           "access": "read",
-          "at": "0xd0d",
+          "at": "0xd94",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 0,
@@ -831,7 +1370,7 @@
       "accesses": [
         {
           "access": "read",
-          "at": "0xc2e",
+          "at": "0xcba",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 0,
@@ -860,32 +1399,12 @@
       "accesses": [
         {
           "access": "write",
-          "at": "0x5706",
+          "at": "0x5229",
           "evidence": "observed",
           "method": "ef73e97721bf",
           "offset": 0,
           "task": "ABI-1",
-          "width": 8,
-          "zero": true
-        },
-        {
-          "access": "write",
-          "at": "0x570d",
-          "evidence": "observed",
-          "method": "ef73e97721bf",
-          "offset": 8,
-          "task": "ABI-1",
-          "width": 4,
-          "zero": true
-        },
-        {
-          "access": "write",
-          "at": "0x5714",
-          "evidence": "observed",
-          "method": "ef73e97721bf",
-          "offset": 12,
-          "task": "ABI-1",
-          "width": 4,
+          "width": 16,
           "zero": true
         }
       ],
