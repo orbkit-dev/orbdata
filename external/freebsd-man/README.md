@@ -29,4 +29,4 @@ takes (decision-41), every `#define` of that header whose name begins with the p
 pinned clang evaluates to an integer constant for amd64: its value, its name and its line. The
 decompiler and serve read the values from here; the gate holds them to the tree.
 
-The text is FreeBSD's, from its manual pages, under the BSD licence, at the commit each line names.
+The text is FreeBSD's, from its manual pages, under the terms in LICENSE-FreeBSD, at the commit each line names.
