@@ -1,0 +1,15 @@
+# Models' names for libkernel's code, read in the decompiler. WRITTEN BY MODELS: "claude-opus-5-5".
+# ⚠ They hold for the one image whose sha256 is below, and reach no header (decision-38).
+schema: "orbatlas-annotations/1"
+library: "libkernel"
+image: {"path":"/system/common/lib/libkernel.sprx","sha256":"f89a698bf7a0082ec0e361cebf77e40c938196cd13d46016531f71d6ca760912"}
+
+functions:
+- {"address":"0x120","doc":"setlogin(2) stub: syscall 50 with the name in rdi. On failure (carry set) it jumps to the shared errno stub at 0xd4, which stores the error in errno and returns -1. On success it clears g_logname_valid so the next getlogin() asks the kernel again.","name":"setlogin_syscall","params":[{"name":"name","type":"const char *"}],"returns":"int32_t","sources":[{"at":"0x12a","for":["name"],"image":"libkernel.sprx","insn":"syscall","kind":"model-reading","model":"claude-opus-5-5"},{"at":"0x12a","for":["doc"],"image":"libkernel.sprx","insn":"syscall","kind":"model-reading","model":"claude-opus-5-5"},{"at":"0x12a","for":["prototype"],"image":"libkernel.sprx","insn":"syscall","kind":"model-reading","model":"claude-opus-5-5"}]}
+
+locals:
+- {"at":"0xd5","function":"0x120","name":"errno_ptr","register":"RAX","sources":[{"at":"0x13c","for":["name"],"image":"libkernel.sprx","insn":"lea rdx, [0xd4]","kind":"model-reading","model":"claude-opus-5-5"}]}
+- {"at":"0x12a","function":"0x120","name":"result","register":"RAX","sources":[{"at":"0x12a","for":["name"],"image":"libkernel.sprx","insn":"syscall","kind":"model-reading","model":"claude-opus-5-5"},{"at":"0x12a","for":["type"],"image":"libkernel.sprx","insn":"syscall","kind":"model-reading","model":"claude-opus-5-5"}],"type":"int32_t"}
+
+globals:
+- {"at":"0x75268","name":"g_logname_valid","size":4,"sources":[{"at":"0x135","for":["name","type"],"image":"libkernel.sprx","insn":"mov dword ptr [rdx], 0","kind":"model-reading","model":"claude-opus-5-5"}],"type":"int32_t"}
