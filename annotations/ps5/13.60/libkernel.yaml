@@ -10,6 +10,11 @@ functions:
 locals:
 - {"at":"0xd5","function":"0x120","name":"errno_ptr","register":"RAX","sources":[{"at":"0x13c","for":["name"],"image":"libkernel.sprx","insn":"lea rdx, [0xd4]","kind":"model-reading","model":"claude-opus-5-5"}]}
 - {"at":"0x12a","function":"0x120","name":"result","register":"RAX","sources":[{"at":"0x12a","for":["name"],"image":"libkernel.sprx","insn":"syscall","kind":"model-reading","model":"claude-opus-5-5"},{"at":"0x12a","for":["type"],"image":"libkernel.sprx","insn":"syscall","kind":"model-reading","model":"claude-opus-5-5"}],"type":"int32_t"}
+- {"at":"0xd5","function":"0x2a0","name":"errno_ptr","register":"RAX","sources":[{"at":"0x2af","for":["name"],"image":"libkernel.sprx","insn":"lea rcx, [0xd4]","kind":"model-reading","model":"claude-opus-5-5"}]}
+- {"at":"0x2aa","function":"0x2a0","name":"result","register":"RAX","sources":[{"at":"0x2aa","for":["name"],"image":"libkernel.sprx","insn":"syscall","kind":"model-reading","model":"claude-opus-5-5"},{"at":"0x2aa","for":["type"],"image":"libkernel.sprx","insn":"syscall","kind":"model-reading","model":"claude-opus-5-5"}],"type":"int32_t"}
 
 globals:
 - {"at":"0x75268","name":"g_logname_valid","size":4,"sources":[{"at":"0x135","for":["name","type"],"image":"libkernel.sprx","insn":"mov dword ptr [rdx], 0","kind":"model-reading","model":"claude-opus-5-5"}],"type":"int32_t"}
+
+reading_open:
+- {"function":"0x2a0","item":"variable:scp","reason":"The parameter name comes from libc's declaration int sigreturn(const ucontext_t *scp). It is a public name, and names/ holds no entry for this libc-declared export, so a model does not write it.","sources":[{"at":"0x2aa","for":["reason"],"image":"libkernel.sprx","insn":"syscall","kind":"model-reading","model":"claude-opus-5-5"}]}
