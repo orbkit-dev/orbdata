@@ -61,3 +61,16 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x154a7", "insn": "sar rdx, 7", "model": "claude-opus-5-5"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15474", "insn": "mov edi, 0xf", "model": "claude-opus-5-5"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15493", "insn": "imul rax, [rbp-0x20], 0xf4240", "model": "claude-opus-5-5"}
+- function: "sceKernelMprotect"
+  returns: "int32_t"
+  doc: "Changes the access protection of the memory range of len bytes that starts at addr to prot. The function passes the three arguments to mprotect unchanged and converts a failure to an SCE error code."
+  params:
+  - {"name": "addr", "type": "void *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15034", "insn": "call mprotect", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15034", "insn": "call mprotect", "model": "claude-opus-5-5"}]}
+  - {"name": "len", "type": "size_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15034", "insn": "call mprotect", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15034", "insn": "call mprotect", "model": "claude-opus-5-5"}]}
+  - {"name": "prot", "type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15034", "insn": "call mprotect", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15034", "insn": "call mprotect", "model": "claude-opus-5-5"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15034", "insn": "call mprotect", "model": "claude-opus-5-5"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15039", "insn": "test eax, eax", "model": "claude-opus-5-5"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15034", "insn": "call mprotect", "model": "claude-opus-5-5"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15046", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-5"}
