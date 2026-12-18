@@ -15,3 +15,13 @@ functions:
   - {"for": ["returns", "returns_doc"], "kind": "reading", "image": "libkernel.sprx", "at": "0x17909"}
   - {"for": ["doc"], "kind": "reading", "image": "libkernel.sprx", "at": "0x178d7"}
   - {"for": ["doc"], "kind": "reading", "image": "libkernel.sprx", "at": "0x17b48"}
+- function: "sceKernelError"
+  returns: "int32_t"
+  doc: "Converts an error number to a kernel error code by adding 0x80020000. Zero stays zero. The value is not checked."
+  params:
+  - {"name": "error", "type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15566", "insn": "test edi, edi", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15560", "insn": "lea eax, [rdi-0x7ffe0000]", "model": "claude-opus-5-5"}]}
+  returns_doc: "0 when error is 0, otherwise error + 0x80020000."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15560", "insn": "lea eax, [rdi-0x7ffe0000]", "model": "claude-opus-5-5"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15560", "insn": "lea eax, [rdi-0x7ffe0000]", "model": "claude-opus-5-5"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15568", "insn": "cmove eax, edi", "model": "claude-opus-5-5"}
