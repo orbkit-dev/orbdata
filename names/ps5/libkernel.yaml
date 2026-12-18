@@ -41,3 +41,15 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22124", "insn": "shrx rax, [rdi+rax*8+8], rsi", "model": "claude-opus-5-5"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22130", "insn": "xor eax, eax", "model": "claude-opus-5-5"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22115", "insn": "mov eax, 0x80020016", "model": "claude-opus-5-5"}
+- function: "sceKernelMunmap"
+  returns: "int32_t"
+  doc: "Removes the memory mappings in the range of len bytes that starts at addr. The function passes both arguments to munmap unchanged and converts a failure to an SCE error code."
+  params:
+  - {"name": "addr", "type": "void *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x150c4", "insn": "call munmap", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x150c4", "insn": "call munmap", "model": "claude-opus-5-5"}]}
+  - {"name": "len", "type": "size_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x150c4", "insn": "call munmap", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x150c4", "insn": "call munmap", "model": "claude-opus-5-5"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x150c4", "insn": "call munmap", "model": "claude-opus-5-5"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x150c9", "insn": "test eax, eax", "model": "claude-opus-5-5"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x150c4", "insn": "call munmap", "model": "claude-opus-5-5"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x150d6", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-5"}
