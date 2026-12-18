@@ -101,3 +101,11 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1540b", "insn": "call gettimeofday", "model": "claude-opus-5-5"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15423", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-5"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15416", "insn": "mov eax, 0x8002000e", "model": "claude-opus-5-5"}
+- function: "sceKernelGetProcessTimeCounter"
+  returns: "uint64_t"
+  doc: "Returns the time stamp counter of the processor minus a base value that the library keeps for the process. When the base value changes while the function reads the counter, the function reads both again."
+  returns_doc: "Number of counter ticks since the base value."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c32b", "insn": "add rax, rdx", "model": "claude-opus-5-5"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c328", "insn": "sub rax, rcx", "model": "claude-opus-5-5"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c328", "insn": "sub rax, rcx", "model": "claude-opus-5-5"}
