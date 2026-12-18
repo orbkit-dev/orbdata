@@ -136,3 +136,12 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c2a8", "insn": "or rax, rdx", "model": "claude-opus-5-5"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c2a0", "insn": "rdtsc", "model": "claude-opus-5-5"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c2a8", "insn": "or rax, rdx", "model": "claude-opus-5-5"}
+- function: "sceKernelIsPs4Process"
+  returns: "int32_t"
+  doc: "Tells whether the calling process is a PS4 process. The first call reads a 4-byte value with sysctl (kern.proc, item 0x37, process -1) and keeps the answer for later calls: yes when the value is 0, no when it is not 0 or when sysctl fails."
+  params: []
+  returns_doc: "1 for a PS4 process, otherwise 0."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x29857", "insn": "mov eax, [0x6c130]", "model": "claude-opus-5-5"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x298ae", "insn": "sete al", "model": "claude-opus-5-5"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x298ae", "insn": "sete al", "model": "claude-opus-5-5"}
