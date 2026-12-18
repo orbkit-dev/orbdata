@@ -53,3 +53,11 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x150c9", "insn": "test eax, eax", "model": "claude-opus-5-5"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x150c4", "insn": "call munmap", "model": "claude-opus-5-5"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x150d6", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-5"}
+- function: "sceKernelGetProcessTime"
+  returns: "int64_t"
+  doc: "Returns the time of clock 15 in microseconds. The function reads the clock with clock_gettime and drops the part of the time below one microsecond. It does not check the result of clock_gettime."
+  returns_doc: "Time in microseconds."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x154a7", "insn": "sar rdx, 7", "model": "claude-opus-5-5"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15474", "insn": "mov edi, 0xf", "model": "claude-opus-5-5"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15493", "insn": "imul rax, [rbp-0x20], 0xf4240", "model": "claude-opus-5-5"}
