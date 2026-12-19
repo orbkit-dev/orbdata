@@ -213,3 +213,11 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18e5b", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-5"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18e44", "insn": "call set_virtual_range_name_syscall", "model": "claude-opus-5-5"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18e5b", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-5"}
+- function: "sceKernelGetFsSandboxRandomWord"
+  returns: "const char *"
+  doc: "Returns the random word that names the sandbox directory of the calling process. Each call reads the word from the kernel with __sys_randomized_path into one static buffer of the library, so every call returns the same address."
+  returns_doc: "The address of the static buffer with the word, or NULL when the system call fails. When the system call reports length 0, the result is the address of constant data in the library instead of the buffer."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c439", "insn": "cmovne rax, rbx", "model": "claude-opus-5-5"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c426", "insn": "call __sys_randomized_path", "model": "claude-opus-5-5"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c443", "insn": "cmove rax, r15", "model": "claude-opus-5-5"}
