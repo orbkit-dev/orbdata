@@ -380,3 +380,16 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2aceb", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-5"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2acd4", "insn": "call set_event_flag_syscall", "model": "claude-opus-5-5"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2aceb", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-5"}
+- function: "sceKernelCancelEventFlag"
+  returns: "int32_t"
+  doc: "Cancels the event flag event_flag. The function passes its three arguments to system call 546 unchanged and converts a failure to an SCE error code. The meaning of the second and third arguments is not established. The code of the library does not show what the kernel does with waiting threads. sceUserServiceTerminate calls this function immediately before it deletes the event flag (0x2517 and 0x2537 in libSceUserService), and the thread that waits for that event flag tests for the error 0x80020055, ECANCELED (0x249e)."
+  params:
+  - {"name": "event_flag", "type": "int64_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ad34", "insn": "call cancel_event_flag_syscall", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ad34", "insn": "call cancel_event_flag_syscall", "model": "claude-opus-5-5"}]}
+  - {"type": "uint64_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ad34", "insn": "call cancel_event_flag_syscall", "model": "claude-opus-5-5"}]}
+  - {"type": "uint64_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ad34", "insn": "call cancel_event_flag_syscall", "model": "claude-opus-5-5"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ad34", "insn": "call cancel_event_flag_syscall", "model": "claude-opus-5-5"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + errno."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ad4b", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-5"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ad34", "insn": "call cancel_event_flag_syscall", "model": "claude-opus-5-5"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ad4b", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-5"}
