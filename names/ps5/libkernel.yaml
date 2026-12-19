@@ -266,3 +266,16 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14004", "insn": "call pthread_mutexattr_init", "model": "claude-opus-5-5"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14009", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-5"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x9502", "insn": "mov eax, 0xc", "model": "claude-opus-5-5"}
+- function: "scePthreadMutexattrDestroy"
+  returns: "int32_t"
+  doc: "Destroys the mutex attributes object *attr: frees its memory and sets *attr to NULL. The function passes attr to pthread_mutexattr_destroy unchanged and converts a failure to an SCE error code."
+  params:
+  - {"name": "attr", "type": "pthread_mutexattr_t *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14024", "insn": "call pthread_mutexattr_destroy", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14024", "insn": "call pthread_mutexattr_destroy", "model": "claude-opus-5-5"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80020016", "text": "attr or *attr is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1402f", "insn": "test eax, eax", "model": "claude-opus-5-5"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14024", "insn": "call pthread_mutexattr_destroy", "model": "claude-opus-5-5"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14029", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-5"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x9670", "insn": "mov eax, 0x16", "model": "claude-opus-5-5"}
