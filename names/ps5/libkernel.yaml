@@ -173,3 +173,16 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1ca77", "insn": "call sysctl", "model": "claude-opus-5-5"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1ca87", "insn": "call sceKernelError", "model": "claude-opus-5-5"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c9f8", "insn": "mov r14d, 0x80020016", "model": "claude-opus-5-5"}
+- function: "sceKernelGetProsperoSystemSwVersion"
+  returns: "int32_t"
+  doc: "Stores the PS5 (Prospero) system software version in the 0x28-byte structure at sw_version: a text of the form \"%2x.%03x.%03x\" in the 0x1c bytes at offset 8, and the same version as a 32-bit value at offset 0x24. The version is the sysctl kern.sdk_version with bits 8 to 15 replaced by the low byte of machdep.auto_update_version. The function does not read or write the first 8 bytes. When sw_version is NULL, it does nothing and returns 0."
+  params:
+  - {"name": "sw_version", "type": "void *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c6d3", "insn": "mov [rbx+0x24], ecx", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c6d3", "insn": "mov [rbx+0x24], ecx", "model": "claude-opus-5-5"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80020002", "text": "The sysctl machdep.auto_update_version cannot be read."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c65c", "insn": "add eax, 0x80020000", "model": "claude-opus-5-5"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c6c9", "insn": "call snprintf", "model": "claude-opus-5-5"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c65c", "insn": "add eax, 0x80020000", "model": "claude-opus-5-5"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1fbfd", "insn": "mov r15d, 2", "model": "claude-opus-5-5"}
