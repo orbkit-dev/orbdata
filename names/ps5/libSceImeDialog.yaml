@@ -18,3 +18,20 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x6290", "insn": "mov qword ptr [r14], 0", "model": "claude-opus-5-5"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x61dd", "insn": "call disconnect_ime_dialog_client", "model": "claude-opus-5-5"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x5084", "insn": "mov eax, 0x80bc0004", "model": "claude-opus-5-5"}
+- function: "sceImeDialogGetResult"
+  returns: "int32_t"
+  doc: "Gets the result of the IME dialog. The function asks the dialog's server for the result and then for the entered text. The text goes to the input buffer that the application gave when it opened the dialog."
+  params:
+  - {"name": "result", "type": "uint32_t *", "doc": "Address of a 16-byte structure that receives the result. The 12 bytes from offset 4 are reserved and must be 0 at the call.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x1a2f", "insn": "je fetch_result", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x1a2f", "insn": "je fetch_result", "model": "claude-opus-5-5"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x19e4", "insn": "cmp byte ptr [rsi+4], 0", "model": "claude-opus-5-5"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x19df", "insn": "test rsi, rsi", "model": "claude-opus-5-5"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure, which can also come from the connection to the server or from the server."
+  errors:
+  - {"code": "0x80BC0031", "text": "result is NULL."}
+  - {"code": "0x80BC0032", "text": "A reserved byte of result is not 0."}
+  - {"code": "0x80BC0106", "text": "The dialog has not finished."}
+  - {"code": "0x80BC0107", "text": "The dialog is not in use."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x1a36", "insn": "mov eax, 0x80bc0107", "model": "claude-opus-5-5"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x1a2f", "insn": "je fetch_result", "model": "claude-opus-5-5"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x1a2f", "insn": "je fetch_result", "model": "claude-opus-5-5"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x1a36", "insn": "mov eax, 0x80bc0107", "model": "claude-opus-5-5"}
