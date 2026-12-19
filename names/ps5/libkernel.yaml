@@ -353,3 +353,18 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac1b", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-5"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac04", "insn": "call delete_event_flag_syscall", "model": "claude-opus-5-5"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac1b", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-5"}
+- function: "sceKernelWaitEventFlag"
+  returns: "int32_t"
+  doc: "Waits for bits of the event flag event_flag. The function passes its arguments to system call 542, only the low 32 bits of event_flag, and calls it again while it fails with errno 4 (EINTR). bits is a bit mask. The meaning of the third argument is not established. result_bits and timeout can be NULL. The meaning of these two comes from callers in libSceSystemService: one reads the bits of the event flag from *result_bits after the call (0x26220), and one stores 60000000 in *timeout and then tests for the error 0x8002003C, ETIMEDOUT (0x1c406 to 0x1c414). The unit of *timeout is not established. The function does not set *timeout again before it repeats the system call."
+  params:
+  - {"name": "event_flag", "type": "int64_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac4a", "insn": "mov r13, rdi", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac4a", "insn": "mov r13, rdi", "model": "claude-opus-5-5"}]}
+  - {"name": "bits", "type": "uint64_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac47", "insn": "mov r12, rsi", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac47", "insn": "mov r12, rsi", "model": "claude-opus-5-5"}]}
+  - {"type": "uint32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac44", "insn": "mov r15d, edx", "model": "claude-opus-5-5"}]}
+  - {"name": "result_bits", "type": "uint64_t *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac41", "insn": "mov r14, rcx", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac41", "insn": "mov r14, rcx", "model": "claude-opus-5-5"}]}
+  - {"name": "timeout", "type": "uint32_t *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac3e", "insn": "mov rbx, r8", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac3e", "insn": "mov rbx, r8", "model": "claude-opus-5-5"}]}
+  arity: {"value": 5, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac5f", "insn": "call wait_event_flag_syscall", "model": "claude-opus-5-5"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + errno."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac7a", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-5"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac5f", "insn": "call wait_event_flag_syscall", "model": "claude-opus-5-5"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac7a", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-5"}
