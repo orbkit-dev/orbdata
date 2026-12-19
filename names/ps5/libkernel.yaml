@@ -511,3 +511,19 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1f9d9", "insn": "and eax, 0xfffffff0", "model": "claude-opus-5-5"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1f9a2", "insn": "lea rdi, [0x62467]", "model": "claude-opus-5-5"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1f9e1", "insn": "cmovne eax, r14d", "model": "claude-opus-5-5"}
+- function: "sceKernelGetAutoUpdateVersion"
+  returns: "int32_t"
+  doc: "Reads the 32-bit kernel value machdep.auto_update_version with sysctlbyname. Stores bits 8 to 15 of it in *high_byte and bits 0 to 7 in *low_byte. On failure the function writes neither."
+  params:
+  - {"name": "high_byte", "type": "uint8_t *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1fbf6", "insn": "mov [rbx], ah", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1fbf6", "insn": "mov [rbx], ah", "model": "claude-opus-5-5"}]}
+  - {"name": "low_byte", "type": "uint8_t *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1fbf8", "insn": "mov [r14], al", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1fbf8", "insn": "mov [r14], al", "model": "claude-opus-5-5"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1fbb2", "insn": "test rsi, rsi", "model": "claude-opus-5-5"}]}
+  returns_doc: "0 on success. A positive error number on failure, not a negative SCE error code: 0x16 or 2."
+  errors:
+  - {"code": "0x00000016", "text": "high_byte or low_byte is null."}
+  - {"code": "0x00000002", "text": "sysctlbyname returned -1."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1fc0d", "insn": "mov eax, r15d", "model": "claude-opus-5-5"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1fbd2", "insn": "lea rdi, [0x61d8d]", "model": "claude-opus-5-5"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1fbfd", "insn": "mov r15d, 2", "model": "claude-opus-5-5"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1fbfd", "insn": "mov r15d, 2", "model": "claude-opus-5-5"}
