@@ -279,3 +279,17 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14024", "insn": "call pthread_mutexattr_destroy", "model": "claude-opus-5-5"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14029", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-5"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x9670", "insn": "mov eax, 0x16", "model": "claude-opus-5-5"}
+- function: "scePthreadMutexattrSettype"
+  returns: "int32_t"
+  doc: "Sets the mutex type in the mutex attributes object *attr. type is a number from 1 to 4; in FreeBSD these are PTHREAD_MUTEX_ERRORCHECK, PTHREAD_MUTEX_RECURSIVE, PTHREAD_MUTEX_NORMAL and PTHREAD_MUTEX_ADAPTIVE_NP. The function passes both arguments to pthread_mutexattr_settype unchanged and converts a failure to an SCE error code."
+  params:
+  - {"name": "attr", "type": "pthread_mutexattr_t *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14084", "insn": "call pthread_mutexattr_settype", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14084", "insn": "call pthread_mutexattr_settype", "model": "claude-opus-5-5"}]}
+  - {"name": "type", "type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x95cd", "insn": "lea edi, [rsi-5]", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14084", "insn": "call pthread_mutexattr_settype", "model": "claude-opus-5-5"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80020016", "text": "attr or *attr is NULL, or type is not in the range from 1 to 4."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1408f", "insn": "test eax, eax", "model": "claude-opus-5-5"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14084", "insn": "call pthread_mutexattr_settype", "model": "claude-opus-5-5"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14089", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-5"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x95c0", "insn": "mov eax, 0x16", "model": "claude-opus-5-5"}
