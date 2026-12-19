@@ -368,3 +368,15 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac7a", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-5"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac5f", "insn": "call wait_event_flag_syscall", "model": "claude-opus-5-5"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac7a", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-5"}
+- function: "sceKernelSetEventFlag"
+  returns: "int32_t"
+  doc: "Sets the bits bits in the event flag event_flag. The function passes both arguments to system call 544 unchanged and converts a failure to an SCE error code. bits is a bit mask like the one of sceKernelWaitEventFlag: a caller in libSceSystemService passes 0x4000000 to both functions for the same event flag (0x1c3fa and 0x1c422)."
+  params:
+  - {"name": "event_flag", "type": "int64_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2acd4", "insn": "call set_event_flag_syscall", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2acd4", "insn": "call set_event_flag_syscall", "model": "claude-opus-5-5"}]}
+  - {"name": "bits", "type": "uint64_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2acd4", "insn": "call set_event_flag_syscall", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2acd4", "insn": "call set_event_flag_syscall", "model": "claude-opus-5-5"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2acd4", "insn": "call set_event_flag_syscall", "model": "claude-opus-5-5"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + errno."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2aceb", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-5"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2acd4", "insn": "call set_event_flag_syscall", "model": "claude-opus-5-5"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2aceb", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-5"}
