@@ -495,3 +495,11 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19276", "insn": "jmp sceKernelMapNamedSystemFlexibleMemory2", "model": "claude-opus-5-5"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19256", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-5"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19100", "insn": "mov eax, 0x80020016", "model": "claude-opus-5-5"}
+- function: "sceKernelGetTscFrequency"
+  returns: "uint64_t"
+  doc: "Returns the frequency of the time-stamp counter. The first call reads the kernel value machdep.tsc_freq with sysctlbyname and stores it. Later calls return the stored value while it is not 0."
+  returns_doc: "The frequency of the time-stamp counter in Hz. The function does not check the result of sysctlbyname, so it returns 0 when the kernel gives no value."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c277", "insn": "mov rax, [0x75408]", "model": "claude-opus-5-5"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c253", "insn": "lea rdi, [0x604f0]", "model": "claude-opus-5-5"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c277", "insn": "mov rax, [0x75408]", "model": "claude-opus-5-5"}
