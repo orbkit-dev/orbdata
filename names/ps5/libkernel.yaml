@@ -200,3 +200,16 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2a5e9", "insn": "call mdbg_service", "model": "claude-opus-5-5"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2a5e9", "insn": "call mdbg_service", "model": "claude-opus-5-5"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2a5d0", "insn": "mov eax, 0x80020016", "model": "claude-opus-5-5"}
+- function: "sceKernelSetVirtualRangeName"
+  returns: "int32_t"
+  doc: "Gives the name name to the virtual memory range of len bytes that starts at addr. The function passes the three arguments to system call 588 unchanged and converts a failure to an SCE error code. The thread library uses it to name the stack of a new thread."
+  params:
+  - {"name": "addr", "type": "void *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18e44", "insn": "call set_virtual_range_name_syscall", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18e44", "insn": "call set_virtual_range_name_syscall", "model": "claude-opus-5-5"}]}
+  - {"name": "len", "type": "size_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18e44", "insn": "call set_virtual_range_name_syscall", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18e44", "insn": "call set_virtual_range_name_syscall", "model": "claude-opus-5-5"}]}
+  - {"name": "name", "type": "const char *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18e44", "insn": "call set_virtual_range_name_syscall", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18e44", "insn": "call set_virtual_range_name_syscall", "model": "claude-opus-5-5"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18e44", "insn": "call set_virtual_range_name_syscall", "model": "claude-opus-5-5"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18e5b", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-5"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18e44", "insn": "call set_virtual_range_name_syscall", "model": "claude-opus-5-5"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18e5b", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-5"}
