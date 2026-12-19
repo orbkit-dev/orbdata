@@ -342,3 +342,14 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2abcc", "insn": "call create_event_flag_syscall", "model": "claude-opus-5-5"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2abe6", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-5"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2abb0", "insn": "mov eax, 0x80020016", "model": "claude-opus-5-5"}
+- function: "sceKernelDeleteEventFlag"
+  returns: "int32_t"
+  doc: "Deletes the event flag event_flag, a value that sceKernelCreateEventFlag stored. The function passes event_flag to system call 539 unchanged and converts a failure to an SCE error code."
+  params:
+  - {"name": "event_flag", "type": "int64_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac04", "insn": "call delete_event_flag_syscall", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac04", "insn": "call delete_event_flag_syscall", "model": "claude-opus-5-5"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac04", "insn": "call delete_event_flag_syscall", "model": "claude-opus-5-5"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + errno."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac1b", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-5"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac04", "insn": "call delete_event_flag_syscall", "model": "claude-opus-5-5"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac1b", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-5"}
