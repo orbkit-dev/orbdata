@@ -293,3 +293,19 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14084", "insn": "call pthread_mutexattr_settype", "model": "claude-opus-5-5"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14089", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-5"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x95c0", "insn": "mov eax, 0x16", "model": "claude-opus-5-5"}
+- function: "scePthreadAttrSetinheritsched"
+  returns: "int32_t"
+  doc: "Sets in the thread attributes object *attr where a new thread gets its scheduling settings from. inheritsched is 4 or 0; in FreeBSD these are PTHREAD_INHERIT_SCHED (from the thread that creates it) and PTHREAD_EXPLICIT_SCHED (from the attributes object). The function passes both arguments to pthread_attr_setinheritsched unchanged and converts a failure to an SCE error code."
+  params:
+  - {"name": "attr", "type": "pthread_attr_t *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14a24", "insn": "call pthread_attr_setinheritsched", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14a24", "insn": "call pthread_attr_setinheritsched", "model": "claude-opus-5-5"}]}
+  - {"name": "inheritsched", "type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x4092", "insn": "mov [rcx+4], esi", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14a24", "insn": "call pthread_attr_setinheritsched", "model": "claude-opus-5-5"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14a24", "insn": "call pthread_attr_setinheritsched", "model": "claude-opus-5-5"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80020016", "text": "attr or *attr is NULL."}
+  - {"code": "0x8002002D", "text": "inheritsched is not 0 or 4."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14a2f", "insn": "test eax, eax", "model": "claude-opus-5-5"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14a24", "insn": "call pthread_attr_setinheritsched", "model": "claude-opus-5-5"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14a29", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-5"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x4082", "insn": "mov eax, 0x2d", "model": "claude-opus-5-5"}
