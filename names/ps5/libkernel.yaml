@@ -442,3 +442,20 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1922a", "insn": "call mmap", "model": "claude-opus-5-5"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19256", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-5"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19100", "insn": "mov eax, 0x80020016", "model": "claude-opus-5-5"}
+- function: "sceKernelReserveVirtualRange"
+  returns: "int32_t"
+  doc: "Reserves a range of virtual addresses without access rights. *address is the wanted address on entry and the address of the range on success. The function calls mmap with the protection 0, the descriptor -1 and the offset 0. It adds 0x101 to flags and puts the base-2 logarithm of the alignment in bits 24 and up. An alignment of 0 means 0x4000."
+  params:
+  - {"name": "address", "type": "void **", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1942b", "insn": "mov [r12], rax", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1942b", "insn": "mov [r12], rax", "model": "claude-opus-5-5"}]}
+  - {"name": "length", "type": "size_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19375", "insn": "or r8d, esi", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19375", "insn": "or r8d, esi", "model": "claude-opus-5-5"}]}
+  - {"name": "flags", "type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19369", "insn": "and edx, 0xffbfff6f", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19369", "insn": "and edx, 0xffbfff6f", "model": "claude-opus-5-5"}]}
+  - {"name": "alignment", "type": "size_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1939e", "insn": "cmp rcx, 0x4001", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1939e", "insn": "cmp rcx, 0x4001", "model": "claude-opus-5-5"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1939e", "insn": "cmp rcx, 0x4001", "model": "claude-opus-5-5"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020016, or 0x80020000 + errno when mmap fails."
+  errors:
+  - {"code": "0x80020016", "text": "*address, length or alignment is not a multiple of 0x4000, alignment is not 0 or a power of two, alignment is greater than 0x40000000, or flags has a bit outside 0x400090. Also when *address is null, flags has bit 0x10 and the compiled SDK version is 0x1700000 or higher; for older programs the function prints a warning and removes the bit."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19445", "insn": "mov eax, r14d", "model": "claude-opus-5-5"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19420", "insn": "call mmap", "model": "claude-opus-5-5"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19438", "insn": "lea r14d, [rax-0x7ffe0000]", "model": "claude-opus-5-5"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1936f", "insn": "mov r14d, 0x80020016", "model": "claude-opus-5-5"}
