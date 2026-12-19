@@ -240,3 +240,16 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x35bf4", "insn": "call dynlib_dlsym_syscall", "model": "claude-opus-5-5"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x35c1a", "insn": "xor eax, eax", "model": "claude-opus-5-5"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x35c2c", "insn": "mov eax, 0x80020016", "model": "claude-opus-5-5"}
+- function: "scePthreadAttrDestroy"
+  returns: "int32_t"
+  doc: "Destroys the thread attributes object *attr: frees its memory and sets *attr to NULL. The function passes attr to pthread_attr_destroy unchanged and converts a failure to an SCE error code."
+  params:
+  - {"name": "attr", "type": "pthread_attr_t *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13a04", "insn": "call pthread_attr_destroy", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13a04", "insn": "call pthread_attr_destroy", "model": "claude-opus-5-5"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80020016", "text": "attr or *attr is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13a0f", "insn": "test eax, eax", "model": "claude-opus-5-5"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13a04", "insn": "call pthread_attr_destroy", "model": "claude-opus-5-5"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13a09", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-5"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x3b90", "insn": "mov eax, 0x16", "model": "claude-opus-5-5"}
