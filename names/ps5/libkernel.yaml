@@ -186,3 +186,17 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c6c9", "insn": "call snprintf", "model": "claude-opus-5-5"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c65c", "insn": "add eax, 0x80020000", "model": "claude-opus-5-5"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1fbfd", "insn": "mov r15d, 2", "model": "claude-opus-5-5"}
+- function: "sceKernelDebugRaiseException"
+  returns: "int32_t"
+  doc: "Reports a fatal condition to the kernel's debug service: it calls mdbg_service with operation 3 and exception_code, sign-extended to 64 bits. The second argument must be 0. System libraries call it with their own code just before they stop the program: the thread library passes 0xa0020305 after it prints a fatal error and then calls abort."
+  params:
+  - {"name": "exception_code", "type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2a5df", "insn": "movsxd rsi, edi", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2a5df", "insn": "movsxd rsi, edi", "model": "claude-opus-5-5"}]}
+  - {"name": "reserved", "type": "uint64_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2a5d5", "insn": "test rsi, rsi", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2a5d5", "insn": "test rsi, rsi", "model": "claude-opus-5-5"}]}
+  returns_doc: "SCE_KERNEL_ERROR_EINVAL when reserved is not 0. Otherwise the result of mdbg_service: -1 on failure, with the error in errno."
+  errors:
+  - {"code": "0x80020016", "text": "reserved is not 0."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2a5d0", "insn": "mov eax, 0x80020016", "model": "claude-opus-5-5"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2a5e9", "insn": "call mdbg_service", "model": "claude-opus-5-5"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2a5e9", "insn": "call mdbg_service", "model": "claude-opus-5-5"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2a5d0", "insn": "mov eax, 0x80020016", "model": "claude-opus-5-5"}
