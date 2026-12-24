@@ -597,3 +597,14 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14da0", "insn": "jmp pthread_getthreadid_np", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14da0", "insn": "jmp pthread_getthreadid_np", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14da0", "insn": "jmp pthread_getthreadid_np", "model": "claude-opus-5-6"}
+- function: "sceKernelClose"
+  returns: "int32_t"
+  doc: "Closes the file descriptor fd. The function converts a failure to an SCE error code."
+  params:
+  - {"name": "fd", "type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0xdcca", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0xdce1", "insn": "call _close", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x16194", "insn": "call close_for_sce", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + errno."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x16199", "insn": "test eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0xdce1", "insn": "call _close", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x161a6", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
