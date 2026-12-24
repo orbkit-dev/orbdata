@@ -560,3 +560,16 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14bec", "insn": "call pthread_attr_setaffinity_np", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14bf3", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42d5", "insn": "mov eax, 0x22", "model": "claude-opus-5-6"}
+- function: "sceKernelGetCompiledSdkVersion"
+  returns: "int32_t"
+  doc: "Stores the PS4 SDK version that the calling process was compiled with in *sdk_version. The library exports the same code as sceKernelGetPs4CompiledSdkVersion. The function reads the version with sysctl (kern.proc, item 0x24, the process id) and keeps the version and the result for later calls. On failure it does not write *sdk_version."
+  params:
+  - {"name": "sdk_version", "type": "uint32_t *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c90c", "insn": "mov [rdi], eax", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c90c", "insn": "mov [rdi], eax", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80020016", "text": "sdk_version is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c895", "insn": "mov ebx, 0x80020016", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c8e0", "insn": "call sysctl", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c8f0", "insn": "call sceKernelError", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c895", "insn": "mov ebx, 0x80020016", "model": "claude-opus-5-6"}
