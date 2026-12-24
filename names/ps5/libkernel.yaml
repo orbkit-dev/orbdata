@@ -616,3 +616,17 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14790", "insn": "jmp pthread_self", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14790", "insn": "jmp pthread_self", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0xb755", "insn": "mov rax, fs:[0x10]", "model": "claude-opus-5-6"}
+- function: "sceKernelCheckProsperoSdkVersion"
+  returns: "int32_t"
+  doc: "Checks that the PS5 system software supports sdk_version. The function gets the version of the system software with sceKernelGetProsperoSystemSwVersion and compares only the upper 16 bits of the two versions."
+  params:
+  - {"name": "sdk_version", "type": "uint32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1603d", "insn": "and ebx, 0xffff0000", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x16048", "insn": "cmp ebx, eax", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x16012", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 when the system software supports the version. A negative SCE error code otherwise; an error of sceKernelGetProsperoSystemSwVersion is returned unchanged."
+  errors:
+  - {"code": "0x8002002D", "text": "The upper 16 bits of sdk_version are above those of the system software version."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1604a", "insn": "mov eax, 0x8002002d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x16048", "insn": "cmp ebx, eax", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x16035", "insn": "test eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1604a", "insn": "mov eax, 0x8002002d", "model": "claude-opus-5-6"}
