@@ -643,3 +643,13 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x160d9", "insn": "test rax, rax", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x160d4", "insn": "call read", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x160f2", "insn": "movsxd rax, ecx", "model": "claude-opus-5-6"}
+- function: "sceKernelUsleep"
+  returns: "int32_t"
+  doc: "Suspends the calling thread for microseconds. The function calls nanosleep. When a signal interrupts the sleep, it sleeps again for the time that is left."
+  params:
+  - {"name": "microseconds", "type": "uint32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1530f", "insn": "mov eax, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1531c", "insn": "imul ecx, eax, 0xf4240", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + errno."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15384", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15336", "insn": "call nanosleep", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15370", "insn": "lea ebx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
