@@ -680,3 +680,17 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x144e4", "insn": "call rwlock_unlock_for_sce", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x144e9", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0xb5fa", "insn": "mov ebx, 0x16", "model": "claude-opus-5-6"}
+- function: "scePthreadRwlockRdlock"
+  returns: "int32_t"
+  doc: "Locks the read-write lock *rwlock for reading and waits without a time limit until that is possible. When *rwlock is NULL, the function creates the lock first. It converts a failure to an SCE error code."
+  params:
+  - {"name": "rwlock", "type": "void **", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14444", "insn": "call rwlock_rdlock_for_sce", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14444", "insn": "call rwlock_rdlock_for_sce", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14444", "insn": "call rwlock_rdlock_for_sce", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80020016", "text": "*rwlock is 1."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1444f", "insn": "test eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14444", "insn": "call rwlock_rdlock_for_sce", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14449", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0xa902", "insn": "cmp eax, 0x16", "model": "claude-opus-5-6"}
