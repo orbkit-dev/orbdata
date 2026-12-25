@@ -1,0 +1,22 @@
+# Names and types for libSceSysmodule. WRITTEN BY A PERSON. ⚠ It holds no measurements — those are
+# measured/'s, libSceSysmodule/ of its platform, and `atlas-cli check` refuses this file the moment it contradicts one.
+schema: "orbatlas-names/1"
+library: "libSceSysmodule"
+
+functions:
+- function: "sceSysmoduleLoadModule"
+  returns: "int32_t"
+  doc: "Loads a system module and the modules that it needs. The function takes the lock of the library during the load. When a module is already loaded, the function only adds 1 to its load count. Use sceSysmoduleUnloadModule to unload the module."
+  params:
+  - {"name": "id", "type": "uint32_t", "doc": "Id of the module to load.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSysmodule.sprx", "at": "0xd6", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSysmodule.sprx", "at": "0xd6", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSysmodule.sprx", "at": "0xd6", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x805A1000", "text": "id is not valid."}
+  - {"code": "0x805A10FF", "text": "The lock of the library failed, or the entry of the module is not valid."}
+  - {"code": "0x80020016", "text": "The start of the module failed, and the SDK version of the process is before PS5 9.00 or PS4 11.50."}
+  - {"code": "0x80020064", "text": "The start of the module failed, and the SDK version of the process is PS5 9.00, PS4 11.50 or later."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSysmodule.sprx", "at": "0xef", "insn": "mov eax, 0x805a10ff", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSysmodule.sprx", "at": "0x111", "insn": "call load_module_by_id_b", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSysmodule.sprx", "at": "0xef", "insn": "mov eax, 0x805a10ff", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSysmodule.sprx", "at": "0x133", "insn": "mov eax, 0x80020064", "model": "claude-opus-5-6"}
