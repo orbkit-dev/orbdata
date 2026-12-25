@@ -19,3 +19,16 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceUserService.sprx", "at": "0x2875", "insn": "jmp initialize_client", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUserService.sprx", "at": "0x2864", "insn": "mov eax, 0x80960005", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceUserService.sprx", "at": "0x2864", "insn": "mov eax, 0x80960005", "model": "claude-opus-5-6"}
+- function: "sceUserServiceTerminate"
+  returns: "int32_t"
+  doc: "Ends the use of the library. The function stops the event thread and waits for its end, disconnects from the user service, and frees the memory of the library. sceUserServiceInitialize can start the library again."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUserService.sprx", "at": "0x24f0", "insn": "mov rdi, rbx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure. A failed step does not stop the later steps, and the result is that of the last step, so an earlier failure can be lost."
+  errors:
+  - {"code": "0x80960002", "text": "The library is not initialized."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUserService.sprx", "at": "0x24de", "insn": "mov ebx, 0x80960002", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUserService.sprx", "at": "0x25c5", "insn": "call scePthreadJoin", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUserService.sprx", "at": "0x24de", "insn": "mov ebx, 0x80960002", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceUserService.sprx", "at": "0x24de", "insn": "mov ebx, 0x80960002", "model": "claude-opus-5-6"}
