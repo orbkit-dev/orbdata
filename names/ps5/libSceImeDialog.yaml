@@ -59,3 +59,33 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x1989", "insn": "mov eax, 1", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x1860", "insn": "call poll_server_status", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x1880", "insn": "mov eax, 2", "model": "claude-opus-5-6"}
+- function: "sceImeDialogInit"
+  returns: "int32_t"
+  doc: "Opens the IME dialog, which lets the user enter a text. The function checks the parameters, connects to the IME server and sends the request to open the dialog. Only one dialog can exist at a time. After a successful call, use sceImeDialogGetStatus to follow the dialog and sceImeDialogTerm to remove it."
+  params:
+  - {"name": "param", "type": "const void *", "doc": "Address of the parameters of the dialog, a structure of 0x60 bytes. It holds the user id at +0, the type at +4, the supported languages at +8, the option flags at +0x20, the address of the text buffer at +0x28, the position at +0x30 and +0x34, and the alignment at +0x38 and +0x3C. The last 16 bytes are reserved and must be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0xc53", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0xc53", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0xc87", "insn": "vmovups ymm0, [rbx]", "model": "claude-opus-5-6"}]}
+  - {"name": "extended_param", "type": "const void *", "doc": "Address of the extended parameters, a structure of 0x88 bytes with the extended option flags at +0. Can be NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0xc5c", "insn": "mov [rbp-0x1c8], rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0xc5c", "insn": "mov [rbp-0x1c8], rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x126c", "insn": "cmp qword ptr [rbp-0x1c8], 0", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0xc5c", "insn": "mov [rbp-0x1c8], rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80BC0001", "text": "A dialog already exists."}
+  - {"code": "0x80BC0004", "text": "The connection to the IME server failed."}
+  - {"code": "0x80BC0008", "text": "The dialog cannot be opened now, because the IME server is not available."}
+  - {"code": "0x80BC0010", "text": "The user id is not valid."}
+  - {"code": "0x80BC0011", "text": "The type of the dialog is not valid."}
+  - {"code": "0x80BC0012", "text": "The supported languages contain a language that is not allowed."}
+  - {"code": "0x80BC0015", "text": "The option flags contain a flag that is not allowed."}
+  - {"code": "0x80BC0017", "text": "The address of the text buffer is NULL."}
+  - {"code": "0x80BC0018", "text": "The horizontal position is outside the screen."}
+  - {"code": "0x80BC0019", "text": "The vertical position is outside the screen."}
+  - {"code": "0x80BC001A", "text": "The horizontal alignment is not valid."}
+  - {"code": "0x80BC001B", "text": "The vertical alignment is not valid."}
+  - {"code": "0x80BC001C", "text": "The extended parameters are not valid."}
+  - {"code": "0x80BC0030", "text": "The option flags do not fit each other or the type of the dialog."}
+  - {"code": "0x80BC0031", "text": "param is NULL."}
+  - {"code": "0x80BC0032", "text": "The reserved bytes are not 0."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0xd85", "insn": "mov eax, 0x80bc0031", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x15e4", "insn": "call open_dialog", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x1630", "insn": "xor r13d, r13d", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x11c4", "insn": "mov eax, 0x80bc0032", "model": "claude-opus-5-6"}
