@@ -917,3 +917,21 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2a61c", "insn": "call mdbg_service", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2a617", "insn": "mov edi, 7", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2a61c", "insn": "call mdbg_service", "model": "claude-opus-5-6"}
+- function: "sceKernelGetModuleInfoFromAddr"
+  returns: "int32_t"
+  doc: "Gets the information about the loaded module that contains an address. The function searches the list of loaded modules and compares the address with one or two memory ranges of each module."
+  params:
+  - {"name": "addr", "type": "uint64_t", "doc": "The address to look for.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x36145", "insn": "cmp rsi, rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x36145", "insn": "cmp rsi, rcx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x36145", "insn": "cmp rsi, rcx", "model": "claude-opus-5-6"}]}
+  - {"name": "flags", "type": "uint32_t", "doc": "Which ranges of a module to search: 1 for the first range, 2 for the second range, 3 for both.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x3613c", "insn": "test bl, 1", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x3613c", "insn": "test bl, 1", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x3613c", "insn": "test bl, 1", "model": "claude-opus-5-6"}]}
+  - {"name": "info", "type": "void *", "doc": "Address of a structure of 0x1a8 bytes that receives the information. The first 8 bytes receive the size of the structure. The function fills the structure with zeros when flags is invalid or when it finds no module.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x36174", "insn": "mov qword ptr [rdx], 0x1a8", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x36174", "insn": "mov qword ptr [rdx], 0x1a8", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x36174", "insn": "mov qword ptr [rdx], 0x1a8", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x360cb", "insn": "test rdx, rdx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80020003", "text": "No loaded module contains the address, or the kernel gave no information about the module."}
+  - {"code": "0x8002000E", "text": "info is NULL."}
+  - {"code": "0x80020016", "text": "flags is not 1, 2 or 3."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x360c1", "insn": "mov eax, 0x80020016", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x36182", "insn": "call get_module_info_syscall", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x3617b", "insn": "xor ebx, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x360c1", "insn": "mov eax, 0x80020016", "model": "claude-opus-5-6"}
