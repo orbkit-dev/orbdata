@@ -49,3 +49,13 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x1a86", "insn": "call disconnect_ime_dialog_client", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x1b65", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x1b6c", "insn": "mov eax, 0x80bc0107", "model": "claude-opus-5-6"}
+- function: "sceImeDialogGetStatus"
+  returns: "int32_t"
+  doc: "Gets the status of the IME dialog. Call the function repeatedly while the dialog is open: it also connects to the IME server again after a lost connection, passes the entered text to the text filter of the application, and runs the key filter."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x16dc", "insn": "mov rdi, [0x10020]", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 when no dialog exists or when the server reports the status 0 or an error. 1 while the dialog runs. 2 when the dialog is finished."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x1989", "insn": "mov eax, 1", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x1860", "insn": "call poll_server_status", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x1880", "insn": "mov eax, 2", "model": "claude-opus-5-6"}
