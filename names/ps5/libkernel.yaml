@@ -710,3 +710,14 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1803a", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18004", "insn": "call ioctl", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18022", "insn": "call sceKernelError", "model": "claude-opus-5-6"}
+- function: "sceKernelReleaseDirectMemory"
+  returns: "int32_t"
+  doc: "Gives back length bytes of direct memory that start at offset. offset is a place in direct memory, as sceKernelAllocateDirectMemory stores it, not an address of the process. The function passes both values to the direct memory device with ioctl command 0x80108002."
+  params:
+  - {"name": "offset", "type": "int64_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1844a", "insn": "mov [rbp-0x38], r14", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1844a", "insn": "mov [rbp-0x38], r14", "model": "claude-opus-5-6"}]}
+  - {"name": "length", "type": "size_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1844e", "insn": "mov [rbp-0x30], rbx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1844e", "insn": "mov [rbp-0x30], rbx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + errno."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1847c", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18456", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18467", "insn": "lea ebx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
