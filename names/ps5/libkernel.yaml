@@ -905,3 +905,15 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14db4", "insn": "call pthread_getname_np", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14db9", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x8722", "insn": "mov eax, 3", "model": "claude-opus-5-6"}
+- function: "sceKernelDebugOutText"
+  returns: "int32_t"
+  doc: "Gives a text to the kernel's debug service: it calls mdbg_service with operation 7, the second argument unchanged and the first argument as the third one. That the second argument is the text is inferred from the name of the function."
+  params:
+  - {"type": "uint64_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2a614", "insn": "mov rdx, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "text", "type": "const char *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2a61c", "insn": "call mdbg_service", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2a61c", "insn": "call mdbg_service", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2a61c", "insn": "call mdbg_service", "model": "claude-opus-5-6"}]}
+  returns_doc: "The result of mdbg_service: -1 on failure, with the error in errno."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2a61c", "insn": "call mdbg_service", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2a617", "insn": "mov edi, 7", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2a61c", "insn": "call mdbg_service", "model": "claude-opus-5-6"}
