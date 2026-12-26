@@ -1158,3 +1158,85 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13ee4", "insn": "call cond_wait_for_sce", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13ee9", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13ee9", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
+- function: "sceKernelCreateEqueue"
+  returns: "int32_t"
+  doc: "Creates an event queue and stores it in *eq. The function makes a kqueue and registers name for it as a named object of the kernel. When the registration fails, it closes the kqueue."
+  params:
+  - {"name": "eq", "type": "int64_t *", "doc": "Receives the event queue. The low 32 bits are the descriptor of the kqueue, and the high 32 bits are the id of the named object.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cec0", "insn": "mov [rbx], rax", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cec0", "insn": "mov [rbx], rax", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cec0", "insn": "mov [rbx], rax", "model": "claude-opus-5-6"}]}
+  - {"name": "name", "type": "const char *", "doc": "Name of the event queue. It must not be NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cea2", "insn": "mov rdi, r12", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cea2", "insn": "mov rdi, r12", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cea2", "insn": "mov rdi, r12", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80020016", "text": "name is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cec7", "insn": "mov eax, 0x80020016", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1ceb0", "insn": "call __sys_namedobj_create", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cedc", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cec7", "insn": "mov eax, 0x80020016", "model": "claude-opus-5-6"}
+- function: "sceKernelClockGettime"
+  returns: "int32_t"
+  doc: "Stores the time of the clock clock_id in *tp. The function calls clock_gettime with the two arguments unchanged and converts a failure to an SCE error code."
+  params:
+  - {"name": "clock_id", "type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x153d4", "insn": "call clock_gettime", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x153d4", "insn": "call clock_gettime", "model": "claude-opus-5-6"}]}
+  - {"name": "tp", "type": "timespec *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x153d4", "insn": "call clock_gettime", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x153d4", "insn": "call clock_gettime", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x153d4", "insn": "call clock_gettime", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x153e6", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x153d4", "insn": "call clock_gettime", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x153e6", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
+- function: "sceKernelDeleteEqueue"
+  returns: "int32_t"
+  doc: "Deletes an event queue. The function deletes the named object of the queue and then closes its kqueue. When the named object cannot be deleted, the kqueue stays open."
+  params:
+  - {"name": "eq", "type": "int64_t", "doc": "Event queue to delete. The low 32 bits are the descriptor of the kqueue, and the high 32 bits are the id of the named object.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cf0e", "insn": "shr rdi, 0x20", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cf0e", "insn": "shr rdi, 0x20", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cf0e", "insn": "shr rdi, 0x20", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80020009", "text": "The named object of the queue does not exist, or the low 32 bits of eq are not an open descriptor."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cf4b", "insn": "mov eax, 0x80020009", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cf12", "insn": "call __sys_namedobj_delete", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cf31", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cf4b", "insn": "mov eax, 0x80020009", "model": "claude-opus-5-6"}
+- function: "sceKernelWaitEqueue"
+  returns: "int32_t"
+  doc: "Waits for events of an event queue and stores them in events. The function calls kevent. When a signal interrupts the wait, it waits again for the time that is left; it measures this time with clock 15."
+  params:
+  - {"name": "eq", "type": "int64_t", "doc": "Event queue. The function uses only the low 32 bits, the descriptor of the kqueue.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cfcf", "insn": "mov edi, r12d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cfcf", "insn": "mov edi, r12d", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cfcf", "insn": "mov edi, r12d", "model": "claude-opus-5-6"}]}
+  - {"name": "events", "type": "struct kevent *", "doc": "Receives the events.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cfd2", "insn": "mov rcx, r15", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cfd2", "insn": "mov rcx, r15", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cfd2", "insn": "mov rcx, r15", "model": "claude-opus-5-6"}]}
+  - {"name": "event_count", "type": "int32_t", "doc": "Number of entries in events. It must be 1 or more.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cfd5", "insn": "mov r8d, r14d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cfd5", "insn": "mov r8d, r14d", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cfd5", "insn": "mov r8d, r14d", "model": "claude-opus-5-6"}]}
+  - {"name": "out_count", "type": "int32_t *", "doc": "Receives the number of events that the function stored. On failure it receives 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cfe9", "insn": "mov [rbx], eax", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cfe9", "insn": "mov [rbx], eax", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cfe9", "insn": "mov [rbx], eax", "model": "claude-opus-5-6"}]}
+  - {"name": "timeout", "type": "const uint32_t *", "doc": "Longest time to wait, in microseconds. NULL waits without a limit.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cf99", "insn": "mov eax, [r8]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cf99", "insn": "mov eax, [r8]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cf99", "insn": "mov eax, [r8]", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 when there is an event. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80020016", "text": "event_count is less than 1."}
+  - {"code": "0x8002003C", "text": "No event came before the timeout."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d048", "insn": "mov eax, 0x80020016", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cfdc", "insn": "call kevent", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d14d", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d038", "insn": "mov eax, 0x8002003c", "model": "claude-opus-5-6"}
+- function: "sceKernelLoadStartModule"
+  returns: "int32_t"
+  doc: "Loads a module and starts it. When the module is already loaded, the function only increases the number of loads."
+  params:
+  - {"name": "path", "type": "const char *", "doc": "Path of the module file.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34f6c", "insn": "jmp load_start_module", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34f6c", "insn": "jmp load_start_module", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34f6c", "insn": "jmp load_start_module", "model": "claude-opus-5-6"}]}
+  - {"name": "arg_size", "type": "size_t", "doc": "Size of args in bytes, for the start function of the module.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34f6c", "insn": "jmp load_start_module", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34f6c", "insn": "jmp load_start_module", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34f6c", "insn": "jmp load_start_module", "model": "claude-opus-5-6"}]}
+  - {"name": "args", "type": "const void *", "doc": "Arguments for the start function of the module.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34f6c", "insn": "jmp load_start_module", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34f6c", "insn": "jmp load_start_module", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34f6c", "insn": "jmp load_start_module", "model": "claude-opus-5-6"}]}
+  - {"name": "flags", "type": "uint32_t", "doc": "Must be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34f60", "insn": "test ecx, ecx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34f60", "insn": "test ecx, ecx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34f60", "insn": "test ecx, ecx", "model": "claude-opus-5-6"}]}
+  - {"name": "option", "type": "const void *", "doc": "Must be NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34f6c", "insn": "jmp load_start_module", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34f6c", "insn": "jmp load_start_module", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34f6c", "insn": "jmp load_start_module", "model": "claude-opus-5-6"}]}
+  - {"name": "result", "type": "int32_t *", "doc": "Receives the return value of the start function. It can be NULL. The function does not write it when it does not call the start function.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34f6c", "insn": "jmp load_start_module", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34f6c", "insn": "jmp load_start_module", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34f6c", "insn": "jmp load_start_module", "model": "claude-opus-5-6"}]}
+  arity: {"value": 6, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34f6c", "insn": "jmp load_start_module", "model": "claude-opus-5-6"}]}
+  returns_doc: "Handle of the module on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80020002", "text": "The system call that loads the file failed with ENOENT, or the library could not make an entry for the module."}
+  - {"code": "0x80020003", "text": "The library could not read the parameters of the module."}
+  - {"code": "0x80020016", "text": "flags is not 0, option is not NULL, or the start of the process is not complete. A process with an older SDK version also gets this code when the start function of the module returned a negative value."}
+  - {"code": "0x80020023", "text": "There are too many modules."}
+  - {"code": "0x80020064", "text": "The start function of the module returned a negative value. The function unloaded the module."}
+  - {"code": "0x80020008", "text": "The parameter block of the module is too small."}
+  - {"code": "0x80020063", "text": "The module needs a newer SDK version than the system supports."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34f64", "insn": "mov eax, 0x80020016", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34f6c", "insn": "jmp load_start_module", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34f6c", "insn": "jmp load_start_module", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34f6c", "insn": "jmp load_start_module", "model": "claude-opus-5-6"}

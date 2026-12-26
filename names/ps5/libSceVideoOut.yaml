@@ -126,3 +126,22 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x10943", "insn": "jmp open_port", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11164", "insn": "mov eax, edx", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x10be7", "insn": "mov edx, 0x802900ff", "model": "claude-opus-5-6"}
+- function: "sceVideoOutAddFlipEvent"
+  returns: "int32_t"
+  doc: "Adds the flip event of a port to an event queue. The function calls kevent with the filter -13 and the event id of the port."
+  params:
+  - {"name": "eq", "type": "int64_t", "doc": "Event queue that receives the events. The function uses only the low 32 bits, the descriptor of the kqueue.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x129eb", "insn": "mov edi, r15d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x129eb", "insn": "mov edi, r15d", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x129eb", "insn": "mov edi, r15d", "model": "claude-opus-5-6"}]}
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of the port from sceVideoOutOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x129ab", "insn": "mov edi, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x129ab", "insn": "mov edi, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x129ab", "insn": "mov edi, esi", "model": "claude-opus-5-6"}]}
+  - {"name": "udata", "type": "void *", "doc": "Value that each event gives back in its field udata.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x12a07", "insn": "mov [rbp-0x38], r12", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x12a07", "insn": "mov [rbp-0x38], r12", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x12a07", "insn": "mov [rbp-0x38], r12", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x12a07", "insn": "mov [rbp-0x38], r12", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x8029000B", "text": "handle is not a valid port."}
+  - {"code": "0x802900FF", "text": "The port has no flip event, or kevent failed for another reason."}
+  - {"code": "0x8029100C", "text": "There is no memory for the event."}
+  - {"code": "0x8029000C", "text": "eq is not a valid event queue."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x12a6b", "insn": "mov r14d, 0x8029000b", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x12a16", "insn": "call kevent", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x12a7b", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x12a30", "insn": "mov r14d, 0x8029000c", "model": "claude-opus-5-6"}
