@@ -1,0 +1,156 @@
+# Names and types for libSceGnmDriver. WRITTEN BY A PERSON. ⚠ It holds no measurements — those are
+# measured/'s, libSceGnmDriver/ of its platform, and `atlas-cli check` refuses this file the moment it contradicts one.
+schema: "orbatlas-names/1"
+library: "libSceGnmDriver"
+
+functions:
+- function: "sceGnmFlushGarlic"
+  returns: "int32_t"
+  doc: "Sends the flush command for garlic memory to the graphics driver."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x2d7", "insn": "mov edi, [rax]", "model": "claude-opus-5-6"}]}
+  returns_doc: "1 when the driver accepts the command, 0 when the command fails."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x2d9", "insn": "jmp ioctl_flush_garlic", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x2d9", "insn": "jmp ioctl_flush_garlic", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x2d9", "insn": "jmp ioctl_flush_garlic", "model": "claude-opus-5-6"}
+- function: "sceGnmAreSubmitsAllowed"
+  returns: "int32_t"
+  doc: "Tells whether the process may submit work to the GPU at this moment."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x176a", "insn": "xor eax, eax", "model": "claude-opus-5-6"}]}
+  returns_doc: "1 when submits are allowed, 0 when they are not."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x176f", "insn": "sete al", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x176c", "insn": "cmp dword ptr [rcx], 0", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x176f", "insn": "sete al", "model": "claude-opus-5-6"}
+- function: "sceGnmGetTheTessellationFactorRingBufferBaseAddress"
+  returns: "void *"
+  doc: "Returns the address of the ring buffer for tessellation factors. The address is fixed."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x4c70", "insn": "mov rax, 0xff0000000", "model": "claude-opus-5-6"}]}
+  returns_doc: "0xFF0000000, the base address of the ring buffer."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x4c70", "insn": "mov rax, 0xff0000000", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x4c70", "insn": "mov rax, 0xff0000000", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x4c70", "insn": "mov rax, 0xff0000000", "model": "claude-opus-5-6"}
+- function: "sceGnmDrawInitToDefaultContextState"
+  returns: "uint32_t"
+  doc: "Writes the PM4 packets that reset the context registers of the GPU to their default state to a command buffer. The function does not submit the buffer."
+  params:
+  - {"name": "cmd", "type": "uint32_t *", "doc": "Buffer for the packets. It must have space for size_dw dwords.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x3391", "insn": "vmovups [rdi], ymm0", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x3391", "insn": "vmovups [rdi], ymm0", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x3391", "insn": "vmovups [rdi], ymm0", "model": "claude-opus-5-6"}]}
+  - {"name": "size_dw", "type": "uint32_t", "doc": "Size of cmd in dwords. Only the value 32 is accepted.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x3372", "insn": "cmp esi, 0x20", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x3372", "insn": "cmp esi, 0x20", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x3372", "insn": "cmp esi, 0x20", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x3372", "insn": "cmp esi, 0x20", "model": "claude-opus-5-6"}]}
+  returns_doc: "32, the number of dwords, on success. 0 when size_dw is not 32; the function then writes nothing."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x339e", "insn": "mov eax, 0x20", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x3391", "insn": "vmovups [rdi], ymm0", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x339e", "insn": "mov eax, 0x20", "model": "claude-opus-5-6"}
+- function: "sceGnmDrawInitDefaultHardwareState"
+  returns: "uint32_t"
+  doc: "Writes the PM4 packets that set the graphics hardware to its default state to a command buffer. The function does not submit the buffer."
+  params:
+  - {"name": "cmd", "type": "uint32_t *", "doc": "Buffer for the packets. It must have space for size_dw dwords.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x31f5", "insn": "jmp write_default_hardware_state", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x31f5", "insn": "jmp write_default_hardware_state", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x31f5", "insn": "jmp write_default_hardware_state", "model": "claude-opus-5-6"}]}
+  - {"name": "size_dw", "type": "uint32_t", "doc": "Size of cmd in dwords. It must be 256 or larger.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x31f5", "insn": "jmp write_default_hardware_state", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x31f5", "insn": "jmp write_default_hardware_state", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x31f5", "insn": "jmp write_default_hardware_state", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x31f0", "insn": "mov edx, 1", "model": "claude-opus-5-6"}]}
+  returns_doc: "The number of dwords in the buffer, 256 with the padding, on success. 0 when size_dw is less than 256; the function then writes nothing."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x31f5", "insn": "jmp write_default_hardware_state", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x31f5", "insn": "jmp write_default_hardware_state", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x31f5", "insn": "jmp write_default_hardware_state", "model": "claude-opus-5-6"}
+- function: "sceGnmSubmitCommandBuffersForWorkload"
+  returns: "int32_t"
+  doc: "Submits command buffers to the graphics queue of the GPU. For each index the CCB, if there is one, comes before the DCB. The first submit after sceGnmSubmitDone also submits a command buffer of the library before those of the caller."
+  params:
+  - {"name": "workload", "type": "uint64_t", "doc": "Not used. The function overwrites the register before any read.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xd2e", "insn": "sete dil", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xd2e", "insn": "sete dil", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xd2e", "insn": "sete dil", "model": "claude-opus-5-6"}]}
+  - {"name": "count", "type": "uint32_t", "doc": "Number of command buffers. With the value 0 the function submits no buffer of the caller.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xd0f", "insn": "test esi, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xd0f", "insn": "test esi, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xd0f", "insn": "test esi, esi", "model": "claude-opus-5-6"}]}
+  - {"name": "dcb_gpu_addrs", "type": "void **", "doc": "Array of count GPU addresses of draw command buffers (DCB).", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xe74", "insn": "mov rcx, r15", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xe74", "insn": "mov rcx, r15", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xe74", "insn": "mov rcx, r15", "model": "claude-opus-5-6"}]}
+  - {"name": "dcb_sizes_in_bytes", "type": "uint32_t *", "doc": "Array of count DCB sizes in bytes. A size must not be 0 and must not be larger than 0x3FFFFC.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xd58", "insn": "mov r11d, [rcx+rax*4]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xd58", "insn": "mov r11d, [rcx+rax*4]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xd58", "insn": "mov r11d, [rcx+rax*4]", "model": "claude-opus-5-6"}]}
+  - {"name": "ccb_gpu_addrs", "type": "void **", "doc": "Array of count GPU addresses of constant command buffers (CCB). It can be NULL when ccb_sizes_in_bytes is NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xda0", "insn": "mov [rbp-0x50], r8", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xda0", "insn": "mov [rbp-0x50], r8", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xda0", "insn": "mov [rbp-0x50], r8", "model": "claude-opus-5-6"}]}
+  - {"name": "ccb_sizes_in_bytes", "type": "uint32_t *", "doc": "Array of count CCB sizes in bytes, or NULL when there are no CCBs. A size of 0 means that the index has no CCB. The maximum is 0x3FFFFC.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xd77", "insn": "mov r11d, [r9+rax*4]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xd77", "insn": "mov r11d, [r9+rax*4]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xd77", "insn": "mov r11d, [r9+rax*4]", "model": "claude-opus-5-6"}]}
+  arity: {"value": 6, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xd25", "insn": "test r9, r9", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80D11000", "text": "dcb_gpu_addrs or dcb_sizes_in_bytes is NULL, ccb_gpu_addrs is NULL but ccb_sizes_in_bytes is not, a DCB size is 0, or a size is larger than 0x3FFFFC bytes."}
+  - {"code": "0x80D11001", "text": "count is larger than 0x7FFFFFFF."}
+  - {"code": "0x80D110FF", "text": "The graphics driver did not accept the command buffers."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xe96", "insn": "mov r14d, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xe7f", "insn": "call submit_command_buffers", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xe96", "insn": "mov r14d, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xed5", "insn": "mov eax, 0x80d110ff", "model": "claude-opus-5-6"}
+- function: "sceGnmSetVsShader"
+  returns: "int32_t"
+  doc: "Writes the PM4 packets that set the vertex shader and its registers to a command buffer. A NOP packet pads the packets to 29 dwords. The function does not submit the buffer."
+  params:
+  - {"name": "cmd", "type": "uint32_t *", "doc": "Position in the command buffer where the function writes the packets.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x25fe", "insn": "mov [rdi], rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x25fe", "insn": "mov [rdi], rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x25fe", "insn": "mov [rdi], rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "size_dw", "type": "uint32_t", "doc": "Space at cmd in dwords. It must be 29 or larger.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x2561", "insn": "cmp esi, 0x1d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x2561", "insn": "cmp esi, 0x1d", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x2561", "insn": "cmp esi, 0x1d", "model": "claude-opus-5-6"}]}
+  - {"name": "vs_regs", "type": "const uint32_t *", "doc": "Values of the vertex shader registers. The second dword, the high part of the shader address, must be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x25d3", "insn": "mov eax, [rdx]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x25d3", "insn": "mov eax, [rdx]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x25d3", "insn": "mov eax, [rdx]", "model": "claude-opus-5-6"}]}
+  - {"name": "shader_modifier", "type": "uint32_t", "doc": "Bits that replace the bits 0x030003C0 of the third register value. With the value 0 the register value does not change. Other bits are not allowed.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x25df", "insn": "or r8d, ecx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x25df", "insn": "or r8d, ecx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x25df", "insn": "or r8d, ecx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x2572", "insn": "test ecx, 0xfcfffc3f", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success, -1 on failure. When the registers or the modifier are not valid, the function also writes a message to stderr."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x25c7", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x25fe", "insn": "mov [rdi], rsi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x25c7", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+- function: "sceGnmSetHsShader"
+  returns: "int32_t"
+  doc: "Writes the PM4 packets that set the hull shader and its registers to a command buffer. A NOP packet pads the packets to 30 dwords. The function does not submit the buffer."
+  params:
+  - {"name": "cmd", "type": "uint32_t *", "doc": "Position in the command buffer where the function writes the packets.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x28de", "insn": "mov [rdi], rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x28de", "insn": "mov [rdi], rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x28de", "insn": "mov [rdi], rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "size_dw", "type": "uint32_t", "doc": "Space at cmd in dwords. It must be 30 or larger.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x2881", "insn": "cmp esi, 0x1e", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x2881", "insn": "cmp esi, 0x1e", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x2881", "insn": "cmp esi, 0x1e", "model": "claude-opus-5-6"}]}
+  - {"name": "hs_regs", "type": "const uint32_t *", "doc": "Values of the hull shader registers. The second dword, the high part of the shader address, must be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x28d0", "insn": "mov eax, [rdx]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x28d0", "insn": "mov eax, [rdx]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x28d0", "insn": "mov eax, [rdx]", "model": "claude-opus-5-6"}]}
+  - {"name": "ls_hs_config", "type": "uint32_t", "doc": "Value for the context register 0x2D6, which holds the configuration of the LS and HS stages.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x293e", "insn": "mov [rdi+0x44], ecx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x293e", "insn": "mov [rdi+0x44], ecx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x293e", "insn": "mov [rdi+0x44], ecx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x293e", "insn": "mov [rdi+0x44], ecx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success, -1 on failure. When the registers are not valid, the function also writes a message to stderr."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x2945", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x28de", "insn": "mov [rdi], rsi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x2945", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+- function: "sceGnmSetLsShader"
+  returns: "int32_t"
+  doc: "Writes the PM4 packets that set the local shader and its registers to a command buffer. A NOP packet pads the packets to 23 dwords. The function does not submit the buffer."
+  params:
+  - {"name": "cmd", "type": "uint32_t *", "doc": "Position in the command buffer where the function writes the packets.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x2ad6", "insn": "mov [rdi], rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x2ad6", "insn": "mov [rdi], rcx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x2ad6", "insn": "mov [rdi], rcx", "model": "claude-opus-5-6"}]}
+  - {"name": "size_dw", "type": "uint32_t", "doc": "Space at cmd in dwords. It must be 23 or larger.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x2a41", "insn": "cmp esi, 0x17", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x2a41", "insn": "cmp esi, 0x17", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x2a41", "insn": "cmp esi, 0x17", "model": "claude-opus-5-6"}]}
+  - {"name": "ls_regs", "type": "const uint32_t *", "doc": "Values of the local shader registers. The second dword, the high part of the shader address, must be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x2ac3", "insn": "mov esi, [rdx]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x2ac3", "insn": "mov esi, [rdx]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x2ac3", "insn": "mov esi, [rdx]", "model": "claude-opus-5-6"}]}
+  - {"name": "shader_modifier", "type": "uint32_t", "doc": "Bits that replace bits of the third register value: the bits 0x000003C0, or 0x030003C0 when one of the bits 0x03000000 is set. With the value 0 the register value does not change. Other bits are not allowed.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x2ac8", "insn": "or eax, ecx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x2ac8", "insn": "or eax, ecx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x2ac8", "insn": "or eax, ecx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x2a52", "insn": "test ecx, 0xfffffc3f", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success, -1 on failure. When the registers or the modifier are not valid, the function also writes a message to stderr."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x2ab6", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x2ad6", "insn": "mov [rdi], rcx", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x2ab6", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+- function: "sceGnmSubmitDone"
+  returns: "int32_t"
+  doc: "Tells the graphics driver that the process has submitted all work of the current frame. The next submit then starts with the initial command buffer of the library again."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x14fa", "insn": "call record_doorbell", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80D110FF", "text": "The graphics driver did not accept the command."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x1533", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x1508", "insn": "call ioctl_submit_done", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x1533", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x150d", "insn": "mov ebx, 0x80d110ff", "model": "claude-opus-5-6"}
+- function: "sceGnmSubmitCommandBuffers"
+  returns: "int32_t"
+  doc: "Submits command buffers to the graphics queue of the GPU. For each index the CCB, if there is one, comes before the DCB. The first submit after sceGnmSubmitDone also submits a command buffer of the library before those of the caller."
+  params:
+  - {"name": "count", "type": "uint32_t", "doc": "Number of command buffers. With the value 0 the function submits no buffer of the caller.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xf3c", "insn": "mov esi, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xf3c", "insn": "mov esi, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xf3c", "insn": "mov esi, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "dcb_gpu_addrs", "type": "void **", "doc": "Array of count GPU addresses of draw command buffers (DCB).", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xf39", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xf39", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xf39", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "dcb_sizes_in_bytes", "type": "uint32_t *", "doc": "Array of count DCB sizes in bytes. A size must not be 0 and must not be larger than 0x3FFFFC.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xf36", "insn": "mov rcx, rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xf36", "insn": "mov rcx, rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xf36", "insn": "mov rcx, rdx", "model": "claude-opus-5-6"}]}
+  - {"name": "ccb_gpu_addrs", "type": "void **", "doc": "Array of count GPU addresses of constant command buffers (CCB). It can be NULL when ccb_sizes_in_bytes is NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xf33", "insn": "mov r8, rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xf33", "insn": "mov r8, rcx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xf33", "insn": "mov r8, rcx", "model": "claude-opus-5-6"}]}
+  - {"name": "ccb_sizes_in_bytes", "type": "uint32_t *", "doc": "Array of count CCB sizes in bytes, or NULL when there are no CCBs. A size of 0 means that the index has no CCB. The maximum is 0x3FFFFC.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xf30", "insn": "mov r9, r8", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xf30", "insn": "mov r9, r8", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xf30", "insn": "mov r9, r8", "model": "claude-opus-5-6"}]}
+  arity: {"value": 5, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xf30", "insn": "mov r9, r8", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80D11000", "text": "dcb_gpu_addrs or dcb_sizes_in_bytes is NULL, ccb_gpu_addrs is NULL but ccb_sizes_in_bytes is not, a DCB size is 0, or a size is larger than 0x3FFFFC bytes."}
+  - {"code": "0x80D11001", "text": "count is larger than 0x7FFFFFFF."}
+  - {"code": "0x80D110FF", "text": "The graphics driver did not accept the command buffers."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xe96", "insn": "mov r14d, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xf3e", "insn": "jmp sceGnmSubmitCommandBuffersForWorkload", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xe96", "insn": "mov r14d, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0xed5", "insn": "mov eax, 0x80d110ff", "model": "claude-opus-5-6"}
