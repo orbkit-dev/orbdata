@@ -35,3 +35,23 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x120a2", "insn": "call rax", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x120a4", "insn": "mov r14d, eax", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x120b1", "insn": "mov r14d, 0x8029001b", "model": "claude-opus-5-6"}
+- function: "sceVideoOutRegisterBuffers"
+  returns: "int32_t"
+  doc: "Registers buffer_count buffers for an open port, from the buffer index start_index on. addresses is an array with the address of each buffer. All buffers have the same attribute, which sceVideoOutSetBufferAttribute fills."
+  params:
+  - {"name": "handle", "type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11745", "insn": "call acquire_port", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11745", "insn": "call acquire_port", "model": "claude-opus-5-6"}]}
+  - {"name": "start_index", "type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11762", "insn": "mov esi, r13d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11762", "insn": "mov esi, r13d", "model": "claude-opus-5-6"}]}
+  - {"name": "addresses", "type": "void *const *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11765", "insn": "mov rdx, r12", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11765", "insn": "mov rdx, r12", "model": "claude-opus-5-6"}]}
+  - {"name": "buffer_count", "type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11768", "insn": "mov ecx, r15d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11768", "insn": "mov ecx, r15d", "model": "claude-opus-5-6"}]}
+  - {"name": "attribute", "type": "const void *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x1176b", "insn": "mov r8, r14", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x1176b", "insn": "mov r8, r14", "model": "claude-opus-5-6"}]}
+  arity: {"value": 5, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x1173f", "insn": "mov r14, r8", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or a positive value on success: the index of the buffer set. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80290002", "text": "addresses or attribute is null."}
+  - {"code": "0x8029000B", "text": "handle is not the handle of an open port."}
+  - {"code": "0x802900FF", "text": "The driver of the port has no function for this."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x117c3", "insn": "mov eax, [rbp-0x2c]", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x1176e", "insn": "call rax", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11770", "insn": "mov [rbp-0x2c], eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11796", "insn": "mov dword ptr [rbp-0x2c], 0x802900ff", "model": "claude-opus-5-6"}
