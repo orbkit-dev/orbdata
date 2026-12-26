@@ -22,19 +22,19 @@ functions:
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceSysmodule.sprx", "at": "0x133", "insn": "mov eax, 0x80020064", "model": "claude-opus-5-6"}
 - function: "sceSysmoduleUnloadModule"
   returns: "int32_t"
-  doc: "Takes 1 from the load count of a system module and of the modules that it needs. When the count of a module becomes 0, the function stops and unloads this module. The function takes the lock of the library during the unload."
+  doc: "Takes 1 from the load count of a system module and of the modules that it needs. When the count of a module becomes 0, the function stops and unloads this module. Some modules stay loaded: for these the function can return 0 and change nothing when the load count is 1. The function takes the lock of the library during the unload."
   params:
   - {"name": "id", "type": "uint32_t", "doc": "Id of the module to unload.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSysmodule.sprx", "at": "0x2aa", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSysmodule.sprx", "at": "0x2aa", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSysmodule.sprx", "at": "0x2aa", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
-  returns_doc: "0 on success. A negative SCE error code on failure."
+  returns_doc: "0 on success, also when the module stays loaded. A negative SCE error code on failure."
   errors:
   - {"code": "0x805A1000", "text": "id is not valid."}
   - {"code": "0x805A1001", "text": "The module is not loaded."}
   - {"code": "0x805A10FF", "text": "The lock of the library failed, or the entry of the module is not valid."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceSysmodule.sprx", "at": "0x2ba", "insn": "mov eax, 0x805a10ff", "model": "claude-opus-5-6"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSysmodule.sprx", "at": "0x2e5", "insn": "call unload_module_by_id_b", "model": "claude-opus-5-6"}
-  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSysmodule.sprx", "at": "0x2ba", "insn": "mov eax, 0x805a10ff", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceSysmodule.sprx", "at": "0x2ba", "insn": "mov eax, 0x805a10ff", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSysmodule.sprx", "at": "0x2e5", "insn": "call unload_module_by_id_b", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSysmodule.sprx", "at": "0x2e5", "insn": "call unload_module_by_id_b", "model": "claude-opus-5-6"}
 - function: "sceSysmoduleLoadModuleInternal"
   returns: "int32_t"
   doc: "Loads the internal system module id. The function first checks with check_module_id_allowed that the process can use this module id. It holds g_sysmodule_mutex during the load."
