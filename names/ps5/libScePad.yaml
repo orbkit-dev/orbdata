@@ -1304,3 +1304,20 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1127f", "insn": "call ioctl", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x112f8", "insn": "cmovs eax, ecx", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x112c0", "insn": "mov eax, 0x80920003", "model": "claude-opus-5-6"}
+- function: "scePadSetVibrationMode"
+  returns: "int32_t"
+  doc: "Sets the vibration mode of a pad. A pad of type 3 or 4 is not valid."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of the pad.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1427", "insn": "mov r13d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1427", "insn": "mov r13d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1427", "insn": "mov r13d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "mode", "type": "int32_t", "doc": "The vibration mode, from 1 to 5. An SDK version before 8.00 allows only 1 to 3, and before 3.00 only 1 and 2.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1414", "insn": "mov ebx, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1414", "insn": "mov ebx, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1414", "insn": "mov ebx, esi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1414", "insn": "mov ebx, esi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more on success. A negative error code on failure."
+  errors:
+  - {"code": "0x80920001", "text": "mode is not valid."}
+  - {"code": "0x80920005", "text": "scePadInit was not called."}
+  - {"code": "0x80920003", "text": "handle is not an open pad."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x10099", "insn": "mov eax, 0x80920001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1654", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x10099", "insn": "mov eax, 0x80920001", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1689", "insn": "mov eax, 0x80920003", "model": "claude-opus-5-6"}
