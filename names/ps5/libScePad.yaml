@@ -2092,3 +2092,21 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xb3c5", "insn": "call ioctl", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xb4e2", "insn": "cmovs eax, edx", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xb414", "insn": "mov eax, 0x80920003", "model": "claude-opus-5-6"}
+- function: "scePadReadBlasterForTracker"
+  returns: "int32_t"
+  doc: "Reads the input data of a motion controller for the tracker: a pad of type 2 with vendor id 0x54c and product id 0xbb2."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of the pad.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x3f5b", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x3f5b", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x3f5b", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "data", "type": "void *", "doc": "Receives the entries: 0x90 bytes each.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x3f3f", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x3f3f", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x3f3f", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "count", "type": "int32_t", "doc": "The number of entries, from 1 to 0x40.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x3f3d", "insn": "mov ebx, edx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x3f3d", "insn": "mov ebx, edx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x3f3d", "insn": "mov ebx, edx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x3f3d", "insn": "mov ebx, edx", "model": "claude-opus-5-6"}]}
+  returns_doc: "The number of entries on success. A negative error code on failure."
+  errors:
+  - {"code": "0x80920001", "text": "data is NULL or count is not 1 to 0x40."}
+  - {"code": "0x80920005", "text": "scePadInit was not called."}
+  - {"code": "0x80920003", "text": "handle is not an open pad."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x4591", "insn": "cmovs eax, ecx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x4194", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x4591", "insn": "cmovs eax, ecx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x41e9", "insn": "mov eax, 0x80920003", "model": "claude-opus-5-6"}
