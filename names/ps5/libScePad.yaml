@@ -536,3 +536,19 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xce28", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xce18", "insn": "call open", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xce28", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+- function: "scePadVertualDeviceAddDevice"
+  returns: "int32_t"
+  doc: "Builds a device record and asks the pad driver to add a virtual device."
+  params:
+  - {"name": "parameter", "type": "uint32_t *", "doc": "The device data: a word, then a type byte from 1 to 12, but not 4.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd793", "insn": "mov rcx, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd793", "insn": "mov rcx, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd793", "insn": "mov rcx, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "output", "type": "void *", "doc": "Receives the answer of the driver.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd7ca", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd7ca", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd7ca", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd7ca", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more on success. A negative error code on failure."
+  errors:
+  - {"code": "0x80920005", "text": "scePadInit was not called, or the device /dev/hid is not open."}
+  - {"code": "0x80920001", "text": "parameter or output is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd87a", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd87c", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd87a", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd7c2", "insn": "mov eax, 0x80920001", "model": "claude-opus-5-6"}
