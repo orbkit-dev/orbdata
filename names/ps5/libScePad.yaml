@@ -1921,3 +1921,19 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x15c42", "insn": "call ioctl", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x15c61", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x15bdd", "insn": "mov eax, 0x80920001", "model": "claude-opus-5-6"}
+- function: "scePadVirtualDeviceInsertTriggerState"
+  returns: "int32_t"
+  doc: "Inserts the trigger effect state of a virtual device, with control command 0xd of the pad driver."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "The pad to use. The function does not check it.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xdba0", "insn": "mov ecx, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xdba0", "insn": "mov ecx, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xdba0", "insn": "mov ecx, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "state", "type": "const uint32_t *", "doc": "Two words, one for each trigger. 0xffffffff becomes 0xff. A first word above 7 is an error, and a second word above 7 becomes 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xdbcc", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xdbcc", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xdbcc", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xdbcc", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more on success. A negative error code on failure."
+  errors:
+  - {"code": "0x80920005", "text": "scePadInit was not called, or the device /dev/hid is not open."}
+  - {"code": "0x80920001", "text": "state is NULL, or its first word is not valid."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xdc16", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xdc18", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xdc16", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xdbc7", "insn": "mov eax, 0x80920001", "model": "claude-opus-5-6"}
