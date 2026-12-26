@@ -121,3 +121,16 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x2ab6", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x2ad6", "insn": "mov [rdi], rcx", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x2ab6", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+- function: "sceGnmSubmitDone"
+  returns: "int32_t"
+  doc: "Tells the graphics driver that the process has submitted all work of the current frame. The next submit then starts with the initial command buffer of the library again."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x14fa", "insn": "call record_doorbell", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80D110FF", "text": "The graphics driver did not accept the command."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x1533", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x1508", "insn": "call ioctl_submit_done", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x1533", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x150d", "insn": "mov ebx, 0x80d110ff", "model": "claude-opus-5-6"}
