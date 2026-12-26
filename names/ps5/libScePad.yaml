@@ -612,7 +612,7 @@ functions:
   - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xdf5c", "insn": "mov eax, 0x80920001", "model": "claude-opus-5-6"}
 - function: "scePadSetButtonRemappingInfo"
   returns: "int32_t"
-  doc: "Sets the button remapping of a pad device in the pad driver. For the device with vendor id 0x54c and product id 0xce6, the function does nothing and returns 0 when bit 6 of the byte at +0xa3 of the device information is set."
+  doc: "Sets the button remapping of a pad device in the pad driver. For the device with vendor id 0x54c and product id 0xce6, the function does nothing and returns 0 when bit 6 of the byte at +0x8b of the device information is set."
   params:
   - {"name": "device_id", "type": "uint32_t", "doc": "Id of the device.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xfce9", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xfce9", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xfce9", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
   - {"name": "information", "type": "const void *", "doc": "The remapping: 14 bytes, and a flag at +0xf. NULL sends a request without data.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xfcf2", "insn": "mov r12, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xfcf2", "insn": "mov r12, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xfcf2", "insn": "mov r12, rsi", "model": "claude-opus-5-6"}]}
@@ -622,9 +622,9 @@ functions:
   - {"code": "0x80920005", "text": "scePadInit was not called."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xfdeb", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xfd2f", "insn": "call ioctl", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xfdeb", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xfd4d", "insn": "mov eax, 0x80920005", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xfd6d", "insn": "test byte ptr [rbp-0x5d], 0x40", "model": "claude-opus-5-6"}
 - function: "scePadVirtualDeviceAddDevice"
   returns: "int32_t"
   doc: "Builds a device record and asks the pad driver to add a virtual device."
