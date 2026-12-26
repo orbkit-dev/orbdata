@@ -1077,3 +1077,20 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1436f", "insn": "test eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14364", "insn": "call pthread_once", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14369", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
+- function: "sceKernelMapFlexibleMemory"
+  returns: "int32_t"
+  doc: "Maps length bytes of anonymous memory. *address is the wanted address on entry and the address of the mapping on success. length must be a multiple of 0x4000 and not 0. The function removes bit 2 of protection (PROT_EXEC in FreeBSD). When *address is null, the function chooses the wanted address itself, and the choice depends on the address of its caller. A null *address with the flag 0x10 (MAP_FIXED) is an error from SDK version 0x1700000 on; for older programs the function prints a warning and removes the flag."
+  params:
+  - {"name": "address", "type": "void **", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17c6b", "insn": "mov rdi, [rbx]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17c6b", "insn": "mov rdi, [rbx]", "model": "claude-opus-5-6"}]}
+  - {"name": "length", "type": "size_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17c05", "insn": "jmp map_flexible_memory", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17c05", "insn": "jmp map_flexible_memory", "model": "claude-opus-5-6"}]}
+  - {"name": "protection", "type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17c05", "insn": "jmp map_flexible_memory", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17c05", "insn": "jmp map_flexible_memory", "model": "claude-opus-5-6"}]}
+  - {"name": "flags", "type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17bf0", "insn": "test ecx, 0x88000", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17bf0", "insn": "test ecx, 0x88000", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17c05", "insn": "jmp map_flexible_memory", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020016, or 0x80020000 + errno when the mapping fails."
+  errors:
+  - {"code": "0x80020016", "text": "flags has a bit that is not allowed, for example 0x8000 or 0x80000, protection has a bit outside 0x3f7, or length is 0 or not a multiple of 0x4000."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17bf8", "insn": "mov eax, 0x80020016", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17c05", "insn": "jmp map_flexible_memory", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17bf8", "insn": "mov eax, 0x80020016", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17bf8", "insn": "mov eax, 0x80020016", "model": "claude-opus-5-6"}
