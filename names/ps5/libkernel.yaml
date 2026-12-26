@@ -827,7 +827,7 @@ functions:
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x16148", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
 - function: "sceKernelMapDirectMemory"
   returns: "int32_t"
-  doc: "Maps length bytes of direct memory that start at offset. *address is the wanted address on entry and the address of the mapping on success. offset is a place in direct memory, as sceKernelAllocateDirectMemory stores it. alignment is 0 or a power of two; a value below 0x4000 counts as 0x4000. When *address is null, the function can choose the wanted address itself, and the choice depends on the address of its caller."
+  doc: "Maps length bytes of direct memory that start at offset. *address is the wanted address on entry and the address of the mapping on success. offset is a place in direct memory, as sceKernelAllocateDirectMemory stores it. alignment is 0 or a power of two from 0x4000 to 0x40000000; 0 counts as 0x4000. When *address is null, the function can choose the wanted address itself, and the choice depends on the address of its caller."
   params:
   - {"name": "address", "type": "void **", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1856a", "insn": "mov rsi, rbx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1856a", "insn": "mov rsi, rbx", "model": "claude-opus-5-6"}]}
   - {"name": "length", "type": "size_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1856d", "insn": "mov rdx, r13", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1856d", "insn": "mov rdx, r13", "model": "claude-opus-5-6"}]}
@@ -838,11 +838,11 @@ functions:
   arity: {"value": 6, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18552", "insn": "mov [rbp-0x30], r9", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative SCE error code on failure: 0x80020016, or 0x80020000 + errno when the mapping fails."
   errors:
-  - {"code": "0x80020016", "text": "An argument is not valid, for example an alignment that is not 0 or a power of two."}
+  - {"code": "0x80020016", "text": "An argument is not valid, for example an alignment that is not 0 and is below 0x4000, above 0x40000000 or not a power of two."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1857f", "insn": "call map_direct_memory", "model": "claude-opus-5-6"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1857f", "insn": "call map_direct_memory", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1857f", "insn": "call map_direct_memory", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1857f", "insn": "call map_direct_memory", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1857f", "insn": "call map_direct_memory", "model": "claude-opus-5-6"}
 - function: "sceKernelMapNamedDirectMemory"
   returns: "int32_t"
