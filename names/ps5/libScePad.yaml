@@ -1004,3 +1004,19 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1522c", "insn": "call ioctl", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x15291", "insn": "cmovs eax, edx", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x15270", "insn": "mov ecx, 0x80920007", "model": "claude-opus-5-6"}
+- function: "scePadControllerUpdateSendData"
+  returns: "int32_t"
+  doc: "Sends a block of 0x8000 bytes of the update of a controller to the pad driver."
+  params:
+  - {"name": "device", "type": "uint32_t", "doc": "The device to update. The function does not check it.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x15efd", "insn": "mov [rbp-0x28], edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x15efd", "insn": "mov [rbp-0x28], edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x15efd", "insn": "mov [rbp-0x28], edi", "model": "claude-opus-5-6"}]}
+  - {"name": "data", "type": "const uint64_t *", "doc": "A size word, which must be 0x8000, and then the data.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x15ee5", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x15ee5", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x15ee5", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x15ee5", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more on success. A negative error code on failure."
+  errors:
+  - {"code": "0x80920001", "text": "data is NULL or its size word is not 0x8000."}
+  - {"code": "0x80920005", "text": "scePadInit was not called."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x15f20", "insn": "mov eax, 0x80920005", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x15f19", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x15f20", "insn": "mov eax, 0x80920005", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x15f20", "insn": "mov eax, 0x80920005", "model": "claude-opus-5-6"}
