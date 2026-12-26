@@ -845,3 +845,19 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x15f81", "insn": "call ioctl", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x15f88", "insn": "mov eax, 0x80920005", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x15f88", "insn": "mov eax, 0x80920005", "model": "claude-opus-5-6"}
+- function: "scePadSetTriggerEffectStrength"
+  returns: "int32_t"
+  doc: "Sets the trigger effect strength of a pad. The table at 0x1f2f0 gives the value for the driver, which the function sends with control command 0xe."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "The pad to use. The function does not check it.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x10737", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x10737", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x10737", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "strength", "type": "uint32_t", "doc": "The strength, from 0 to 3.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x10729", "insn": "cmp esi, 3", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x10729", "insn": "cmp esi, 3", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x10729", "insn": "cmp esi, 3", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x10729", "insn": "cmp esi, 3", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more on success. A negative error code on failure."
+  errors:
+  - {"code": "0x80920001", "text": "strength is more than 3."}
+  - {"code": "0x80920005", "text": "scePadInit was not called."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1078a", "insn": "mov eax, 0x80920005", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x10769", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1078a", "insn": "mov eax, 0x80920005", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1078a", "insn": "mov eax, 0x80920005", "model": "claude-opus-5-6"}
