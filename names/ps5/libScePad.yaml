@@ -1,0 +1,16 @@
+# Names and types for libScePad. WRITTEN BY A PERSON. ⚠ It holds no measurements — those are
+# measured/'s, libScePad/ of its platform, and `atlas-cli check` refuses this file the moment it contradicts one.
+schema: "orbatlas-names/1"
+library: "libScePad"
+
+functions:
+- function: "scePadInit"
+  returns: "int32_t"
+  doc: "Prepares the library for the other functions. The first call creates the lock ScePadLock, opens /dev/hid, resets the 24 pad slots and reads the SDK version and the properties of the process. A later call returns 0 and does nothing."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xbe0", "insn": "cmp dword ptr [0x24018], 0", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more on success. A negative error code on failure."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xc19", "insn": "test eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xc5c", "insn": "call open", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xc19", "insn": "test eax, eax", "model": "claude-opus-5-6"}
