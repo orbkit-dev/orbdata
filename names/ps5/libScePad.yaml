@@ -32,3 +32,18 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x10f2", "insn": "call ioctl", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x116c", "insn": "mov eax, [r14+4]", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1092", "insn": "mov eax, 0x80920005", "model": "claude-opus-5-6"}
+- function: "scePadClose"
+  returns: "int32_t"
+  doc: "Closes a pad. The function resets the slot of the pad, removes the handle from its user and closes the handle in the kernel."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of the pad from scePadOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1932", "insn": "mov esi, ebx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1932", "insn": "mov esi, ebx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1932", "insn": "mov esi, ebx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1932", "insn": "mov esi, ebx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more on success. A negative error code on failure."
+  errors:
+  - {"code": "0x80920003", "text": "handle is not an open pad."}
+  - {"code": "0x80920005", "text": "scePadInit was not called."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x170b", "insn": "test eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x18ca", "insn": "call memset", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x199f", "insn": "mov rcx, [r15]", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1964", "insn": "mov eax, 0x80920005", "model": "claude-opus-5-6"}
