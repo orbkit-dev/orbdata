@@ -105,3 +105,24 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x1248b", "insn": "call qword ptr [rax+0x40]", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x127a5", "insn": "mov eax, r12d", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x124f1", "insn": "mov r12d, 0x8029000b", "model": "claude-opus-5-6"}
+- function: "sceVideoOutOpen"
+  returns: "int32_t"
+  doc: "Opens a video output port and returns its handle. The function jumps to open_port with 0 as the last argument. bus_type selects the output: 0 is the main port. sceVideoOutClose closes the port."
+  params:
+  - {"name": "user_id", "type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x10943", "insn": "jmp open_port", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x10943", "insn": "jmp open_port", "model": "claude-opus-5-6"}]}
+  - {"name": "bus_type", "type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x10943", "insn": "jmp open_port", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x10943", "insn": "jmp open_port", "model": "claude-opus-5-6"}]}
+  - {"name": "index", "type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x10943", "insn": "jmp open_port", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x10943", "insn": "jmp open_port", "model": "claude-opus-5-6"}]}
+  - {"name": "param", "type": "const void *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x10943", "insn": "jmp open_port", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x10943", "insn": "jmp open_port", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x10940", "insn": "xor r8d, r8d", "model": "claude-opus-5-6"}]}
+  returns_doc: "A positive handle on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80290001", "text": "bus_type is not valid for this process, index or user_id is not valid, or *param does not agree with bus_type."}
+  - {"code": "0x80290009", "text": "The port is already open."}
+  - {"code": "0x8029000F", "text": "All seven entries for open ports are in use."}
+  - {"code": "0x8029100C", "text": "There is not enough memory."}
+  - {"code": "0x802900FF", "text": "The driver gives a port id that is not valid, or the condition variable cannot be created."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11164", "insn": "mov eax, edx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x10943", "insn": "jmp open_port", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11164", "insn": "mov eax, edx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x10be7", "insn": "mov edx, 0x802900ff", "model": "claude-opus-5-6"}
