@@ -1636,3 +1636,14 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xe9e4", "insn": "call ioctl", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xeac0", "insn": "mov eax, edi", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xea8f", "insn": "mov ebx, 0x80920005", "model": "claude-opus-5-6"}
+- function: "scePadIsMoveConnected"
+  returns: "int32_t"
+  doc: "Tells if a pad has a motion controller: vendor id 0x54c and product id 0x3d5 or 0xc5e."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of the pad.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x641a", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x641a", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x641a", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x641a", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
+  returns_doc: "1 or 0."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x6611", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x6423", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x6611", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
