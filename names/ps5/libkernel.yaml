@@ -1154,3 +1154,17 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13ee4", "insn": "call cond_wait_for_sce", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13ee9", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x5d28", "insn": "mov edx, eax", "model": "claude-opus-5-6"}
+- function: "sceKernelCreateEqueue"
+  returns: "int32_t"
+  doc: "Creates an event queue and stores it in *eq. The function makes a kqueue and registers name for it as a named object of the kernel. When the registration fails, it closes the kqueue."
+  params:
+  - {"name": "eq", "type": "int64_t *", "doc": "Receives the event queue. The low 32 bits are the descriptor of the kqueue, and the high 32 bits are the id of the named object.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cec0", "insn": "mov [rbx], rax", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cec0", "insn": "mov [rbx], rax", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cec0", "insn": "mov [rbx], rax", "model": "claude-opus-5-6"}]}
+  - {"name": "name", "type": "const char *", "doc": "Name of the event queue. It must not be NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cea2", "insn": "mov rdi, r12", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cea2", "insn": "mov rdi, r12", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cea2", "insn": "mov rdi, r12", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80020016", "text": "name is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cec7", "insn": "mov eax, 0x80020016", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1ceb0", "insn": "call __sys_namedobj_create", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cedc", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cec7", "insn": "mov eax, 0x80020016", "model": "claude-opus-5-6"}
