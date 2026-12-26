@@ -641,3 +641,14 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd99c", "insn": "call ioctl", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd99a", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd8e2", "insn": "mov eax, 0x80920001", "model": "claude-opus-5-6"}
+- function: "scePadIsBlasterConnected"
+  returns: "int32_t"
+  doc: "Tells if the device that is connected to a pad has vendor id 0x54c and product id 0xbb2."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of the pad from scePadOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x620a", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x620a", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x620a", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x620a", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
+  returns_doc: "1 in the low byte when that device is connected, 0 when not."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x63f5", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x6213", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x63f5", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
