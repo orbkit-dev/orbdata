@@ -55,3 +55,20 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x1176e", "insn": "call rax", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11770", "insn": "mov [rbp-0x2c], eax", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11796", "insn": "mov dword ptr [rbp-0x2c], 0x802900ff", "model": "claude-opus-5-6"}
+- function: "sceVideoOutGetFlipStatus"
+  returns: "int32_t"
+  doc: "Gets the status of the flips of an open port. The driver writes the status to *status. For a PS4 process, the driver writes it into the port structure first, and the function copies 0x40 bytes of it to *status."
+  params:
+  - {"name": "handle", "type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11bf5", "insn": "call acquire_port", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11bf5", "insn": "call acquire_port", "model": "claude-opus-5-6"}]}
+  - {"name": "status", "type": "void *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11c24", "insn": "mov rsi, r15", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11c24", "insn": "mov rsi, r15", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11bf0", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80290002", "text": "status is null."}
+  - {"code": "0x8029000B", "text": "handle is not the handle of an open port."}
+  - {"code": "0x802900FF", "text": "The driver of the port has no function for this."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11c8a", "insn": "mov eax, r12d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11c27", "insn": "call rax", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11c8a", "insn": "mov eax, r12d", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11c5e", "insn": "mov r12d, 0x802900ff", "model": "claude-opus-5-6"}
