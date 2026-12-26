@@ -2016,3 +2016,21 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x6b88", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x6dc9", "insn": "cmovs eax, edx", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x6bfa", "insn": "mov eax, 0x80920001", "model": "claude-opus-5-6"}
+- function: "scePadDeviceClassParseData"
+  returns: "int32_t"
+  doc: "Converts the extension data of a pad to the data of its device class."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of the pad.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x717d", "insn": "mov r12d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x717d", "insn": "mov r12d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x717d", "insn": "mov r12d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "pad_data", "type": "const void *", "doc": "The input data from scePadRead.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x7162", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x7162", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x7162", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "class_data", "type": "void *", "doc": "Receives 0x18 bytes: the device class, a valid flag and the values.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x716d", "insn": "test rdx, rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x716d", "insn": "test rdx, rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x716d", "insn": "test rdx, rdx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x716d", "insn": "test rdx, rdx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure."
+  errors:
+  - {"code": "0x80920001", "text": "pad_data or class_data is NULL, or the length of the extension data is more than 12."}
+  - {"code": "0x80920005", "text": "scePadInit was not called."}
+  - {"code": "0x80920003", "text": "handle is not an open pad."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x765e", "insn": "cmovs eax, edx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x71a3", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x765e", "insn": "cmovs eax, edx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x73bb", "insn": "mov r9d, 0x80920003", "model": "claude-opus-5-6"}
