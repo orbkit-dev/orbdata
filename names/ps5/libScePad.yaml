@@ -47,3 +47,20 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x18ca", "insn": "call memset", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x199f", "insn": "mov rcx, [r15]", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1964", "insn": "mov eax, 0x80920005", "model": "claude-opus-5-6"}
+- function: "scePadReadState"
+  returns: "int32_t"
+  doc: "Reads the current state of an open pad. When there is no new state and the device is connected, the function gives the last state again. For a device that is not connected, it gives a neutral state."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of the pad from scePadOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1b19", "insn": "call read_pad_records", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1b19", "insn": "call read_pad_records", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1b19", "insn": "call read_pad_records", "model": "claude-opus-5-6"}]}
+  - {"name": "data", "type": "void *", "doc": "Receives the state of the pad, 0x78 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1b19", "insn": "call read_pad_records", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1b19", "insn": "call read_pad_records", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1b19", "insn": "call read_pad_records", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1b19", "insn": "call read_pad_records", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80920001", "text": "data is NULL."}
+  - {"code": "0x80920003", "text": "handle is not an open pad."}
+  - {"code": "0x80920005", "text": "scePadInit was not called."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1b1e", "insn": "test eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1b19", "insn": "call read_pad_records", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1b28", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1b19", "insn": "call read_pad_records", "model": "claude-opus-5-6"}
