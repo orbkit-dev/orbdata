@@ -72,3 +72,21 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11c27", "insn": "call rax", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11c8a", "insn": "mov eax, r12d", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11c5e", "insn": "mov r12d, 0x802900ff", "model": "claude-opus-5-6"}
+- function: "sceVideoOutSubmitFlip"
+  returns: "int32_t"
+  doc: "Asks for a flip of an open port to the registered buffer buffer_index. flip_mode selects when the flip occurs. flip_arg is a value of the caller that goes with the flip. The driver of the port does the work."
+  params:
+  - {"name": "handle", "type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11a89", "insn": "call acquire_port", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11a89", "insn": "call acquire_port", "model": "claude-opus-5-6"}]}
+  - {"name": "buffer_index", "type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11aa6", "insn": "mov esi, r13d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11aa6", "insn": "mov esi, r13d", "model": "claude-opus-5-6"}]}
+  - {"name": "flip_mode", "type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11aa9", "insn": "mov edx, r12d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11aa9", "insn": "mov edx, r12d", "model": "claude-opus-5-6"}]}
+  - {"name": "flip_arg", "type": "int64_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11aac", "insn": "mov rcx, r15", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11aac", "insn": "mov rcx, r15", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11a83", "insn": "mov r15, rcx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x8029000B", "text": "handle is not the handle of an open port."}
+  - {"code": "0x802900FF", "text": "The driver of the port has no function for this."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11b07", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11aaf", "insn": "call rax", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11b07", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11ad6", "insn": "mov r14d, 0x802900ff", "model": "claude-opus-5-6"}
