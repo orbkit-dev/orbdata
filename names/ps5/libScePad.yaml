@@ -1440,3 +1440,19 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1b19", "insn": "call read_pad_records", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1de8", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1d36", "insn": "mov eax, 0x80920003", "model": "claude-opus-5-6"}
+- function: "scePadVrControllerSetVibration"
+  returns: "int32_t"
+  doc: "Sets the vibration of a VR controller."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of the pad.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x199e2", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x199e2", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x199e2", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "value", "type": "uint8_t", "doc": "The vibration value.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x199e8", "insn": "mov r13d, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x199e8", "insn": "mov r13d, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x199e8", "insn": "mov r13d, esi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x199e8", "insn": "mov r13d, esi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more on success. A negative error code on failure."
+  errors:
+  - {"code": "0x80920005", "text": "The device /dev/hid is not open."}
+  - {"code": "0x80920003", "text": "handle is not an open pad."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x19a8d", "insn": "cmovs eax, edx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x19a6d", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x19a8d", "insn": "cmovs eax, edx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x19a3a", "insn": "mov eax, 0x80920003", "model": "claude-opus-5-6"}
