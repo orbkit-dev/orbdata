@@ -19,3 +19,19 @@ functions:
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x2c30", "insn": "ret", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x2c1d", "insn": "mov [rdi], esi", "model": "claude-opus-5-6"}
+- function: "sceVideoOutSetFlipRate"
+  returns: "int32_t"
+  doc: "Sets the flip rate of an open port. The driver of the port does the work; the function finds the port for handle and calls the driver."
+  params:
+  - {"name": "handle", "type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x1207f", "insn": "call acquire_port", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x1207f", "insn": "call acquire_port", "model": "claude-opus-5-6"}]}
+  - {"name": "rate", "type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x1209f", "insn": "mov esi, r14d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x1209f", "insn": "mov esi, r14d", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x1207a", "insn": "mov r14d, esi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure. On success the function returns the result of the driver."
+  errors:
+  - {"code": "0x8029000B", "text": "handle is not the handle of an open port."}
+  - {"code": "0x8029001B", "text": "The driver of the port does not support a flip rate."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x120dd", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x120a2", "insn": "call rax", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x120a4", "insn": "mov r14d, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x120b1", "insn": "mov r14d, 0x8029001b", "model": "claude-opus-5-6"}
