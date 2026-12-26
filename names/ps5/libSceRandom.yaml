@@ -1,0 +1,23 @@
+# Names and types for libSceRandom. WRITTEN BY A PERSON. ⚠ It holds no measurements — those are
+# measured/'s, libSceRandom/ of its platform, and `atlas-cli check` refuses this file the moment it contradicts one.
+schema: "orbatlas-names/1"
+library: "libSceRandom"
+
+functions:
+- function: "sceRandomGetRandomNumber"
+  returns: "int32_t"
+  doc: "Fills a buffer with random bytes from the kernel. One call gives at most 64 bytes."
+  params:
+  - {"name": "buf", "type": "void *", "doc": "Buffer for the random bytes. It must not be NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRandom.sprx", "at": "0x21a", "insn": "call memcpy", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRandom.sprx", "at": "0x21a", "insn": "call memcpy", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRandom.sprx", "at": "0x190", "insn": "test r14, r14", "model": "claude-opus-5-6"}]}
+  - {"name": "size", "type": "size_t", "doc": "Number of bytes to write to buf. The maximum is 64.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRandom.sprx", "at": "0x196", "insn": "cmp rbx, 0x41", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRandom.sprx", "at": "0x196", "insn": "cmp rbx, 0x41", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRandom.sprx", "at": "0x196", "insn": "cmp rbx, 0x41", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceRandom.sprx", "at": "0xe8", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure. For some SDK versions the function returns 0x16 or 0x13 in place of these codes. When the read of the random device fails, the function returns the result of ioctl."
+  errors:
+  - {"code": "0x817C0016", "text": "buf is NULL, or size is larger than 64."}
+  - {"code": "0x817C001C", "text": "The random device did not open, because there are too many open files."}
+  - {"code": "0x817C00FF", "text": "The random device did not open for another reason, or the kernel gave no random bytes."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceRandom.sprx", "at": "0x1d6", "insn": "mov eax, 0x817c0016", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceRandom.sprx", "at": "0x204", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRandom.sprx", "at": "0x227", "insn": "mov eax, r13d", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceRandom.sprx", "at": "0x26b", "insn": "mov eax, 0x817c00ff", "model": "claude-opus-5-6"}
