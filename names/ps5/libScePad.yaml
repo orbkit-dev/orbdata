@@ -958,11 +958,11 @@ functions:
   params:
   - {"name": "handle", "type": "int32_t", "doc": "Handle of the pad.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x14f8e", "insn": "mov r12d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x14f8e", "insn": "mov r12d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x14f8e", "insn": "mov r12d, edi", "model": "claude-opus-5-6"}]}
   - {"name": "is_enabled", "type": "uint8_t", "doc": "The new state.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x14f85", "insn": "test sil, cl", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x14f85", "insn": "test sil, cl", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x14f85", "insn": "test sil, cl", "model": "claude-opus-5-6"}]}
-  - {"name": "mode", "type": "uint32_t", "doc": "A second value, at most 3. It must be 0 when bit 0 of is_enabled is 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x14f7a", "insn": "cmp edx, 4", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x14f7a", "insn": "cmp edx, 4", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x14f7a", "insn": "cmp edx, 4", "model": "claude-opus-5-6"}]}
+  - {"name": "mode", "type": "uint32_t", "doc": "A second value, from 0 to 3. When bit 0 of is_enabled is 0, a larger value becomes 3.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x14f7a", "insn": "cmp edx, 4", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x14f7a", "insn": "cmp edx, 4", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x14f7a", "insn": "cmp edx, 4", "model": "claude-opus-5-6"}]}
   arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x14f7a", "insn": "cmp edx, 4", "model": "claude-opus-5-6"}]}
   returns_doc: "0 or more on success. A negative error code on failure."
   errors:
-  - {"code": "0x80920001", "text": "mode is not valid."}
+  - {"code": "0x80920001", "text": "mode is more than 3 and bit 0 of is_enabled is 1."}
   - {"code": "0x80920007", "text": "The device is not connected."}
   - {"code": "0x80920005", "text": "scePadInit was not called."}
   - {"code": "0x80920003", "text": "handle is not an open pad."}
