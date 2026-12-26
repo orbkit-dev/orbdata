@@ -1066,3 +1066,20 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x15b0c", "insn": "call ioctl", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x15b34", "insn": "mov eax, 0x80920001", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x15b34", "insn": "mov eax, 0x80920001", "model": "claude-opus-5-6"}
+- function: "scePadGetActiveTime"
+  returns: "int32_t"
+  doc: "Reads the active time of a pad from the pad driver."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "The pad to use. The function does not check it.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x11edb", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x11edb", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x11edb", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "type", "type": "uint32_t", "doc": "The second word of the request. Its meaning is not known.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x11ee5", "insn": "mov ebx, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x11ee5", "insn": "mov ebx, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x11ee5", "insn": "mov ebx, esi", "model": "claude-opus-5-6"}]}
+  - {"name": "time", "type": "uint64_t *", "doc": "Receives the active time.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x11ed6", "insn": "test rdx, rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x11ed6", "insn": "test rdx, rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x11ed6", "insn": "test rdx, rdx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x11ed6", "insn": "test rdx, rdx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more on success. A negative error code on failure."
+  errors:
+  - {"code": "0x80920005", "text": "scePadInit was not called."}
+  - {"code": "0x80920001", "text": "time is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x11f3f", "insn": "mov eax, 0x80920001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x11f17", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x11f3f", "insn": "mov eax, 0x80920001", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x11f3f", "insn": "mov eax, 0x80920001", "model": "claude-opus-5-6"}
