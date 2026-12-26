@@ -1491,3 +1491,21 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x10ba2", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x10def", "insn": "mov eax, 0x80920007", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x10def", "insn": "mov eax, 0x80920007", "model": "claude-opus-5-6"}
+- function: "scePadSetLightBar"
+  returns: "int32_t"
+  doc: "Sets the color of the light bar of a pad."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of the pad.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x5663", "insn": "mov r12d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x5663", "insn": "mov r12d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x5663", "insn": "mov r12d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "color", "type": "const uint8_t *", "doc": "The red, green and blue values.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x565a", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x565a", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x565a", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x565a", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more on success. A negative error code on failure."
+  errors:
+  - {"code": "0x80920006", "text": "In a PS4 process, all three values are less than 13."}
+  - {"code": "0x80920005", "text": "The device /dev/hid is not open."}
+  - {"code": "0x80920001", "text": "color is NULL."}
+  - {"code": "0x80920003", "text": "handle is not an open pad."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x57c7", "insn": "cmovs eax, edx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x577e", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x57c7", "insn": "cmovs eax, edx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x57ac", "insn": "mov edx, 0x80920003", "model": "claude-opus-5-6"}
