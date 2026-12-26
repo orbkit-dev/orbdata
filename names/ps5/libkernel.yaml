@@ -1180,3 +1180,16 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x153e6", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x153d4", "insn": "call clock_gettime", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x153e6", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
+- function: "sceKernelDeleteEqueue"
+  returns: "int32_t"
+  doc: "Deletes an event queue. The function deletes the named object of the queue and then closes its kqueue. When the named object cannot be deleted, the kqueue stays open."
+  params:
+  - {"name": "eq", "type": "int64_t", "doc": "Event queue to delete. The low 32 bits are the descriptor of the kqueue, and the high 32 bits are the id of the named object.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cf0e", "insn": "shr rdi, 0x20", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cf0e", "insn": "shr rdi, 0x20", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cf0e", "insn": "shr rdi, 0x20", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80020009", "text": "The named object of the queue does not exist."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cf4b", "insn": "mov eax, 0x80020009", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cf12", "insn": "call __sys_namedobj_delete", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cf31", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cf4b", "insn": "mov eax, 0x80020009", "model": "claude-opus-5-6"}
