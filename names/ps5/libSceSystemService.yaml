@@ -1,0 +1,57 @@
+# Names and types for libSceSystemService. WRITTEN BY A PERSON. ⚠ It holds no measurements — those are
+# measured/'s, libSceSystemService/ of its platform, and `atlas-cli check` refuses this file the moment it contradicts one.
+schema: "orbatlas-names/1"
+library: "libSceSystemService"
+
+functions:
+- function: "sceSystemServiceLoadExec"
+  returns: "int32_t"
+  doc: "Starts another executable in place of the program. On success the function does not return: it waits until the system ends the program."
+  params:
+  - {"name": "path", "type": "const char *", "doc": "Path of the executable. It must not be NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x56f4", "insn": "call sceLncUtilLoadExec", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x56f4", "insn": "call sceLncUtilLoadExec", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x56f4", "insn": "call sceLncUtilLoadExec", "model": "claude-opus-5-6"}]}
+  - {"name": "arguments", "type": "char *const *", "doc": "Arguments for the executable: an array of strings that ends with NULL, or NULL for no arguments. All strings together, with their end bytes, must not be longer than 0x1000 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x56f4", "insn": "call sceLncUtilLoadExec", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x56f4", "insn": "call sceLncUtilLoadExec", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x56f4", "insn": "call sceLncUtilLoadExec", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x56f4", "insn": "call sceLncUtilLoadExec", "model": "claude-opus-5-6"}]}
+  returns_doc: "A negative error code. The function returns only on failure."
+  errors:
+  - {"code": "0x80a10003", "text": "path is NULL, or the arguments are too long."}
+  - {"code": "0x80a10005", "text": "The system does not allow the program to start the executable."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x5713", "insn": "pop rbp", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x56f4", "insn": "call sceLncUtilLoadExec", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x5713", "insn": "pop rbp", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x570e", "insn": "mov eax, 0x80a10005", "model": "claude-opus-5-6"}
+- function: "sceSystemServiceReceiveEvent"
+  returns: "int32_t"
+  doc: "Takes the next system event of the program. sceSystemServiceGetStatus gives the number of events that wait. The function first looks at the event bits of the app in a fixed order, and then reads a message with data."
+  params:
+  - {"name": "event", "type": "void *", "doc": "Receives the event, 0x2004 bytes: the type at +0x0 and 0x2000 bytes of data from +0x4. An event without data has zeros there.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x5fa", "insn": "mov [rbx], ecx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x5fa", "insn": "mov [rbx], ecx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x5fa", "insn": "mov [rbx], ecx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x269", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure."
+  errors:
+  - {"code": "0x80a10004", "text": "No event waits, or the message could not be read or was ignored."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x5f8", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x5df", "insn": "call sceAppMessagingTryGetEventFlag", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x5f8", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x446", "insn": "mov eax, 0x80a10004", "model": "claude-opus-5-6"}
+- function: "sceSystemServiceGetStatus"
+  returns: "int32_t"
+  doc: "Gets the state of the program in the system: waiting events, and flags for focus and streaming. A program can call it one time for each frame."
+  params:
+  - {"name": "status", "type": "void *", "doc": "Receives the status, 0x88 bytes. +0x0 holds the number of events that wait for sceSystemServiceReceiveEvent, or an error code when the event bits cannot be read. The bytes from +0x4 are flags. +0x5 is 1 when the id of this app is not known, or when this app does not have the app focus and get_own_app_status_8 is not 3. Otherwise +0x4 is 1 when this app does not have the control focus; with title workaround 5 on, +0x5 is then 1 too. With title workaround 0x6b on and the splash screen state 1, both are 0. The next flags stay 0 when the id is not known. For a PS4 program built with SDK 3.00 or newer, +0x6 is 1 when sceKernelGetCpumode returns 5, and +0x7 is the result of sceShellCoreUtilIsGameLiveStreamingOnAir. For a PS4 program, +0x8 is the flag of sceSystemServiceSetOutOfVrPlayAreaFlag. For a PS5 program whose +0x5 is 0, +0x6 is 1 when VDs9VSjSJh0 returns true. The function clears the rest.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x65e", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x65e", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x65e", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x65e", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "Always 0."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x766", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x67f", "insn": "call count_waiting_events", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x766", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+- function: "sceSystemServiceHideSplashScreen"
+  returns: "int32_t"
+  doc: "Hides the splash screen of the program, which the system shows from the start of the program. When the program was built with an SDK before 2.50, the function also turns on the dialog that asks the user before the program is suspended."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x810", "insn": "lea rdi, [rbp-0x14]", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x839", "insn": "call sceShellCoreUtilSetSplashScreenState", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x839", "insn": "call sceShellCoreUtilSetSplashScreenState", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x839", "insn": "call sceShellCoreUtilSetSplashScreenState", "model": "claude-opus-5-6"}

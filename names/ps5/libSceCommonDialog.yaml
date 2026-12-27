@@ -19,3 +19,13 @@ functions:
   - {"for": ["doc"], "kind": "reading", "image": "libSceCommonDialog.sprx", "at": "0xd99"}
   - {"for": ["returns_doc"], "kind": "reading", "image": "libSceCommonDialog.sprx", "at": "0xd99"}
   - {"for": ["errors"], "kind": "reading", "image": "libSceCommonDialog.sprx", "at": "0xd4e"}
+- function: "sceCommonDialogIsUsed"
+  returns: "bool"
+  doc: "Tells if a common dialog of the process is in use, for example a message dialog. The function reads the library value under a mutex."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceCommonDialog.sprx", "at": "0xdd7", "insn": "lea rbx, [0xc048]", "model": "claude-opus-5-6"}]}
+  returns_doc: "true when a common dialog is in use, else false."
+  sources:
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceCommonDialog.sprx", "at": "0xde6", "insn": "cmp qword ptr [0xc018], 0", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceCommonDialog.sprx", "at": "0xdf1", "insn": "setne r14b", "model": "claude-opus-5-6"}
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceCommonDialog.sprx", "at": "0xdf1", "insn": "setne r14b", "model": "claude-opus-5-6"}
