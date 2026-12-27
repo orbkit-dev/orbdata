@@ -55,3 +55,13 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0xa3a", "insn": "call ioctl", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0xdd1", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0xcfd", "insn": "mov eax, 0x80da0003", "model": "claude-opus-5-6"}
+- function: "sceKeyboardInit"
+  returns: "int32_t"
+  doc: "Prepares the library for use. The function creates the mutex, starts libSceMbus and opens /dev/hid. A call after a successful one does nothing and returns 0."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0xd8", "insn": "cmp dword ptr [0xc018], 0", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative value on failure."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x121", "insn": "mov ebx, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0xd8", "insn": "cmp dword ptr [0xc018], 0", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x10d", "insn": "test eax, eax", "model": "claude-opus-5-6"}
