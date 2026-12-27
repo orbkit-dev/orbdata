@@ -2324,7 +2324,7 @@ functions:
   - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xabe9", "insn": "mov eax, 0x80920003", "model": "claude-opus-5-6"}
 - function: "scePadReadExt"
   returns: "int32_t"
-  doc: "Reads the input data of a pad that was opened with a device filter."
+  doc: "Reads the input data of a pad that was opened with scePadOpenExt or scePadOpenExt2."
   params:
   - {"name": "handle", "type": "int32_t", "doc": "Handle of the pad.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1ec7", "insn": "mov r12d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1ec7", "insn": "mov r12d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1ec7", "insn": "mov r12d, edi", "model": "claude-opus-5-6"}]}
   - {"name": "data", "type": "void *", "doc": "Receives the data.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1eaa", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1eaa", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1eaa", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
@@ -2335,12 +2335,12 @@ functions:
   - {"code": "0x80920001", "text": "data is NULL or count is not 1 to 0x40."}
   - {"code": "0x80920005", "text": "scePadInit was not called."}
   - {"code": "0x80920003", "text": "handle is not an open pad."}
-  - {"code": "0x80920101", "text": "The pad was not opened with a device filter."}
+  - {"code": "0x80920101", "text": "The pad was not opened with scePadOpenExt or scePadOpenExt2."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x2f6a", "insn": "mov eax, edx", "model": "claude-opus-5-6"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x21bd", "insn": "call ioctl", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x2f6a", "insn": "mov eax, edx", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x225d", "insn": "mov edx, 0x80920101", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x21bd", "insn": "call ioctl", "model": "claude-opus-5-6"}
 - function: "scePadRead"
   returns: "int32_t"
   doc: "Reads the input data of a pad."
