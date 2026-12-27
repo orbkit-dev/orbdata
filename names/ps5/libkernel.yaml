@@ -1622,14 +1622,14 @@ functions:
   arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x144a4", "insn": "call rwlock_tryrdlock_for_sce", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
   errors:
-  - {"code": "0x80020010", "text": "A writer holds the lock or waits for it."}
+  - {"code": "0x80020010", "text": "A writer holds the lock, or a writer waits for it and the calling thread holds no read lock."}
   - {"code": "0x80020016", "text": "*rwlock is 1: the lock is already destroyed."}
   - {"code": "0x80020023", "text": "The lock has the largest number of readers."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x144a9", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x144a4", "insn": "call rwlock_tryrdlock_for_sce", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x144a9", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
-  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x144a9", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x144af", "insn": "test eax, eax", "model": "claude-opus-5-6"}
 - function: "scePthreadRwlockTrywrlock"
   returns: "int32_t"
   doc: "Locks a read-write lock for writing if this is possible at once, and does not wait. When *rwlock is NULL, the function creates the lock first. The function converts an error number to an SCE error code."
