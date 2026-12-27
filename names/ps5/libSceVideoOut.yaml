@@ -258,3 +258,18 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x1350a", "insn": "call kevent", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x13579", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x13569", "insn": "mov r14d, 0x8029001b", "model": "claude-opus-5-6"}
+- function: "sceVideoOutGetEventCount"
+  returns: "int32_t"
+  doc: "Gets the count of a video output event, from bits 12 to 15 of its field data."
+  params:
+  - {"name": "event", "type": "struct kevent *", "doc": "Event from an event queue. Its filter must be -13.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x12855", "insn": "cmp word ptr [rdi+8], 0xfff3", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x12855", "insn": "cmp word ptr [rdi+8], 0xfff3", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x12855", "insn": "cmp word ptr [rdi+8], 0xfff3", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x12850", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "The count, 0 to 15. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80290002", "text": "event is NULL."}
+  - {"code": "0x8029000D", "text": "event is not a video output event."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x12866", "insn": "bextr eax, [rdi+0x10], eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x12866", "insn": "bextr eax, [rdi+0x10], eax", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x12866", "insn": "bextr eax, [rdi+0x10], eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x1285a", "insn": "mov eax, 0x8029000d", "model": "claude-opus-5-6"}
