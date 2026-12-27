@@ -22,3 +22,20 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1c64", "insn": "call ipmi_initialize", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1c76", "insn": "call convert_error", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1b94", "insn": "mov eax, 0x80d90003", "model": "claude-opus-5-6"}
+- function: "sceAppContentAppParamGetInt"
+  returns: "int32_t"
+  doc: "Gets an integer parameter of the application from the application content server."
+  params:
+  - {"name": "param_id", "type": "int32_t", "doc": "Number of the parameter. The number 0 is allowed only in a PS4 program.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x15c3", "insn": "mov esi, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x15c3", "insn": "mov esi, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x15c3", "insn": "mov esi, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "value", "type": "int32_t *", "doc": "Receives the value.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x15c0", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x15c0", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x15c0", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x15c0", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80D90001", "text": "The library is not initialized."}
+  - {"code": "0x80D90002", "text": "value is NULL, or param_id is 0 in a PS5 program."}
+  - {"code": "0x80D9000A", "text": "The server gave an error that the library does not pass on."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1df3", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1dec", "insn": "call ipmi_app_param_get_int", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1df3", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1df3", "insn": "call convert_error", "model": "claude-opus-5-6"}
