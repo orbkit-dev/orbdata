@@ -5,6 +5,7 @@ library: "libSceAudioOut"
 image: {"path":"/system/common/lib/libSceAudioOut.sprx","sha256":"a30f235f43e2fa64af391f0cdc9b57c1cfdddce3bbcc89e33debd124a8c976ee"}
 
 functions:
+- {"address":"0x4db0","doc":"Fills size bytes of memory with zeros. The function calls memset with the value 0.","name":"clear_memory","params":[{"name":"memory","type":"void *"},{"name":"size","type":"size_t"}],"returns":"void","sources":[{"at":"0x4db3","for":["name"],"image":"libSceAudioOut.sprx","insn":"xor esi, esi","kind":"model-reading","model":"claude-opus-5-6"},{"at":"0x4db3","for":["doc"],"image":"libSceAudioOut.sprx","insn":"xor esi, esi","kind":"model-reading","model":"claude-opus-5-6"},{"at":"0x4db3","for":["prototype"],"image":"libSceAudioOut.sprx","insn":"xor esi, esi","kind":"model-reading","model":"claude-opus-5-6"}]}
 - {"address":"0x214a0","doc":"Returns 1 when this process is a PS4 program and 0 when it is not. The flag comes from the parameters that fn_24770 gives to fn_1f9e0, which writes it once. Before that, the function returns 0x80268006.","name":"is_ps4_process","returns":"int32_t","sources":[{"at":"0x214b3","for":["name"],"image":"libSceAudioOut.sprx","insn":"cmovne eax, ecx","kind":"model-reading","model":"claude-opus-5-6"},{"at":"0x214b3","for":["doc"],"image":"libSceAudioOut.sprx","insn":"cmovne eax, ecx","kind":"model-reading","model":"claude-opus-5-6"},{"at":"0x214b3","for":["prototype"],"image":"libSceAudioOut.sprx","insn":"cmovne eax, ecx","kind":"model-reading","model":"claude-opus-5-6"}]}
 
 locals:
@@ -13,3 +14,6 @@ locals:
 globals:
 - {"at":"0xad299","name":"g_is_ps4_process","size":1,"sources":[{"at":"0x214a7","for":["name","type"],"image":"libSceAudioOut.sprx","insn":"movzx ecx, byte ptr [0xad299]","kind":"model-reading","model":"claude-opus-5-6"}],"type":"uint8_t"}
 - {"at":"0xad29b","name":"g_is_audio_out2_initialized","size":1,"sources":[{"at":"0x214a0","for":["name","type"],"image":"libSceAudioOut.sprx","insn":"cmp byte ptr [0xad29b], 0","kind":"model-reading","model":"claude-opus-5-6"}],"type":"uint8_t"}
+
+reading_open:
+- {"function":"0x4db0","item":"global:0x68470","reason":"It is the import slot of memset, which the jump at the end of the function goes through.","sources":[{"at":"0x4db5","for":["reason"],"image":"libSceAudioOut.sprx","insn":"jmp memset","kind":"model-reading","model":"claude-opus-5-6"}]}
