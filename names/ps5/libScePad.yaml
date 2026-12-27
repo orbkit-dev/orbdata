@@ -2311,7 +2311,7 @@ functions:
   - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xa6ff", "insn": "mov eax, 0x80920003", "model": "claude-opus-5-6"}
 - function: "scePadVrControllerSetTriggerEffects"
   returns: "int32_t"
-  doc: "Sets the trigger effects of two VR controllers with scePadVrControllerSetTriggerEffect. From SDK version 6.00, the first handle must have type 3 and the second type 4."
+  doc: "Sets the trigger effects of two VR controllers with scePadVrControllerSetTriggerEffect. In a process that is not a PS4 process, from SDK version 6.00, the first handle must have type 3 and the second type 4."
   params:
   - {"name": "left_handle", "type": "int32_t", "doc": "Handle of the left VR controller.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xa784", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xa784", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xa784", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}]}
   - {"name": "right_handle", "type": "int32_t", "doc": "Handle of the right VR controller.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xa793", "insn": "mov ebx, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xa793", "insn": "mov ebx, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xa793", "insn": "mov ebx, esi", "model": "claude-opus-5-6"}]}
@@ -2319,14 +2319,14 @@ functions:
   arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xa76c", "insn": "test rdx, rdx", "model": "claude-opus-5-6"}]}
   returns_doc: "0 or more on success. A negative error code on failure."
   errors:
-  - {"code": "0x80920001", "text": "parameter is NULL or its first byte is not 1 to 3."}
+  - {"code": "0x80920001", "text": "parameter is NULL, its first byte is not 1 to 3, an effect is not valid, or a pad is not a VR controller."}
   - {"code": "0x80920005", "text": "scePadInit was not called."}
-  - {"code": "0x80920003", "text": "handle is not an open pad."}
+  - {"code": "0x80920003", "text": "A handle is not an open pad. In a process that is not a PS4 process, from SDK version 6.00, also when the left pad is not of type 3 or the right pad is not of type 4."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xabe9", "insn": "mov eax, 0x80920003", "model": "claude-opus-5-6"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xa795", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xabe9", "insn": "mov eax, 0x80920003", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xabe9", "insn": "mov eax, 0x80920003", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xa795", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
 - function: "scePadReadExt"
   returns: "int32_t"
   doc: "Reads the input data of a pad that was opened with scePadOpenExt or scePadOpenExt2."
