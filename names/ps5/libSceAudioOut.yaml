@@ -42,3 +42,22 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x111c", "insn": "call fn_430", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x111c", "insn": "call fn_430", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x111c", "insn": "call fn_430", "model": "claude-opus-5-6"}
+- function: "sceAudioOutOutput"
+  returns: "int32_t"
+  doc: "Gives one block of sound data to a port. The function first waits until the queue of the port has room, also when data is NULL. For a PS4 program built with SDK 2.00 or newer, sceAudioOutClose refuses to close the port after an output with data, until a call with NULL."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle from sceAudioOutOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x17c5", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x17c5", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x17c5", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "data", "type": "const void *", "doc": "Sound data, as many samples for each channel as the length of the port, or NULL for no new data.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x17c2", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x17c2", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x17c2", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x17c2", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "The length of the port on success, which is the number of samples for each channel. The function gives it also when the audio out2 part refuses the data. A negative error code on failure."
+  errors:
+  - {"code": "0x8026000f", "text": "The library is not started."}
+  - {"code": "0x8026000a", "text": "The port has the type 0x7e."}
+  - {"code": "0x80260003", "text": "handle is not a port handle."}
+  - {"code": "0x80260001", "text": "The port is not open, or it is closing."}
+  - {"code": "0x80260002", "text": "Another call uses the port."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x1970", "insn": "mov eax, [r14+0x1030]", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x18c8", "insn": "call check_port_queue_room", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x1970", "insn": "mov eax, [r14+0x1030]", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x187e", "insn": "mov eax, 0x80260002", "model": "claude-opus-5-6"}
