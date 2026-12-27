@@ -1461,11 +1461,12 @@ functions:
   returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
   errors:
   - {"code": "0x80020016", "text": "*cond is 1: the condition variable is already destroyed."}
+  - {"code": "0x8002000c", "text": "The function must create the condition variable, and there is not enough memory."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13e89", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13e84", "insn": "call cond_signal_for_sce", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13e89", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
-  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13e89", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13e8f", "insn": "test eax, eax", "model": "claude-opus-5-6"}
 - function: "scePthreadDetach"
   returns: "int32_t"
   doc: "Detaches a thread: the system releases it when it ends, and no thread can join it. The function calls pthread_detach with its argument unchanged. The function converts an error number to an SCE error code."
