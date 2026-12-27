@@ -1242,7 +1242,7 @@ functions:
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34f6c", "insn": "jmp load_start_module", "model": "claude-opus-5-6"}
 - function: "sceKernelAvailableDirectMemorySize"
   returns: "int32_t"
-  doc: "Finds a free area of direct memory between search_start and search_end and stores its place and its size. The places count from the start of direct memory; they are not addresses of the process. The function passes the first three arguments to the direct memory device with ioctl command 0xc0208016 and allocates nothing."
+  doc: "Asks the direct memory device for a free area between search_start and search_end and stores its place and its size. The device does the search; the code here does not show how. The function passes the first three arguments to the direct memory device with ioctl command 0xc0208016 and allocates nothing."
   params:
   - {"name": "search_start", "type": "int64_t", "doc": "First place in direct memory to search.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19ba3", "insn": "mov [rbp-0x50], r13", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19ba3", "insn": "mov [rbp-0x50], r13", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19ba3", "insn": "mov [rbp-0x50], r13", "model": "claude-opus-5-6"}]}
   - {"name": "search_end", "type": "int64_t", "doc": "End of the range to search.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19ba7", "insn": "mov [rbp-0x48], r12", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19ba7", "insn": "mov [rbp-0x48], r12", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19ba7", "insn": "mov [rbp-0x48], r12", "model": "claude-opus-5-6"}]}
@@ -1252,9 +1252,9 @@ functions:
   arity: {"value": 5, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19b68", "insn": "mov [rbp-0x58], r8", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative SCE error code on failure."
   sources:
-  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19bcf", "insn": "mov rdx, [rbp-0x58]", "model": "claude-opus-5-6"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19b9c", "insn": "mov esi, 0xc0208016", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19bea", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19b9c", "insn": "mov esi, 0xc0208016", "model": "claude-opus-5-6"}
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19bd3", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
 - function: "sceKernelAvailableFlexibleMemorySize"
   returns: "int32_t"
   doc: "Stores in *size how much flexible memory the process can still map. The function reads the sysctl value vm.budgets.mlock_avail, subtracts 0x100000 and rounds the rest down to a multiple of 0x100000. The result is 0 when the value is below 0x200000. On failure it does not write *size."
