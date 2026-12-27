@@ -1985,3 +1985,18 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2af39", "insn": "call wait_sema_syscall", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2af5a", "insn": "test ecx, ecx", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2af54", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
+- function: "sceKernelPollSema"
+  returns: "int32_t"
+  doc: "Subtracts count from the value of a semaphore when the value is large enough, and does not wait. The function makes system call 554. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "sema", "type": "int64_t", "doc": "Semaphore, a value that sceKernelCreateSema stored.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2af74", "insn": "call poll_sema_syscall", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2af74", "insn": "call poll_sema_syscall", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2af74", "insn": "call poll_sema_syscall", "model": "claude-opus-5-6"}]}
+  - {"name": "count", "type": "int32_t", "doc": "Value to subtract from the semaphore.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2af74", "insn": "call poll_sema_syscall", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2af74", "insn": "call poll_sema_syscall", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2af74", "insn": "call poll_sema_syscall", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2af74", "insn": "call poll_sema_syscall", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  errors:
+  - {"code": "0x80020010", "text": "The value of the semaphore is too small: libSceHttp tests for this error after the call (0x5cde)."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2af7b", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2af74", "insn": "call poll_sema_syscall", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2af7b", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2af8b", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
