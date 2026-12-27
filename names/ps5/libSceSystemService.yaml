@@ -20,3 +20,17 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x56f4", "insn": "call sceLncUtilLoadExec", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x5713", "insn": "pop rbp", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x570e", "insn": "mov eax, 0x80a10005", "model": "claude-opus-5-6"}
+- function: "sceSystemServiceReceiveEvent"
+  returns: "int32_t"
+  doc: "Takes the next system event of the program. sceSystemServiceGetStatus gives the number of events that wait. The function first looks at the event bits of the app in a fixed order, and then reads a message with data."
+  params:
+  - {"name": "event", "type": "void *", "doc": "Receives the event, 0x2004 bytes: the type at +0x0 and 0x2000 bytes of data from +0x4. An event without data has zeros there.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x5fa", "insn": "mov [rbx], ecx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x5fa", "insn": "mov [rbx], ecx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x5fa", "insn": "mov [rbx], ecx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x269", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure."
+  errors:
+  - {"code": "0x80a10004", "text": "No event waits."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x5f8", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x5df", "insn": "call sceAppMessagingTryGetEventFlag", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x5f8", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x446", "insn": "mov eax, 0x80a10004", "model": "claude-opus-5-6"}
