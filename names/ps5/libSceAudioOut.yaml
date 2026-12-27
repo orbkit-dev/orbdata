@@ -9,15 +9,18 @@ functions:
   doc: "Starts the audio output library. A program must call it before the other sceAudioOut functions. The function clears the port table, makes two mutexes and starts the audio out2 part, which can already be started."
   params: []
   arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x240", "insn": "call g2tViFIohHE", "model": "claude-opus-5-6"}]}
-  returns_doc: "0 on success. A negative error code on failure."
+  returns_doc: "0 on success. A negative error code on failure, or -1 when the mutex for the start is missing."
   errors:
   - {"code": "0x8026000e", "text": "The library is already started."}
-  - {"code": "0x80260002", "text": "A mutex could not be made, or the audio out2 part failed with an error that has no other code."}
+  - {"code": "0x80260002", "text": "The mutex for the ports could not be made, or the audio out2 part failed with an error that has no other code."}
+  - {"code": "0x80268002", "text": "The mutex for the users could not be made: scePthreadMutexInit gave 0x80020023."}
+  - {"code": "0x80268003", "text": "The mutex for the users could not be made: there is not enough memory."}
+  - {"code": "0x80268000", "text": "The mutex for the users could not be made for another reason."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x389", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x374", "insn": "mov byte ptr [0x6cf90], 1", "model": "claude-opus-5-6"}
-  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x389", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
-  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x27b", "insn": "mov eax, 0x80260002", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x296", "insn": "lea ecx, [rcx+rcx*2-0x7fd98000]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x13c", "insn": "mov eax, 0xffffffff", "model": "claude-opus-5-6"}
 - function: "sceAudioOutOpen"
   returns: "int32_t"
   doc: "Opens a sound port. The program then gives sound data to the port with sceAudioOutOutput."
