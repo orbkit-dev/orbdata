@@ -1,0 +1,10 @@
+# Models' names for libkernel_sys.sprx's code, read in the decompiler. WRITTEN BY MODELS: "claude-opus-5-6".
+# ⚠ They hold for the one image whose sha256 is below, and reach no header (decision-38).
+schema: "orbatlas-annotations/1"
+image: {"path":"/system/common/lib/libkernel_sys.sprx","sha256":"60921322b155ba649cfa29ea5e6d358ca0229424b4f73fd5c30ae7f7ce7c304c"}
+
+functions:
+- {"address":"0x5b80","doc":"Marks the start of a cancellation point and acts on a cancel request that is already pending. curthread is the thread structure of the calling thread. The function sets the word at +0xd8 (cancel_point) to 1. It then calls pthread_exit with 1 (PTHREAD_CANCELED) when a cancel request is pending (+0xd4), cancellation is enabled (+0xd0), the word at +0xdc (no_cancel) is 0 and the thread is in no critical region (the counts at +0x2c and +0x30 are 0 or less). The code matches _thr_cancel_enter of FreeBSD's libthr (thread/thr_cancel.c), from which the names come. openat calls it before the system call and calls thr_cancel_leave after it.","name":"thr_cancel_enter","params":[{"name":"curthread","type":"void *"}],"returns":"void","sources":[{"at":"0x5b80","for":["name"],"image":"libkernel_sys.sprx","insn":"mov dword ptr [rdi+0xd8], 1","kind":"model-reading","model":"claude-opus-5-6"},{"at":"0x5b80","for":["doc"],"image":"libkernel_sys.sprx","insn":"mov dword ptr [rdi+0xd8], 1","kind":"model-reading","model":"claude-opus-5-6"},{"at":"0x5b80","for":["prototype"],"image":"libkernel_sys.sprx","insn":"mov dword ptr [rdi+0xd8], 1","kind":"model-reading","model":"claude-opus-5-6"}]}
+
+reading_open:
+- {"fingerprint":{"first_use":"0x5bc0","type":"code *"},"function":"0x5b80","item":"variable:pcVar1","reason":"The decompiler's stand-in for the target of a ud2 instruction after a call that does not return, not a variable of the function.","sources":[{"at":"0x5bc0","for":["reason"],"image":"libkernel_sys.sprx","insn":"ud2","kind":"model-reading","model":"claude-opus-5-6"}]}
