@@ -88,18 +88,18 @@ functions:
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x23f5", "insn": "mov eax, 0x80260009", "model": "claude-opus-5-6"}
 - function: "sceAudioOutClose"
   returns: "int32_t"
-  doc: "Closes a sound port and frees its place in the port table."
+  doc: "Closes a sound port and frees its place in the port table. For the port type 0x7e of a PS4 program, it only lowers the number of open ports."
   params:
   - {"name": "handle", "type": "int32_t", "doc": "Handle from sceAudioOutOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x11cf", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x11cf", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x11cf", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
   arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x11cf", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
-  returns_doc: "0 on success. A negative error code on failure."
+  returns_doc: "0 on success. A negative error code on failure, or -1 when the mutex for the users is missing."
   errors:
   - {"code": "0x8026000f", "text": "The library is not started."}
   - {"code": "0x80260003", "text": "handle is not a port handle."}
   - {"code": "0x80260001", "text": "The port is not open."}
-  - {"code": "0x80260002", "text": "Another call uses the port, or the last output of a PS4 program had data. A PS4 program must first call sceAudioOutOutput with NULL."}
+  - {"code": "0x80260002", "text": "Another call uses the port, or the last output had data and the program is a PS4 program built with SDK 2.00 or newer. Such a program must first call sceAudioOutOutput with NULL."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x121c", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x140a", "insn": "call release_port", "model": "claude-opus-5-6"}
-  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x121c", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x12c2", "insn": "mov eax, 0x80260002", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x1389", "insn": "mov eax, 0xffffffff", "model": "claude-opus-5-6"}
