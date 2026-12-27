@@ -1711,3 +1711,17 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x145f9", "insn": "call sem_init", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14602", "insn": "add eax, 0x80020000", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x145e0", "insn": "mov eax, 0x80020016", "model": "claude-opus-5-6"}
+- function: "scePthreadSemDestroy"
+  returns: "int32_t"
+  doc: "Destroys a semaphore of scePthreadSemInit."
+  params:
+  - {"name": "sem", "type": "sem_t *", "doc": "Semaphore to destroy.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14659", "insn": "call sem_destroy_for_sce", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14659", "insn": "call sem_destroy_for_sce", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14659", "insn": "call sem_destroy_for_sce", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14659", "insn": "call sem_destroy_for_sce", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + errno."
+  errors:
+  - {"code": "0x80020016", "text": "sem is not a semaphore of scePthreadSemInit."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1465e", "insn": "test eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14659", "insn": "call sem_destroy_for_sce", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1465e", "insn": "test eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1465e", "insn": "test eax, eax", "model": "claude-opus-5-6"}
