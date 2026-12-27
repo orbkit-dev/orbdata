@@ -1595,3 +1595,17 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x143ae", "insn": "add eax, 0x80020000", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x143a5", "insn": "call pthread_rwlock_init", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x143ae", "insn": "add eax, 0x80020000", "model": "claude-opus-5-6"}
+- function: "scePthreadRwlockDestroy"
+  returns: "int32_t"
+  doc: "Destroys a read-write lock. When *rwlock is NULL, there is nothing to destroy and the function succeeds. It does not test if a thread holds the lock. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "rwlock", "type": "void **", "doc": "Lock to destroy.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14424", "insn": "call rwlock_destroy_for_sce", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14424", "insn": "call rwlock_destroy_for_sce", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14424", "insn": "call rwlock_destroy_for_sce", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14424", "insn": "call rwlock_destroy_for_sce", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  errors:
+  - {"code": "0x80020016", "text": "*rwlock is 1: the lock is already destroyed."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14429", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14424", "insn": "call rwlock_destroy_for_sce", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14429", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14429", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
