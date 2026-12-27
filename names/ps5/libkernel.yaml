@@ -2634,3 +2634,21 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x16a5b", "insn": "mov [rdi], esi", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x16a16", "insn": "mov eax, 0x80020016", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x16a16", "insn": "mov eax, 0x80020016", "model": "claude-opus-5-6"}
+- function: "sceKernelMemoryPoolExpand"
+  returns: "int32_t"
+  doc: "Adds direct memory to the memory pool of the process. The function sends ioctl 0xc020a801 to the device of the pool. The structure of the ioctl has the third argument at +0, the first at +8, the second at +0x10 and the alignment at +0x18."
+  params:
+  - {"type": "uint64_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a878", "insn": "mov [rbp-0x48], r13", "model": "claude-opus-5-6"}]}
+  - {"type": "uint64_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a87c", "insn": "mov [rbp-0x40], r15", "model": "claude-opus-5-6"}]}
+  - {"type": "uint64_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a874", "insn": "mov [rbp-0x50], r12", "model": "claude-opus-5-6"}]}
+  - {"name": "alignment", "type": "uint64_t", "doc": "0, or a power of 2 that is not more than 0x40000000.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a842", "insn": "blsr rax, rbx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a842", "insn": "blsr rax, rbx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a842", "insn": "blsr rax, rbx", "model": "claude-opus-5-6"}]}
+  - {"name": "out", "type": "uint64_t *", "doc": "Receives the word +8 of the ioctl structure, as the kernel wrote it. It can be NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a8a5", "insn": "mov [rsi], rax", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a8a5", "insn": "mov [rsi], rax", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a8a5", "insn": "mov [rsi], rax", "model": "claude-opus-5-6"}]}
+  arity: {"value": 5, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a818", "insn": "mov [rbp-0x58], r8", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  errors:
+  - {"code": "0x80020016", "text": "alignment is not allowed."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a8bf", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a888", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a8d8", "insn": "lea r14d, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a847", "insn": "mov r14d, 0x80020016", "model": "claude-opus-5-6"}
