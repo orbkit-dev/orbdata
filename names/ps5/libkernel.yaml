@@ -1418,3 +1418,18 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x157dc", "insn": "cmove eax, ecx", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x157c4", "insn": "call get_cpu_usage_syscall", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x157d4", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
+- function: "scePthreadMutexTrylock"
+  returns: "int32_t"
+  doc: "Locks a mutex if this is possible at once, and does not wait. If *mutex is NULL or 1, the function first creates the mutex. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "mutex", "type": "pthread_mutex_t *", "doc": "Mutex to lock.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14304", "insn": "call mutex_trylock_for_sce", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14304", "insn": "call mutex_trylock_for_sce", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14304", "insn": "call mutex_trylock_for_sce", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14304", "insn": "call mutex_trylock_for_sce", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  errors:
+  - {"code": "0x80020010", "text": "Another thread holds the mutex, or the calling thread already holds it and the mutex type does not allow a second lock."}
+  - {"code": "0x80020016", "text": "*mutex is 2: the mutex is already destroyed."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14309", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14304", "insn": "call mutex_trylock_for_sce", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14309", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14309", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
