@@ -106,3 +106,20 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x24f8", "insn": "call ipmi_temporary_data_format", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x24ff", "insn": "call convert_error", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x24ff", "insn": "call convert_error", "model": "claude-opus-5-6"}
+- function: "sceAppContentTemporaryDataGetAvailableSpaceKb"
+  returns: "int32_t"
+  doc: "Gets the free space of the temporary data."
+  params:
+  - {"name": "mount_point", "type": "const char *", "doc": "Mount point, a string of up to 16 bytes, for example from sceAppContentTemporaryDataMount2.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1720", "insn": "mov rdx, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1720", "insn": "mov rdx, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1720", "insn": "mov rdx, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "available_space_kb", "type": "uint64_t *", "doc": "Receives the free space. By the name of the function, the unit is KB.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x172a", "insn": "mov rcx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x172a", "insn": "mov rcx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x172a", "insn": "mov rcx, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x172a", "insn": "mov rcx, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80D90001", "text": "The library is not initialized."}
+  - {"code": "0x80D90002", "text": "mount_point or available_space_kb is NULL."}
+  - {"code": "0x80D9000A", "text": "The server gave an error that the library does not pass on."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2672", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x266b", "insn": "call ipmi_get_available_space", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2672", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2672", "insn": "call convert_error", "model": "claude-opus-5-6"}
