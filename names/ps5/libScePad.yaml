@@ -1427,7 +1427,7 @@ functions:
   - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xf0a3", "insn": "mov eax, 0x80920007", "model": "claude-opus-5-6"}
 - function: "scePadReadStateExt"
   returns: "int32_t"
-  doc: "Reads the state of a pad that was opened with a device filter."
+  doc: "Reads the state of a pad that was opened with scePadOpenExt or scePadOpenExt2."
   params:
   - {"name": "handle", "type": "int32_t", "doc": "Handle of the pad.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1a8c", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1a8c", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1a8c", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}]}
   - {"name": "data", "type": "void *", "doc": "Receives the data.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1a70", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1a70", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1a70", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
@@ -1436,11 +1436,13 @@ functions:
   errors:
   - {"code": "0x80920003", "text": "handle is not an open pad."}
   - {"code": "0x80920001", "text": "data is NULL."}
+  - {"code": "0x80920005", "text": "scePadInit was not called."}
+  - {"code": "0x80920101", "text": "The pad was not opened with scePadOpenExt or scePadOpenExt2."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1de8", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1b19", "insn": "call read_pad_records", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1de8", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1d36", "insn": "mov eax, 0x80920003", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1b19", "insn": "call read_pad_records", "model": "claude-opus-5-6"}
 - function: "scePadVrControllerSetVibration"
   returns: "int32_t"
   doc: "Sets the vibration of a VR controller."
