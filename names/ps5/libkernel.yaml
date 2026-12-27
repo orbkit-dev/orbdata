@@ -1748,3 +1748,14 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x146e9", "insn": "test eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x146e4", "insn": "call sem_post", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x146e9", "insn": "test eax, eax", "model": "claude-opus-5-6"}
+- function: "scePthreadSemWait"
+  returns: "int32_t"
+  doc: "Waits until the value of a semaphore is more than 0, and subtracts 1 from it. When a signal interrupts the wait (EINTR), the function waits again."
+  params:
+  - {"name": "sem", "type": "sem_t *", "doc": "Semaphore.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14753", "insn": "call sem_wait", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14753", "insn": "call sem_wait", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14753", "insn": "call sem_wait", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14753", "insn": "call sem_wait", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + errno."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14758", "insn": "test eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14753", "insn": "call sem_wait", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14758", "insn": "test eax, eax", "model": "claude-opus-5-6"}
