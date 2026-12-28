@@ -15,3 +15,14 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27e46", "insn": "mov al, 1", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27e41", "insn": "call memcpy", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27e46", "insn": "mov al, 1", "model": "claude-opus-5-6"}
+- function: "scePigletSetConfigurationVSH"
+  returns: "int32_t"
+  doc: "Sets the configuration of the OpenGL ES library. Call it before the library is initialized: a later call prints a message, but still copies the configuration. For a size below 0x88 the function also prints a message, copies the bytes that the structure has, and sets the rest to 0."
+  params:
+  - {"name": "config", "type": "const void *", "doc": "Structure of 0x88 bytes. The 32-bit value at +0 is its size in bytes. The meaning of the other bytes is not known here.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27dd5", "insn": "mov rsi, rbx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27dd5", "insn": "mov rsi, rbx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27dd5", "insn": "mov rsi, rbx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27d36", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "The low byte is 1 on success, and 0 when config is NULL. The other bytes are not valid."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27d39", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27d39", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27dd8", "insn": "call copy_memory", "model": "claude-opus-5-6"}
