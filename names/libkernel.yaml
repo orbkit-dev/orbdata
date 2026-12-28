@@ -1916,6 +1916,23 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e0d1", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e0b1", "insn": "call sysctl", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e0c1", "insn": "call sceKernelError", "model": "claude-opus-5-6"}
+- function: "sceKernelSendNotificationRequest"
+  returns: "int32_t"
+  doc: "Writes size bytes from request to the notification device /dev/notificationN, where N is device. device can be 0 or 1. If blocking is 0, the function writes through a descriptor that was opened with O_NONBLOCK. It tries again when a signal interrupts the write. It does not report how many bytes it wrote."
+  params:
+  - {"name": "device", "type": "uint32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a40e", "insn": "cmp ebx, 1", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a40e", "insn": "cmp ebx, 1", "model": "claude-opus-5-6"}]}
+  - {"name": "request", "type": "const void *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a432", "insn": "mov rsi, r12", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a432", "insn": "mov rsi, r12", "model": "claude-opus-5-6"}]}
+  - {"name": "size", "type": "size_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a435", "insn": "mov rdx, r14", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a435", "insn": "mov rdx, r14", "model": "claude-opus-5-6"}]}
+  - {"name": "blocking", "type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a41e", "insn": "test r15d, r15d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a41e", "insn": "test r15d, r15d", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a3fe", "insn": "mov r15d, ecx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + errno."
+  errors:
+  - {"code": "0x80020009", "text": "device is greater than 1."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a409", "insn": "mov eax, 0x80020009", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a438", "insn": "call write", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a454", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a409", "insn": "mov eax, 0x80020009", "model": "claude-opus-5-6"}
 
 constants:
 - set: "clockid_t"
