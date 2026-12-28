@@ -1,0 +1,621 @@
+# Names and types for libSceHttp. WRITTEN BY A PERSON. ⚠ It holds no measurements — those are
+# measured/'s, libSceHttp/ of its platform, and `atlas-cli check` refuses this file the moment it contradicts one.
+schema: "orbatlas-names/1"
+library: "libSceHttp"
+
+functions:
+- function: "sceHttpAbortRequest"
+  returns: "int32_t"
+  doc: "Aborts a request. A function that waits for the request in another thread, such as sceHttpSendRequest or sceHttpReadData, ends with an error."
+  params:
+  - {"name": "request_id", "type": "int32_t", "doc": "Request id from one of the sceHttpCreateRequest functions.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11803", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11803", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11803", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11803", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure, also an error of sceNetResolverAbort or sceNetSocketAbort, or also an error of the thread functions that check the stack."
+  errors:
+  - {"code": "0x80431001", "text": "The library is not started, or the context of the id is not active."}
+  - {"code": "0x80431076", "text": "The calling thread has less than 0x3FD0 bytes of stack left. Programs for an SDK older than 1.00 do not get this check."}
+  - {"code": "0x80431100", "text": "request_id is not a valid id."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11861", "insn": "mov eax, 0x80431001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x118de", "insn": "call abort_request", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x118de", "insn": "call abort_request", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x118de", "insn": "call abort_request", "model": "claude-opus-5-6"}
+- function: "sceHttpAddRequestHeader"
+  returns: "int32_t"
+  doc: "Adds a header field to a template, a connection or a request."
+  params:
+  - {"name": "id", "type": "int32_t", "doc": "Id of a template, a connection or a request.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x121ac", "insn": "mov [rbp-0x58], edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x121ac", "insn": "mov [rbp-0x58], edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x121ac", "insn": "mov [rbp-0x58], edi", "model": "claude-opus-5-6"}]}
+  - {"name": "name", "type": "const char *", "doc": "Name of the header field.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x121af", "insn": "mov [rbp-0x68], rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x121af", "insn": "mov [rbp-0x68], rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x121af", "insn": "mov [rbp-0x68], rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "value", "type": "const char *", "doc": "Value of the header field.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x121b3", "insn": "mov [rbp-0x60], rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x121b3", "insn": "mov [rbp-0x60], rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x121b3", "insn": "mov [rbp-0x60], rdx", "model": "claude-opus-5-6"}]}
+  - {"name": "mode", "type": "int32_t", "doc": "0 to replace all fields with the same name, or 1 to add the field and keep the others.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x121b7", "insn": "mov r12d, ecx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x121b7", "insn": "mov r12d, ecx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x121b7", "insn": "mov r12d, ecx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x121b7", "insn": "mov r12d, ecx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure, also an error of the thread functions that check the stack."
+  errors:
+  - {"code": "0x80431001", "text": "The library is not started, or the context of the id is not active."}
+  - {"code": "0x80431076", "text": "The calling thread has less than 0x3FD0 bytes of stack left. Programs for an SDK older than 1.00 do not get this check."}
+  - {"code": "0x804311fe", "text": "mode is not 0 or 1, or name or value is NULL. With mode 0 the function has already removed the old fields when value is NULL."}
+  - {"code": "0x80431100", "text": "id is not a valid id."}
+  - {"code": "0x80431022", "text": "The memory of the context is too small."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x12213", "insn": "mov eax, 0x80431001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1229b", "insn": "call add_request_header", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1229b", "insn": "call add_request_header", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1229b", "insn": "call add_request_header", "model": "claude-opus-5-6"}
+- function: "sceHttpCreateConnection"
+  returns: "int32_t"
+  doc: "Makes a connection object with the settings of a template. The function does not connect to the server; sceHttpSendRequest does that."
+  params:
+  - {"name": "template_id", "type": "int32_t", "doc": "Template id from sceHttpCreateTemplate.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10e52", "insn": "mov [rbp-0x58], edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10e52", "insn": "mov [rbp-0x58], edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10e52", "insn": "mov [rbp-0x58], edi", "model": "claude-opus-5-6"}]}
+  - {"name": "host", "type": "const char *", "doc": "Host name of the server.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10e58", "insn": "mov [rbp-0x68], rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10e58", "insn": "mov [rbp-0x68], rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10e58", "insn": "mov [rbp-0x68], rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "scheme", "type": "const char *", "doc": "Scheme of the URL, \"http\" or \"https\".", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10e5c", "insn": "mov [rbp-0x70], rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10e5c", "insn": "mov [rbp-0x70], rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10e5c", "insn": "mov [rbp-0x70], rdx", "model": "claude-opus-5-6"}]}
+  - {"name": "port", "type": "uint16_t", "doc": "Port of the server.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10e55", "insn": "mov r14d, ecx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10e55", "insn": "mov r14d, ecx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10e55", "insn": "mov r14d, ecx", "model": "claude-opus-5-6"}]}
+  - {"name": "keep_alive", "type": "int32_t", "doc": "1 to keep the connection open for the next request, or 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10e60", "insn": "mov [rbp-0x5c], r8d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10e60", "insn": "mov [rbp-0x5c], r8d", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10e60", "insn": "mov [rbp-0x5c], r8d", "model": "claude-opus-5-6"}]}
+  arity: {"value": 5, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10e60", "insn": "mov [rbp-0x5c], r8d", "model": "claude-opus-5-6"}]}
+  returns_doc: "The id, a positive number, on success. A negative error code on failure, also an error of the thread functions that check the stack."
+  errors:
+  - {"code": "0x80431001", "text": "The library is not started, or the context of the id is not active."}
+  - {"code": "0x80431076", "text": "The calling thread has less than 0x3FD0 bytes of stack left. Programs for an SDK older than 1.00 do not get this check."}
+  - {"code": "0x80431100", "text": "template_id is not a valid id."}
+  - {"code": "0x804311fe", "text": "host or scheme is NULL."}
+  - {"code": "0x80431022", "text": "The memory of the context is too small."}
+  - {"code": "0x80431021", "text": "The context accepts no new object at the moment."}
+  - {"code": "0x80431061", "text": "The scheme is not \"http\" or \"https\". The comparison ignores the case."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10ec2", "insn": "mov eax, 0x80431001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10f51", "insn": "call create_connection", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10f51", "insn": "call create_connection", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10f51", "insn": "call create_connection", "model": "claude-opus-5-6"}
+- function: "sceHttpCreateConnectionWithURL"
+  returns: "int32_t"
+  doc: "Makes a connection object from a URL with the settings of a template. The function does not connect to the server; sceHttpSendRequest does that."
+  params:
+  - {"name": "template_id", "type": "int32_t", "doc": "Template id from sceHttpCreateTemplate.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10d13", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10d13", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10d13", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "url", "type": "const char *", "doc": "URL that gives the scheme, the host name, the port, and the user name and password if it has them.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10d16", "insn": "mov [rbp-0x60], rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10d16", "insn": "mov [rbp-0x60], rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10d16", "insn": "mov [rbp-0x60], rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "keep_alive", "type": "int32_t", "doc": "1 to keep the connection open for the next request, or 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10d1a", "insn": "mov [rbp-0x58], edx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10d1a", "insn": "mov [rbp-0x58], edx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10d1a", "insn": "mov [rbp-0x58], edx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10d1a", "insn": "mov [rbp-0x58], edx", "model": "claude-opus-5-6"}]}
+  returns_doc: "The id, a positive number, on success. A negative error code on failure, also an error of the thread functions that check the stack. The function also returns the errors of sceHttpUriParse."
+  errors:
+  - {"code": "0x80431001", "text": "The library is not started, or the context of the id is not active."}
+  - {"code": "0x80431076", "text": "The calling thread has less than 0x3FD0 bytes of stack left. Programs for an SDK older than 1.00 do not get this check."}
+  - {"code": "0x80431100", "text": "template_id is not a valid id."}
+  - {"code": "0x80431022", "text": "The memory of the context is too small."}
+  - {"code": "0x80431021", "text": "The context accepts no new object at the moment."}
+  - {"code": "0x80431061", "text": "The URL has no scheme, or the scheme is not \"http\" or \"https\"."}
+  - {"code": "0x80433060", "text": "url is NULL or is not a valid URL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10d77", "insn": "mov eax, 0x80431001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10e04", "insn": "call create_connection_with_url", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10e04", "insn": "call create_connection_with_url", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10e04", "insn": "call create_connection_with_url", "model": "claude-opus-5-6"}
+- function: "sceHttpCreateRequest"
+  returns: "int32_t"
+  doc: "Makes a request object for a connection. sceHttpSendRequest sends the request."
+  params:
+  - {"name": "connection_id", "type": "int32_t", "doc": "Connection id from sceHttpCreateConnection or sceHttpCreateConnectionWithURL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11432", "insn": "mov r12d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11432", "insn": "mov r12d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11432", "insn": "mov r12d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "method", "type": "int32_t", "doc": "Number of the method: 0 GET, 1 POST, 2 HEAD, 4 PUT, 5 DELETE, 6 TRACE, or 8 for another method.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11435", "insn": "mov [rbp-0x58], esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11435", "insn": "mov [rbp-0x58], esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11435", "insn": "mov [rbp-0x58], esi", "model": "claude-opus-5-6"}]}
+  - {"name": "path", "type": "const char *", "doc": "Path of the resource on the server.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11438", "insn": "mov [rbp-0x60], rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11438", "insn": "mov [rbp-0x60], rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11438", "insn": "mov [rbp-0x60], rdx", "model": "claude-opus-5-6"}]}
+  - {"name": "content_length", "type": "uint64_t", "doc": "Length of the data that the request sends, in bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1143c", "insn": "mov [rbp-0x68], rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1143c", "insn": "mov [rbp-0x68], rcx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1143c", "insn": "mov [rbp-0x68], rcx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1143c", "insn": "mov [rbp-0x68], rcx", "model": "claude-opus-5-6"}]}
+  returns_doc: "The id, a positive number, on success. A negative error code on failure, also an error of the thread functions that check the stack."
+  errors:
+  - {"code": "0x80431001", "text": "The library is not started, or the context of the id is not active."}
+  - {"code": "0x80431076", "text": "The calling thread has less than 0x3FD0 bytes of stack left. Programs for an SDK older than 1.00 do not get this check."}
+  - {"code": "0x80431100", "text": "connection_id is not a valid id."}
+  - {"code": "0x8043106b", "text": "method is not one of the known numbers."}
+  - {"code": "0x804311fe", "text": "path is NULL or has a line break."}
+  - {"code": "0x80431022", "text": "The memory of the context is too small."}
+  - {"code": "0x80431021", "text": "The context accepts no new object at the moment."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1149e", "insn": "mov eax, 0x80431001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11528", "insn": "call create_request", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11528", "insn": "call create_request", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11528", "insn": "call create_request", "model": "claude-opus-5-6"}
+- function: "sceHttpCreateRequestWithURL"
+  returns: "int32_t"
+  doc: "Makes a request object for a connection from a URL. sceHttpSendRequest sends the request."
+  params:
+  - {"name": "connection_id", "type": "int32_t", "doc": "Connection id from sceHttpCreateConnection or sceHttpCreateConnectionWithURL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x110d2", "insn": "mov r12d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x110d2", "insn": "mov r12d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x110d2", "insn": "mov r12d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "method", "type": "int32_t", "doc": "Number of the method: 0 GET, 1 POST, 2 HEAD, 4 PUT, 5 DELETE, 6 TRACE, or 8 for another method.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x110d5", "insn": "mov [rbp-0x58], esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x110d5", "insn": "mov [rbp-0x58], esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x110d5", "insn": "mov [rbp-0x58], esi", "model": "claude-opus-5-6"}]}
+  - {"name": "url", "type": "const char *", "doc": "URL of the resource.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x110d8", "insn": "mov [rbp-0x60], rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x110d8", "insn": "mov [rbp-0x60], rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x110d8", "insn": "mov [rbp-0x60], rdx", "model": "claude-opus-5-6"}]}
+  - {"name": "content_length", "type": "uint64_t", "doc": "Length of the data that the request sends, in bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x110dc", "insn": "mov [rbp-0x68], rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x110dc", "insn": "mov [rbp-0x68], rcx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x110dc", "insn": "mov [rbp-0x68], rcx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x110dc", "insn": "mov [rbp-0x68], rcx", "model": "claude-opus-5-6"}]}
+  returns_doc: "The id, a positive number, on success. A negative error code on failure, also an error of the thread functions that check the stack. The function also returns the errors of sceHttpUriParse."
+  errors:
+  - {"code": "0x80431001", "text": "The library is not started, or the context of the id is not active."}
+  - {"code": "0x80431076", "text": "The calling thread has less than 0x3FD0 bytes of stack left. Programs for an SDK older than 1.00 do not get this check."}
+  - {"code": "0x80431100", "text": "connection_id is not a valid id."}
+  - {"code": "0x8043106b", "text": "method is not one of the known numbers."}
+  - {"code": "0x804311fe", "text": "The URL has a line break."}
+  - {"code": "0x80431022", "text": "The memory of the context is too small."}
+  - {"code": "0x80431021", "text": "The context accepts no new object at the moment."}
+  - {"code": "0x80433060", "text": "url is NULL or is not a valid URL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1113e", "insn": "mov eax, 0x80431001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x111c8", "insn": "call create_request_with_url", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x111c8", "insn": "call create_request_with_url", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x111c8", "insn": "call create_request_with_url", "model": "claude-opus-5-6"}
+- function: "sceHttpCreateTemplate"
+  returns: "int32_t"
+  doc: "Makes a template: an object with settings that connections and requests take over."
+  params:
+  - {"name": "context_id", "type": "int32_t", "doc": "Context id from sceHttpInit.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10a92", "insn": "mov [rbp-0x54], edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10a92", "insn": "mov [rbp-0x54], edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10a92", "insn": "mov [rbp-0x54], edi", "model": "claude-opus-5-6"}]}
+  - {"name": "user_agent", "type": "const char *", "doc": "Start of the value of the User-Agent header field, or NULL. The library adds its own name and version and the name of the console.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10a95", "insn": "mov [rbp-0x68], rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10a95", "insn": "mov [rbp-0x68], rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10a95", "insn": "mov [rbp-0x68], rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "http_version", "type": "int32_t", "doc": "1 for HTTP/1.0 or 2 for HTTP/1.1.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10a99", "insn": "mov [rbp-0x58], edx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10a99", "insn": "mov [rbp-0x58], edx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10a99", "insn": "mov [rbp-0x58], edx", "model": "claude-opus-5-6"}]}
+  - {"name": "auto_proxy", "type": "int32_t", "doc": "1 to use the proxy settings of the system, or 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10a9c", "insn": "mov [rbp-0x5c], ecx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10a9c", "insn": "mov [rbp-0x5c], ecx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10a9c", "insn": "mov [rbp-0x5c], ecx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10a9c", "insn": "mov [rbp-0x5c], ecx", "model": "claude-opus-5-6"}]}
+  returns_doc: "The id, a positive number, on success. A negative error code on failure, also an error of the thread functions that check the stack."
+  errors:
+  - {"code": "0x80431001", "text": "The library is not started, or the context of the id is not active."}
+  - {"code": "0x80431076", "text": "The calling thread has less than 0x3FD0 bytes of stack left. Programs for an SDK older than 1.00 do not get this check."}
+  - {"code": "0x80431100", "text": "context_id is not a valid id."}
+  - {"code": "0x8043106a", "text": "http_version is not 1 or 2."}
+  - {"code": "0x80431022", "text": "The memory of the context is too small."}
+  - {"code": "0x80431021", "text": "The context accepts no new object at the moment."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10af9", "insn": "mov eax, 0x80431001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10b91", "insn": "call create_template", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10b91", "insn": "call create_template", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10b91", "insn": "call create_template", "model": "claude-opus-5-6"}
+- function: "sceHttpGetAuthEnabled"
+  returns: "int32_t"
+  doc: "Tells whether HTTP authentication is on for a template, a connection or a request."
+  params:
+  - {"name": "id", "type": "int32_t", "doc": "Id of a template, a connection or a request.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x12c98", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x12c98", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x12c98", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "is_enabled", "type": "int32_t *", "doc": "Receives 1 when the library answers a request for authentication, or 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x12c9a", "insn": "mov [rbp-0x60], rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x12c9a", "insn": "mov [rbp-0x60], rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x12c9a", "insn": "mov [rbp-0x60], rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x12c9a", "insn": "mov [rbp-0x60], rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure, also an error of the thread functions that check the stack."
+  errors:
+  - {"code": "0x80431001", "text": "The library is not started, or the context of the id is not active."}
+  - {"code": "0x80431076", "text": "The calling thread has less than 0x3FD0 bytes of stack left. Programs for an SDK older than 1.00 do not get this check."}
+  - {"code": "0x804311fe", "text": "is_enabled is NULL."}
+  - {"code": "0x80431100", "text": "id is not a valid id."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x12cfa", "insn": "mov eax, 0x80431001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x12d88", "insn": "call get_auth_settings", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x12d88", "insn": "call get_auth_settings", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x12d88", "insn": "call get_auth_settings", "model": "claude-opus-5-6"}
+- function: "sceHttpGetAutoRedirect"
+  returns: "int32_t"
+  doc: "Tells whether the library follows redirects for a template, a connection or a request."
+  params:
+  - {"name": "id", "type": "int32_t", "doc": "Id of a template, a connection or a request.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x13088", "insn": "mov [rbp-0x54], edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x13088", "insn": "mov [rbp-0x54], edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x13088", "insn": "mov [rbp-0x54], edi", "model": "claude-opus-5-6"}]}
+  - {"name": "is_enabled", "type": "int32_t *", "doc": "Receives 1 when the library follows redirects, or 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1308b", "insn": "mov [rbp-0x60], rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1308b", "insn": "mov [rbp-0x60], rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1308b", "insn": "mov [rbp-0x60], rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1308b", "insn": "mov [rbp-0x60], rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure, also an error of the thread functions that check the stack."
+  errors:
+  - {"code": "0x80431001", "text": "The library is not started, or the context of the id is not active."}
+  - {"code": "0x80431076", "text": "The calling thread has less than 0x3FD0 bytes of stack left. Programs for an SDK older than 1.00 do not get this check."}
+  - {"code": "0x804311fe", "text": "is_enabled is NULL."}
+  - {"code": "0x80431100", "text": "id is not a valid id."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x130e9", "insn": "mov eax, 0x80431001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1317f", "insn": "call get_option", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1317f", "insn": "call get_option", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1317f", "insn": "call get_option", "model": "claude-opus-5-6"}
+- function: "sceHttpGetLastErrno"
+  returns: "int32_t"
+  doc: "Gets the error that a request stored last."
+  params:
+  - {"name": "request_id", "type": "int32_t", "doc": "Request id from one of the sceHttpCreateRequest functions.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x12078", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x12078", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x12078", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "error_code", "type": "int32_t *", "doc": "Receives the error code, or 0 when no error is stored.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1207b", "insn": "mov [rbp-0x60], rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1207b", "insn": "mov [rbp-0x60], rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1207b", "insn": "mov [rbp-0x60], rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1207b", "insn": "mov [rbp-0x60], rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure, also an error of the thread functions that check the stack."
+  errors:
+  - {"code": "0x80431001", "text": "The library is not started, or the context of the id is not active."}
+  - {"code": "0x80431076", "text": "The calling thread has less than 0x3FD0 bytes of stack left. Programs for an SDK older than 1.00 do not get this check."}
+  - {"code": "0x804311fe", "text": "error_code is NULL."}
+  - {"code": "0x80431100", "text": "request_id is not a valid id."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x120db", "insn": "mov eax, 0x80431001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x12160", "insn": "call get_last_errno", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x12160", "insn": "call get_last_errno", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x12160", "insn": "call get_last_errno", "model": "claude-opus-5-6"}
+- function: "sceHttpInit"
+  returns: "int32_t"
+  doc: "Makes a context of the HTTP library with its own memory. The function also calls sceNetCtlInit."
+  params:
+  - {"name": "net_pool_id", "type": "int32_t", "doc": "Id of the network memory pool from sceNetPoolCreate.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x105e3", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x105e3", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x105e3", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "ssl_context_id", "type": "int32_t", "doc": "Id of the SSL context from sceSslInit.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x105e6", "insn": "mov r14d, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x105e6", "insn": "mov r14d, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x105e6", "insn": "mov r14d, esi", "model": "claude-opus-5-6"}]}
+  - {"name": "pool_size", "type": "size_t", "doc": "Size of the memory of the context in bytes. The function maps this memory.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x105e9", "insn": "mov [rbp-0x60], rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x105e9", "insn": "mov [rbp-0x60], rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x105e9", "insn": "mov [rbp-0x60], rdx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x105e9", "insn": "mov [rbp-0x60], rdx", "model": "claude-opus-5-6"}]}
+  returns_doc: "The id of the context, a positive number, on success. A negative error code on failure, also an error of the thread functions that check the stack. The function also returns the errors of the memory functions and of sceNetCtlInit."
+  errors:
+  - {"code": "0x80431001", "text": "The library is not started."}
+  - {"code": "0x80431076", "text": "The calling thread has less than 0x3FD0 bytes of stack left. Programs for an SDK older than 1.00 do not get this check."}
+  - {"code": "0x80431022", "text": "The memory of the context is too small."}
+  - {"code": "0x80431104", "text": "No context is free. The library has 128 contexts, and it does not test the one that it gave out last. A program for an SDK older than 3.50 gets 0x8095F008 instead."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10647", "insn": "mov eax, 0x80431001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x106df", "insn": "call create_context", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x106df", "insn": "call create_context", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x106df", "insn": "call create_context", "model": "claude-opus-5-6"}
+- function: "sceHttpReadData"
+  returns: "int32_t"
+  doc: "Reads the next part of the response body. When the body is compressed and the library decompresses it, the function gives the decompressed data."
+  params:
+  - {"name": "request_id", "type": "int32_t", "doc": "Request id from one of the sceHttpCreateRequest functions.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11ba8", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11ba8", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11ba8", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "data", "type": "void *", "doc": "Buffer that receives the data.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11bab", "insn": "mov [rbp-0x60], rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11bab", "insn": "mov [rbp-0x60], rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11bab", "insn": "mov [rbp-0x60], rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "size", "type": "size_t", "doc": "Size of the buffer in bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11baf", "insn": "mov [rbp-0x68], rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11baf", "insn": "mov [rbp-0x68], rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11baf", "insn": "mov [rbp-0x68], rdx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11baf", "insn": "mov [rbp-0x68], rdx", "model": "claude-opus-5-6"}]}
+  returns_doc: "The number of bytes, or 0 at the end of the body. A negative error code on failure, also an error of the thread functions that check the stack. When the request itself failed, the function returns the error of the request. The function also returns errors of the network and SSL functions."
+  errors:
+  - {"code": "0x80431001", "text": "The library is not started, or the context of the id is not active."}
+  - {"code": "0x80431076", "text": "The calling thread has less than 0x3FD0 bytes of stack left. Programs for an SDK older than 1.00 do not get this check."}
+  - {"code": "0x804311fe", "text": "data is NULL."}
+  - {"code": "0x80431100", "text": "request_id is not a valid id."}
+  - {"code": "0x80431065", "text": "The request was not sent, or the response header has not arrived."}
+  - {"code": "0x8043106f", "text": "The method of the request is HEAD, so the response has no body."}
+  - {"code": "0x80431080", "text": "The request was aborted."}
+  - {"code": "0x80431082", "text": "No data is available in the non-blocking mode."}
+  - {"code": "0x80431064", "text": "The compressed data is damaged, or a chunked body is not valid or ends too early."}
+  - {"code": "0x80431022", "text": "The memory of the context is too small."}
+  - {"code": "0x80431068", "text": "The time limit to receive passed, in the blocking mode."}
+  - {"code": "0x80431081", "text": "The decompressor did not start or cannot continue."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11c0d", "insn": "mov eax, 0x80431001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11c97", "insn": "call read_data", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11c97", "insn": "call read_data", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11c97", "insn": "call read_data", "model": "claude-opus-5-6"}
+- function: "sceHttpSetConnectTimeOut"
+  returns: "int32_t"
+  doc: "Sets the time limit to connect to the server."
+  params:
+  - {"name": "id", "type": "int32_t", "doc": "Id of a template, a connection or a request.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x13466", "insn": "mov [rbp-0x58], edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x13466", "insn": "mov [rbp-0x58], edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x13466", "insn": "mov [rbp-0x58], edi", "model": "claude-opus-5-6"}]}
+  - {"name": "timeout", "type": "uint32_t", "doc": "Time limit in microseconds. It must not be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x13463", "insn": "mov r13d, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x13463", "insn": "mov r13d, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x13463", "insn": "mov r13d, esi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x13463", "insn": "mov r13d, esi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure, also an error of the thread functions that check the stack."
+  errors:
+  - {"code": "0x80431001", "text": "The library is not started, or the context of the id is not active."}
+  - {"code": "0x80431076", "text": "The calling thread has less than 0x3FD0 bytes of stack left. Programs for an SDK older than 1.00 do not get this check."}
+  - {"code": "0x804311fe", "text": "timeout is 0."}
+  - {"code": "0x80431100", "text": "id is not a valid id."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x134c3", "insn": "mov eax, 0x80431001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x13554", "insn": "call set_option", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x13554", "insn": "call set_option", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x13554", "insn": "call set_option", "model": "claude-opus-5-6"}
+- function: "sceHttpsSetSslCallback"
+  returns: "int32_t"
+  doc: "Sets the SSL callback of a template or a connection. The function stores the values and does not check them."
+  params:
+  - {"name": "id", "type": "int32_t", "doc": "Id of a template or a connection.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x16403", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x16403", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x16403", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "callback", "type": "void *", "doc": "Function that the library calls for the check of the server certificate, or NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x16406", "insn": "mov [rbp-0x60], rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x16406", "insn": "mov [rbp-0x60], rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x16406", "insn": "mov [rbp-0x60], rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "user_arg", "type": "void *", "doc": "Value that the library passes to the callback.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1640a", "insn": "mov [rbp-0x68], rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1640a", "insn": "mov [rbp-0x68], rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1640a", "insn": "mov [rbp-0x68], rdx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1640a", "insn": "mov [rbp-0x68], rdx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure, also an error of the thread functions that check the stack."
+  errors:
+  - {"code": "0x80431001", "text": "The library is not started, or the context of the id is not active."}
+  - {"code": "0x80431076", "text": "The calling thread has less than 0x3FD0 bytes of stack left. Programs for an SDK older than 1.00 do not get this check."}
+  - {"code": "0x80431100", "text": "id is not the id of a template or a connection."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x16468", "insn": "mov eax, 0x80431001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x164eb", "insn": "call set_ssl_callback", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x164eb", "insn": "call set_ssl_callback", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x164eb", "insn": "call set_ssl_callback", "model": "claude-opus-5-6"}
+- function: "sceHttpDeleteConnection"
+  returns: "int32_t"
+  doc: "Deletes a connection object. The memory stays in use until the last request that uses the connection is gone."
+  params:
+  - {"name": "connection_id", "type": "int32_t", "doc": "Connection id from sceHttpCreateConnection or sceHttpCreateConnectionWithURL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10fa3", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10fa3", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10fa3", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10fa3", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure, also an error of the thread functions that check the stack."
+  errors:
+  - {"code": "0x80431001", "text": "The library is not started, or the context of the id is not active."}
+  - {"code": "0x80431076", "text": "The calling thread has less than 0x3FD0 bytes of stack left. Programs for an SDK older than 1.00 do not get this check."}
+  - {"code": "0x80431100", "text": "connection_id is not a valid id."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11001", "insn": "mov eax, 0x80431001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1107c", "insn": "call delete_connection", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1107c", "insn": "call delete_connection", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1107c", "insn": "call delete_connection", "model": "claude-opus-5-6"}
+- function: "sceHttpDeleteTemplate"
+  returns: "int32_t"
+  doc: "Deletes a template."
+  params:
+  - {"name": "template_id", "type": "int32_t", "doc": "Template id from sceHttpCreateTemplate.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10be3", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10be3", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10be3", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10be3", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure, also an error of the thread functions that check the stack."
+  errors:
+  - {"code": "0x80431001", "text": "The library is not started, or the context of the id is not active."}
+  - {"code": "0x80431076", "text": "The calling thread has less than 0x3FD0 bytes of stack left. Programs for an SDK older than 1.00 do not get this check."}
+  - {"code": "0x80431100", "text": "template_id is not a valid id."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10c41", "insn": "mov eax, 0x80431001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10cbc", "insn": "call delete_template", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10cbc", "insn": "call delete_template", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10cbc", "insn": "call delete_template", "model": "claude-opus-5-6"}
+- function: "sceHttpGetNonblock"
+  returns: "int32_t"
+  doc: "Tells whether a template, a connection or a request uses the non-blocking mode."
+  params:
+  - {"name": "id", "type": "int32_t", "doc": "Id of a template, a connection or a request.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x13b08", "insn": "mov [rbp-0x54], edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x13b08", "insn": "mov [rbp-0x54], edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x13b08", "insn": "mov [rbp-0x54], edi", "model": "claude-opus-5-6"}]}
+  - {"name": "is_enabled", "type": "int32_t *", "doc": "Receives 1 in the non-blocking mode, or 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x13b0b", "insn": "mov [rbp-0x60], rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x13b0b", "insn": "mov [rbp-0x60], rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x13b0b", "insn": "mov [rbp-0x60], rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x13b0b", "insn": "mov [rbp-0x60], rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure, also an error of the thread functions that check the stack."
+  errors:
+  - {"code": "0x80431001", "text": "The library is not started, or the context of the id is not active."}
+  - {"code": "0x80431076", "text": "The calling thread has less than 0x3FD0 bytes of stack left. Programs for an SDK older than 1.00 do not get this check."}
+  - {"code": "0x804311fe", "text": "is_enabled is NULL."}
+  - {"code": "0x80431100", "text": "id is not a valid id."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x13b69", "insn": "mov eax, 0x80431001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x13c02", "insn": "call get_option", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x13c02", "insn": "call get_option", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x13c02", "insn": "call get_option", "model": "claude-opus-5-6"}
+- function: "sceHttpsEnableOption"
+  returns: "int32_t"
+  doc: "Turns on SSL options. The function sets the bits of flags in the options of a template, a connection or a request."
+  params:
+  - {"name": "id", "type": "int32_t", "doc": "Id of a template, a connection or a request.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15d73", "insn": "mov [rbp-0x54], edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15d73", "insn": "mov [rbp-0x54], edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15d73", "insn": "mov [rbp-0x54], edi", "model": "claude-opus-5-6"}]}
+  - {"name": "flags", "type": "uint32_t", "doc": "Bit set of options. Only the bits of 0x20FF are allowed.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15d70", "insn": "mov [rbp-0x58], esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15d70", "insn": "mov [rbp-0x58], esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15d70", "insn": "mov [rbp-0x58], esi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15d70", "insn": "mov [rbp-0x58], esi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure, also an error of the thread functions that check the stack."
+  errors:
+  - {"code": "0x80431001", "text": "The library is not started, or the context of the id is not active."}
+  - {"code": "0x80431076", "text": "The calling thread has less than 0x3FD0 bytes of stack left. Programs for an SDK older than 1.00 do not get this check."}
+  - {"code": "0x804311fe", "text": "flags has a bit that is not in 0x20FF."}
+  - {"code": "0x80431100", "text": "id is not a valid id."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15dd2", "insn": "mov eax, 0x80431001", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15e8f", "insn": "call set_option", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15e8f", "insn": "call set_option", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15e8f", "insn": "call set_option", "model": "claude-opus-5-6"}
+- function: "sceHttpSendRequest"
+  returns: "int32_t"
+  doc: "Sends a request and receives the header of the response. The function connects to the server when the connection is not open. For a method with a body, the program can call the function again with the next part of the data until the whole content length is sent."
+  params:
+  - {"name": "request_id", "type": "int32_t", "doc": "Request id from one of the sceHttpCreateRequest functions.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11a63", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11a63", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11a63", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "data", "type": "const void *", "doc": "Data for the body of the request, or NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11a66", "insn": "mov [rbp-0x60], rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11a66", "insn": "mov [rbp-0x60], rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11a66", "insn": "mov [rbp-0x60], rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "size", "type": "size_t", "doc": "Size of the data in bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11a6a", "insn": "mov [rbp-0x68], rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11a6a", "insn": "mov [rbp-0x68], rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11a6a", "insn": "mov [rbp-0x68], rdx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11a6a", "insn": "mov [rbp-0x68], rdx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure, also an error of the thread functions that check the stack. The function also returns errors of the network and SSL functions."
+  errors:
+  - {"code": "0x80431001", "text": "The library is not started, or the context of the id is not active."}
+  - {"code": "0x80431076", "text": "The calling thread has less than 0x3FD0 bytes of stack left. Programs for an SDK older than 1.00 do not get this check."}
+  - {"code": "0x80431100", "text": "request_id is not a valid id."}
+  - {"code": "0x80431066", "text": "The response header has already arrived. A program for an SDK older than 2.00 gets this only after the whole body was read. The request fails after this error."}
+  - {"code": "0x80431082", "text": "The operation is not complete in the non-blocking mode."}
+  - {"code": "0x80431080", "text": "The request was aborted."}
+  - {"code": "0x80431068", "text": "A time limit passed."}
+  - {"code": "0x804311fe", "text": "The request sends a body with a content length that is not 0, but data is NULL or size is 0. With chunked sending, size 0 ends the body and is not an error."}
+  - {"code": "0x80431022", "text": "The memory of the context is too small."}
+  - {"code": "0x80431021", "text": "Another request uses the connection, and the request is in the non-blocking mode. A program for an SDK older than 1.70 gets this also when the wait for the connection passes the time limit."}
+  - {"code": "0x80431064", "text": "The server sent no valid response, or a redirect without a target address."}
+  - {"code": "0x80431075", "text": "The proxy asks for authentication while the library opens a tunnel for HTTPS, and the authentication fails."}
+  - {"code": "0x80431084", "text": "The connection uses a proxy, and the library could not find it, connect to it or open the tunnel through it."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11ac8", "insn": "mov eax, 0x80431001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11b4f", "insn": "call send_request", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11b4f", "insn": "call send_request", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11b4f", "insn": "call send_request", "model": "claude-opus-5-6"}
+- function: "sceHttpSetResolveTimeOut"
+  returns: "int32_t"
+  doc: "Sets the time limit to find the address of the host name."
+  params:
+  - {"name": "id", "type": "int32_t", "doc": "Id of a template, a connection or a request.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x131ca", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x131ca", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x131ca", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "timeout", "type": "uint32_t", "doc": "Time limit in microseconds. It must not be 0. For SDK 1.70 or newer it must be 1000000 or more.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x131c7", "insn": "mov r14d, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x131c7", "insn": "mov r14d, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x131c7", "insn": "mov r14d, esi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x131c7", "insn": "mov r14d, esi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure, also an error of the thread functions that check the stack."
+  errors:
+  - {"code": "0x80431001", "text": "The library is not started, or the context of the id is not active."}
+  - {"code": "0x80431076", "text": "The calling thread has less than 0x3FD0 bytes of stack left. Programs for an SDK older than 1.00 do not get this check."}
+  - {"code": "0x804311fe", "text": "timeout is 0, or below 1000000 for SDK 1.70 or newer."}
+  - {"code": "0x80431100", "text": "id is not a valid id."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1324a", "insn": "mov eax, 0x80431001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x132dd", "insn": "call set_option", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x132dd", "insn": "call set_option", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x132dd", "insn": "call set_option", "model": "claude-opus-5-6"}
+- function: "sceHttpSetSendTimeOut"
+  returns: "int32_t"
+  doc: "Sets the time limit to send data."
+  params:
+  - {"name": "id", "type": "int32_t", "doc": "Id of a template, a connection or a request.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x135a6", "insn": "mov [rbp-0x58], edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x135a6", "insn": "mov [rbp-0x58], edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x135a6", "insn": "mov [rbp-0x58], edi", "model": "claude-opus-5-6"}]}
+  - {"name": "timeout", "type": "uint32_t", "doc": "Time limit in microseconds. It must not be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x135a3", "insn": "mov r13d, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x135a3", "insn": "mov r13d, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x135a3", "insn": "mov r13d, esi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x135a3", "insn": "mov r13d, esi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure, also an error of the thread functions that check the stack."
+  errors:
+  - {"code": "0x80431001", "text": "The library is not started, or the context of the id is not active."}
+  - {"code": "0x80431076", "text": "The calling thread has less than 0x3FD0 bytes of stack left. Programs for an SDK older than 1.00 do not get this check."}
+  - {"code": "0x804311fe", "text": "timeout is 0."}
+  - {"code": "0x80431100", "text": "id is not a valid id."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x13603", "insn": "mov eax, 0x80431001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x13694", "insn": "call set_option", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x13694", "insn": "call set_option", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x13694", "insn": "call set_option", "model": "claude-opus-5-6"}
+- function: "sceHttpsLoadCert"
+  returns: "int32_t"
+  doc: "Loads certificates into the SSL context that belongs to an HTTP context. The function passes its arguments to sceSslLoadCert."
+  params:
+  - {"name": "context_id", "type": "int32_t", "doc": "Context id from sceHttpInit.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15ae3", "insn": "mov [rbp-0x54], edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15ae3", "insn": "mov [rbp-0x54], edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15ae3", "insn": "mov [rbp-0x54], edi", "model": "claude-opus-5-6"}]}
+  - {"name": "ca_count", "type": "int32_t", "doc": "Number of CA certificates in ca_list.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15ae6", "insn": "mov [rbp-0x58], esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15ae6", "insn": "mov [rbp-0x58], esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15ae6", "insn": "mov [rbp-0x58], esi", "model": "claude-opus-5-6"}]}
+  - {"name": "ca_list", "type": "const void **", "doc": "Array of addresses of the CA certificates.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15ae9", "insn": "mov [rbp-0x60], rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15ae9", "insn": "mov [rbp-0x60], rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15ae9", "insn": "mov [rbp-0x60], rdx", "model": "claude-opus-5-6"}]}
+  - {"name": "certificate", "type": "const void *", "doc": "Client certificate, or NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15aed", "insn": "mov [rbp-0x68], rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15aed", "insn": "mov [rbp-0x68], rcx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15aed", "insn": "mov [rbp-0x68], rcx", "model": "claude-opus-5-6"}]}
+  - {"name": "private_key", "type": "const void *", "doc": "Private key of the client certificate, or NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15af1", "insn": "mov [rbp-0x70], r8", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15af1", "insn": "mov [rbp-0x70], r8", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15af1", "insn": "mov [rbp-0x70], r8", "model": "claude-opus-5-6"}]}
+  arity: {"value": 5, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15af1", "insn": "mov [rbp-0x70], r8", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure, also an error of the thread functions that check the stack. The function also returns the errors of sceSslLoadCert."
+  errors:
+  - {"code": "0x80431001", "text": "The library is not started, or the context of the id is not active."}
+  - {"code": "0x80431076", "text": "The calling thread has less than 0x3FD0 bytes of stack left. Programs for an SDK older than 1.00 do not get this check."}
+  - {"code": "0x80431100", "text": "context_id is not a valid id."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15b50", "insn": "mov ebx, 0x80431001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15be6", "insn": "call load_cert", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15be6", "insn": "call load_cert", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15be6", "insn": "call load_cert", "model": "claude-opus-5-6"}
+- function: "sceHttpTerm"
+  returns: "int32_t"
+  doc: "Deletes a context with all its templates, connections and requests. The function aborts requests that still run and waits until no other thread uses the context."
+  params:
+  - {"name": "context_id", "type": "int32_t", "doc": "Context id from sceHttpInit.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x107a3", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x107a3", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x107a3", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x107a3", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure, also an error of the thread functions that check the stack."
+  errors:
+  - {"code": "0x80431001", "text": "The library is not started, or the context of the id is not active."}
+  - {"code": "0x80431076", "text": "The calling thread has less than 0x3FD0 bytes of stack left. Programs for an SDK older than 1.00 do not get this check."}
+  - {"code": "0x80431100", "text": "context_id is not a valid id."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10801", "insn": "mov eax, 0x80431001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10880", "insn": "call delete_all_objects", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10880", "insn": "call delete_all_objects", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x10880", "insn": "call delete_all_objects", "model": "claude-opus-5-6"}
+- function: "sceHttpCreateRequest2"
+  returns: "int32_t"
+  doc: "Makes a request object for a connection, with the method as text. sceHttpSendRequest sends the request. When method is an empty text, the function returns the id of a request that is already deleted, not an error."
+  params:
+  - {"name": "connection_id", "type": "int32_t", "doc": "Connection id from sceHttpCreateConnection or sceHttpCreateConnectionWithURL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11572", "insn": "mov [rbp-0x54], edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11572", "insn": "mov [rbp-0x54], edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11572", "insn": "mov [rbp-0x54], edi", "model": "claude-opus-5-6"}]}
+  - {"name": "method", "type": "const char *", "doc": "The method: \"GET\", \"HEAD\", \"POST\", \"PUT\", \"TRACE\" or \"DELETE\", or the name of another method. The function compares only the start of the text.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1157d", "insn": "mov [rbp-0x60], rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1157d", "insn": "mov [rbp-0x60], rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1157d", "insn": "mov [rbp-0x60], rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "path", "type": "const char *", "doc": "Path of the resource on the server.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11575", "insn": "mov [rbp-0x68], rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11575", "insn": "mov [rbp-0x68], rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11575", "insn": "mov [rbp-0x68], rdx", "model": "claude-opus-5-6"}]}
+  - {"name": "content_length", "type": "uint64_t", "doc": "Length of the data that the request sends, in bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11579", "insn": "mov [rbp-0x70], rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11579", "insn": "mov [rbp-0x70], rcx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11579", "insn": "mov [rbp-0x70], rcx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11579", "insn": "mov [rbp-0x70], rcx", "model": "claude-opus-5-6"}]}
+  returns_doc: "The id, a positive number, on success. A negative error code on failure, also an error of the thread functions that check the stack."
+  errors:
+  - {"code": "0x80431001", "text": "The library is not started, or the context of the id is not active."}
+  - {"code": "0x80431076", "text": "The calling thread has less than 0x3FD0 bytes of stack left. Programs for an SDK older than 1.00 do not get this check."}
+  - {"code": "0x80431100", "text": "connection_id is not a valid id."}
+  - {"code": "0x804311fe", "text": "path is NULL or has a line break."}
+  - {"code": "0x80431022", "text": "The memory of the context is too small."}
+  - {"code": "0x80431021", "text": "The context accepts no new object at the moment."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x115d9", "insn": "mov eax, 0x80431001", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11667", "insn": "call create_request", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11667", "insn": "call create_request", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11667", "insn": "call create_request", "model": "claude-opus-5-6"}
+- function: "sceHttpsDisableOption"
+  returns: "int32_t"
+  doc: "Turns off SSL options. The function clears the bits of flags in the options of a template, a connection or a request."
+  params:
+  - {"name": "id", "type": "int32_t", "doc": "Id of a template, a connection or a request.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15ee3", "insn": "mov [rbp-0x58], edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15ee3", "insn": "mov [rbp-0x58], edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15ee3", "insn": "mov [rbp-0x58], edi", "model": "claude-opus-5-6"}]}
+  - {"name": "flags", "type": "uint32_t", "doc": "Bit set of options. Only the bits of 0x20FF are allowed.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15ee0", "insn": "mov [rbp-0x54], esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15ee0", "insn": "mov [rbp-0x54], esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15ee0", "insn": "mov [rbp-0x54], esi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15ee0", "insn": "mov [rbp-0x54], esi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure, also an error of the thread functions that check the stack."
+  errors:
+  - {"code": "0x80431001", "text": "The library is not started, or the context of the id is not active."}
+  - {"code": "0x80431076", "text": "The calling thread has less than 0x3FD0 bytes of stack left. Programs for an SDK older than 1.00 do not get this check."}
+  - {"code": "0x804311fe", "text": "flags has a bit that is not in 0x20FF."}
+  - {"code": "0x80431100", "text": "id is not a valid id."}
+  - {"code": "0x8043506b", "text": "flags has a bit of 0x25, and the process must not turn these options off: it has the authority bit 62, or it has the bit 60 or 61 and the call comes from a system module. The system setting that allows it is 0 or cannot be read."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15f40", "insn": "mov eax, 0x80431001", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1605f", "insn": "call set_option", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x16069", "insn": "mov eax, 0x8043506b", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1605f", "insn": "call set_option", "model": "claude-opus-5-6"}
+- function: "sceHttpGetAllResponseHeaders"
+  returns: "int32_t"
+  doc: "Gets the header of the response as one text. When the library decompresses the body for a program for SDK 2.00 or newer, the function removes the Content-Length and Content-Encoding fields."
+  params:
+  - {"name": "request_id", "type": "int32_t", "doc": "Request id from one of the sceHttpCreateRequest functions.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x12568", "insn": "mov [rbp-0x5c], edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x12568", "insn": "mov [rbp-0x5c], edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x12568", "insn": "mov [rbp-0x5c], edi", "model": "claude-opus-5-6"}]}
+  - {"name": "headers", "type": "char **", "doc": "Receives the address of the header text. The text belongs to the request.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1256b", "insn": "mov [rbp-0x70], rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1256b", "insn": "mov [rbp-0x70], rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1256b", "insn": "mov [rbp-0x70], rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "size", "type": "size_t *", "doc": "Receives the size of the original header text in bytes, with the zero byte at the end. When the function removes fields, this is more than the size of the text that it gives.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1256f", "insn": "mov [rbp-0x68], rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1256f", "insn": "mov [rbp-0x68], rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1256f", "insn": "mov [rbp-0x68], rdx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1256f", "insn": "mov [rbp-0x68], rdx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure, also an error of the thread functions that check the stack. When the request itself failed, the function returns the error of the request."
+  errors:
+  - {"code": "0x80431001", "text": "The library is not started, or the context of the id is not active."}
+  - {"code": "0x80431076", "text": "The calling thread has less than 0x3FD0 bytes of stack left. Programs for an SDK older than 1.00 do not get this check."}
+  - {"code": "0x804311fe", "text": "headers or size is NULL."}
+  - {"code": "0x80431100", "text": "request_id is not a valid id."}
+  - {"code": "0x80431065", "text": "The request was not sent, or the response header has not arrived."}
+  - {"code": "0x80431022", "text": "The memory of the context is too small."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x125d2", "insn": "mov eax, 0x80431001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x12669", "insn": "call check_response_received", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x12669", "insn": "call check_response_received", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x12816", "insn": "mov eax, 0x80431022", "model": "claude-opus-5-6"}
+- function: "sceHttpDeleteRequest"
+  returns: "int32_t"
+  doc: "Deletes a request object. The memory stays in use until the last function that uses the request ends."
+  params:
+  - {"name": "request_id", "type": "int32_t", "doc": "Request id from one of the sceHttpCreateRequest functions.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x116d3", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x116d3", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x116d3", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x116d3", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure, also an error of the thread functions that check the stack."
+  errors:
+  - {"code": "0x80431001", "text": "The library is not started, or the context of the id is not active."}
+  - {"code": "0x80431076", "text": "The calling thread has less than 0x3FD0 bytes of stack left. Programs for an SDK older than 1.00 do not get this check."}
+  - {"code": "0x80431100", "text": "request_id is not a valid id."}
+  - {"code": "0x80431068", "text": "The wait for the connection passed the time limit. A program for an SDK older than 1.70 gets 0x80431021 instead. The function deletes the request all the same."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11731", "insn": "mov eax, 0x80431001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x117ac", "insn": "call delete_request", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x117ac", "insn": "call delete_request", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x117ac", "insn": "call delete_request", "model": "claude-opus-5-6"}
+- function: "sceHttpCreateRequestWithURL2"
+  returns: "int32_t"
+  doc: "Makes a request object for a connection from a URL, with the method as text. sceHttpSendRequest sends the request. When method is an empty text, the function returns the id of a request that is already deleted, not an error."
+  params:
+  - {"name": "connection_id", "type": "int32_t", "doc": "Connection id from sceHttpCreateConnection or sceHttpCreateConnectionWithURL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11212", "insn": "mov [rbp-0x54], edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11212", "insn": "mov [rbp-0x54], edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11212", "insn": "mov [rbp-0x54], edi", "model": "claude-opus-5-6"}]}
+  - {"name": "method", "type": "const char *", "doc": "The method: \"GET\", \"HEAD\", \"POST\", \"PUT\", \"TRACE\" or \"DELETE\", or the name of another method. The function compares only the start of the text.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1121d", "insn": "mov [rbp-0x60], rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1121d", "insn": "mov [rbp-0x60], rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1121d", "insn": "mov [rbp-0x60], rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "url", "type": "const char *", "doc": "URL of the resource.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11215", "insn": "mov [rbp-0x68], rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11215", "insn": "mov [rbp-0x68], rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11215", "insn": "mov [rbp-0x68], rdx", "model": "claude-opus-5-6"}]}
+  - {"name": "content_length", "type": "uint64_t", "doc": "Length of the data that the request sends, in bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11219", "insn": "mov [rbp-0x70], rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11219", "insn": "mov [rbp-0x70], rcx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11219", "insn": "mov [rbp-0x70], rcx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11219", "insn": "mov [rbp-0x70], rcx", "model": "claude-opus-5-6"}]}
+  returns_doc: "The id, a positive number, on success. A negative error code on failure, also an error of the thread functions that check the stack. The function also returns the errors of sceHttpUriParse."
+  errors:
+  - {"code": "0x80431001", "text": "The library is not started, or the context of the id is not active."}
+  - {"code": "0x80431076", "text": "The calling thread has less than 0x3FD0 bytes of stack left. Programs for an SDK older than 1.00 do not get this check."}
+  - {"code": "0x80431100", "text": "connection_id is not a valid id."}
+  - {"code": "0x804311fe", "text": "The URL has a line break."}
+  - {"code": "0x80431022", "text": "The memory of the context is too small."}
+  - {"code": "0x80431021", "text": "The context accepts no new object at the moment."}
+  - {"code": "0x80433060", "text": "url is NULL or is not a valid URL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11279", "insn": "mov eax, 0x80431001", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11307", "insn": "call create_request_with_url", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11307", "insn": "call create_request_with_url", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11307", "insn": "call create_request_with_url", "model": "claude-opus-5-6"}
+- function: "sceHttpGetResponseContentLength"
+  returns: "int32_t"
+  doc: "Gets the length of the response body."
+  params:
+  - {"name": "request_id", "type": "int32_t", "doc": "Request id from one of the sceHttpCreateRequest functions.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11cff", "insn": "mov r12d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11cff", "insn": "mov r12d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11cff", "insn": "mov r12d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "result", "type": "int32_t *", "doc": "Receives 0 when the length is known, 1 when it is not known or the body is compressed, or 2 when the server sends the body in chunks and gives no length.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11d06", "insn": "mov [rbp-0x70], rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11d06", "insn": "mov [rbp-0x70], rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11d06", "insn": "mov [rbp-0x70], rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "content_length", "type": "uint64_t *", "doc": "Receives the length of the body in bytes, or 0 when it is not known.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11d02", "insn": "mov [rbp-0x68], rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11d02", "insn": "mov [rbp-0x68], rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11d02", "insn": "mov [rbp-0x68], rdx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11d02", "insn": "mov [rbp-0x68], rdx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure, also an error of the thread functions that check the stack. When the request itself failed, the function returns the error of the request."
+  errors:
+  - {"code": "0x80431001", "text": "The library is not started, or the context of the id is not active."}
+  - {"code": "0x80431076", "text": "The calling thread has less than 0x3FD0 bytes of stack left. Programs for an SDK older than 1.00 do not get this check."}
+  - {"code": "0x804311fe", "text": "result or content_length is NULL."}
+  - {"code": "0x80431100", "text": "request_id is not a valid id."}
+  - {"code": "0x80431065", "text": "The request was not sent."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11d63", "insn": "mov eax, 0x80431001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11de4", "insn": "call acquire_request", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11de4", "insn": "call acquire_request", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11e1a", "insn": "mov ebx, 0x80431065", "model": "claude-opus-5-6"}
+- function: "sceHttpGetStatusCode"
+  returns: "int32_t"
+  doc: "Gets the status code of the response."
+  params:
+  - {"name": "request_id", "type": "int32_t", "doc": "Request id from one of the sceHttpCreateRequest functions.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11ee0", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11ee0", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11ee0", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "status_code", "type": "int32_t *", "doc": "Receives the HTTP status code, for example 200.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11ee2", "insn": "mov [rbp-0x68], rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11ee2", "insn": "mov [rbp-0x68], rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11ee2", "insn": "mov [rbp-0x68], rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11ee2", "insn": "mov [rbp-0x68], rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure, also an error of the thread functions that check the stack. When the request itself failed, the function returns the error of the request."
+  errors:
+  - {"code": "0x80431001", "text": "The library is not started, or the context of the id is not active."}
+  - {"code": "0x80431076", "text": "The calling thread has less than 0x3FD0 bytes of stack left. Programs for an SDK older than 1.00 do not get this check."}
+  - {"code": "0x804311fe", "text": "status_code is NULL."}
+  - {"code": "0x80431100", "text": "request_id is not a valid id."}
+  - {"code": "0x80431065", "text": "The request was not sent, or the response header has not arrived."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11f42", "insn": "mov eax, 0x80431001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11fcc", "insn": "call acquire_request", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11fcc", "insn": "call acquire_request", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11feb", "insn": "mov eax, 0x80431065", "model": "claude-opus-5-6"}
+- function: "sceHttpSetRequestContentLength"
+  returns: "int32_t"
+  doc: "Changes the length of the data that a request sends. This works only before sceHttpSendRequest."
+  params:
+  - {"name": "request_id", "type": "int32_t", "doc": "Request id from one of the sceHttpCreateRequest functions.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x128ab", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x128ab", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x128ab", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "content_length", "type": "uint64_t", "doc": "Length of the data that the request sends, in bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x128ad", "insn": "mov [rbp-0x68], rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x128ad", "insn": "mov [rbp-0x68], rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x128ad", "insn": "mov [rbp-0x68], rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x128ad", "insn": "mov [rbp-0x68], rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure, also an error of the thread functions that check the stack."
+  errors:
+  - {"code": "0x80431001", "text": "The library is not started, or the context of the id is not active."}
+  - {"code": "0x80431076", "text": "The calling thread has less than 0x3FD0 bytes of stack left. Programs for an SDK older than 1.00 do not get this check."}
+  - {"code": "0x80431100", "text": "request_id is not a valid id."}
+  - {"code": "0x80431021", "text": "sceHttpSendRequest already started the request."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1290d", "insn": "mov eax, 0x80431001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x12990", "insn": "call acquire_request", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x12990", "insn": "call acquire_request", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x129af", "insn": "mov eax, 0x80431021", "model": "claude-opus-5-6"}

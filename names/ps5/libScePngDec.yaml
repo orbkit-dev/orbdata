@@ -1,0 +1,100 @@
+# Names and types for libScePngDec. WRITTEN BY A PERSON. ⚠ It holds no measurements — those are
+# measured/'s, libScePngDec/ of its platform, and `atlas-cli check` refuses this file the moment it contradicts one.
+schema: "orbatlas-names/1"
+library: "libScePngDec"
+
+functions:
+- function: "scePngDecParseHeader"
+  returns: "int32_t"
+  doc: "Reads the header of a PNG image without a decoder. The function reads all the chunks before the image data."
+  params:
+  - {"name": "param", "type": "const void *", "doc": "The input, 16 bytes: the address of the PNG data at +0x0, its size at +0x8, 32 bits, and a 32-bit value at +0xc that must be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x211", "insn": "mov rdx, [rdi]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x228", "insn": "cmp dword ptr [rdi+0xc], 0", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x228", "insn": "cmp dword ptr [rdi+0xc], 0", "model": "claude-opus-5-6"}]}
+  - {"name": "image_information", "type": "void *", "doc": "Receives 16 bytes: the width at +0x0 and the height at +0x4, 32 bits each, the colour type at +0x8 and the bit depth at +0xa, 16 bits each, and flags at +0xc, 32 bits. The colour type is 2 for grayscale, 3 for RGB, 4 for a palette, 0x12 for grayscale with alpha and 0x13 for RGB with alpha. The flag 1 means an interlaced image, and the flag 2 means that the image has transparency data.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x235", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x38c", "insn": "call write_image_information", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x38c", "insn": "call write_image_information", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x235", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or a negative SCE_PNG_DEC_ERROR code."
+  errors:
+  - {"code": "SCE_PNG_DEC_ERROR_INVALID_ADDR", "text": "param, the address of the data or image_information is NULL."}
+  - {"code": "SCE_PNG_DEC_ERROR_INVALID_SIZE", "text": "The size of the data is 0."}
+  - {"code": "SCE_PNG_DEC_ERROR_INVALID_PARAM", "text": "The value at +0xc is not 0."}
+  - {"code": "SCE_PNG_DEC_ERROR_INVALID_DATA", "text": "The data is shorter than 8 bytes or does not start with the PNG signature, the header has wrong values, or the header or the palette is missing, wrong or in the wrong place."}
+  - {"code": "SCE_PNG_DEC_ERROR_UNSUPPORT_DATA", "text": "The width or the height is more than 1000000."}
+  - {"code": "0x80690012", "text": "Another error of libpng, for example data that ends too early, a wrong checksum or an unknown critical chunk."}
+  - {"code": "SCE_PNG_DEC_ERROR_FATAL", "text": "The decoder could not set up libpng."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x203", "insn": "mov eax, 0x80690001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x381", "insn": "call png_read_info", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x391", "insn": "xor ecx, ecx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x275", "insn": "mov r13d, 0x80690020", "model": "claude-opus-5-6"}
+- function: "scePngDecQueryMemorySize"
+  returns: "int32_t"
+  doc: "Gets the size of the work memory that a PNG decoder needs. scePngDecCreate takes a buffer of this size."
+  params:
+  - {"name": "param", "type": "const void *", "doc": "The creation parameters, 12 bytes: their size, 12, at +0x0, an attribute at +0x4, 0 for images of up to 8 bits per channel or 1 for images of up to 16 bits, and the largest image width at +0x8, 1 to 1000000. All are 32 bits.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0xd5", "insn": "cmp dword ptr [rdi], 0xc", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0xef", "insn": "lea esi, [rdx-0xf4241]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0xef", "insn": "lea esi, [rdx-0xf4241]", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0xd0", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "The size in bytes, or a negative SCE_PNG_DEC_ERROR code."
+  errors:
+  - {"code": "SCE_PNG_DEC_ERROR_INVALID_ADDR", "text": "param is NULL."}
+  - {"code": "SCE_PNG_DEC_ERROR_INVALID_SIZE", "text": "The size at +0x0 is not 12."}
+  - {"code": "SCE_PNG_DEC_ERROR_INVALID_PARAM", "text": "The attribute is more than 1, or the width is not 1 to 1000000."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x117", "insn": "mov eax, 0x80690001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x111", "insn": "add eax, 0xd090", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x111", "insn": "add eax, 0xd090", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0xe2", "insn": "mov eax, 0x80690003", "model": "claude-opus-5-6"}
+- function: "scePngDecCreate"
+  returns: "int32_t"
+  doc: "Creates a PNG decoder in the memory that the caller gives."
+  params:
+  - {"name": "param", "type": "const void *", "doc": "The creation parameters, 12 bytes: their size, 12, at +0x0, an attribute at +0x4, 0 for images of up to 8 bits per channel or 1 for images of up to 16 bits, and the largest image width at +0x8, 1 to 1000000. All are 32 bits.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x129", "insn": "cmp dword ptr [rdi], 0xc", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x14a", "insn": "mov r9d, [rdi+8]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x14a", "insn": "mov r9d, [rdi+8]", "model": "claude-opus-5-6"}]}
+  - {"name": "work_memory", "type": "void *", "doc": "The memory for the decoder. The function moves the address up to a multiple of 16. The memory must stay valid until scePngDecDelete.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x15e", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x19a", "insn": "and rsi, 0xfffffffffffffff0", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x19a", "insn": "and rsi, 0xfffffffffffffff0", "model": "claude-opus-5-6"}]}
+  - {"name": "work_memory_size", "type": "uint32_t", "doc": "The size of work_memory in bytes, at least the result of scePngDecQueryMemorySize.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x187", "insn": "cmp edx, r10d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x187", "insn": "cmp edx, r10d", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x187", "insn": "cmp edx, r10d", "model": "claude-opus-5-6"}]}
+  - {"name": "handle", "type": "void **", "doc": "Receives the handle of the decoder.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x191", "insn": "test rcx, rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x1cf", "insn": "mov [rcx], rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x1cf", "insn": "mov [rcx], rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x191", "insn": "test rcx, rcx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or a negative SCE_PNG_DEC_ERROR code."
+  errors:
+  - {"code": "SCE_PNG_DEC_ERROR_INVALID_ADDR", "text": "param, work_memory or handle is NULL."}
+  - {"code": "SCE_PNG_DEC_ERROR_INVALID_SIZE", "text": "The size at +0x0 of param is not 12, or work_memory_size is too small."}
+  - {"code": "SCE_PNG_DEC_ERROR_INVALID_PARAM", "text": "The attribute is more than 1, or the width is not 1 to 1000000."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x12c", "insn": "mov eax, 0x80690002", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x19e", "insn": "mov [rsi], rsi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x1cd", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x13b", "insn": "mov eax, 0x80690003", "model": "claude-opus-5-6"}
+- function: "scePngDecDelete"
+  returns: "int32_t"
+  doc: "Deletes a PNG decoder. The function only clears the first 8 bytes of the decoder, so that the handle is not valid any more. The work memory belongs to the caller."
+  params:
+  - {"name": "handle", "type": "void *", "doc": "Handle from scePngDecCreate.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0xb90", "insn": "cmp [rdi], rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0xb90", "insn": "cmp [rdi], rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0xb90", "insn": "cmp [rdi], rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0xb85", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or SCE_PNG_DEC_ERROR_INVALID_HANDLE."
+  errors:
+  - {"code": "SCE_PNG_DEC_ERROR_INVALID_HANDLE", "text": "handle is NULL, is not a multiple of 16, or is not the handle of a decoder."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0xb80", "insn": "mov eax, 0x80690004", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0xb97", "insn": "mov qword ptr [rdi], 0", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0xb95", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0xb80", "insn": "mov eax, 0x80690004", "model": "claude-opus-5-6"}
+- function: "scePngDecDecode"
+  returns: "int32_t"
+  doc: "Decodes a PNG image to memory."
+  params:
+  - {"name": "handle", "type": "void *", "doc": "Handle from scePngDecCreate.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x4d8", "insn": "cmp [rdi], rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x4d8", "insn": "cmp [rdi], rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x4d8", "insn": "cmp [rdi], rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "param", "type": "const void *", "doc": "The input and the output, 32 bytes: the address of the PNG data at +0x0, the address of the output at +0x8, a multiple of 4, the size of the data at +0x10 and the size of the output at +0x14, 32 bits each, the pixel format at +0x18 and the alpha value at +0x1a, 16 bits each, and the pitch of the output in bytes at +0x1c, 32 bits. The format is 0 for red, green, blue and alpha bytes, 1 for the same with red and blue exchanged, or 0x84 for a palette of 0x400 bytes and then one byte per pixel. The alpha value, up to 255, is for images without alpha. When the pitch is 0, the function uses the smallest one.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x4f0", "insn": "mov rax, [rsi]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x52c", "insn": "movzx r9d, word ptr [rsi+0x18]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x52c", "insn": "movzx r9d, word ptr [rsi+0x18]", "model": "claude-opus-5-6"}]}
+  - {"name": "image_information", "type": "void *", "doc": "Receives 16 bytes: the width at +0x0 and the height at +0x4, 32 bits each, the colour type at +0x8 and the bit depth at +0xa, 16 bits each, and flags at +0xc, 32 bits. The colour type is 2 for grayscale, 3 for RGB, 4 for a palette, 0x12 for grayscale with alpha and 0x13 for RGB with alpha. The flag 1 means an interlaced image, and the flag 2 means that the image has transparency data. It can be NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x684", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x68c", "insn": "call write_image_information", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x68c", "insn": "call write_image_information", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x563", "insn": "mov [rbp-0x70], rdx", "model": "claude-opus-5-6"}]}
+  returns_doc: "The width in the upper 16 bits and the height in the lower 16 bits, or 0 when one of them is more than 32767. A negative SCE_PNG_DEC_ERROR code on failure."
+  errors:
+  - {"code": "SCE_PNG_DEC_ERROR_INVALID_HANDLE", "text": "handle is NULL, is not a multiple of 16, or is not the handle of a decoder."}
+  - {"code": "SCE_PNG_DEC_ERROR_INVALID_ADDR", "text": "param or the address of the data is NULL, or the address of the output is NULL or not a multiple of 4. The same code comes back when the width or the height is more than 32767 and image_information is NULL."}
+  - {"code": "SCE_PNG_DEC_ERROR_INVALID_SIZE", "text": "The size of the data or of the output is 0, or the pitch is 0 and the output is too small."}
+  - {"code": "SCE_PNG_DEC_ERROR_INVALID_PARAM", "text": "The pixel format or the alpha value is wrong. The pitch is smaller than a line, is not a multiple of 4 for the formats 0 and 1, or gives an image that is larger than the output or has 2 GB or more. The format is 0x84 and the image has no palette."}
+  - {"code": "SCE_PNG_DEC_ERROR_INVALID_WORK_MEMORY", "text": "The image is wider than the width given to scePngDecCreate, both rounded up to a multiple of 8, or has more bits per channel than its attribute allows."}
+  - {"code": "SCE_PNG_DEC_ERROR_INVALID_DATA", "text": "The data is shorter than 8 bytes or does not start with the PNG signature, the header has wrong values, or the header or the palette is missing, wrong or in the wrong place."}
+  - {"code": "SCE_PNG_DEC_ERROR_UNSUPPORT_DATA", "text": "The width or the height is more than 1000000. The same code comes back when the pitch is 0 and the image needs 2 GB or more."}
+  - {"code": "0x80690012", "text": "Another error of libpng, for example data that ends too early, a wrong checksum or an unknown critical chunk."}
+  - {"code": "SCE_PNG_DEC_ERROR_FATAL", "text": "The decoder could not set up libpng, or libpng gave another pixel format than the decoder expects."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x4b8", "insn": "mov ecx, 0x80690004", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x6e1", "insn": "call decode_to_rgba", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x6c4", "insn": "shl edx, 0x10", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x584", "insn": "mov ecx, 0x80690020", "model": "claude-opus-5-6"}

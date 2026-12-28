@@ -1,0 +1,41 @@
+# Names and types for libSceNpManager. WRITTEN BY A PERSON. ⚠ It holds no measurements — those are
+# measured/'s, libSceNpManager/ of its platform, and `atlas-cli check` refuses this file the moment it contradicts one.
+schema: "orbatlas-names/1"
+library: "libSceNpManager"
+
+functions:
+- function: "sceNpGetOnlineId"
+  returns: "int32_t"
+  doc: "Gets the online ID of a user."
+  params:
+  - {"name": "user_id", "type": "int32_t", "doc": "ID of the user, not -1.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpManager.sprx", "at": "0x17d69", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpManager.sprx", "at": "0x17d69", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpManager.sprx", "at": "0x17d69", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "online_id", "type": "void *", "doc": "Receives the online ID of the user, 20 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpManager.sprx", "at": "0x17d66", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpManager.sprx", "at": "0x17dc0", "insn": "mov [rbx+0x10], eax", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpManager.sprx", "at": "0x17dc0", "insn": "mov [rbx+0x10], eax", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceNpManager.sprx", "at": "0x17d66", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more, or a negative error code. An error of the NP manager comes back unchanged."
+  errors:
+  - {"code": "SCE_NP_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_NP_ERROR_INVALID_ARGUMENT", "text": "user_id is -1 or online_id is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceNpManager.sprx", "at": "0x17d6c", "insn": "mov r14d, 0x80550002", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceNpManager.sprx", "at": "0x17db1", "insn": "call sceNpManagerIntGetNpIdSdk", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNpManager.sprx", "at": "0x17dbb", "insn": "js .L17dcc", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceNpManager.sprx", "at": "0x17d87", "insn": "mov r14d, 0x80550003", "model": "claude-opus-5-6"}
+- function: "sceNpCheckNpAvailabilityA"
+  returns: "int32_t"
+  doc: "Checks whether a user can use the network services. For a normal request the function waits for the answer. For an asynchronous request it starts a thread that does the check, and returns at once."
+  params:
+  - {"name": "request_id", "type": "int32_t", "doc": "Number of the NP request. The function uses a request only once.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpManager.sprx", "at": "0x1984b", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpManager.sprx", "at": "0x198a7", "insn": "mov dword ptr [rdi+0x18], 1", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpManager.sprx", "at": "0x198a7", "insn": "mov dword ptr [rdi+0x18], 1", "model": "claude-opus-5-6"}]}
+  - {"name": "user_id", "type": "int32_t", "doc": "ID of the user, not -1.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpManager.sprx", "at": "0x19848", "insn": "mov r14d, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpManager.sprx", "at": "0x19848", "insn": "mov r14d, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpManager.sprx", "at": "0x19848", "insn": "mov r14d, esi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceNpManager.sprx", "at": "0x19848", "insn": "mov r14d, esi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more, or a negative error code. For a normal request this is the result of the check. For an asynchronous request it is the result of the start of the thread, or an error from before the start. An error of the NP manager comes back, sometimes changed for the SDK version of the application."
+  errors:
+  - {"code": "SCE_NP_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_NP_ERROR_INVALID_ARGUMENT", "text": "request_id is 0 or less, user_id is -1, or the request was used before."}
+  - {"code": "SCE_NP_ERROR_REQUEST_NOT_FOUND", "text": "The request does not exist."}
+  - {"code": "SCE_NP_ERROR_OUT_OF_MEMORY", "text": "The request is asynchronous, and there is no memory for its parameters."}
+  - {"code": "SCE_NP_ERROR_ABORTED", "text": "The request was aborted."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceNpManager.sprx", "at": "0x1984d", "insn": "mov r15d, 0x80550002", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceNpManager.sprx", "at": "0x19918", "insn": "call check_availability_now", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceNpManager.sprx", "at": "0x1ecdc", "insn": "mov eax, 0x80550005", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNpManager.sprx", "at": "0x19959", "insn": "call convert_error_for_sdk", "model": "claude-opus-5-6"}
