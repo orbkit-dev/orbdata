@@ -556,3 +556,19 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x9a9", "insn": "call libusb_handle_events_timeout", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x9a9", "insn": "call libusb_handle_events_timeout", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x9a9", "insn": "call libusb_handle_events_timeout", "model": "claude-opus-5-6"}
+- function: "sceUsbdGetMaxPacketSize"
+  returns: "int32_t"
+  doc: "Returns the maximum packet size of an endpoint. The function searches the active configuration of the device."
+  params:
+  - {"name": "device", "type": "void *", "doc": "Device from sceUsbdGetDeviceList.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x474", "insn": "call libusb_get_max_packet_size", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x474", "insn": "call libusb_get_max_packet_size", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x474", "insn": "call libusb_get_max_packet_size", "model": "claude-opus-5-6"}]}
+  - {"name": "endpoint", "type": "uint8_t", "doc": "Address of the endpoint.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2420", "insn": "cmp [rdx-2], bl", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2420", "insn": "cmp [rdx-2], bl", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2420", "insn": "cmp [rdx-2], bl", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x474", "insn": "call libusb_get_max_packet_size", "model": "claude-opus-5-6"}]}
+  returns_doc: "Maximum packet size field of the endpoint descriptor. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80240004", "text": "device is NULL."}
+  - {"code": "0x80240005", "text": "The active configuration has no such endpoint, or the library cannot get its descriptor."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2442", "insn": "movzx r14d, word ptr [rdx]", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x474", "insn": "call libusb_get_max_packet_size", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2442", "insn": "movzx r14d, word ptr [rdx]", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x23cb", "insn": "mov r14d, 0xfffffffb", "model": "claude-opus-5-6"}
