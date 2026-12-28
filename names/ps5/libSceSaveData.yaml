@@ -115,20 +115,21 @@ functions:
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x34860", "insn": "mov esi, 0x809f0003", "model": "claude-opus-5-6"}
 - function: "sceSaveDataDirNameSearch"
   returns: "int32_t"
-  doc: "Searches the save data directories. The function blocks the suspend of the application during the work. When another part has the block, it tries up to 10 times and waits 1 second after each try."
+  doc: "Searches the save data directories. The function blocks the suspend of the application during the work. When the block fails with 0x80940025 (SCE_LNC_UTIL_ERROR_AGAIN), it tries up to 10 times and waits 1 second after each try."
   params:
   - {"name": "condition", "type": "const void *", "doc": "Structure with the search condition. It holds pointers to a title id at +8 and to a directory name at +0x10; the function skips a pointer that is NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x35e04", "insn": "mov r15, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x35e04", "insn": "mov r15, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x35e04", "insn": "mov r15, rdi", "model": "claude-opus-5-6"}]}
-  - {"name": "result", "type": "void *", "doc": "Structure for the result: an address for directory names of 0x20 bytes each at +8, the number of entries that fit at +0x10, and an address for parameters of 0x530 bytes each at +0x18, or NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x35dfd", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x35dfd", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x35dfd", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "result", "type": "void *", "doc": "Structure for the result: an address for directory names of 0x20 bytes each at +8, the number of entries that fit at +0x10, an address for parameters of 0x530 bytes each or NULL at +0x18, and an address for entries of 0x30 bytes each or NULL at +0x20. For SDK 1.70 or newer, the number at +0x10 must be 1 to 0x400.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x35dfd", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x35dfd", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x35dfd", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}]}
   arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x35dfd", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative SCE error code on failure. The function converts the errors of the library and of the server."
   errors:
   - {"code": "0x809F0001", "text": "The library is not initialized."}
-  - {"code": "0x809F000B", "text": "All 10 tries to block the suspend failed."}
+  - {"code": "0x809F000B", "text": "All 10 tries to block the suspend failed with 0x80940025."}
+  - {"code": "0x809F0000", "text": "An argument is not valid."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x35fdd", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x35e3d", "insn": "call send_request", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x35fc3", "insn": "call convert_client_error", "model": "claude-opus-5-6"}
-  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x35fb2", "insn": "mov ebx, 0x809f000b", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x35e3d", "insn": "call send_request", "model": "claude-opus-5-6"}
 - function: "sceSaveDataGetParam"
   returns: "int32_t"
   doc: "Gets a parameter of mounted save data."
