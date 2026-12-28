@@ -3305,3 +3305,13 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2787e", "insn": "call uuidgen", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2788c", "insn": "mov eax, 0x8002000e", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2788c", "insn": "mov eax, 0x8002000e", "model": "claude-opus-5-6"}
+- function: "sceKernelGetCurrentCpu"
+  returns: "int32_t"
+  doc: "Returns the number of the processor core that runs the calling thread. The function reads it with the instruction rdtscp, which gives in ecx a value that the operating system sets for each core. In FreeBSD, this value is the number of the core."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15613", "insn": "mov eax, ecx", "model": "claude-opus-5-6"}]}
+  returns_doc: "Number of the core."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15613", "insn": "mov eax, ecx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15610", "insn": "rdtscp", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15613", "insn": "mov eax, ecx", "model": "claude-opus-5-6"}
