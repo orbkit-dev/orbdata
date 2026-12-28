@@ -125,7 +125,7 @@ functions:
   - {"for": ["returns_doc"], "kind": "reading", "image": "libkernel.sprx", "at": "0x1a707"}
 - function: "sceKernelDebugRaiseException"
   returns: "int32_t"
-  doc: "Reports a fatal condition to the kernel's debug service: it calls mdbg_service with operation 3 and exception_code, sign-extended to 64 bits. The second argument must be 0. System libraries call it with their own code just before they stop the program: the thread library passes 0xa0020305 after it prints a fatal error and then calls abort."
+  doc: "Passes exception_code, sign-extended to 64 bits, to mdbg_service with operation 3. The second argument must be 0. Some callers stop the program after the call: the thread library passes 0xa0020305 after it prints a fatal error and then calls abort."
   params:
   - {"name": "exception_code", "type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22d4f", "insn": "movsxd rsi, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22d4f", "insn": "movsxd rsi, edi", "model": "claude-opus-5-6"}]}
   - {"name": "reserved", "type": "uint64_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22d45", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22d45", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
