@@ -20,3 +20,17 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libScePngEnc.sprx", "at": "0x167", "insn": "add ecx, 0x45c70", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePngEnc.sprx", "at": "0x167", "insn": "add ecx, 0x45c70", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libScePngEnc.sprx", "at": "0x133", "insn": "mov eax, 0x80690103", "model": "claude-opus-5-6"}
+- function: "scePngEncDelete"
+  returns: "int32_t"
+  doc: "Deletes a PNG encoder. The function only clears the first 8 bytes of the encoder, so that the handle is not valid any more. The work memory belongs to the caller."
+  params:
+  - {"name": "handle", "type": "void *", "doc": "Handle from scePngEncCreate.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePngEnc.sprx", "at": "0x660", "insn": "cmp [rdi], rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePngEnc.sprx", "at": "0x660", "insn": "cmp [rdi], rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePngEnc.sprx", "at": "0x660", "insn": "cmp [rdi], rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePngEnc.sprx", "at": "0x655", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or SCE_PNG_ENC_ERROR_INVALID_HANDLE."
+  errors:
+  - {"code": "SCE_PNG_ENC_ERROR_INVALID_HANDLE", "text": "handle is NULL, is not a multiple of 16, or is not the handle of an encoder."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePngEnc.sprx", "at": "0x650", "insn": "mov eax, 0x80690104", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePngEnc.sprx", "at": "0x667", "insn": "mov qword ptr [rdi], 0", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePngEnc.sprx", "at": "0x665", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libScePngEnc.sprx", "at": "0x650", "insn": "mov eax, 0x80690104", "model": "claude-opus-5-6"}
