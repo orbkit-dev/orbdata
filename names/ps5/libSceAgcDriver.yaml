@@ -387,7 +387,7 @@ functions:
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x2022", "insn": "jmp fn_2030", "model": "claude-opus-5-6"}
 - function: "sceAgcDriverWaitUntilSafeForRendering"
   returns: "int32_t"
-  doc: "Writes the commands that make the GPU wait until the label of a video output buffer is 0, so that the buffer is no longer on the screen. For a negative buffer index the function writes a packet that does nothing in place of the wait. It fills the rest of the space with a packet that does nothing."
+  doc: "Writes the commands that make the GPU wait until the label of a video output buffer is 0. For a negative buffer index the function writes a packet that does nothing in place of the wait. It fills the rest of the space with a packet that does nothing."
   params:
   - {"name": "cursor", "type": "uint32_t **", "doc": "Address of the write position in the command buffer. The function moves the position forward by the size of the packet.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x7566", "insn": "mov rdi, [rbx]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x7566", "insn": "mov rdi, [rbx]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x7566", "insn": "mov rdi, [rbx]", "model": "claude-opus-5-6"}]}
   - {"name": "size", "type": "uint32_t", "doc": "Size of the space in 32-bit words, from sceAgcDriverGetWaitRenderingPacketSizeInDwords. The function does not check it.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x761e", "insn": "sub r14d, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x761e", "insn": "sub r14d, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x761e", "insn": "sub r14d, esi", "model": "claude-opus-5-6"}]}
@@ -400,9 +400,9 @@ functions:
   - {"code": "0x8029000A", "text": "buffer_index is not from -2 to 15."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x766a", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x75ec", "insn": "mov [rax], ecx", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x766a", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x750a", "insn": "mov r15d, 0x8029000a", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x75be", "insn": "mov ecx, 0xc0079300", "model": "claude-opus-5-6"}
 - function: "sceAgcDriverNotifyDefaultStates"
   returns: "int32_t"
   doc: "Tells the driver which registers have a default state. The function makes ranges from the register numbers and writes two groups of commands that load these registers from the memory of the driver, one for each register set that the driver keeps. The driver sends the commands with the first submission and with the first one after a suspend point. The function adds the shader registers 0x207 to 0x209 and the user config register 0x24d."
