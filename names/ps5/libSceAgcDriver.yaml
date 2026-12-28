@@ -223,3 +223,22 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x4c82", "insn": "call qword ptr [rcx+rax+0x58]", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x4ce4", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x4c82", "insn": "call qword ptr [rcx+rax+0x58]", "model": "claude-opus-5-6"}
+- function: "sceAgcDriverSubmitDcb"
+  returns: "int32_t"
+  doc: "Submits one draw command buffer to the graphics queue. The function calls sceAgcDriverSubmitCommandBuffer with the graphics queue of the library."
+  params:
+  - {"name": "command_buffer", "type": "const void *", "doc": "Command buffer to send. The function reads the GPU address, 64 bits at +0, the size in 32-bit words, 32 bits at +8, and a byte at +0xc.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x2960", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x2960", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x2960", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x2960", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "The result of sceAgcDriverSubmitCommandBuffer."
+  errors:
+  - {"code": "0x8A6D0105", "text": "The mutex of the queue cannot be locked."}
+  - {"code": "0x8A6D0106", "text": "The kernel refuses the command buffers."}
+  - {"code": "0x8A6D0100", "text": "The kernel refuses to submit to the queue, and the status of the refusal is not 0x5c."}
+  - {"code": "0x8A6D0101", "text": "The kernel refuses to submit to the queue, and the status of the refusal is 0x5c."}
+  - {"code": "0x8A6D0102", "text": "The kernel refuses the default state that the first submission sends, and the status of the refusal is not 0x5c."}
+  - {"code": "0x8A6D0103", "text": "The kernel refuses the default state that the first submission sends, and the status of the refusal is 0x5c."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x296a", "insn": "jmp sceAgcDriverSubmitCommandBuffer", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x296a", "insn": "jmp sceAgcDriverSubmitCommandBuffer", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x296a", "insn": "jmp sceAgcDriverSubmitCommandBuffer", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x296a", "insn": "jmp sceAgcDriverSubmitCommandBuffer", "model": "claude-opus-5-6"}
