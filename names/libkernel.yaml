@@ -1167,6 +1167,21 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14164", "insn": "call pthread_setcancelstate", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1416f", "insn": "test eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14164", "insn": "call pthread_setcancelstate", "model": "claude-opus-5-6"}
+- function: "scePthreadSetcanceltype"
+  returns: "int32_t"
+  doc: "Sets when a cancel request ends the calling thread. When a cancel request waits already, a change to type 2 can end the thread in this call. The function calls pthread_setcanceltype with its arguments unchanged. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "type", "type": "int32_t", "doc": "New type. In FreeBSD, 0 is PTHREAD_CANCEL_DEFERRED and 2 is PTHREAD_CANCEL_ASYNCHRONOUS.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14184", "insn": "call pthread_setcanceltype", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14184", "insn": "call pthread_setcanceltype", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14184", "insn": "call pthread_setcanceltype", "model": "claude-opus-5-6"}]}
+  - {"name": "old_type", "type": "int32_t *", "doc": "Receives the type before the call, or NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14184", "insn": "call pthread_setcanceltype", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14184", "insn": "call pthread_setcanceltype", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14184", "insn": "call pthread_setcanceltype", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14184", "insn": "call pthread_setcanceltype", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  errors:
+  - {"code": "0x80020016", "text": "type is not 0 and not 2."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14195", "insn": "ret", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14184", "insn": "call pthread_setcanceltype", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1418f", "insn": "test eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14184", "insn": "call pthread_setcanceltype", "model": "claude-opus-5-6"}
 
 constants:
 - set: "clockid_t"
