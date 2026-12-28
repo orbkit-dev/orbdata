@@ -2007,6 +2007,21 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x137c5", "insn": "call pthread_cond_init", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x137ce", "insn": "add eax, 0x80020000", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x137ce", "insn": "add eax, 0x80020000", "model": "claude-opus-5-6"}
+- function: "scePthreadAttrSetaffinity"
+  returns: "int32_t"
+  doc: "Sets in the thread attributes object *attr the CPUs that a new thread may run on. mask has one bit for each CPU, bit 0 for CPU 0. The function builds a 16-byte CPU set with mask in the first 8 bytes and 0 in the others, passes it to pthread_attr_setaffinity_np, and converts a failure to an SCE error code."
+  params:
+  - {"name": "attr", "type": "pthread_attr_t *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1452c", "insn": "call pthread_attr_setaffinity_np", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1452c", "insn": "call pthread_attr_setaffinity_np", "model": "claude-opus-5-6"}]}
+  - {"name": "mask", "type": "uint64_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14523", "insn": "mov [rbp-0x20], rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14523", "insn": "mov [rbp-0x20], rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80020016", "text": "attr or *attr is NULL, or mask has a bit set outside the CPU set size of the kernel."}
+  - {"code": "0x80020022", "text": "The CPU set size of the kernel is larger than 16 bytes."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14539", "insn": "test ecx, ecx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1452c", "insn": "call pthread_attr_setaffinity_np", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14533", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14533", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
 
 constants:
 - set: "clockid_t"
