@@ -352,3 +352,20 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0xc7c", "insn": "call bgft_request_unregister_task", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0xc7c", "insn": "call bgft_request_unregister_task", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0xc8c", "insn": "mov ebx, 0x80990004", "model": "claude-opus-5-6"}
+- function: "sceBgftServiceIntInit"
+  returns: "int32_t"
+  doc: "Prepares the library: makes a heap in the memory of the caller and connects a client to the download service."
+  params:
+  - {"name": "param", "type": "const void *", "doc": "The structure holds the address of the heap memory at +0, its size as a 32-bit number at +8 (at least 0x100000) and a 32-bit number at +0xc that must be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x22a", "insn": "jmp fn_920", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x22a", "insn": "jmp fn_920", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x22a", "insn": "jmp fn_920", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x22a", "insn": "jmp fn_920", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or a positive value on success. A negative error code on failure."
+  errors:
+  - {"code": "0x80990001", "text": "The library has a client already."}
+  - {"code": "0x80990004", "text": "param or the heap address is NULL, the size is less than 0x100000, or the number at +0xc is not 0."}
+  - {"code": "0x80990011", "text": "The library cannot allocate memory from the heap."}
+  - {"code": "0x80990050", "text": "The library cannot make or connect the client."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x22a", "insn": "jmp fn_920", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x22a", "insn": "jmp fn_920", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x22a", "insn": "jmp fn_920", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0xadb", "insn": "mov r14d, 0x80990050", "model": "claude-opus-5-6"}
