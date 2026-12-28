@@ -2364,6 +2364,22 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1358e", "insn": "add eax, 0x80020000", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13585", "insn": "call pthread_barrier_init", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1358e", "insn": "add eax, 0x80020000", "model": "claude-opus-5-6"}
+- function: "scePthreadSetspecific"
+  returns: "int32_t"
+  doc: "Stores a value under a key for the calling thread. The first call of a thread also allocates the memory for its values."
+  params:
+  - {"name": "key", "type": "int32_t", "doc": "Key from scePthreadKeyCreate.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34a77", "insn": "mov esi, r15d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34a77", "insn": "mov esi, r15d", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34a77", "insn": "mov esi, r15d", "model": "claude-opus-5-6"}]}
+  - {"name": "value", "type": "const void *", "doc": "Value to store.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34a7a", "insn": "mov rdx, r14", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34a7a", "insn": "mov rdx, r14", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34a7a", "insn": "mov rdx, r14", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34a7d", "insn": "call specific_data_set", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  errors:
+  - {"code": "0x80020016", "text": "The key is not valid."}
+  - {"code": "0x8002000C", "text": "There is no memory for the values of the thread."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34a8a", "insn": "cmovne eax, ecx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34a7d", "insn": "call specific_data_set", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34a8a", "insn": "cmovne eax, ecx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34a98", "insn": "mov eax, 0x8002000c", "model": "claude-opus-5-6"}
 
 constants:
 - set: "clockid_t"
