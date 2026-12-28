@@ -38,3 +38,22 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceJpegDec.sprx", "at": "0x34c", "insn": "call read_jpeg_headers", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceJpegDec.sprx", "at": "0x37d", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceJpegDec.sprx", "at": "0x3a9", "insn": "mov eax, 0x80650012", "model": "claude-opus-5-6"}
+- function: "sceJpegDecCreate"
+  returns: "int32_t"
+  doc: "Creates a JPEG decoder in the memory that the caller gives."
+  params:
+  - {"name": "param", "type": "const void *", "doc": "The creation parameters, 12 bytes: their size, 12, at +0x0, an attribute at +0x4, 1 or 2, and the largest image width at +0x8, 1 to 65535. All are 32 bits. The decoder needs more work memory with the attribute 2.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceJpegDec.sprx", "at": "0x189", "insn": "cmp dword ptr [rdi], 0xc", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceJpegDec.sprx", "at": "0x189", "insn": "cmp dword ptr [rdi], 0xc", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceJpegDec.sprx", "at": "0x189", "insn": "cmp dword ptr [rdi], 0xc", "model": "claude-opus-5-6"}]}
+  - {"name": "work_memory", "type": "void *", "doc": "The memory for the decoder. The function moves the address up to a multiple of 32. The memory must stay valid until sceJpegDecDelete.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceJpegDec.sprx", "at": "0x203", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceJpegDec.sprx", "at": "0x21f", "insn": "and rsi, 0xffffffffffffffe0", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceJpegDec.sprx", "at": "0x21f", "insn": "and rsi, 0xffffffffffffffe0", "model": "claude-opus-5-6"}]}
+  - {"name": "work_memory_size", "type": "uint32_t", "doc": "The size of work_memory in bytes, at least the result of sceJpegDecQueryMemorySize.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceJpegDec.sprx", "at": "0x208", "insn": "cmp eax, edx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceJpegDec.sprx", "at": "0x208", "insn": "cmp eax, edx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceJpegDec.sprx", "at": "0x208", "insn": "cmp eax, edx", "model": "claude-opus-5-6"}]}
+  - {"name": "handle", "type": "void **", "doc": "Receives the handle of the decoder.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceJpegDec.sprx", "at": "0x211", "insn": "test rcx, rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceJpegDec.sprx", "at": "0x26e", "insn": "mov [rcx], rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceJpegDec.sprx", "at": "0x26e", "insn": "mov [rcx], rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceJpegDec.sprx", "at": "0x211", "insn": "test rcx, rcx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or a negative SCE_JPEG_DEC_ERROR code."
+  errors:
+  - {"code": "SCE_JPEG_DEC_ERROR_INVALID_ADDR", "text": "param, work_memory or handle is NULL."}
+  - {"code": "SCE_JPEG_DEC_ERROR_INVALID_SIZE", "text": "The size at +0x0 of param is not 12, or work_memory_size is too small."}
+  - {"code": "SCE_JPEG_DEC_ERROR_INVALID_PARAM", "text": "The attribute is not 1 or 2, or the width is not 1 to 65535."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceJpegDec.sprx", "at": "0x18c", "insn": "mov eax, 0x80650002", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceJpegDec.sprx", "at": "0x223", "insn": "mov [rsi], rsi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceJpegDec.sprx", "at": "0x269", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceJpegDec.sprx", "at": "0x19b", "insn": "mov eax, 0x80650003", "model": "claude-opus-5-6"}
