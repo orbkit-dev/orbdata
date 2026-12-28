@@ -311,3 +311,21 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4b87", "insn": "or ecx, 0x300", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x734", "insn": "call libusb_get_string_descriptor", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x734", "insn": "call libusb_get_string_descriptor", "model": "claude-opus-5-6"}
+- function: "sceUsbdGetStringDescriptorAscii"
+  returns: "int32_t"
+  doc: "Reads a string descriptor from a device as a C string."
+  params:
+  - {"name": "handle", "type": "void *", "doc": "Handle from sceUsbdOpen or sceUsbdOpenDeviceWithVidPid.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x754", "insn": "call libusb_get_string_descriptor_ascii", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x754", "insn": "call libusb_get_string_descriptor_ascii", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x754", "insn": "call libusb_get_string_descriptor_ascii", "model": "claude-opus-5-6"}]}
+  - {"name": "index", "type": "uint8_t", "doc": "Number of the string.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4bd7", "insn": "movzx esi, sil", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4bd7", "insn": "movzx esi, sil", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4bd7", "insn": "movzx esi, sil", "model": "claude-opus-5-6"}]}
+  - {"name": "data", "type": "char *", "doc": "Receives the string.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x754", "insn": "call libusb_get_string_descriptor_ascii", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x754", "insn": "call libusb_get_string_descriptor_ascii", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x754", "insn": "call libusb_get_string_descriptor_ascii", "model": "claude-opus-5-6"}]}
+  - {"name": "length", "type": "int32_t", "doc": "Size of data in bytes. The function uses 0xffff for larger values.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x754", "insn": "call libusb_get_string_descriptor_ascii", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x754", "insn": "call libusb_get_string_descriptor_ascii", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x754", "insn": "call libusb_get_string_descriptor_ascii", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x754", "insn": "call libusb_get_string_descriptor_ascii", "model": "claude-opus-5-6"}]}
+  returns_doc: "Length of the string in bytes, without the 0 at the end. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80240002", "text": "handle or data is NULL, or length is not more than 0."}
+  - {"code": "0x802400FF", "text": "The read of the string failed."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4bfa", "insn": "call strlen", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x754", "insn": "call libusb_get_string_descriptor_ascii", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4bfa", "insn": "call strlen", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4bee", "insn": "mov eax, 0xffffff9d", "model": "claude-opus-5-6"}
