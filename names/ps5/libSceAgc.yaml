@@ -127,13 +127,13 @@ functions:
   doc: "Writes a packet that does nothing. The function writes only the header and leaves the other words as they are, so that the caller can keep data there."
   params:
   - {"name": "cb", "type": "void *", "doc": "Command buffer object: the write position is at +0x10, the end of the space at +0x18, a callback that gets more space at +0x20 with its argument at +0x28, and the number of reserved 32-bit words at +0x30.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAgc.sprx", "at": "0x2652", "insn": "mov rcx, [rdi+0x10]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAgc.sprx", "at": "0x2652", "insn": "mov rcx, [rdi+0x10]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAgc.sprx", "at": "0x2652", "insn": "mov rcx, [rdi+0x10]", "model": "claude-opus-5-6"}]}
-  - {"name": "word_count", "type": "uint32_t", "doc": "Size of the packet in 32-bit words with the header. For 0 the function writes nothing and returns NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAgc.sprx", "at": "0x2640", "insn": "test esi, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAgc.sprx", "at": "0x2640", "insn": "test esi, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAgc.sprx", "at": "0x2640", "insn": "test esi, esi", "model": "claude-opus-5-6"}]}
+  - {"name": "word_count", "type": "uint32_t", "doc": "Size of the packet in 32-bit words with the header, 1 to 0x4000. The function does not check for a larger value. For 0 the function writes nothing and returns NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAgc.sprx", "at": "0x2640", "insn": "test esi, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAgc.sprx", "at": "0x2640", "insn": "test esi, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAgc.sprx", "at": "0x2640", "insn": "test esi, esi", "model": "claude-opus-5-6"}]}
   arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAgc.sprx", "at": "0x2652", "insn": "mov rcx, [rdi+0x10]", "model": "claude-opus-5-6"}]}
-  returns_doc: "Address of the first packet, or NULL when the command buffer has no space and its callback gives none."
+  returns_doc: "Address of the first packet, or NULL when word_count is 0 or when the command buffer has no space and its callback gives none."
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceAgc.sprx", "at": "0x26f2", "insn": "ret", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceAgc.sprx", "at": "0x26df", "insn": "mov [rcx], esi", "model": "claude-opus-5-6"}
-  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAgc.sprx", "at": "0x26f2", "insn": "ret", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAgc.sprx", "at": "0x26e6", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
 - function: "sceAgcDcbClearState"
   returns: "uint32_t *"
   doc: "Writes a CLEAR_STATE packet (0x12)."
