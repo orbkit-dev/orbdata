@@ -2554,6 +2554,20 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13c94", "insn": "call mutex_trylock_for_sce", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13c99", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13c9f", "insn": "test eax, eax", "model": "claude-opus-5-6"}
+- function: "sceKernelQueryMemoryProtection"
+  returns: "int32_t"
+  doc: "Finds the memory range that contains an address and reads its protection. The function keeps only the bits 0x37 of the protection. On failure it writes none of the three results."
+  params:
+  - {"name": "addr", "type": "const void *", "doc": "Address to look up.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17f1b", "insn": "call query_memory_protection_syscall", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17f1b", "insn": "call query_memory_protection_syscall", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17f1b", "insn": "call query_memory_protection_syscall", "model": "claude-opus-5-6"}]}
+  - {"name": "start", "type": "void **", "doc": "Receives the start of the range that contains addr. Can be NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17f41", "insn": "mov [rbx], rax", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17f41", "insn": "mov [rbx], rax", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17f41", "insn": "mov [rbx], rax", "model": "claude-opus-5-6"}]}
+  - {"name": "end", "type": "void **", "doc": "Receives the end of the range. Can be NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17f4d", "insn": "mov [r15], rax", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17f4d", "insn": "mov [r15], rax", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17f4d", "insn": "mov [r15], rax", "model": "claude-opus-5-6"}]}
+  - {"name": "prot", "type": "uint32_t *", "doc": "Receives the protection bits. Can be NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17f5d", "insn": "mov [r14], ecx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17f5d", "insn": "mov [r14], ecx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17f5d", "insn": "mov [r14], ecx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17f0d", "insn": "mov r14, rcx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17f60", "insn": "mov rcx, [r12]", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17f1b", "insn": "call query_memory_protection_syscall", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17f2b", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
 
 constants:
 - set: "clockid_t"
