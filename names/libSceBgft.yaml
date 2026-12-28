@@ -226,14 +226,14 @@ functions:
   doc: "Starts all download tasks. The function sends the request to the download service and waits for the result."
   params: []
   arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x277", "insn": "jmp fn_7710", "model": "claude-opus-5-6"}]}
-  returns_doc: "0 on success. A negative error code on failure. After the library checked the arguments, this is the result of the request to the service."
+  returns_doc: "0 on success. A negative error code on failure. When the library has a client, this is the result of the request to the service."
   errors:
-  - {"code": "0x80990002", "text": "sceBgftServiceIntInit did not make the client yet."}
+  - {"code": "0x80990002", "text": "The library has no client: sceBgftServiceInit or sceBgftServiceIntInit did not make one, or sceBgftServiceTerm or sceBgftServiceIntTerm removed it."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x277", "insn": "jmp fn_7710", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x7750", "insn": "call bgft_request_start_all_tasks", "model": "claude-opus-5-6"}
-  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x7750", "insn": "call bgft_request_start_all_tasks", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x7743", "insn": "mov r14d, 0x80990002", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x7750", "insn": "call bgft_request_start_all_tasks", "model": "claude-opus-5-6"}
 - function: "sceBgftServiceDownloadStopTask"
   returns: "int32_t"
   doc: "Stops a download task. The function sends the request to the download service and waits for the result."
