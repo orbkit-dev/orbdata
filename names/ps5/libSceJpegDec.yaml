@@ -84,16 +84,16 @@ functions:
   returns_doc: "The width of the output in the upper 16 bits and its height in the lower 16 bits, or 0 when one of them is more than 32767. A negative SCE_JPEG_DEC_ERROR code on failure."
   errors:
   - {"code": "SCE_JPEG_DEC_ERROR_INVALID_HANDLE", "text": "handle is NULL, is not a multiple of 32, or is not the handle of a decoder."}
-  - {"code": "SCE_JPEG_DEC_ERROR_INVALID_ADDR", "text": "param, the address of the data or the address of the output is NULL, or the address of the output is not a multiple of 4. The same code comes back when the output is larger than 32767 in one direction and image_information is NULL."}
+  - {"code": "SCE_JPEG_DEC_ERROR_INVALID_ADDR", "text": "param, the address of the data or the address of the output is NULL, or the address of the output is not a multiple of 4 for a format other than 11. The same code comes back when the output is larger than 32767 in one direction and image_information is NULL."}
   - {"code": "SCE_JPEG_DEC_ERROR_INVALID_SIZE", "text": "The size of the data or of the output is 0, or the pitch is 0 and the output is too small."}
-  - {"code": "SCE_JPEG_DEC_ERROR_INVALID_PARAM", "text": "The decode mode, the scale, the pixel format or the alpha value is wrong. The pitch is smaller than a line, is not a multiple of 4 for a format other than 11, or gives an image that is larger than the output."}
+  - {"code": "SCE_JPEG_DEC_ERROR_INVALID_PARAM", "text": "The decode mode, the scale, the pixel format or the alpha value is wrong. The pitch is smaller than a line, is not a multiple of 4 for a format other than 11, or gives an image that is larger than the output or has 2 GB or more."}
   - {"code": "SCE_JPEG_DEC_ERROR_INVALID_COEF_MEMORY", "text": "The image needs a coefficient memory, and its address is NULL or its size is too small."}
-  - {"code": "SCE_JPEG_DEC_ERROR_INVALID_WORK_MEMORY", "text": "The image is wider than the width given to sceJpegDecCreate, or needs a decoder with the attribute 2."}
-  - {"code": "SCE_JPEG_DEC_ERROR_INVALID_DATA", "text": "The data is shorter than 4 bytes."}
-  - {"code": "SCE_JPEG_DEC_ERROR_UNSUPPORT_DATA", "text": "The colour space of the image is not supported, or the pitch is 0 and the output needs 2 GB or more."}
-  - {"code": "SCE_JPEG_DEC_ERROR_DECODE_ERROR", "text": "The data ends before its headers are complete."}
+  - {"code": "SCE_JPEG_DEC_ERROR_INVALID_WORK_MEMORY", "text": "The output is wider than the width given to sceJpegDecCreate, rounded up to a multiple of 32, or the image needs more line memory than the decoder has. The attribute 2 of sceJpegDecCreate gives more line memory."}
+  - {"code": "SCE_JPEG_DEC_ERROR_INVALID_DATA", "text": "The data is shorter than 4 bytes, does not start with the start-of-image marker, or has a wrong header segment."}
+  - {"code": "SCE_JPEG_DEC_ERROR_UNSUPPORT_DATA", "text": "The decoder does not support the JPEG process, the sample precision, the number of components, the sampling factors or the size of the image. The same code comes back when the pitch is 0 and the output needs 2 GB or more."}
+  - {"code": "SCE_JPEG_DEC_ERROR_DECODE_ERROR", "text": "The data ends too early, or the compressed data is wrong."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceJpegDec.sprx", "at": "0x450", "insn": "mov eax, 0x80650004", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceJpegDec.sprx", "at": "0x656", "insn": "call decode_image", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceJpegDec.sprx", "at": "0x623", "insn": "or r15d, eax", "model": "claude-opus-5-6"}
-  - {"for": ["errors"], "kind": "model-reading", "image": "libSceJpegDec.sprx", "at": "0x615", "insn": "mov eax, 0x80650012", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceJpegDec.sprx", "at": "0x4c2", "insn": "mov eax, 0x80650003", "model": "claude-opus-5-6"}
