@@ -1933,6 +1933,18 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a438", "insn": "call write", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a454", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a409", "insn": "mov eax, 0x80020009", "model": "claude-opus-5-6"}
+- function: "sceKernelSignalSema"
+  returns: "int32_t"
+  doc: "Adds count to the value of a semaphore, so that waiting threads can continue. The function makes system call 555. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "sema", "type": "int64_t", "doc": "Semaphore, a value that sceKernelCreateSema or sceKernelOpenSema stored.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x23524", "insn": "call signal_sema_syscall", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x23524", "insn": "call signal_sema_syscall", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x23524", "insn": "call signal_sema_syscall", "model": "claude-opus-5-6"}]}
+  - {"name": "count", "type": "int32_t", "doc": "Value to add to the semaphore.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x23524", "insn": "call signal_sema_syscall", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x23524", "insn": "call signal_sema_syscall", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x23524", "insn": "call signal_sema_syscall", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x23524", "insn": "call signal_sema_syscall", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2352b", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x23524", "insn": "call signal_sema_syscall", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2352b", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
 
 constants:
 - set: "clockid_t"
