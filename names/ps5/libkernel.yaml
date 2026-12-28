@@ -2773,3 +2773,16 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e290", "insn": "movzx eax, al", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e287", "insn": "cmp ax, 0x8202", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e290", "insn": "movzx eax, al", "model": "claude-opus-5-6"}
+- function: "sceKernelBatchMap"
+  returns: "int32_t"
+  doc: "Does several map operations in one system call, with the flags 0x10 (MAP_FIXED in FreeBSD)."
+  params:
+  - {"name": "entries", "type": "const void *", "doc": "Array of map operations.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18c89", "insn": "mov rdx, r15", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18c89", "insn": "mov rdx, r15", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18c89", "insn": "mov rdx, r15", "model": "claude-opus-5-6"}]}
+  - {"name": "entry_count", "type": "int32_t", "doc": "Number of entries.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18c8c", "insn": "mov ecx, r14d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18c8c", "insn": "mov ecx, r14d", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18c8c", "insn": "mov ecx, r14d", "model": "claude-opus-5-6"}]}
+  - {"name": "processed_count", "type": "int32_t *", "doc": "Receives the number of operations that were done, or NULL. On success it is entry_count.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18ca7", "insn": "mov [rbx], r14d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18ca7", "insn": "mov [rbx], r14d", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18ca7", "insn": "mov [rbx], r14d", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18ca7", "insn": "mov [rbx], r14d", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18cc5", "insn": "cmove eax, ecx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18c84", "insn": "mov esi, 0x10", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18cc5", "insn": "cmove eax, ecx", "model": "claude-opus-5-6"}
