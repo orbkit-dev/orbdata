@@ -34,3 +34,205 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xc5b6", "insn": "bextr eax, [rdi+0x10], eax", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xc5b6", "insn": "bextr eax, [rdi+0x10], eax", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xc5aa", "insn": "mov eax, 0x8029000d", "model": "claude-opus-5-6"}
+- function: "sceVideoOutSetFlipRate"
+  returns: "int32_t"
+  doc: "Sets the flip rate of an open port. The driver of the port does the work."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of the port from sceVideoOutOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbded", "insn": "call acquire_port", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbded", "insn": "call acquire_port", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbded", "insn": "call acquire_port", "model": "claude-opus-5-6"}]}
+  - {"name": "rate", "type": "int32_t", "doc": "Flip rate. The main driver takes 0, 1 and 2, and for some processes -1. The code of this library does not show the meaning of the values.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbe0d", "insn": "mov esi, r14d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbe0d", "insn": "mov esi, r14d", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbe0d", "insn": "mov esi, r14d", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbdea", "insn": "mov r14d, esi", "model": "claude-opus-5-6"}]}
+  returns_doc: "The result of the driver. The main driver returns 0. A negative SCE error code on failure. The main driver also gives an error of its own when the kernel refuses its request: 0x80290001, 0x80290002, 0x80290009, 0x8029001C, 0x8029100C or, for an errno value that it does not know, 0x802900FF."
+  errors:
+  - {"code": "0x8029000B", "text": "handle is not the handle of an open port."}
+  - {"code": "0x8029001B", "text": "The driver of the port has no function for this."}
+  - {"code": "0x80290001", "text": "The main driver gives this: rate is not one of the values that it takes."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbe4b", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbe10", "insn": "call rcx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbe10", "insn": "call rcx", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbe10", "insn": "call rcx", "model": "claude-opus-5-6"}
+- function: "sceVideoOutUnregisterBuffers"
+  returns: "int32_t"
+  doc: "Unregisters the buffers that belong to one attribute of an open port. The driver of the port does the work."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of the port from sceVideoOutOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb5ad", "insn": "call acquire_port", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb5ad", "insn": "call acquire_port", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb5ad", "insn": "call acquire_port", "model": "claude-opus-5-6"}]}
+  - {"name": "attribute_index", "type": "int32_t", "doc": "Number of the attribute, the result of sceVideoOutRegisterBuffers.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb5ca", "insn": "mov esi, r14d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb5ca", "insn": "mov esi, r14d", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb5ca", "insn": "mov esi, r14d", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb5aa", "insn": "mov r14d, esi", "model": "claude-opus-5-6"}]}
+  returns_doc: "The result of the driver. The main driver returns 0. A negative SCE error code on failure. The main driver also gives an error of its own when the kernel refuses its request: 0x80290001, 0x80290002, 0x80290009, 0x8029001C, 0x8029100C or, for an errno value that it does not know, 0x802900FF."
+  errors:
+  - {"code": "0x8029000B", "text": "handle is not the handle of an open port."}
+  - {"code": "0x802900FF", "text": "The driver of the port has no function for this."}
+  - {"code": "0x80290001", "text": "The main driver gives this: attribute_index is not from 0 to 3, or the attribute is not in use."}
+  - {"code": "0x80290009", "text": "The main driver gives this: a buffer of the attribute is still in use."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb608", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb5cd", "insn": "call rcx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb5cd", "insn": "call rcx", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb5cd", "insn": "call rcx", "model": "claude-opus-5-6"}
+- function: "sceVideoOutSubmitFlip"
+  returns: "int32_t"
+  doc: "Asks for a flip of an open port to a registered buffer. The driver of the port does the work."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of the port from sceVideoOutOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb8b4", "insn": "call acquire_port", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb8b4", "insn": "call acquire_port", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb8b4", "insn": "call acquire_port", "model": "claude-opus-5-6"}]}
+  - {"name": "buffer_index", "type": "int32_t", "doc": "Index of the buffer. The main driver takes 0 to 15 for a registered buffer, and also -1.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb8d1", "insn": "mov esi, r12d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb8d1", "insn": "mov esi, r12d", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb8d1", "insn": "mov esi, r12d", "model": "claude-opus-5-6"}]}
+  - {"name": "flip_mode", "type": "int32_t", "doc": "Selects when the flip occurs. The main driver takes the values 1 to 6.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb8d4", "insn": "mov edx, r15d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb8d4", "insn": "mov edx, r15d", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb8d4", "insn": "mov edx, r15d", "model": "claude-opus-5-6"}]}
+  - {"name": "flip_arg", "type": "int64_t", "doc": "Value of the caller that goes with the flip.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb8d7", "insn": "mov rcx, r14", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb8d7", "insn": "mov rcx, r14", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb8d7", "insn": "mov rcx, r14", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb8ab", "insn": "mov r14, rcx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure. A positive result of the driver becomes 0."
+  errors:
+  - {"code": "0x8029000B", "text": "handle is not the handle of an open port. The main driver also gives this when the kernel refuses the flip with the value 1."}
+  - {"code": "0x802900FF", "text": "The driver of the port has no function for this. The main driver also gives this when the kernel refuses the flip with the value 0xe, or when it needs a flip callback and none is set."}
+  - {"code": "0x8029000A", "text": "The main driver gives this: buffer_index is not from -1 to 15, or no buffer has this index."}
+  - {"code": "0x80290006", "text": "The main driver gives this: flip_mode is not from 1 to 6."}
+  - {"code": "0x80290012", "text": "The main driver gives this: the kernel refuses the flip and gives the value 0x23 as the reason."}
+  - {"code": "0x8029001C", "text": "The main driver gives this: the port is in a mode that does not allow the attribute of the buffer."}
+  - {"code": "0x80290001", "text": "The main driver gives this: the kernel refuses the flip for a reason that has no error code of its own here."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb908", "insn": "sar eax, 0x1f", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb8da", "insn": "call rax", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb90b", "insn": "and eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb93d", "insn": "mov eax, 0x802900ff", "model": "claude-opus-5-6"}
+- function: "sceVideoOutRegisterBuffers"
+  returns: "int32_t"
+  doc: "Registers buffer_count buffers for an open port, from the buffer index start_index on. addresses is an array with the address of each buffer. All buffers get the same attribute. The driver of the port does the work."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of the port from sceVideoOutOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb651", "insn": "call acquire_port", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb651", "insn": "call acquire_port", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb651", "insn": "call acquire_port", "model": "claude-opus-5-6"}]}
+  - {"name": "start_index", "type": "int32_t", "doc": "Index of the first buffer. For the main driver, start_index and the last index must be from 0 to 15.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb66e", "insn": "mov esi, r13d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb66e", "insn": "mov esi, r13d", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb66e", "insn": "mov esi, r13d", "model": "claude-opus-5-6"}]}
+  - {"name": "addresses", "type": "void *const *", "doc": "Address of each buffer.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb671", "insn": "mov rdx, r12", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb671", "insn": "mov rdx, r12", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb671", "insn": "mov rdx, r12", "model": "claude-opus-5-6"}]}
+  - {"name": "buffer_count", "type": "int32_t", "doc": "Number of buffers. For the main driver, from 1 to 16.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb674", "insn": "mov ecx, r15d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb674", "insn": "mov ecx, r15d", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb674", "insn": "mov ecx, r15d", "model": "claude-opus-5-6"}]}
+  - {"name": "attribute", "type": "const void *", "doc": "Attribute of the buffers. sceVideoOutSetBufferAttribute fills it.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb677", "insn": "mov r8, r14", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb677", "insn": "mov r8, r14", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb677", "insn": "mov r8, r14", "model": "claude-opus-5-6"}]}
+  arity: {"value": 5, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb648", "insn": "mov r15d, ecx", "model": "claude-opus-5-6"}]}
+  returns_doc: "The result of the driver. The main driver returns the number of the attribute that it used, 0 to 3. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80290002", "text": "addresses or attribute is NULL."}
+  - {"code": "0x8029000B", "text": "handle is not the handle of an open port."}
+  - {"code": "0x802900FF", "text": "The driver of the port has no function for this."}
+  - {"code": "0x80290001", "text": "The main driver gives this: buffer_count or start_index is not valid, the reserved bytes of attribute from +0x1c on are not 0, or the driver does not allow the width with the tiling mode."}
+  - {"code": "0x8029000F", "text": "The main driver gives this: all four attributes of the port are in use."}
+  - {"code": "0x80290010", "text": "The main driver gives this: one of the buffer indexes already has a buffer."}
+  - {"code": "0x80290003", "text": "The main driver gives this: it does not support the pixel format of attribute."}
+  - {"code": "0x80290004", "text": "The main driver gives this: the pitch of attribute is not valid, for example smaller than the width."}
+  - {"code": "0x80290005", "text": "The main driver gives this: it does not support the width and height of attribute."}
+  - {"code": "0x80290007", "text": "The main driver gives this: the tiling mode of attribute is not valid."}
+  - {"code": "0x80290008", "text": "The main driver gives this: the aspect ratio of attribute is not 0."}
+  - {"code": "0x8029001A", "text": "The main driver gives this: it does not support the option bits at +0x18 of attribute."}
+  - {"code": "0x80290013", "text": "The main driver gives this: the query of the memory of a buffer fails, or the memory does not have the protection bit 0x10 or the kind that the driver needs."}
+  - {"code": "0x80290014", "text": "The main driver gives this: a buffer is not contiguous in physical memory."}
+  - {"code": "0x80290015", "text": "The main driver gives this: the address of a buffer does not have the necessary alignment."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb6a5", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb67a", "insn": "call rax", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb6a5", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xb67a", "insn": "call rax", "model": "claude-opus-5-6"}
+- function: "sceVideoOutAddFlipEvent"
+  returns: "int32_t"
+  doc: "Adds the flip event of an open port to an event queue. The function calls kevent with the filter -13 and the event id at +0x20 of the port."
+  params:
+  - {"name": "eq", "type": "int64_t", "doc": "Event queue that receives the events. The function uses only the low 32 bits, the descriptor of the kqueue.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xc713", "insn": "mov edi, r15d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xc713", "insn": "mov edi, r15d", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xc713", "insn": "mov edi, r15d", "model": "claude-opus-5-6"}]}
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of the port from sceVideoOutOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xc6db", "insn": "mov edi, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xc6db", "insn": "mov edi, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xc6db", "insn": "mov edi, esi", "model": "claude-opus-5-6"}]}
+  - {"name": "udata", "type": "void *", "doc": "Value that each event gives back in its field udata.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xc72f", "insn": "mov [rbp-0x38], r12", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xc72f", "insn": "mov [rbp-0x38], r12", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xc72f", "insn": "mov [rbp-0x38], r12", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xc6d8", "insn": "mov r15, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x8029000B", "text": "handle is not the handle of an open port."}
+  - {"code": "0x802900FF", "text": "The port has no flip event, or kevent fails for a reason other than the two below."}
+  - {"code": "0x8029100C", "text": "kevent fails with ENOMEM: there is no memory for the event."}
+  - {"code": "0x8029000C", "text": "kevent fails with EBADF: eq is not a valid event queue."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xc7a3", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xc73e", "insn": "call kevent", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xc7a3", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xc758", "insn": "mov r14d, 0x8029000c", "model": "claude-opus-5-6"}
+- function: "sceVideoOutIsFlipPending"
+  returns: "int32_t"
+  doc: "Tells how many flips of an open port still wait. The function returns what the driver of the port returns. The main driver returns the value that sceVideoOutGetFlipStatus stores at +0x34."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of the port from sceVideoOutOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbf1a", "insn": "call acquire_port", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbf1a", "insn": "call acquire_port", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbf1a", "insn": "call acquire_port", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbf1a", "insn": "call acquire_port", "model": "claude-opus-5-6"}]}
+  returns_doc: "The number of flips that wait, or 0. A negative SCE error code on failure. The main driver also gives an error of its own when the kernel refuses its request: 0x80290001, 0x80290002, 0x80290009, 0x8029001C, 0x8029100C or, for an errno value that it does not know, 0x802900FF."
+  errors:
+  - {"code": "0x8029000B", "text": "handle is not the handle of an open port."}
+  - {"code": "0x802900FF", "text": "The driver of the port has no function for this."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbf72", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbf37", "insn": "call rcx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbf46", "insn": "mov r14d, 0x802900ff", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbf37", "insn": "call rcx", "model": "claude-opus-5-6"}
+- function: "sceVideoOutGetFlipStatus"
+  returns: "int32_t"
+  doc: "Gets the status of the flips of an open port. The driver of the port writes the status."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of the port from sceVideoOutOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xba32", "insn": "call acquire_port", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xba32", "insn": "call acquire_port", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xba32", "insn": "call acquire_port", "model": "claude-opus-5-6"}]}
+  - {"name": "status", "type": "void *", "doc": "Receives the status. The main driver writes 64-bit values at +0, +8, +0x10, +0x18 and +0x20, and 32-bit values at +0x30, +0x34 and +0x38. The value at +0x34 is the one that sceVideoOutIsFlipPending returns.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xba4f", "insn": "mov rsi, r14", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xba4f", "insn": "mov rsi, r14", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xba4f", "insn": "mov rsi, r14", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xba2f", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "The result of the driver. The main driver returns 0. A negative SCE error code on failure. The main driver also gives an error of its own when the kernel refuses its request: 0x80290001, 0x80290002, 0x80290009, 0x8029001C, 0x8029100C or, for an errno value that it does not know, 0x802900FF."
+  errors:
+  - {"code": "0x80290002", "text": "status is NULL."}
+  - {"code": "0x8029000B", "text": "handle is not the handle of an open port."}
+  - {"code": "0x802900FF", "text": "The driver of the port has no function for this."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xba7d", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xba52", "insn": "call rax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbab6", "insn": "mov eax, 0x802900ff", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xba52", "insn": "call rax", "model": "claude-opus-5-6"}
+- function: "sceVideoOutGetResolutionStatus"
+  returns: "int32_t"
+  doc: "Gets the status of the resolution of an open port. The driver of the port writes the status."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of the port from sceVideoOutOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbe72", "insn": "call acquire_port", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbe72", "insn": "call acquire_port", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbe72", "insn": "call acquire_port", "model": "claude-opus-5-6"}]}
+  - {"name": "status", "type": "void *", "doc": "Receives the status, 0x30 bytes for the main driver: the width at +0, three sizes that it scales together with the width at +4, +8 and +0xc, a 64-bit code of the refresh rate at +0x10 (for example 1 for 23.976 Hz, 2 for 50 Hz, 3 for 59.94 Hz, 0 for a rate that it does not know), a 32-bit value at +0x18, 16 bits of flags at +0x1c, and 0 in the rest. The code does not show the meaning of the value at +0x18.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbe92", "insn": "mov rsi, r14", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbe92", "insn": "mov rsi, r14", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbe92", "insn": "mov rsi, r14", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbe6f", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure. A positive result of the driver becomes 0. The main driver also gives an error of its own when the kernel refuses its request: 0x80290001, 0x80290002, 0x80290009, 0x8029001C, 0x8029100C or, for an errno value that it does not know, 0x802900FF."
+  errors:
+  - {"code": "0x80290002", "text": "status is NULL."}
+  - {"code": "0x8029000B", "text": "handle is not the handle of an open port."}
+  - {"code": "0x8029001B", "text": "The driver of the port has no function for this."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbec0", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbe95", "insn": "call rax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbeff", "insn": "mov eax, 0x8029001b", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbe95", "insn": "call rax", "model": "claude-opus-5-6"}
+- function: "sceVideoOutOpen"
+  returns: "int32_t"
+  doc: "Opens a video output port and returns its handle. bus_type selects the driver of the port. The main driver, which is in this library, has the bus types 0 and 2. sceVideoOutClose closes the port."
+  params:
+  - {"name": "user_id", "type": "int32_t", "doc": "User for the port. The driver gets the value. The main driver does not use it.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xaaef", "insn": "mov [rsp+0x28], edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xaaef", "insn": "mov [rsp+0x28], edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xaaef", "insn": "mov [rsp+0x28], edi", "model": "claude-opus-5-6"}]}
+  - {"name": "bus_type", "type": "int32_t", "doc": "Output to open: 0 or 2 for the main driver, 5 to 8 for a driver of class 4. The function allows 7 and 8 only when dipsw 6 is set.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xaaf7", "insn": "mov r14d, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xaaf7", "insn": "mov r14d, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xaaf7", "insn": "mov r14d, esi", "model": "claude-opus-5-6"}]}
+  - {"name": "index", "type": "int32_t", "doc": "Index of the port. It must be 0 for the main driver.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xaaf3", "insn": "mov [rsp+0x2c], edx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xaaf3", "insn": "mov [rsp+0x2c], edx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xaaf3", "insn": "mov [rsp+0x2c], edx", "model": "claude-opus-5-6"}]}
+  - {"name": "param", "type": "const uint32_t *", "doc": "Parameters of the driver, or NULL. The low four bits of the first word must be the class of the driver, 0 or 4. The main driver reads 0x58 bytes: the first word must be 0x10, the words at +4 and +0xc must be 0 or 1, and the bytes from +0x18 on must be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xab08", "insn": "mov r12, rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xab08", "insn": "mov r12, rcx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xab08", "insn": "mov r12, rcx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xaaef", "insn": "mov [rsp+0x28], edi", "model": "claude-opus-5-6"}]}
+  returns_doc: "A positive handle on success. A negative SCE error code on failure. An error of the driver comes back unchanged."
+  errors:
+  - {"code": "0x80290001", "text": "bus_type is not valid or no driver has it, the class in param is wrong, or the main driver finds that index or param is not valid. The kernel can also refuse the port with EPERM or EINVAL."}
+  - {"code": "0x80290009", "text": "The port is already open."}
+  - {"code": "0x8029000F", "text": "All four entries for open ports are in use."}
+  - {"code": "0x8029100C", "text": "There is not enough memory."}
+  - {"code": "0x802900FF", "text": "The driver has no function that gives a port id or gives one that is not valid, the condition variable cannot be created, or a call to the device of the driver fails."}
+  - {"code": "0x80290002", "text": "For a driver of class 4, the kernel refuses to open the port context with EFAULT. The main driver can give this error too, when one of its requests fails with EFAULT."}
+  - {"code": "0x802900FE", "text": "For a driver of class 4, the kernel refuses to open the port context with an errno value that the function does not know."}
+  - {"code": "0x8029001C", "text": "The main driver gives this: the kernel refuses one of its first requests with the errno value 0x2d."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xac5f", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xab35", "insn": "movsxd rax, [rcx+rax*4]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xac5f", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xaeae", "insn": "call qword ptr [r13+0x38]", "model": "claude-opus-5-6"}
+- function: "sceVideoOutClose"
+  returns: "int32_t"
+  doc: "Closes an open port. The function waits until no other call uses the port, takes the handle out of the port table and deletes the events of the port. When this handle configured the output mode, the function sets the mode back to the default."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of the port from sceVideoOutOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xc110", "insn": "mov edi, r14d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xc110", "insn": "mov edi, r14d", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xc110", "insn": "mov edi, r14d", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xc0f8", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure. An error of the driver comes back unchanged. After an error other than 0x80290009 and 0x8029000B, the port is closed."
+  errors:
+  - {"code": "0x80290009", "text": "The driver says that the port is still in use. The port stays open. For a driver of class 4, the kernel can also give this error when the function gives back the port context; the port is then closed."}
+  - {"code": "0x8029000B", "text": "handle is not the handle of an open port, or the mutex of the output configuration cannot be locked."}
+  - {"code": "0x802900FF", "text": "The memory of the port cannot be unmapped, or, for a driver of class 4, the kernel refuses to give back the port context with EBADF."}
+  - {"code": "0x80290001", "text": "For a driver of class 4, the kernel refuses to give back the port context with EPERM or EINVAL."}
+  - {"code": "0x802900FE", "text": "For a driver of class 4, the kernel refuses to give back the port context with an errno value that the function does not know."}
+  - {"code": "0x8029100C", "text": "For a driver of class 4, the kernel refuses to give back the port context with ENOMEM."}
+  - {"code": "0x80290002", "text": "For a driver of class 4, the kernel refuses to give back the port context with EFAULT."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xc4c1", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xc4aa", "insn": "call reset_output_mode", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xc4c1", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xc1a5", "insn": "mov ebx, 0x8029000b", "model": "claude-opus-5-6"}
