@@ -2896,13 +2896,13 @@ functions:
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13950", "insn": "jmp pthread_getspecific", "model": "claude-opus-5-6"}
 - function: "sceKernelIsCEX"
   returns: "int32_t"
-  doc: "Tests whether the console is a retail unit (CEX). The function reads the console id, the system value machdep.idps, and looks at the product code in the bytes 4 and 5. It ends with 1 for the code 0x02A1 and for each code from 0x0283 to 0x0293. For other codes it tests for 0x02A8."
+  doc: "Tests whether the console is a retail unit (CEX). The function reads the console id, the system value machdep.idps, and looks at the product code in the bytes 4 and 5. It ends with 1 for each code from 0x0183 to 0x0191. For other codes it reads the id again and tests for 0x01A0."
   params: []
   arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1bc7a", "insn": "ret", "model": "claude-opus-5-6"}]}
-  returns_doc: "1 for the product codes 0x0283 to 0x0293, 0x02A1 and 0x02A8, and when the function cannot read the console id. 0 for the other codes."
+  returns_doc: "1 for the product codes 0x0183 to 0x0191 and 0x01A0, and when the function cannot read the console id. 0 for the other codes."
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1bc19", "insn": "movzx eax, ax", "model": "claude-opus-5-6"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1bc23", "insn": "cmp eax, 0x192", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1bc56", "insn": "cmp ecx, 0xa001", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1bc19", "insn": "movzx eax, ax", "model": "claude-opus-5-6"}
 - function: "sceKernelGetPrtAperture"
   returns: "int32_t"
