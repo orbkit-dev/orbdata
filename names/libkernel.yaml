@@ -2728,6 +2728,22 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x182ab", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18294", "insn": "call set_virtual_range_name_syscall", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x182ab", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
+- function: "sceKernelAllocateDirectMemory"
+  returns: "int32_t"
+  doc: "Allocates length bytes of direct memory between search_start and search_end and stores the place of the memory in *offset. The three places count from the start of direct memory; they are not addresses of the process, and sceKernelMapDirectMemory takes *offset to map the memory. The function passes the first five arguments to the direct memory device with ioctl command 0xc0288001. On failure it does not write *offset."
+  params:
+  - {"name": "search_start", "type": "int64_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17624", "insn": "mov [rbp-0x58], r14", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17624", "insn": "mov [rbp-0x58], r14", "model": "claude-opus-5-6"}]}
+  - {"name": "search_end", "type": "int64_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17628", "insn": "mov [rbp-0x50], rbx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17628", "insn": "mov [rbp-0x50], rbx", "model": "claude-opus-5-6"}]}
+  - {"name": "length", "type": "size_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1762c", "insn": "mov [rbp-0x48], r13", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1762c", "insn": "mov [rbp-0x48], r13", "model": "claude-opus-5-6"}]}
+  - {"name": "alignment", "type": "uint64_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17630", "insn": "mov [rbp-0x40], r12", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17630", "insn": "mov [rbp-0x40], r12", "model": "claude-opus-5-6"}]}
+  - {"name": "memory_type", "type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17636", "insn": "mov [rbp-0x38], r15d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17636", "insn": "mov [rbp-0x38], r15d", "model": "claude-opus-5-6"}]}
+  - {"name": "offset", "type": "int64_t *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1764e", "insn": "mov [rcx], rax", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1764e", "insn": "mov [rcx], rax", "model": "claude-opus-5-6"}]}
+  arity: {"value": 6, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x175e8", "insn": "mov [rbp-0x60], r9", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17671", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1763c", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1765a", "insn": "call sceKernelError", "model": "claude-opus-5-6"}
 
 constants:
 - set: "clockid_t"
