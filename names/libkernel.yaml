@@ -644,6 +644,21 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13909", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13904", "insn": "call pthread_detach", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13909", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
+- function: "scePthreadGetprio"
+  returns: "int32_t"
+  doc: "Reads the priority of a thread. The function calls pthread_getschedparam and gives only the priority, not the scheduling policy."
+  params:
+  - {"name": "thread", "type": "void *", "doc": "Thread to ask about.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x141d4", "insn": "call pthread_getschedparam", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x141d4", "insn": "call pthread_getschedparam", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x141d4", "insn": "call pthread_getschedparam", "model": "claude-opus-5-6"}]}
+  - {"name": "priority", "type": "int32_t *", "doc": "Receives the priority.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x141ee", "insn": "mov [rbx], eax", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x141ee", "insn": "mov [rbx], eax", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x141ee", "insn": "mov [rbx], eax", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x141d4", "insn": "call pthread_getschedparam", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success, or an SCE error code on failure."
+  errors:
+  - {"code": "0x80020003", "text": "pthread_getschedparam failed. The function gives this code for each error."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x141f0", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x141d4", "insn": "call pthread_getschedparam", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x141f0", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x141e2", "insn": "mov eax, 0x80020003", "model": "claude-opus-5-6"}
 
 constants:
 - set: "clockid_t"
