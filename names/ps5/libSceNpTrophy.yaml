@@ -136,3 +136,27 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x2114", "insn": "call receive_trophy_info", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x2114", "insn": "call receive_trophy_info", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0xdde3", "insn": "mov eax, 0x80551607", "model": "claude-opus-5-6"}
+- function: "sceNpTrophyRegisterContext"
+  returns: "int32_t"
+  doc: "Registers the trophies of a context with the trophy service. The function checks the NP title ID and the title secret of the application, takes the lock of the trophy storage for the user, and sends the request that the state of the context needs. It waits for the service."
+  params:
+  - {"name": "context", "type": "int32_t", "doc": "Number of the trophy context from sceNpTrophyCreateContext.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x2254", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x2254", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x2254", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "handle", "type": "int32_t", "doc": "Handle from sceNpTrophyCreateHandle.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x224b", "insn": "mov [rbp-0x198], esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x224b", "insn": "mov [rbp-0x198], esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x224b", "insn": "mov [rbp-0x198], esi", "model": "claude-opus-5-6"}]}
+  - {"name": "options", "type": "uint64_t", "doc": "Must be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x2251", "insn": "mov rbx, rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x2251", "insn": "mov rbx, rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x2251", "insn": "mov rbx, rdx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x2251", "insn": "mov rbx, rdx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or a negative error code. An error of the trophy service comes back unchanged."
+  errors:
+  - {"code": "SCE_NP_TROPHY_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_NP_TROPHY_ERROR_INVALID_CONTEXT", "text": "context is not a trophy context."}
+  - {"code": "SCE_NP_TROPHY_ERROR_INVALID_HANDLE", "text": "handle is not a trophy handle."}
+  - {"code": "SCE_NP_TROPHY_ERROR_CONTEXT_USER_LOGOUT", "text": "The user of the context has logged out."}
+  - {"code": "SCE_NP_TROPHY_ERROR_INVALID_ARGUMENT", "text": "options is not 0."}
+  - {"code": "SCE_NP_TROPHY_ERROR_INVALID_NP_TITLE_ID", "text": "The NP title ID or the title secret of the application has only zeros."}
+  - {"code": "SCE_NP_TROPHY_ERROR_BUSY", "text": "The handle is in use by another request."}
+  - {"code": "SCE_NP_TROPHY_ERROR_ABORT", "text": "The request was aborted."}
+  - {"code": "SCE_NP_TROPHY_ERROR_UNKNOWN", "text": "The service returned an unknown state of the context."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x228a", "insn": "mov r13d, 0x80551604", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x259f", "insn": "call receive_register_state", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x259f", "insn": "call receive_register_state", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x25df", "insn": "mov r13d, 0x80551600", "model": "claude-opus-5-6"}
