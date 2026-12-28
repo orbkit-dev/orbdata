@@ -420,3 +420,19 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x524", "insn": "call libusb_get_configuration", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x524", "insn": "call libusb_get_configuration", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2974", "insn": "mov eax, 0xfffffff5", "model": "claude-opus-5-6"}
+- function: "sceUsbdSetConfiguration"
+  returns: "int32_t"
+  doc: "Selects the configuration of a device by its value."
+  params:
+  - {"name": "handle", "type": "void *", "doc": "Handle from sceUsbdOpen or sceUsbdOpenDeviceWithVidPid.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x544", "insn": "call libusb_set_configuration", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x544", "insn": "call libusb_set_configuration", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x544", "insn": "call libusb_set_configuration", "model": "claude-opus-5-6"}]}
+  - {"name": "config", "type": "int32_t", "doc": "Value of the configuration. For 0 the function selects the configuration number 0xff.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x29b0", "insn": "test esi, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x29b0", "insn": "test esi, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x29b0", "insn": "test esi, esi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x544", "insn": "call libusb_set_configuration", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80240002", "text": "handle is NULL or has no device. Or config is negative, the device has no configuration with this value, or the change failed."}
+  - {"code": "0x80240006", "text": "An interface of the device is claimed."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x544", "insn": "call libusb_set_configuration", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x544", "insn": "call libusb_set_configuration", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x544", "insn": "call libusb_set_configuration", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x29fd", "insn": "mov r14d, 0xfffffffa", "model": "claude-opus-5-6"}
