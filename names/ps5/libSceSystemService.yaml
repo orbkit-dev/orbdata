@@ -55,3 +55,134 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x839", "insn": "call sceShellCoreUtilSetSplashScreenState", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x839", "insn": "call sceShellCoreUtilSetSplashScreenState", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x839", "insn": "call sceShellCoreUtilSetSplashScreenState", "model": "claude-opus-5-6"}
+- function: "sceSystemServiceParamGetString"
+  returns: "int32_t"
+  doc: "Gets a string parameter of the system from the registry. The function puts a 0 byte at +0x40 of buffer. When the read fails, it also puts a 0 byte at +0 and still returns 0."
+  params:
+  - {"name": "param_id", "type": "int32_t", "doc": "Number of the parameter. Only 6 is allowed.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4be6", "insn": "cmp edi, 6", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4be6", "insn": "cmp edi, 6", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4be6", "insn": "cmp edi, 6", "model": "claude-opus-5-6"}]}
+  - {"name": "buffer", "type": "char *", "doc": "Receives the string.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4bf9", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4bf9", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4bf9", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "buffer_size", "type": "uint64_t", "doc": "Size of buffer in bytes. It must be at least 0x41.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4bda", "insn": "mov rcx, rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4bda", "insn": "mov rcx, rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4bda", "insn": "mov rcx, rdx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4bda", "insn": "mov rcx, rdx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. 0x80A10003 when an argument is not allowed."
+  errors:
+  - {"code": "0x80A10003", "text": "buffer is NULL, param_id is not 6, or buffer_size is less than 0x41."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4c1e", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4c0e", "insn": "call sceRegMgrNonSysGetStr", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4c1e", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4bdd", "insn": "mov r14d, 0x80a10003", "model": "claude-opus-5-6"}
+- function: "sceSystemServiceGetDisplaySafeAreaInfo"
+  returns: "int32_t"
+  doc: "Gets the ratio of the display safe area. For an application whose information from sceKernelGetAppInfo has the 16-bit value 1 at +0x52 or the bit 0x80 at +0x4c, the ratio is a registry integer divided by 1920, limited to 0.9 to 1.0; the registry value 0 gives 1.0. For all others, the ratio is 1.0."
+  params:
+  - {"name": "ratio", "type": "float *", "doc": "Receives the ratio of the safe area, 0.9 to 1.0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x1981", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x1981", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x1981", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x1981", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure, also the error of sceKernelGetAppInfo."
+  errors:
+  - {"code": "0x80A10003", "text": "ratio is NULL."}
+  - {"code": "0x80A10001", "text": "The registry read failed."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x1a2b", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x19f3", "insn": "vdivss xmm1, xmm0, [0x3875c]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x1a2b", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x19dc", "insn": "mov eax, 0x80a10001", "model": "claude-opus-5-6"}
+- function: "sceSystemServicePowerTick"
+  returns: "int32_t"
+  doc: "Sets the bit 0x20 of an event flag of the library. The function does not check the result."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x1ef4", "insn": "call set_event_flag_bit_20", "model": "claude-opus-5-6"}]}
+  returns_doc: "Always 0."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x1ef9", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x1ef4", "insn": "call set_event_flag_bit_20", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x1ef9", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+- function: "sceSystemServiceDisableMusicPlayer"
+  returns: "int32_t"
+  doc: "Calls sceMbusAcquireControlWithStateFlag with the last argument 0. When this succeeds and nQ5AHlyJghQ gave a value above 0, the function then calls sceShellCoreUtilSetBgmProhibition with 1."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x954", "insn": "call scePthreadOnce", "model": "claude-opus-5-6"}]}
+  returns_doc: "The result of sceMbusAcquireControlWithStateFlag when it is negative or when the function stops after it. Otherwise the result of sceShellCoreUtilSetBgmProhibition."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x971", "insn": "call sceMbusAcquireControlWithStateFlag", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x991", "insn": "jmp sceShellCoreUtilSetBgmProhibition", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x971", "insn": "call sceMbusAcquireControlWithStateFlag", "model": "claude-opus-5-6"}
+- function: "sceSystemServiceReenableMusicPlayer"
+  returns: "int32_t"
+  doc: "Calls sceMbusAcquireControlWithStateFlag with the last argument 1. When this succeeds and nQ5AHlyJghQ gave a value above 0, the function then calls sceShellCoreUtilSetBgmProhibition with 0."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x9b4", "insn": "call scePthreadOnce", "model": "claude-opus-5-6"}]}
+  returns_doc: "The result of sceMbusAcquireControlWithStateFlag when it is negative or when the function stops after it. Otherwise the result of sceShellCoreUtilSetBgmProhibition."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x9d4", "insn": "call sceMbusAcquireControlWithStateFlag", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x9f1", "insn": "jmp sceShellCoreUtilSetBgmProhibition", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x9d4", "insn": "call sceMbusAcquireControlWithStateFlag", "model": "claude-opus-5-6"}
+- function: "sceSystemServiceGetAppStatus"
+  returns: "int32_t"
+  doc: "Gets the status of the application. The function calls sceLncUtilGetAppStatus and copies the first 12 bytes of its result and the 4 bytes at +0x20 to status."
+  params:
+  - {"name": "status", "type": "void *", "doc": "Receives 0x10 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4ee0", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4ee0", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4ee0", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4ee0", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "The result of sceLncUtilGetAppStatus, or 0x80940005 when status is NULL."
+  errors:
+  - {"code": "0x80940005", "text": "status is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4f75", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4f05", "insn": "vpinsrd xmm0, xmm0, [rbp-0x40], 3", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4f75", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4f3c", "insn": "mov ebx, 0x80940005", "model": "claude-opus-5-6"}
+- function: "sceSystemServiceLaunchWebBrowser"
+  returns: "int32_t"
+  doc: "Opens the web browser with an address. The function adds the kind of program, the SDK version and the title id in front of the address and calls sceShellCoreUtilLaunchByUri for the initial user. When it cannot get the initial user, it prints a message and makes the call without that user id."
+  params:
+  - {"name": "uri", "type": "const char *", "doc": "Address to open. It must start with \"http:\", \"https:\" or \"psno:\" and be shorter than 0x1780 characters.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0xaac", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0xaac", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0xaac", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0xaac", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure, also an error of the functions that it calls."
+  errors:
+  - {"code": "0x80A10003", "text": "uri is NULL, or sceShellCoreUtilLaunchByUri gave 0x80e30003 or 0x80e30005."}
+  - {"code": "0x80A10007", "text": "uri is too long, or sceShellCoreUtilLaunchByUri gave 0x80e30006."}
+  - {"code": "0x80A10008", "text": "uri does not start with one of the three allowed schemes."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0xc87", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0xc53", "insn": "call sceShellCoreUtilLaunchByUri", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0xc87", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0xb0f", "insn": "mov eax, 0x80a10008", "model": "claude-opus-5-6"}
+- function: "sceSystemServiceIsBgmPlaying"
+  returns: "int32_t"
+  doc: "Tells whether background music plays. The function jumps to sceShellCoreUtilIsBgmPlaying."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x2780", "insn": "jmp sceShellCoreUtilIsBgmPlaying", "model": "claude-opus-5-6"}]}
+  returns_doc: "The result of sceShellCoreUtilIsBgmPlaying."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x2780", "insn": "jmp sceShellCoreUtilIsBgmPlaying", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x2780", "insn": "jmp sceShellCoreUtilIsBgmPlaying", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x2780", "insn": "jmp sceShellCoreUtilIsBgmPlaying", "model": "claude-opus-5-6"}
+- function: "sceSystemServiceParamGetInt"
+  returns: "int32_t"
+  doc: "Gets an integer parameter of the system. Most parameters come from the registry; when the read fails, the function uses a default value and still returns 0. The parameter 4 is always another registry integer divided by 60. For 209 to 211, the function converts the registry value or the default. The parameter 1000 is always 1. For the parameter 1, the function replaces some values from 0x15 to 0x1e with 1, 2 or 0x12 when the SDK version of the program is too old for them, or when it cannot get that version."
+  params:
+  - {"name": "param_id", "type": "int32_t", "doc": "Number of the parameter. The function accepts 1 to 5, 100 to 111, 200 to 213 and 300. It accepts 7 and 1000 only in a PS4 program, and 400 only in a PS5 program.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x45df", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x45df", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x45df", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "value", "type": "int32_t *", "doc": "Receives the value.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x45e2", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x45e2", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x45e2", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x45e2", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. 0x80A10003 when value is NULL or param_id is not accepted."
+  errors:
+  - {"code": "0x80A10003", "text": "value is NULL, or the function does not accept param_id in this kind of program."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x48e9", "insn": "xor r14d, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x48ec", "insn": "call sceRegMgrNonSysGetInt", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x48e9", "insn": "xor r14d, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x45c8", "insn": "mov r14d, 0x80a10003", "model": "claude-opus-5-6"}
+- function: "sceSystemServiceGetHdrToneMapLuminance"
+  returns: "int32_t"
+  doc: "Gets three luminance numbers for HDR tone mapping. The function reads three registry values and finds the number for each in a table. When one of them has no number in its table, the function writes the defaults 637.319, 981.146 and 0.124935."
+  params:
+  - {"name": "luminance", "type": "float *", "doc": "Receives three numbers.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x322e", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x322e", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x322e", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x322e", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success, also with the defaults. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80A10003", "text": "luminance is NULL."}
+  - {"code": "0x80A10001", "text": "A registry read failed."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x340f", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x3411", "insn": "vmovsd [rcx], xmm0", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x340f", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x3262", "insn": "mov eax, 0x80a10001", "model": "claude-opus-5-6"}

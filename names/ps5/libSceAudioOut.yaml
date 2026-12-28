@@ -103,3 +103,56 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x140a", "insn": "call release_port", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x12c2", "insn": "mov eax, 0x80260002", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x1389", "insn": "mov eax, 0xffffffff", "model": "claude-opus-5-6"}
+- function: "sceAudioOutGetLastOutputTime"
+  returns: "int32_t"
+  doc: "Gets the time of the last output of a sound port."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle from sceAudioOutOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2613", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2613", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2613", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "output_time", "type": "uint64_t *", "doc": "Receives the time of the last output of the port.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2609", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2609", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2609", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2609", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x8026000F", "text": "The library is not initialized."}
+  - {"code": "0x80260003", "text": "handle has no valid type. In a PS5 program, also when the port number of handle is above 0x20."}
+  - {"code": "0x80260001", "text": "The port is not open, or the bit 0x40 of its flags at +0x103a is set. In a PS4 program, also when the port number of handle is not valid for its type."}
+  - {"code": "0x80260004", "text": "output_time is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x26bd", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x26ad", "insn": "mov rdx, [rcx+0x1018]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x26bd", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2632", "insn": "mov eax, 0x80260004", "model": "claude-opus-5-6"}
+- function: "sceAudioOutGetPortState"
+  returns: "int32_t"
+  doc: "Gets the state of a sound port. The value at +4 is 0xffff unless the type of the port is 4. In a PS4 program, the function changes the bits at +0: the bit 1 also sets the bit 2, and for a port of type 2, the bit 4 changes the low three bits to 3."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle from sceAudioOutOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2937", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2937", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2937", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "state", "type": "void *", "doc": "Receives 0x10 bytes: a 16-bit value at +0, a byte at +2, 16-bit values at +4 and +6, and a 64-bit value at +8. The value at +8 is 0 when a byte of the audio out2 state is 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x292d", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x292d", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x292d", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x292d", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure. The library changes errors of the audio out2 part with a table, which can also give other codes of the library."
+  errors:
+  - {"code": "0x8026000F", "text": "The library is not initialized, or the audio out2 part gave an error that the table of the library changes to this code."}
+  - {"code": "0x80260003", "text": "handle has no valid type. In a PS5 program, also when the port number of handle is above 0x20."}
+  - {"code": "0x80260001", "text": "The port is not open, or the bit 0x40 of its flags at +0x103a is set. In a PS4 program, also when the port number of handle is not valid for its type."}
+  - {"code": "0x80260004", "text": "state is NULL."}
+  - {"code": "0x80260002", "text": "The audio out2 part gave an error that the table of the library changes to this code or does not hold."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2a69", "insn": "mov eax, 0", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x29ea", "insn": "call xaZ3K60Wwz0", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2a69", "insn": "mov eax, 0", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2aa8", "insn": "mov eax, 0x80260002", "model": "claude-opus-5-6"}
+- function: "sceAudioOutGetSystemState"
+  returns: "int32_t"
+  doc: "Gets the state of the sound system. The float at +0 comes from sceAudioOut2GetSystemState. In a PS4 program, it is -70.0 while the 32-bit value at 0x8e808 is 0."
+  params:
+  - {"name": "state", "type": "void *", "doc": "Receives 0x20 bytes: a float at +0. The function sets the other bytes to 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2817", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2817", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2817", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2817", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure. The library changes errors of the audio out2 part with a table, which can also give other codes of the library."
+  errors:
+  - {"code": "0x8026000F", "text": "The library is not initialized, or the audio out2 part gave an error that the table of the library changes to this code."}
+  - {"code": "0x80260004", "text": "state is NULL."}
+  - {"code": "0x80260002", "text": "The audio out2 part gave an error that the table of the library changes to this code or does not hold."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x28a8", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x288e", "insn": "vmovss [rbx], xmm0", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x28a8", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x28dc", "insn": "mov eax, 0x80260002", "model": "claude-opus-5-6"}
