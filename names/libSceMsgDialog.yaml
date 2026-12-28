@@ -114,11 +114,13 @@ functions:
   - {"code": "0x80B8000A", "text": "The 0x20 bytes from +0xc of result are not all 0."}
   - {"code": "0x80B80003", "text": "sceMsgDialogInitialize was not called."}
   - {"code": "0x80B80005", "text": "The dialog is not finished."}
+  - {"code": "0x80B8000E", "text": "The client of the dialog has no shared data. The function also writes this error to +4 of result."}
+  - {"code": "0x80B80007", "text": "The dialog gave no result. The function also writes this error to +4 of result."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xc8a", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xc27", "insn": "call _ZNK3sce16CommonDialogUtil6Client9getResultEv", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xc72", "insn": "mov r14d, [rbx+4]", "model": "claude-opus-5-6"}
-  - {"for": ["errors"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xc0a", "insn": "mov r14d, 0x80b80005", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xc27", "insn": "call _ZNK3sce16CommonDialogUtil6Client9getResultEv", "model": "claude-opus-5-6"}
 - function: "sceMsgDialogOpen"
   returns: "int32_t"
   doc: "Opens a message dialog. The function checks and copies the parameters, and then asks the system to show the dialog. A system message of type 1, 2, 5 or 6 needs a user who is logged in."
