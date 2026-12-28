@@ -1823,6 +1823,20 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1be75", "insn": "sete al", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1be36", "insn": "mov esi, 0xc0088803", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1be75", "insn": "sete al", "model": "claude-opus-5-6"}
+- function: "sceKernelBatchMap2"
+  returns: "int32_t"
+  doc: "Does several map operations in one system call."
+  params:
+  - {"name": "entries", "type": "const void *", "doc": "Array of map operations.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1811c", "insn": "mov rdx, rbx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1811c", "insn": "mov rdx, rbx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1811c", "insn": "mov rdx, rbx", "model": "claude-opus-5-6"}]}
+  - {"name": "entry_count", "type": "int32_t", "doc": "Number of entries.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1811f", "insn": "mov ecx, r15d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1811f", "insn": "mov ecx, r15d", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1811f", "insn": "mov ecx, r15d", "model": "claude-opus-5-6"}]}
+  - {"name": "processed_count", "type": "int32_t *", "doc": "Receives the number of operations that were done, or NULL. On success it is entry_count.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1813a", "insn": "mov [r14], r15d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1813a", "insn": "mov [r14], r15d", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1813a", "insn": "mov [r14], r15d", "model": "claude-opus-5-6"}]}
+  - {"name": "flags", "type": "int32_t", "doc": "Flags of the map operations. sceKernelBatchMap uses 0x10.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18119", "insn": "mov esi, r12d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18119", "insn": "mov esi, r12d", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18119", "insn": "mov esi, r12d", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18119", "insn": "mov esi, r12d", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18159", "insn": "cmove eax, ecx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18129", "insn": "call batch_map_syscall", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18159", "insn": "cmove eax, ecx", "model": "claude-opus-5-6"}
 
 constants:
 - set: "clockid_t"
