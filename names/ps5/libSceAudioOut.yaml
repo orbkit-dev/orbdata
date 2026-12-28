@@ -140,3 +140,19 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x29ea", "insn": "call xaZ3K60Wwz0", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2a69", "insn": "mov eax, 0", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2aa8", "insn": "mov eax, 0x80260002", "model": "claude-opus-5-6"}
+- function: "sceAudioOutGetSystemState"
+  returns: "int32_t"
+  doc: "Gets the state of the sound system. The float at +0 comes from bkBN+CMLwRc. In a PS4 program, it is -70.0 while the 32-bit value at 0x8e808 is 0."
+  params:
+  - {"name": "state", "type": "void *", "doc": "Receives 0x20 bytes: a float at +0. The function sets the other bytes to 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2817", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2817", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2817", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2817", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x8026000F", "text": "The library is not initialized."}
+  - {"code": "0x80260004", "text": "state is NULL."}
+  - {"code": "0x80260002", "text": "The audio out2 part gave an error that has no code of its own in the table of the library."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x28a8", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x288e", "insn": "vmovss [rbx], xmm0", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x28a8", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x28dc", "insn": "mov eax, 0x80260002", "model": "claude-opus-5-6"}
