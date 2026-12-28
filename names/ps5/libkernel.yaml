@@ -1372,7 +1372,7 @@ functions:
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c3ce", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
 - function: "sceKernelGetModuleInfo"
   returns: "int32_t"
-  doc: "Describes a loaded module. The function holds the lock of the module list during the system call, except in a process that is not a PS4 process before g_rtld_initialized is set."
+  doc: "Describes a loaded module. The function makes system call 593 and holds the lock of the module list during the call. A process that is not a PS4 process does not take the lock before the module loader is ready."
   params:
   - {"name": "handle", "type": "int32_t", "doc": "Handle of the module.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x35eb2", "insn": "mov edi, r14d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x35eb2", "insn": "mov edi, r14d", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x35eb2", "insn": "mov edi, r14d", "model": "claude-opus-5-6"}]}
   - {"name": "info", "type": "void *", "doc": "Receives the description of the module. The caller stores the size of the buffer, 0x160, in its first 8 bytes before the call.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x35eb5", "insn": "mov rsi, rbx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x35eb5", "insn": "mov rsi, rbx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x35eb5", "insn": "mov rsi, rbx", "model": "claude-opus-5-6"}]}
@@ -1386,9 +1386,9 @@ functions:
   - {"code": "0x80020000", "text": "The system call failed with another errno value."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x35f37", "insn": "add rsp, 0x70", "model": "claude-opus-5-6"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x35eb8", "insn": "call dynlib_get_info_syscall", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x35f32", "insn": "mov eax, 0x80020000", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x35f32", "insn": "mov eax, 0x80020000", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x35eb8", "insn": "call dynlib_get_info_syscall", "model": "claude-opus-5-6"}
 - function: "sceKernelGetModuleList"
   returns: "int32_t"
   doc: "Lists the modules that the process has loaded. The function holds the lock of the module list during the system call, except in a process that is not a PS4 process before g_rtld_initialized is set. For a PS4 process that was built with an SDK before 5.00 it uses system call 592, and __sys_dynlib_get_list2 in all other cases; the code does not show how the two lists differ."
