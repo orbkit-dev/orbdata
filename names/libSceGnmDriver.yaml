@@ -1,0 +1,48 @@
+# Names and types for libSceGnmDriver. WRITTEN BY A PERSON. ⚠ It holds no measurements — those are
+# measured/'s, libSceGnmDriver/ of its platform, and `atlas-cli check` refuses this file the moment it contradicts one.
+schema: "orbatlas-names/1"
+library: "libSceGnmDriver"
+
+functions:
+- function: "sceGnmAreSubmitsAllowed"
+  returns: "int32_t"
+  doc: "Tells whether the process may submit work to the GPU at this moment."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x19da", "insn": "xor eax, eax", "model": "claude-opus-5-6"}]}
+  returns_doc: "1 when submits are allowed, 0 when they are not."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x19df", "insn": "sete al", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x19dc", "insn": "cmp dword ptr [rcx], 0", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x19df", "insn": "sete al", "model": "claude-opus-5-6"}
+- function: "sceGnmGetTheTessellationFactorRingBufferBaseAddress"
+  returns: "void *"
+  doc: "Returns the address of the ring buffer for tessellation factors. The address is fixed."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x50e0", "insn": "mov rax, 0xff0000000", "model": "claude-opus-5-6"}]}
+  returns_doc: "0xFF0000000, the base address of the ring buffer."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x50e0", "insn": "mov rax, 0xff0000000", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x50e0", "insn": "mov rax, 0xff0000000", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x50e0", "insn": "mov rax, 0xff0000000", "model": "claude-opus-5-6"}
+- function: "sceGnmDrawInitToDefaultContextState"
+  returns: "uint32_t"
+  doc: "Writes the PM4 packets that reset the context registers of the GPU to their default state to a command buffer. The function does not submit the buffer."
+  params:
+  - {"name": "cmd", "type": "uint32_t *", "doc": "Buffer for the packets. It must have space for size_dw dwords.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x34f1", "insn": "vmovups [rdi], ymm0", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x34f1", "insn": "vmovups [rdi], ymm0", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x34f1", "insn": "vmovups [rdi], ymm0", "model": "claude-opus-5-6"}]}
+  - {"name": "size_dw", "type": "uint32_t", "doc": "Size of cmd in dwords. Only the value 32 is accepted.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x34d2", "insn": "cmp esi, 0x20", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x34d2", "insn": "cmp esi, 0x20", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x34d2", "insn": "cmp esi, 0x20", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x34d2", "insn": "cmp esi, 0x20", "model": "claude-opus-5-6"}]}
+  returns_doc: "32, the size of the packets in dwords, on success. The last packet is a NOP, and the function does not write its last 17 dwords. 0 when size_dw is not 32; the function then writes nothing."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x34fe", "insn": "mov eax, 0x20", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x34f1", "insn": "vmovups [rdi], ymm0", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x34fe", "insn": "mov eax, 0x20", "model": "claude-opus-5-6"}
+- function: "sceGnmGetOffChipTessellationBufferSize"
+  returns: "uint32_t"
+  doc: "Gets the size of the memory for off-chip tessellation. The value is a constant."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x50f0", "insn": "mov eax, 0x800000", "model": "claude-opus-5-6"}]}
+  returns_doc: "0x800000 (8 MiB) always."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x50f0", "insn": "mov eax, 0x800000", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x50f0", "insn": "mov eax, 0x800000", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceGnmDriver.sprx", "at": "0x50f0", "insn": "mov eax, 0x800000", "model": "claude-opus-5-6"}
