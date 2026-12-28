@@ -150,3 +150,20 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x1674", "insn": "call ioctl", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x1674", "insn": "call ioctl", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x167b", "insn": "mov eax, 0x80da0005", "model": "claude-opus-5-6"}
+- function: "sceKeyboardDebugGetDeviceId"
+  returns: "int32_t"
+  doc: "Gets the number of the device that is connected to an open keyboard. The function does not lock the mutex of the library."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of an open keyboard.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x1b4d", "insn": "call find_keyboard_slot", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x1b4d", "insn": "call find_keyboard_slot", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x1b4d", "insn": "call find_keyboard_slot", "model": "claude-opus-5-6"}]}
+  - {"name": "device_id", "type": "int32_t *", "doc": "Receives the number of the device, or -1 when no device is connected.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x1b3f", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x1b3f", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x1b3f", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x1b3f", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure."
+  errors:
+  - {"code": "0x80DA0001", "text": "device_id is NULL."}
+  - {"code": "0x80DA0003", "text": "handle is not an open keyboard."}
+  - {"code": "0x80DA0005", "text": "The library is not initialized. sceKeyboardInit does this."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x1b7b", "insn": "add rsp, 8", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x1b61", "insn": "mov ecx, [rcx+0x18]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x1b5a", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x1b68", "insn": "mov eax, 0x80da0005", "model": "claude-opus-5-6"}
