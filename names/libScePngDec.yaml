@@ -1,0 +1,22 @@
+# Names and types for libScePngDec. WRITTEN BY A PERSON. ⚠ It holds no measurements — those are
+# measured/'s, libScePngDec/ of its platform, and `atlas-cli check` refuses this file the moment it contradicts one.
+schema: "orbatlas-names/1"
+library: "libScePngDec"
+
+functions:
+- function: "scePngDecQueryMemorySize"
+  returns: "int32_t"
+  doc: "Gets the size of the work memory that a PNG decoder needs. scePngDecCreate takes a buffer of this size."
+  params:
+  - {"name": "param", "type": "const void *", "doc": "The creation parameters, 12 bytes: their size, 12, at +0x0, an attribute at +0x4, 0 for images of up to 8 bits per channel or 1 for images of up to 16 bits, and the largest image width at +0x8, 1 to 1000000. All are 32 bits.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x135", "insn": "cmp dword ptr [rdi], 0xc", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x14f", "insn": "lea esi, [rdx-1]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x14f", "insn": "lea esi, [rdx-1]", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x130", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "The size in bytes, or a negative SCE_PNG_DEC_ERROR code."
+  errors:
+  - {"code": "SCE_PNG_DEC_ERROR_INVALID_ADDR", "text": "param is NULL."}
+  - {"code": "SCE_PNG_DEC_ERROR_INVALID_SIZE", "text": "The size at +0x0 is not 12."}
+  - {"code": "SCE_PNG_DEC_ERROR_INVALID_PARAM", "text": "The attribute is more than 1, or the width is not 1 to 1000000."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x170", "insn": "mov eax, 0x80690001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x16a", "insn": "add eax, 0xd090", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x16a", "insn": "add eax, 0xd090", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libScePngDec.sprx", "at": "0x142", "insn": "mov eax, 0x80690003", "model": "claude-opus-5-6"}
