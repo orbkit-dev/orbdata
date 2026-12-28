@@ -2994,6 +2994,19 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x216e5", "insn": "mov rcx, [rbx]", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x216cc", "insn": "call read_registry_value", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x216c3", "insn": "xor esi, esi", "model": "claude-opus-5-6"}
+- function: "sceKernelCancelSema"
+  returns: "int32_t"
+  doc: "Cancels a semaphore. The function makes system call 556. A caller in the system passes 0 for the second and the third argument, whose meaning is not established. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "sema", "type": "int64_t", "doc": "Semaphore, a value that sceKernelCreateSema or sceKernelOpenSema stored.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x23554", "insn": "call cancel_sema_syscall", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x23554", "insn": "call cancel_sema_syscall", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x23554", "insn": "call cancel_sema_syscall", "model": "claude-opus-5-6"}]}
+  - {"type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x23554", "insn": "call cancel_sema_syscall", "model": "claude-opus-5-6"}]}
+  - {"type": "void *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x23554", "insn": "call cancel_sema_syscall", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x23554", "insn": "call cancel_sema_syscall", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2355b", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x23554", "insn": "call cancel_sema_syscall", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2356b", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
 
 constants:
 - set: "clockid_t"
