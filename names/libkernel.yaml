@@ -1137,6 +1137,21 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x136c4", "insn": "call pthread_condattr_destroy", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x136cf", "insn": "test eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x136c4", "insn": "call pthread_condattr_destroy", "model": "claude-opus-5-6"}
+- function: "scePthreadCancel"
+  returns: "int32_t"
+  doc: "Asks a thread to end. The function calls pthread_cancel with its arguments unchanged. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "thread", "type": "void *", "doc": "Thread to cancel.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14144", "insn": "call pthread_cancel", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14144", "insn": "call pthread_cancel", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14144", "insn": "call pthread_cancel", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14144", "insn": "call pthread_cancel", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  errors:
+  - {"code": "0x80020016", "text": "thread is NULL."}
+  - {"code": "0x80020003", "text": "The library has no such thread, or the thread has ended."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14155", "insn": "ret", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14144", "insn": "call pthread_cancel", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1414f", "insn": "test eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14144", "insn": "call pthread_cancel", "model": "claude-opus-5-6"}
 
 constants:
 - set: "clockid_t"
