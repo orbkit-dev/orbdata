@@ -269,3 +269,24 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x88f", "insn": "call libusb_control_transfer", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x88f", "insn": "call libusb_control_transfer", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x88f", "insn": "call libusb_control_transfer", "model": "claude-opus-5-6"}
+- function: "sceUsbdGetDescriptor"
+  returns: "int32_t"
+  doc: "Reads a descriptor from a device with a control transfer: request 6 (get descriptor) with a time limit of 1000."
+  params:
+  - {"name": "handle", "type": "void *", "doc": "Handle from sceUsbdOpen or sceUsbdOpenDeviceWithVidPid.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x774", "insn": "call libusb_get_descriptor", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x774", "insn": "call libusb_get_descriptor", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x774", "insn": "call libusb_get_descriptor", "model": "claude-opus-5-6"}]}
+  - {"name": "type", "type": "uint8_t", "doc": "Type of the descriptor.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4c26", "insn": "movzx ecx, sil", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4c26", "insn": "movzx ecx, sil", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4c26", "insn": "movzx ecx, sil", "model": "claude-opus-5-6"}]}
+  - {"name": "index", "type": "uint8_t", "doc": "Number of the descriptor.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4c36", "insn": "movzx edx, dl", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4c36", "insn": "movzx edx, dl", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4c36", "insn": "movzx edx, dl", "model": "claude-opus-5-6"}]}
+  - {"name": "data", "type": "void *", "doc": "Receives the descriptor.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x774", "insn": "call libusb_get_descriptor", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x774", "insn": "call libusb_get_descriptor", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x774", "insn": "call libusb_get_descriptor", "model": "claude-opus-5-6"}]}
+  - {"name": "length", "type": "int32_t", "doc": "Size of data in bytes. The function uses 0xffff for larger values.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x774", "insn": "call libusb_get_descriptor", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x774", "insn": "call libusb_get_descriptor", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x774", "insn": "call libusb_get_descriptor", "model": "claude-opus-5-6"}]}
+  arity: {"value": 5, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x774", "insn": "call libusb_get_descriptor", "model": "claude-opus-5-6"}]}
+  returns_doc: "Number of bytes that were read. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80240002", "text": "handle or data is NULL, or length is not more than 0."}
+  - {"code": "0x80240004", "text": "The transfer failed for a reason that is not one of the others here."}
+  - {"code": "0x80240007", "text": "The time limit is over."}
+  - {"code": "0x80240009", "text": "The device refused the request."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x774", "insn": "call libusb_get_descriptor", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4c50", "insn": "mov edx, 6", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x774", "insn": "call libusb_get_descriptor", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x774", "insn": "call libusb_get_descriptor", "model": "claude-opus-5-6"}
