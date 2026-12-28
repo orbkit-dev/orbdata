@@ -248,3 +248,19 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x394ff", "insn": "call send_request", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x39512", "insn": "call convert_client_error", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x39524", "insn": "mov ebx, 0x809f0001", "model": "claude-opus-5-6"}
+- function: "sceSaveDataGetEventResult"
+  returns: "int32_t"
+  doc: "Gets an event of the library from the save data server."
+  params:
+  - {"name": "event_param", "type": "const void *", "doc": "Must be NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x39c79", "insn": "mov rdx, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x39c79", "insn": "mov rdx, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x39c79", "insn": "mov rdx, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "event", "type": "void *", "doc": "Receives the event.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x39c76", "insn": "mov rcx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x39c76", "insn": "mov rcx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x39c76", "insn": "mov rcx, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x39c76", "insn": "mov rcx, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure. The function converts the errors of the library and of the server."
+  errors:
+  - {"code": "0x809F0001", "text": "The library is not initialized."}
+  - {"code": "0x809F0000", "text": "The library was not started with sceSaveDataInitialize3, or event_param is not NULL, or event is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x39cbb", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x39c95", "insn": "call send_request", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x39cb0", "insn": "jmp convert_client_error", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x39c6e", "insn": "mov r14d, 0x809f0000", "model": "claude-opus-5-6"}
