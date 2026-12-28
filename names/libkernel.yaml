@@ -2662,6 +2662,25 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x133e4", "insn": "call pthread_attr_destroy", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x133e9", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x133e9", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
+- function: "sceKernelDlsym"
+  returns: "int32_t"
+  doc: "Finds the symbol symbol of the loaded module handle and stores its address in *addr. The function passes the three arguments to system call 591 unchanged and converts a failure to an SCE error code."
+  params:
+  - {"name": "handle", "type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2c745", "insn": "call rtld_lock_release", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2c745", "insn": "call rtld_lock_release", "model": "claude-opus-5-6"}]}
+  - {"name": "symbol", "type": "const char *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2c745", "insn": "call rtld_lock_release", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2c745", "insn": "call rtld_lock_release", "model": "claude-opus-5-6"}]}
+  - {"name": "addr", "type": "void **", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2c745", "insn": "call rtld_lock_release", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2c745", "insn": "call rtld_lock_release", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2c745", "insn": "call rtld_lock_release", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80020001", "text": "The system call fails with errno 1 (EPERM)."}
+  - {"code": "0x80020003", "text": "The system call fails with errno 3 (ESRCH)."}
+  - {"code": "0x8002000E", "text": "The system call fails with errno 14 (EFAULT)."}
+  - {"code": "0x80020016", "text": "The system call fails with any other errno."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2c790", "insn": "mov eax, 0x80020016", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2c77e", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2c790", "insn": "mov eax, 0x80020016", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2c737", "insn": "call dlsym_syscall", "model": "claude-opus-5-6"}
 
 constants:
 - set: "clockid_t"
