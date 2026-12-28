@@ -513,7 +513,7 @@ functions:
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x35b0", "insn": "call create_resolver", "model": "claude-opus-5-6"}
 - function: "sceNetResolverDestroy"
   returns: "int32_t"
-  doc: "Deletes a resolver. When another thread waits in a call for this resolver, the function waits until that call ends, but it does not abort the call."
+  doc: "Deletes a resolver. When another thread waits in a call for this resolver, the function waits until that call ends. It does not abort a normal query. It aborts the wait of a call that uses two resolvers, such as sceNetResolverStartNtoaMultipleRecordsEx."
   params:
   - {"name": "resolver_id", "type": "int32_t", "doc": "Resolver id from sceNetResolverCreate.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x4080", "insn": "call destroy_resolver", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x4080", "insn": "call destroy_resolver", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x4080", "insn": "call destroy_resolver", "model": "claude-opus-5-6"}]}
   arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x4080", "insn": "call destroy_resolver", "model": "claude-opus-5-6"}]}
@@ -524,8 +524,8 @@ functions:
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x409e", "insn": "mov eax, 0x804101c8", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x4080", "insn": "call destroy_resolver", "model": "claude-opus-5-6"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x4080", "insn": "call destroy_resolver", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x4080", "insn": "call destroy_resolver", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x4080", "insn": "call destroy_resolver", "model": "claude-opus-5-6"}
 - function: "sceNetResolverAbort"
   returns: "int32_t"
   doc: "Aborts the work of a resolver."
