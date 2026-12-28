@@ -61,3 +61,22 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x7df3", "insn": "call __sys_socketclose", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x7e58", "insn": "or ebx, 0x80410100", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x7e4a", "insn": "mov ebx, 0xfffffff7", "model": "claude-opus-5-6"}
+- function: "sceNetRecv"
+  returns: "int32_t"
+  doc: "Receives data from a socket. When a signal interrupts the call, the function repeats it."
+  params:
+  - {"name": "s", "type": "int32_t", "doc": "Socket from sceNetSocket or sceNetAccept.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x46c6", "insn": "jmp fn_7820", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x46c6", "insn": "jmp fn_7820", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x46c6", "insn": "jmp fn_7820", "model": "claude-opus-5-6"}]}
+  - {"name": "buffer", "type": "void *", "doc": "Receives the data.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x46c6", "insn": "jmp fn_7820", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x46c6", "insn": "jmp fn_7820", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x46c6", "insn": "jmp fn_7820", "model": "claude-opus-5-6"}]}
+  - {"name": "size", "type": "size_t", "doc": "Size of the buffer in bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x46c6", "insn": "jmp fn_7820", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x46c6", "insn": "jmp fn_7820", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x46c6", "insn": "jmp fn_7820", "model": "claude-opus-5-6"}]}
+  - {"name": "flags", "type": "int32_t", "doc": "Flags of the call. The function adds 0x40000000 to them.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x46c6", "insn": "jmp fn_7820", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x46c6", "insn": "jmp fn_7820", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x46c6", "insn": "jmp fn_7820", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x46c6", "insn": "jmp fn_7820", "model": "claude-opus-5-6"}]}
+  returns_doc: "The number of bytes on success. A negative error code on failure: 0x80410100 + the error number. The function also stores the error number for sceNetErrnoLoc, but not when the library is not initialized."
+  errors:
+  - {"code": "0x804101C8", "text": "The library is not initialized."}
+  - {"code": "0x80410109", "text": "The descriptor is not valid (error number 9), or it is not a socket (error number 38)."}
+  - {"code": "0x80410104", "text": "The kernel ends the call with the error number 167."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x46c6", "insn": "jmp fn_7820", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x7874", "insn": "call _recvfrom", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x78da", "insn": "or ebx, 0x80410100", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x78cc", "insn": "mov ebx, 0xfffffff7", "model": "claude-opus-5-6"}
