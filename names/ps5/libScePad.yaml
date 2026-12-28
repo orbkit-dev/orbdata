@@ -1133,7 +1133,7 @@ functions:
   - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x142d0", "insn": "mov eax, 0x80920007", "model": "claude-opus-5-6"}
 - function: "scePadSetVibrationStrength"
   returns: "int32_t"
-  doc: "Sets the vibration strength of a pad. The table at 0x1f330 gives the value for the driver, which the function sends with control command 0xf."
+  doc: "Sets the vibration strength of a pad. The function changes the strength to a value for the driver, 0, 8, 6 or 5 for the strengths 0 to 3, and sends it with control command 0xf."
   params:
   - {"name": "handle", "type": "int32_t", "doc": "The pad to use. The function does not check it.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd2d7", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd2d7", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd2d7", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
   - {"name": "strength", "type": "uint32_t", "doc": "The strength, from 0 to 3.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd2c9", "insn": "cmp esi, 3", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd2c9", "insn": "cmp esi, 3", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd2c9", "insn": "cmp esi, 3", "model": "claude-opus-5-6"}]}
@@ -1144,9 +1144,9 @@ functions:
   - {"code": "0x80920005", "text": "scePadInit was not called."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd32a", "insn": "mov eax, 0x80920005", "model": "claude-opus-5-6"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd309", "insn": "call ioctl", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd32a", "insn": "mov eax, 0x80920005", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd32a", "insn": "mov eax, 0x80920005", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd309", "insn": "call ioctl", "model": "claude-opus-5-6"}
 - function: "scePadBondUpdateGetStatus"
   returns: "int32_t"
   doc: "Reads the status of the update of a bond from the pad driver."
