@@ -451,3 +451,19 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x604", "insn": "call libusb_check_connected", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x604", "insn": "call libusb_check_connected", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2e21", "insn": "lea eax, [rcx*4-4]", "model": "claude-opus-5-6"}
+- function: "sceUsbdGetMaxIsoPacketSize"
+  returns: "int32_t"
+  doc: "Returns the number of bytes that an endpoint can transfer in one service interval. For low and full speed this is the maximum packet size field of the endpoint descriptor. For the other speeds it is bits 0 to 10 of the field times the number of transactions: bits 11 and 12 plus 1, but not more than 3."
+  params:
+  - {"name": "device", "type": "void *", "doc": "Device from sceUsbdGetDeviceList.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x494", "insn": "call libusb_get_max_iso_packet_size", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x494", "insn": "call libusb_get_max_iso_packet_size", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x494", "insn": "call libusb_get_max_iso_packet_size", "model": "claude-opus-5-6"}]}
+  - {"name": "endpoint", "type": "uint8_t", "doc": "Address of the endpoint.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2510", "insn": "cmp [rdx-2], bl", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2510", "insn": "cmp [rdx-2], bl", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2510", "insn": "cmp [rdx-2], bl", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x494", "insn": "call libusb_get_max_iso_packet_size", "model": "claude-opus-5-6"}]}
+  returns_doc: "Number of bytes. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80240004", "text": "device is NULL."}
+  - {"code": "0x80240005", "text": "The active configuration has no such endpoint, or the library cannot get its descriptor."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2572", "insn": "imul r15d, ecx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2572", "insn": "imul r15d, ecx", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2572", "insn": "imul r15d, ecx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x24b1", "insn": "mov r15d, 0xfffffffb", "model": "claude-opus-5-6"}
