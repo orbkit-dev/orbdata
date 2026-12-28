@@ -2926,3 +2926,13 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14904", "insn": "call pthread_mutex_getprioceiling", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1490f", "insn": "test eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14904", "insn": "call pthread_mutex_getprioceiling", "model": "claude-opus-5-6"}
+- function: "sceKernelIsKratos"
+  returns: "int32_t"
+  doc: "Tests if DIP switch 0x61 has the value 1. The function reads the console identifier (IDPS) from the system value machdep.idps, and tests the switch only when the 16-bit value at +4 is 0x8102 or 0xa202, or when the read failed. It reads the switch from /dev/dipsw with the request 0xc0088803."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e51f", "insn": "sete bl", "model": "claude-opus-5-6"}]}
+  returns_doc: "1 when the switch has the value 1. 0 in all other cases, also when the switch cannot be read."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e51f", "insn": "sete bl", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e510", "insn": "mov edi, 0x61", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e51f", "insn": "sete bl", "model": "claude-opus-5-6"}
