@@ -24,3 +24,24 @@ functions:
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x669", "insn": "mov r12d, eax", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x515", "insn": "mov r12d, 0x80be000e", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x6a2", "insn": "call send_image_position", "model": "claude-opus-5-6"}
+- function: "sceScreenShotSetOverlayImageWithOrigin"
+  returns: "int32_t"
+  doc: "Sets an image that the system puts over the screenshots of the application, with an origin for its position. The function reads the file and sends it to the screenshot service."
+  params:
+  - {"name": "path", "type": "const char *", "doc": "Path of the image file, up to 1023 characters.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x3d1", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x476", "insn": "cmp rax, 0x3ff", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x476", "insn": "cmp rax, 0x3ff", "model": "claude-opus-5-6"}]}
+  - {"name": "x", "type": "int32_t", "doc": "Horizontal position, 0 to 3839. For an application with an SDK version below 3.50 the limit is 1919.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x3de", "insn": "mov r13d, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x43d", "insn": "mov ecx, 0xeff", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x43d", "insn": "mov ecx, 0xeff", "model": "claude-opus-5-6"}]}
+  - {"name": "y", "type": "int32_t", "doc": "Vertical position, 0 to 2159. For an application with an SDK version below 3.50 the limit is 1079.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x3db", "insn": "mov r15d, edx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x41c", "insn": "mov eax, 0x86f", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x41c", "insn": "mov eax, 0x86f", "model": "claude-opus-5-6"}]}
+  - {"name": "origin", "type": "int32_t", "doc": "The point that the position is relative to, 1 to 9. The code does not show the meaning of the values.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x6c0", "insn": "lea eax, [rcx-1]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x6c3", "insn": "cmp eax, 8", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x6c3", "insn": "cmp eax, 8", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x6c0", "insn": "lea eax, [rcx-1]", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or a negative error code. An error of sceKernelRead, of the connection to the screenshot service or of the service comes back unchanged."
+  errors:
+  - {"code": "SCE_SCREENSHOT_ERROR_INVALID_ARGUMENT", "text": "path is NULL or too long, or a number is out of its range."}
+  - {"code": "SCE_SCREENSHOT_ERROR_NO_MEMORY", "text": "There is no memory for the client or for the file data."}
+  - {"code": "SCE_SCREENSHOT_ERROR_FILE_NOT_FOUND", "text": "The function could not open the file or read its state, or the path is a directory."}
+  - {"code": "SCE_SCREENSHOT_ERROR_NOT_SUPPORTED_DATA", "text": "The file is empty or larger than 8 MiB, or 2 MiB for an application with an SDK version below 3.50."}
+  - {"code": "SCE_SCREENSHOT_ERROR_INTERNAL", "text": "The connection to the screenshot service failed in the first try and in 10 more tries, one second apart."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x404", "insn": "mov r12d, 0x80be0001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x6a2", "insn": "call send_image_position", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x669", "insn": "mov r12d, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x515", "insn": "mov r12d, 0x80be000e", "model": "claude-opus-5-6"}
