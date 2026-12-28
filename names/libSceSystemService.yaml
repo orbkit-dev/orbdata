@@ -97,7 +97,7 @@ functions:
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x49bf", "insn": "xor ecx, ecx", "model": "claude-opus-5-6"}
 - function: "sceSystemServiceParamGetInt"
   returns: "int32_t"
-  doc: "Gets an integer parameter of the system. Most parameters come from the registry. When the read fails, the function uses a default value and still returns 0. The parameter 4 is always another registry integer divided by 60. For 209 and 210, the function converts the registry value or the default with a table. The parameter 7 comes from sceShellCoreUtilGetPapcGamePcl. The library reads it one time and keeps it, and uses 0 when the read fails. For the parameter 1, the function replaces some values from 0x15 to 0x1e with 1, 2 or 0x12 when the SDK version of the program is too old for them, or when it cannot get that version."
+  doc: "Gets an integer parameter of the system. Most parameters come from the registry. When the read fails, the function uses a default value and still returns 0. The parameter 4 is always another registry integer divided by 60. For 209 and 210, the function converts the registry value or the default with a table. A value outside the table gives 1 for 209 and 0x47 for 210. The parameter 7 comes from sceShellCoreUtilGetPapcGamePcl. The library reads it one time and keeps it, and uses 0 when the read fails. For the parameter 1, the function replaces a value from 0x15 to 0x1e with 1, 2 or 0x12 when the SDK version of the program is too old for the value, or when it cannot get that version."
   params:
   - {"name": "param_id", "type": "int32_t", "doc": "Number of the parameter. The function accepts 1 to 5, 7, 100 to 111, 200 to 205, 208 to 210, 300 and 1000.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x416f", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x416f", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x416f", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
   - {"name": "value", "type": "int32_t *", "doc": "Receives the value.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4171", "insn": "mov r15, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4171", "insn": "mov r15, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4171", "insn": "mov r15, rsi", "model": "claude-opus-5-6"}]}
@@ -107,9 +107,9 @@ functions:
   - {"code": "0x80A10003", "text": "value is NULL, or param_id is not a number that the function accepts."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x452b", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x43c8", "insn": "call sceRegMgrNonSysGetInt", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x43c5", "insn": "xor r14d, r14d", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4158", "insn": "mov r14d, 0x80a10003", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x43c8", "insn": "call sceRegMgrNonSysGetInt", "model": "claude-opus-5-6"}
 - function: "sceSystemServiceParamGetString"
   returns: "int32_t"
   doc: "Gets a string parameter of the system from the registry. The function puts a 0 byte at +0x40 of buffer. When the read fails, it also puts a 0 byte at +0 and still returns 0."
