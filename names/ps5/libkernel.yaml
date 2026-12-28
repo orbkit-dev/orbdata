@@ -188,7 +188,7 @@ functions:
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1fbfd", "insn": "mov r15d, 2", "model": "claude-opus-5-5"}
 - function: "sceKernelDebugRaiseException"
   returns: "int32_t"
-  doc: "Reports a fatal condition to the kernel's debug service: it calls mdbg_service with operation 3 and exception_code, sign-extended to 64 bits. The second argument must be 0. System libraries call it with their own code just before they stop the program: the thread library passes 0xa0020305 after it prints a fatal error and then calls abort."
+  doc: "Passes exception_code, sign-extended to 64 bits, to mdbg_service with operation 3. The second argument must be 0. Some callers stop the program after the call: the thread library passes 0xa0020305 after it prints a fatal error and then calls abort."
   params:
   - {"name": "exception_code", "type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2a5df", "insn": "movsxd rsi, edi", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2a5df", "insn": "movsxd rsi, edi", "model": "claude-opus-5-5"}]}
   - {"name": "reserved", "type": "uint64_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2a5d5", "insn": "test rsi, rsi", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2a5d5", "insn": "test rsi, rsi", "model": "claude-opus-5-5"}]}
@@ -197,9 +197,9 @@ functions:
   - {"code": "0x80020016", "text": "reserved is not 0."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2a5d0", "insn": "mov eax, 0x80020016", "model": "claude-opus-5-5"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2a5e9", "insn": "call mdbg_service", "model": "claude-opus-5-5"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2a5e9", "insn": "call mdbg_service", "model": "claude-opus-5-5"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2a5d0", "insn": "mov eax, 0x80020016", "model": "claude-opus-5-5"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2a5e9", "insn": "call mdbg_service", "model": "claude-opus-5-6"}
 - function: "sceKernelSetVirtualRangeName"
   returns: "int32_t"
   doc: "Gives the name name to the virtual memory range of len bytes that starts at addr. The function passes the three arguments to system call 588 unchanged and converts a failure to an SCE error code. The thread library uses it to name the stack of a new thread."
@@ -215,12 +215,12 @@ functions:
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18e5b", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-5"}
 - function: "sceKernelGetFsSandboxRandomWord"
   returns: "const char *"
-  doc: "Returns the random word that names the sandbox directory of the calling process. Each call reads the word from the kernel with __sys_randomized_path into one static buffer of the library, so every call returns the same address."
+  doc: "Returns the random word that names the sandbox directory of the calling process. Each call reads the word from the kernel with __sys_randomized_path into one static buffer of the library, so every call that gets a word returns the same address."
   returns_doc: "The address of the static buffer with the word, or NULL when the system call fails. When the system call reports length 0, the result is the address of constant data in the library instead of the buffer."
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c439", "insn": "cmovne rax, rbx", "model": "claude-opus-5-5"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c426", "insn": "call __sys_randomized_path", "model": "claude-opus-5-5"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c443", "insn": "cmove rax, r15", "model": "claude-opus-5-5"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c426", "insn": "call __sys_randomized_path", "model": "claude-opus-5-6"}
 - function: "sceKernelDlsym"
   returns: "int32_t"
   doc: "Finds the symbol symbol of the loaded module handle and stores its address in *addr. The function passes the three arguments to system call 591 unchanged and converts a failure to an SCE error code."
@@ -355,34 +355,37 @@ functions:
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac1b", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-5"}
 - function: "sceKernelWaitEventFlag"
   returns: "int32_t"
-  doc: "Waits for bits of the event flag event_flag. The function passes its arguments to system call 542, only the low 32 bits of event_flag, and calls it again while it fails with errno 4 (EINTR). bits is a bit mask. The meaning of the third argument is not established. result_bits and timeout can be NULL. The meaning of these two comes from callers in libSceSystemService: one reads the bits of the event flag from *result_bits after the call (0x26220), and one stores 60000000 in *timeout and then tests for the error 0x8002003C, ETIMEDOUT (0x1c406 to 0x1c414). The unit of *timeout is not established. The function does not set *timeout again before it repeats the system call."
+  doc: "Waits for bits of an event flag. The function makes system call 542, and makes it again when a signal interrupts the wait (error number 4, EINTR)."
   params:
-  - {"name": "event_flag", "type": "int64_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac4a", "insn": "mov r13, rdi", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac4a", "insn": "mov r13, rdi", "model": "claude-opus-5-5"}]}
-  - {"name": "bits", "type": "uint64_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac47", "insn": "mov r12, rsi", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac47", "insn": "mov r12, rsi", "model": "claude-opus-5-5"}]}
-  - {"type": "uint32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac44", "insn": "mov r15d, edx", "model": "claude-opus-5-5"}]}
-  - {"name": "result_bits", "type": "uint64_t *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac41", "insn": "mov r14, rcx", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac41", "insn": "mov r14, rcx", "model": "claude-opus-5-5"}]}
-  - {"name": "timeout", "type": "uint32_t *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac3e", "insn": "mov rbx, r8", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac3e", "insn": "mov rbx, r8", "model": "claude-opus-5-5"}]}
+  - {"name": "event_flag", "type": "int64_t", "doc": "Event flag, a value that sceKernelCreateEventFlag or sceKernelOpenEventFlag stored. The function uses only the low 32 bits.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac4a", "insn": "mov r13, rdi", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac4a", "insn": "mov r13, rdi", "model": "claude-opus-5-5"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac4a", "insn": "mov r13, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "bits", "type": "uint64_t", "doc": "Bit mask of the bits to wait for.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac47", "insn": "mov r12, rsi", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac47", "insn": "mov r12, rsi", "model": "claude-opus-5-5"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac47", "insn": "mov r12, rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "wait_mode", "type": "uint32_t", "doc": "How to test the bits. Callers in the system libraries pass for example 1, 2, 0x11, 0x12, 0x21 or 0x22; the meaning of the values is not established.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac44", "insn": "mov r15d, edx", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac44", "insn": "mov r15d, edx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac44", "insn": "mov r15d, edx", "model": "claude-opus-5-6"}]}
+  - {"name": "result_bits", "type": "uint64_t *", "doc": "Receives the bits of the event flag. It can be NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac41", "insn": "mov r14, rcx", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac41", "insn": "mov r14, rcx", "model": "claude-opus-5-5"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac41", "insn": "mov r14, rcx", "model": "claude-opus-5-6"}]}
+  - {"name": "timeout", "type": "uint32_t *", "doc": "Longest time to wait, or NULL to wait without a limit. The unit is not established. The function does not set *timeout again before it repeats the system call.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac3e", "insn": "mov rbx, r8", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac3e", "insn": "mov rbx, r8", "model": "claude-opus-5-5"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac3e", "insn": "mov rbx, r8", "model": "claude-opus-5-6"}]}
   arity: {"value": 5, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac5f", "insn": "call wait_event_flag_syscall", "model": "claude-opus-5-5"}]}
   returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + errno."
+  errors:
+  - {"code": "0x8002003C", "text": "The time is over: callers in the system libraries test for this error after a call with a timeout."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac7a", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-5"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac5f", "insn": "call wait_event_flag_syscall", "model": "claude-opus-5-5"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac7a", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-5"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac5f", "insn": "call wait_event_flag_syscall", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac5f", "insn": "call wait_event_flag_syscall", "model": "claude-opus-5-6"}
 - function: "sceKernelSetEventFlag"
   returns: "int32_t"
-  doc: "Sets the bits bits in the event flag event_flag. The function passes both arguments to system call 544 unchanged and converts a failure to an SCE error code. bits is a bit mask like the one of sceKernelWaitEventFlag: a caller in libSceSystemService passes 0x4000000 to both functions for the same event flag (0x1c3fa and 0x1c422)."
+  doc: "Sets bits in an event flag. The function passes both arguments to system call 544 unchanged and converts a failure to an SCE error code."
   params:
-  - {"name": "event_flag", "type": "int64_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2acd4", "insn": "call set_event_flag_syscall", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2acd4", "insn": "call set_event_flag_syscall", "model": "claude-opus-5-5"}]}
-  - {"name": "bits", "type": "uint64_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2acd4", "insn": "call set_event_flag_syscall", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2acd4", "insn": "call set_event_flag_syscall", "model": "claude-opus-5-5"}]}
+  - {"name": "event_flag", "type": "int64_t", "doc": "Event flag, a value that sceKernelCreateEventFlag or sceKernelOpenEventFlag stored.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2acd4", "insn": "call set_event_flag_syscall", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2acd4", "insn": "call set_event_flag_syscall", "model": "claude-opus-5-5"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2acd4", "insn": "call set_event_flag_syscall", "model": "claude-opus-5-6"}]}
+  - {"name": "bits", "type": "uint64_t", "doc": "Bit mask of the bits to set.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2acd4", "insn": "call set_event_flag_syscall", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2acd4", "insn": "call set_event_flag_syscall", "model": "claude-opus-5-5"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2acd4", "insn": "call set_event_flag_syscall", "model": "claude-opus-5-6"}]}
   arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2acd4", "insn": "call set_event_flag_syscall", "model": "claude-opus-5-5"}]}
   returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + errno."
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2aceb", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-5"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2acd4", "insn": "call set_event_flag_syscall", "model": "claude-opus-5-5"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2aceb", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-5"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2acd4", "insn": "call set_event_flag_syscall", "model": "claude-opus-5-6"}
 - function: "sceKernelCancelEventFlag"
   returns: "int32_t"
-  doc: "Cancels the event flag event_flag. The function passes its three arguments to system call 546 unchanged and converts a failure to an SCE error code. The meaning of the second and third arguments is not established. The code of the library does not show what the kernel does with waiting threads. sceUserServiceTerminate calls this function immediately before it deletes the event flag (0x2517 and 0x2537 in libSceUserService), and the thread that waits for that event flag tests for the error 0x80020055, ECANCELED (0x249e)."
+  doc: "Cancels an event flag. The function passes its three arguments to system call 546 unchanged and converts a failure to an SCE error code. The meaning of the second and third arguments is not established; most callers in the system libraries pass 0 for both. sceUserServiceTerminate calls this function immediately before it deletes the event flag, and the thread that waits for that event flag tests for the error 0x80020055, ECANCELED. The code of the library does not show what the kernel does with waiting threads."
   params:
   - {"name": "event_flag", "type": "int64_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ad34", "insn": "call cancel_event_flag_syscall", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ad34", "insn": "call cancel_event_flag_syscall", "model": "claude-opus-5-5"}]}
   - {"type": "uint64_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ad34", "insn": "call cancel_event_flag_syscall", "model": "claude-opus-5-5"}]}
@@ -391,8 +394,8 @@ functions:
   returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + errno."
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ad4b", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-5"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ad34", "insn": "call cancel_event_flag_syscall", "model": "claude-opus-5-5"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ad4b", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-5"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ad34", "insn": "call cancel_event_flag_syscall", "model": "claude-opus-5-6"}
 - function: "sceKernelFstat"
   returns: "int32_t"
   doc: "Writes the status of the open file fd into *sb. The function passes its two arguments to _fstat unchanged and converts a failure to an SCE error code."
@@ -658,9 +661,10 @@ functions:
   doc: "Locks the read-write lock *rwlock for writing and waits without a time limit until it is free. When *rwlock is NULL, the function creates the lock first. It converts a failure to an SCE error code."
   params:
   - {"name": "rwlock", "type": "void **", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14504", "insn": "call rwlock_wrlock_for_sce", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14504", "insn": "call rwlock_wrlock_for_sce", "model": "claude-opus-5-6"}]}
-  returns_doc: "0 on success. A negative SCE error code on failure."
+  returns_doc: "0 on success. A negative SCE error code on failure. An error of the kernel during the wait comes back as 0x80020000 + the error number."
   errors:
   - {"code": "0x80020016", "text": "*rwlock is 1."}
+  - {"code": "0x8002000C", "text": "*rwlock is NULL and there is no memory for the new lock."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1450f", "insn": "test eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14504", "insn": "call rwlock_wrlock_for_sce", "model": "claude-opus-5-6"}
@@ -686,9 +690,10 @@ functions:
   params:
   - {"name": "rwlock", "type": "void **", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14444", "insn": "call rwlock_rdlock_for_sce", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14444", "insn": "call rwlock_rdlock_for_sce", "model": "claude-opus-5-6"}]}
   arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14444", "insn": "call rwlock_rdlock_for_sce", "model": "claude-opus-5-6"}]}
-  returns_doc: "0 on success. A negative SCE error code on failure."
+  returns_doc: "0 on success. A negative SCE error code on failure. An error of the kernel during the wait comes back as 0x80020000 + the error number."
   errors:
   - {"code": "0x80020016", "text": "*rwlock is 1."}
+  - {"code": "0x8002000C", "text": "*rwlock is NULL and there is no memory for the new lock."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1444f", "insn": "test eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14444", "insn": "call rwlock_rdlock_for_sce", "model": "claude-opus-5-6"}
@@ -838,7 +843,7 @@ functions:
   arity: {"value": 6, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18552", "insn": "mov [rbp-0x30], r9", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative SCE error code on failure: 0x80020016, or 0x80020000 + errno when the mapping fails."
   errors:
-  - {"code": "0x80020016", "text": "An argument is not valid, for example an alignment that is not 0 and is below 0x4000, above 0x40000000 or not a power of two."}
+  - {"code": "0x80020016", "text": "An argument is not valid, for example an alignment that is not 0 and is below 0x4000, above 0x40000000 or not a power of two. Also, in some cases, when *address is null and flags has the bit 0x10, for a program built with SDK 1.70 or newer."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1857f", "insn": "call map_direct_memory", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1857f", "insn": "call map_direct_memory", "model": "claude-opus-5-6"}
@@ -866,17 +871,20 @@ functions:
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x192ea", "insn": "call map_direct_memory", "model": "claude-opus-5-6"}
 - function: "scePthreadMutexLock"
   returns: "int32_t"
-  doc: "Locks the mutex *mutex and waits without a time limit until it is free. If *mutex is NULL or 1, the function first creates the mutex. The function converts a failure to an SCE error code."
+  doc: "Locks the mutex *mutex and waits without a time limit until it is free. A thread that already holds a recursive mutex gets one more level. A thread that already holds a mutex of type 3 waits forever. If *mutex is NULL or 1, the function first creates the mutex. The function converts a failure to an SCE error code."
   params:
   - {"name": "mutex", "type": "pthread_mutex_t *", "sources": [{"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x142e4", "insn": "call mutex_lock_for_sce", "model": "claude-opus-5-6"}, {"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x142e4", "insn": "call mutex_lock_for_sce", "model": "claude-opus-5-6"}]}
   arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x142e4", "insn": "call mutex_lock_for_sce", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative SCE error code on failure."
   errors:
   - {"code": "0x80020016", "text": "*mutex is 2, or bit 30 of the lock word of the mutex is set."}
+  - {"code": "0x8002000B", "text": "The calling thread already holds the mutex, and the mutex has type 1 or 4."}
+  - {"code": "0x8002000C", "text": "The function must create the mutex, and there is not enough memory."}
+  - {"code": "0x80020023", "text": "The calling thread holds a recursive mutex and the count is full."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x142ef", "insn": "test eax, eax", "model": "claude-opus-5-6"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x142e4", "insn": "call mutex_lock_for_sce", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x142e9", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x142e4", "insn": "call mutex_lock_for_sce", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x3e9c8", "insn": "mov eax, 0x16", "model": "claude-opus-5-6"}
 - function: "scePthreadMutexInit"
   returns: "int32_t"
@@ -1150,7 +1158,7 @@ functions:
   arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13ee4", "insn": "call cond_wait_for_sce", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative SCE error code on failure."
   errors:
-  - {"code": "0x80020001", "text": "The calling thread does not hold the mutex."}
+  - {"code": "0x80020001", "text": "The calling thread does not hold the mutex, or *mutex is NULL or 1."}
   - {"code": "0x80020016", "text": "The condition variable or the mutex is already destroyed."}
   - {"code": "0x8002000C", "text": "There is not enough memory to create the condition variable."}
   sources:
@@ -1226,11 +1234,11 @@ functions:
   - {"name": "option", "type": "const void *", "doc": "Must be NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34f6c", "insn": "jmp load_start_module", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34f6c", "insn": "jmp load_start_module", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34f6c", "insn": "jmp load_start_module", "model": "claude-opus-5-6"}]}
   - {"name": "result", "type": "int32_t *", "doc": "Receives the return value of the start function. It can be NULL. The function does not write it when it does not call the start function.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34f6c", "insn": "jmp load_start_module", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34f6c", "insn": "jmp load_start_module", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34f6c", "insn": "jmp load_start_module", "model": "claude-opus-5-6"}]}
   arity: {"value": 6, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34f6c", "insn": "jmp load_start_module", "model": "claude-opus-5-6"}]}
-  returns_doc: "Handle of the module on success. A negative SCE error code on failure."
+  returns_doc: "Handle of the module on success. A negative SCE error code on failure: 0x80020000 + the error number when the system call that loads the file fails."
   errors:
   - {"code": "0x80020002", "text": "The system call that loads the file failed with ENOENT, or the library could not make an entry for the module."}
   - {"code": "0x80020003", "text": "The library could not read the parameters of the module."}
-  - {"code": "0x80020016", "text": "flags is not 0, option is not NULL, or the start of the process is not complete. A process with an older SDK version also gets this code when the start function of the module returned a negative value."}
+  - {"code": "0x80020016", "text": "flags is not 0, option is not NULL, or the start of the process is not complete. Also when the start function of the module returned a negative value in a program with an SDK version before 9.00, or in a PS4 program with an SDK version from 2.00 to before 11.50; the function then unloaded the module."}
   - {"code": "0x80020023", "text": "There are too many modules."}
   - {"code": "0x80020064", "text": "The start function of the module returned a negative value. The function unloaded the module."}
   - {"code": "0x80020008", "text": "The parameter block of the module is too small."}
@@ -1327,19 +1335,19 @@ functions:
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18946", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
 - function: "sceKernelInternalMemoryGetAvailableSize"
   returns: "int32_t"
-  doc: "Reads how much memory is free in the heap that malloc_stats reports on. The function first checks that g_internal_mspace is set, but does not pass it to malloc_stats; the code does not show if both are the same heap. It stores the difference of two values of the result, the one at +0x10 and the one at +0x20. On failure it does not write *size."
+  doc: "Reads how much memory is free in the heap that malloc_stats reports on. The function first checks that the internal heap of the library exists, but does not pass it to malloc_stats; the code does not show if both are the same heap. It stores the difference of two values of the result, the one at +0x10 and the one at +0x20. On failure it does not write *size."
   params:
   - {"name": "size", "type": "int64_t *", "doc": "Receives the number of bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x24981", "insn": "mov [r14], rax", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x24981", "insn": "mov [r14], rax", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x24981", "insn": "mov [r14], rax", "model": "claude-opus-5-6"}]}
   arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2494b", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. -1, -2 or -3 on failure; these are not SCE error codes."
   errors:
   - {"code": "0xffffffff", "text": "size is NULL."}
-  - {"code": "0xfffffffe", "text": "g_internal_mspace is NULL."}
+  - {"code": "0xfffffffe", "text": "The internal heap of the library does not exist."}
   - {"code": "0xfffffffd", "text": "malloc_stats failed."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x24988", "insn": "mov eax, 0xffffffff", "model": "claude-opus-5-6"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x24979", "insn": "mov rax, [rbp-0x30]", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x24988", "insn": "mov eax, 0xffffffff", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x24979", "insn": "mov rax, [rbp-0x30]", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x24970", "insn": "mov eax, 0xfffffffd", "model": "claude-opus-5-6"}
 - function: "sceKernelGetSystemSwVersion"
   returns: "int32_t"
@@ -1364,7 +1372,7 @@ functions:
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c3ce", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
 - function: "sceKernelGetModuleInfo"
   returns: "int32_t"
-  doc: "Describes a loaded module. The function holds the lock of the module list during the system call, except in a process that is not a PS4 process before g_rtld_initialized is set."
+  doc: "Describes a loaded module. The function makes system call 593 and holds the lock of the module list during the call. A process that is not a PS4 process does not take the lock before the module loader is ready."
   params:
   - {"name": "handle", "type": "int32_t", "doc": "Handle of the module.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x35eb2", "insn": "mov edi, r14d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x35eb2", "insn": "mov edi, r14d", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x35eb2", "insn": "mov edi, r14d", "model": "claude-opus-5-6"}]}
   - {"name": "info", "type": "void *", "doc": "Receives the description of the module. The caller stores the size of the buffer, 0x160, in its first 8 bytes before the call.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x35eb5", "insn": "mov rsi, rbx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x35eb5", "insn": "mov rsi, rbx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x35eb5", "insn": "mov rsi, rbx", "model": "claude-opus-5-6"}]}
@@ -1378,12 +1386,12 @@ functions:
   - {"code": "0x80020000", "text": "The system call failed with another errno value."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x35f37", "insn": "add rsp, 0x70", "model": "claude-opus-5-6"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x35eb8", "insn": "call dynlib_get_info_syscall", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x35f32", "insn": "mov eax, 0x80020000", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x35f32", "insn": "mov eax, 0x80020000", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x35eb8", "insn": "call dynlib_get_info_syscall", "model": "claude-opus-5-6"}
 - function: "sceKernelGetModuleList"
   returns: "int32_t"
-  doc: "Lists the modules that the process has loaded. The function holds the lock of the module list during the system call, except in a process that is not a PS4 process before g_rtld_initialized is set. For a PS4 process that was built with an SDK before 5.00 it uses system call 592, and __sys_dynlib_get_list2 in all other cases; the code does not show how the two lists differ."
+  doc: "Lists the modules that the process has loaded. The function holds the lock of the module list during the system call. A process that is not a PS4 process does not take the lock before the module loader is ready. For a PS4 program that was built with an SDK before 5.00, or whose SDK version the function cannot get, it uses system call 592, and another system call in all other cases; the code does not show how the two lists differ."
   params:
   - {"name": "handles", "type": "int32_t *", "doc": "Receives the handles of the modules.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x35cb9", "insn": "mov rdi, r15", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x35cb9", "insn": "mov rdi, r15", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x35cb9", "insn": "mov rdi, r15", "model": "claude-opus-5-6"}]}
   - {"name": "max_count", "type": "size_t", "doc": "Number of entries in handles.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x35cbc", "insn": "mov rsi, r14", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x35cbc", "insn": "mov rsi, r14", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x35cbc", "insn": "mov rsi, r14", "model": "claude-opus-5-6"}]}
@@ -1397,9 +1405,9 @@ functions:
   - {"code": "0x80020000", "text": "The system call failed with another errno value."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x35d45", "insn": "add rsp, 0x78", "model": "claude-opus-5-6"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x35cc2", "insn": "call __sys_dynlib_get_list2", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x35d40", "insn": "mov eax, 0x80020000", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x35d40", "insn": "mov eax, 0x80020000", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x35cc2", "insn": "call __sys_dynlib_get_list2", "model": "claude-opus-5-6"}
 - function: "sceKernelGetCpumode"
   returns: "int32_t"
   doc: "Reads the CPU mode, the sysctl value kern.cpumode. The function does not check if sysctlbyname fails; the result is then not defined."
@@ -1444,9 +1452,10 @@ functions:
   arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14324", "insn": "call pthread_mutex_reltimedlock_np", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
   errors:
-  - {"code": "0x80020016", "text": "*mutex is 2: the mutex is already destroyed."}
+  - {"code": "0x80020016", "text": "The mutex is destroyed: *mutex is 2, or its lock word has the bit 0x40000000."}
   - {"code": "0x8002003c", "text": "The time is over."}
   - {"code": "0x80020023", "text": "The calling thread holds a recursive mutex and the count is full."}
+  - {"code": "0x8002000C", "text": "The function must create the mutex, and there is not enough memory."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14329", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14324", "insn": "call pthread_mutex_reltimedlock_np", "model": "claude-opus-5-6"}
@@ -1622,9 +1631,10 @@ functions:
   arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x144a4", "insn": "call rwlock_tryrdlock_for_sce", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
   errors:
-  - {"code": "0x80020010", "text": "A writer holds the lock, or a writer waits for it and the calling thread holds no read lock."}
+  - {"code": "0x80020010", "text": "A writer holds the lock. Or a writer waits for the lock, the calling thread holds no read lock, and the attributes of the lock do not give readers priority."}
   - {"code": "0x80020016", "text": "*rwlock is 1: the lock is already destroyed."}
   - {"code": "0x80020023", "text": "The lock has the largest number of readers."}
+  - {"code": "0x8002000C", "text": "*rwlock is NULL and there is no memory for the new lock."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x144a9", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x144a4", "insn": "call rwlock_tryrdlock_for_sce", "model": "claude-opus-5-6"}
@@ -1640,6 +1650,7 @@ functions:
   errors:
   - {"code": "0x80020010", "text": "A reader or a writer holds the lock."}
   - {"code": "0x80020016", "text": "*rwlock is 1: the lock is already destroyed."}
+  - {"code": "0x8002000C", "text": "*rwlock is NULL and there is no memory for the new lock."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x144c9", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x144c4", "insn": "call rwlock_trywrlock_for_sce", "model": "claude-opus-5-6"}
@@ -1656,6 +1667,7 @@ functions:
   errors:
   - {"code": "0x8002003C", "text": "The time is over."}
   - {"code": "0x80020016", "text": "*rwlock is 1: the lock is already destroyed."}
+  - {"code": "0x8002000C", "text": "*rwlock is NULL and there is no memory for the lock."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14469", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14464", "insn": "call pthread_rwlock_reltimedrdlock_np", "model": "claude-opus-5-6"}
@@ -1672,6 +1684,7 @@ functions:
   errors:
   - {"code": "0x8002003C", "text": "The time is over."}
   - {"code": "0x80020016", "text": "*rwlock is 1: the lock is already destroyed."}
+  - {"code": "0x8002000C", "text": "*rwlock is NULL and there is no memory for the lock."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14489", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14484", "insn": "call pthread_rwlock_reltimedwrlock_np", "model": "claude-opus-5-6"}
@@ -1796,15 +1809,19 @@ functions:
   doc: "Creates a barrier, at which threads wait for each other. When name is not NULL, the function also registers it for the barrier in the kernel as a named object; if this fails, it destroys the barrier again."
   params:
   - {"name": "barrier", "type": "pthread_barrier_t *", "doc": "Receives the address of the new barrier. The function does not write it on failure.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13bde", "insn": "mov [rbx], rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13bde", "insn": "mov [rbx], rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13bde", "insn": "mov [rbx], rsi", "model": "claude-opus-5-6"}]}
-  - {"name": "attr", "type": "const pthread_barrierattr_t *", "doc": "Attributes of the barrier, or NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13ba5", "insn": "call pthread_barrier_init", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13ba5", "insn": "call pthread_barrier_init", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13ba5", "insn": "call pthread_barrier_init", "model": "claude-opus-5-6"}]}
+  - {"name": "attr", "type": "const pthread_barrierattr_t *", "doc": "Attributes of the barrier. The function ignores them.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13ba5", "insn": "call pthread_barrier_init", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13ba5", "insn": "call pthread_barrier_init", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13ba5", "insn": "call pthread_barrier_init", "model": "claude-opus-5-6"}]}
   - {"name": "count", "type": "uint32_t", "doc": "Number of threads that must come to the barrier.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13ba5", "insn": "call pthread_barrier_init", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13ba5", "insn": "call pthread_barrier_init", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13ba5", "insn": "call pthread_barrier_init", "model": "claude-opus-5-6"}]}
   - {"name": "name", "type": "const char *", "doc": "Name for the kernel, or NULL for no name.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13bc6", "insn": "call __sys_namedobj_create", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13bc6", "insn": "call __sys_namedobj_create", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13bc6", "insn": "call __sys_namedobj_create", "model": "claude-opus-5-6"}]}
   arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13ba5", "insn": "call pthread_barrier_init", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  errors:
+  - {"code": "0x80020016", "text": "count is 0."}
+  - {"code": "0x8002000C", "text": "There is not enough memory."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13bae", "insn": "add eax, 0x80020000", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13ba5", "insn": "call pthread_barrier_init", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13bae", "insn": "add eax, 0x80020000", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x471d", "insn": "mov eax, 0xc", "model": "claude-opus-5-6"}
 - function: "scePthreadBarrierDestroy"
   returns: "int32_t"
   doc: "Destroys a barrier. The function converts an error number to an SCE error code."
@@ -1984,7 +2001,7 @@ functions:
   arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2af39", "insn": "call wait_sema_syscall", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
   errors:
-  - {"code": "0x8002003c", "text": "The time is over: libSceHttp tests for this error after the call (0x5d13) and converts it to 0x80431068 or 0x80431021."}
+  - {"code": "0x8002003c", "text": "The time is over: callers in the system libraries, for example libSceHttp, test for this error after the call."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2af5a", "insn": "test ecx, ecx", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2af39", "insn": "call wait_sema_syscall", "model": "claude-opus-5-6"}
@@ -1999,7 +2016,7 @@ functions:
   arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2af74", "insn": "call poll_sema_syscall", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
   errors:
-  - {"code": "0x80020010", "text": "The value of the semaphore is too small: libSceHttp tests for this error after the call (0x5cde)."}
+  - {"code": "0x80020010", "text": "The value of the semaphore is too small: callers in the system libraries, for example libSceHttp, test for this error after the call."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2af7b", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2af74", "insn": "call poll_sema_syscall", "model": "claude-opus-5-6"}
@@ -2022,7 +2039,7 @@ functions:
   doc: "Clears bits of an event flag. The function makes system call 545. The function converts an error number to an SCE error code."
   params:
   - {"name": "event_flag", "type": "int64_t", "doc": "Event flag, a value that sceKernelCreateEventFlag or sceKernelOpenEventFlag stored.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ad04", "insn": "call clear_event_flag_syscall", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ad04", "insn": "call clear_event_flag_syscall", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ad04", "insn": "call clear_event_flag_syscall", "model": "claude-opus-5-6"}]}
-  - {"name": "bits", "type": "uint64_t", "doc": "Bit mask of the bits to keep; a bit that is 0 in the mask is cleared. The library itself does not show this. It comes from callers: libSceAppInstUtil passes 0xfffffffffffffffb (0x6b48) and libSceComposite passes 0 (0x52ed).", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ad04", "insn": "call clear_event_flag_syscall", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ad04", "insn": "call clear_event_flag_syscall", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ad04", "insn": "call clear_event_flag_syscall", "model": "claude-opus-5-6"}]}
+  - {"name": "bits", "type": "uint64_t", "doc": "Bit mask of the bits to keep; a bit that is 0 in the mask is cleared. The library itself does not show this. It comes from callers: they pass masks such as 0xfffffffffffffffb, and 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ad04", "insn": "call clear_event_flag_syscall", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ad04", "insn": "call clear_event_flag_syscall", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ad04", "insn": "call clear_event_flag_syscall", "model": "claude-opus-5-6"}]}
   arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ad04", "insn": "call clear_event_flag_syscall", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
   sources:
@@ -2242,15 +2259,15 @@ functions:
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1ce20", "insn": "movsx eax, word ptr [rdi+8]", "model": "claude-opus-5-6"}
 - function: "sceKernelGetEventId"
   returns: "int64_t"
-  doc: "Reads the identifier of an event: the number or the file descriptor with which the event was added."
+  doc: "Reads the identifier of an event, the field ident of the kevent structure. For an event of sceKernelAddUserEvent, sceKernelAddTimerEvent or sceKernelAddReadEvent, it is the number or the file descriptor that the caller gave."
   params:
   - {"name": "event", "type": "struct kevent *", "doc": "Event that sceKernelWaitEqueue stored.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1ce30", "insn": "mov rax, [rdi]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1ce30", "insn": "mov rax, [rdi]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1ce30", "insn": "mov rax, [rdi]", "model": "claude-opus-5-6"}]}
   arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1ce30", "insn": "mov rax, [rdi]", "model": "claude-opus-5-6"}]}
   returns_doc: "The identifier of the event."
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1ce30", "insn": "mov rax, [rdi]", "model": "claude-opus-5-6"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1ce30", "insn": "mov rax, [rdi]", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1ce30", "insn": "mov rax, [rdi]", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1ce30", "insn": "mov rax, [rdi]", "model": "claude-opus-5-6"}
 - function: "sceKernelGetEventUserData"
   returns: "void *"
   doc: "Reads the user data of an event."
@@ -3543,7 +3560,7 @@ functions:
   - {"name": "addr", "type": "void *", "doc": "Start of the memory range.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19a54", "insn": "call mtypeprotect_syscall", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19a54", "insn": "call mtypeprotect_syscall", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19a54", "insn": "call mtypeprotect_syscall", "model": "claude-opus-5-6"}]}
   - {"name": "length", "type": "size_t", "doc": "Size of the range in bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19a54", "insn": "call mtypeprotect_syscall", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19a54", "insn": "call mtypeprotect_syscall", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19a54", "insn": "call mtypeprotect_syscall", "model": "claude-opus-5-6"}]}
   - {"name": "memory_type", "type": "int32_t", "doc": "New memory type. Callers in the system libraries pass 0 or 3; the meaning of the values is not established.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19a54", "insn": "call mtypeprotect_syscall", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19a54", "insn": "call mtypeprotect_syscall", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19a54", "insn": "call mtypeprotect_syscall", "model": "claude-opus-5-6"}]}
-  - {"name": "protection", "type": "int32_t", "doc": "New protection bits. Callers in the system libraries pass 0x13 or 0x32.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19a54", "insn": "call mtypeprotect_syscall", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19a54", "insn": "call mtypeprotect_syscall", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19a54", "insn": "call mtypeprotect_syscall", "model": "claude-opus-5-6"}]}
+  - {"name": "protection", "type": "int32_t", "doc": "New protection bits. Callers in the system libraries pass for example 1, 0x30, 0x32 or 0x33.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19a54", "insn": "call mtypeprotect_syscall", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19a54", "insn": "call mtypeprotect_syscall", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19a54", "insn": "call mtypeprotect_syscall", "model": "claude-opus-5-6"}]}
   arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19a54", "insn": "call mtypeprotect_syscall", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
   sources:
@@ -3620,7 +3637,7 @@ functions:
   params:
   - {"name": "address", "type": "void **", "doc": "The wanted address on entry, or a pointer to NULL to let the kernel choose. Receives the address of the mapping on success.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19e01", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19eae", "insn": "mov [r14], rax", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19eae", "insn": "mov [r14], rax", "model": "claude-opus-5-6"}]}
   - {"name": "length", "type": "size_t", "doc": "Size of the mapping in bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19dfe", "insn": "mov r13, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19dfe", "insn": "mov r13, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19dfe", "insn": "mov r13, rsi", "model": "claude-opus-5-6"}]}
-  - {"name": "memory_type", "type": "int32_t", "doc": "Memory type of the mapping. sceKernelMapDirectMemory passes -1 for the same argument of the system call.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19e1c", "insn": "mov r12d, edx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19e9a", "insn": "mov edx, r12d", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19e9a", "insn": "mov edx, r12d", "model": "claude-opus-5-6"}]}
+  - {"name": "memory_type", "type": "int32_t", "doc": "Memory type of the mapping. sceKernelMapDirectMemory can pass -1 for the same argument of the system call.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19e1c", "insn": "mov r12d, edx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19e9a", "insn": "mov edx, r12d", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19e9a", "insn": "mov edx, r12d", "model": "claude-opus-5-6"}]}
   - {"name": "protection", "type": "int32_t", "doc": "Protection bits of the mapping.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19e19", "insn": "mov r15d, ecx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19e9d", "insn": "mov ecx, r15d", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19e9d", "insn": "mov ecx, r15d", "model": "claude-opus-5-6"}]}
   - {"name": "flags", "type": "int32_t", "doc": "Flags of the mapping. They must be below 0x1000000.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19e16", "insn": "mov ebx, r8d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19e47", "insn": "cmp ebx, 0x1000000", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19e47", "insn": "cmp ebx, 0x1000000", "model": "claude-opus-5-6"}]}
   - {"name": "offset", "type": "int64_t", "doc": "Start of the memory in direct memory, as sceKernelAllocateDirectMemory stores it.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19e12", "insn": "mov [rbp-0x30], r9", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19e12", "insn": "mov [rbp-0x30], r9", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19e12", "insn": "mov [rbp-0x30], r9", "model": "claude-opus-5-6"}]}

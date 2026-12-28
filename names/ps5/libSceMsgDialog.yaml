@@ -40,7 +40,9 @@ functions:
   returns_doc: "0 on success. A negative error code on failure."
   errors:
   - {"code": "0x80b8000b", "text": "The dialog is not running."}
-  - {"code": "0x80b80003", "text": "sceMsgDialogInitialize was not called."}
+  - {"code": "0x80b80003", "text": "The library is not initialized: sceMsgDialogInitialize did not succeed, or sceMsgDialogTerminate was called after it."}
+  - {"code": "0x80B8000C", "text": "The program already asked to close this dialog."}
+  - {"code": "0x80B8000E", "text": "The client of the dialog has no shared data."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xa5b", "insn": "mov ebx, eax", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xa58", "insn": "call qword ptr [rax+0x18]", "model": "claude-opus-5-6"}
@@ -71,13 +73,14 @@ functions:
   doc: "Sets the value of the progress bar in a running dialog."
   params:
   - {"name": "bar", "type": "int32_t", "doc": "Progress bar to change. Only 0 is valid.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xbe1", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xbe1", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xbe1", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}]}
-  - {"name": "percent", "type": "uint32_t", "doc": "New value of the progress bar. sceMsgDialogProgressBarInc limits the value to 100, but this function does not check it.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xbe4", "insn": "mov ebx, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xbe4", "insn": "mov ebx, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xbe4", "insn": "mov ebx, esi", "model": "claude-opus-5-6"}]}
+  - {"name": "percent", "type": "uint32_t", "doc": "New value of the progress bar. The function sends only the low 8 bits to the dialog. sceMsgDialogProgressBarInc limits the value to 100, but this function does not check it.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xbe4", "insn": "mov ebx, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xbe4", "insn": "mov ebx, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xbe4", "insn": "mov ebx, esi", "model": "claude-opus-5-6"}]}
   arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xbe4", "insn": "mov ebx, esi", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative error code on failure."
   errors:
   - {"code": "0x80b8000b", "text": "The dialog is not running."}
   - {"code": "0x80b8000f", "text": "The dialog has no progress bar."}
   - {"code": "0x80b8000a", "text": "bar is not 0."}
+  - {"code": "0x80B8000E", "text": "The client of the dialog has no shared data."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xc39", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xc7b", "insn": "call send_progress_value", "model": "claude-opus-5-6"}
@@ -95,6 +98,7 @@ functions:
   - {"code": "0x80b8000b", "text": "The dialog is not running."}
   - {"code": "0x80b8000f", "text": "The dialog has no progress bar."}
   - {"code": "0x80b8000a", "text": "bar is not 0."}
+  - {"code": "0x80B8000E", "text": "The client of the dialog has no shared data."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xb69", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xbac", "insn": "cmp ebx, 0x64", "model": "claude-opus-5-6"}
@@ -112,6 +116,8 @@ functions:
   - {"code": "0x80b8000a", "text": "The 0x20 bytes from +0xc of result are not all 0."}
   - {"code": "0x80b80003", "text": "sceMsgDialogInitialize was not called."}
   - {"code": "0x80b80005", "text": "The dialog is not finished."}
+  - {"code": "0x80B8000E", "text": "The client of the dialog has no shared data. The function also writes this error to +0x4 of result."}
+  - {"code": "0x80B80007", "text": "The dialog gave no result. The function also writes this error to +0x4 of result."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0x94e", "insn": "mov r14d, [rbx+4]", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0x92f", "insn": "call txNJzxX6yrA", "model": "claude-opus-5-6"}
@@ -119,7 +125,7 @@ functions:
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0x8e6", "insn": "mov r14d, 0x80b80005", "model": "claude-opus-5-6"}
 - function: "sceMsgDialogProgressBarSetMsg"
   returns: "int32_t"
-  doc: "Changes the message of a progress bar in a running dialog. When the program was built with an SDK before 1.70, the function does nothing and returns 0."
+  doc: "Changes the message of a progress bar in a running dialog. When the program was built with an SDK before 1.70, or when the function cannot read the SDK version, the function only checks that the dialog is running, that it has a progress bar and that bar is 0. It then returns 0 and does not change the message."
   params:
   - {"name": "bar", "type": "int32_t", "doc": "Progress bar to change. Only 0 is valid.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xcad", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xcad", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xcad", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}]}
   - {"name": "message", "type": "const char *", "doc": "New message, shorter than 0x2000 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xcb0", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xcb0", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xcb0", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
@@ -132,9 +138,9 @@ functions:
   - {"code": "0x80b8000e", "text": "The library has no shared memory for the message."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xd1c", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xd6d", "insn": "cmp dword ptr [rbp-0x30], 0x1700000", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xdfa", "insn": "mov r15d, eax", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xdfa", "insn": "mov r15d, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xd6d", "insn": "cmp dword ptr [rbp-0x30], 0x1700000", "model": "claude-opus-5-6"}
 - function: "sceMsgDialogOpen"
   returns: "int32_t"
   doc: "Opens a message dialog. The function checks and copies the parameters, and then asks the system to show the dialog. A system message of type 1, 2, 5 or 6 needs a user who is logged in."
