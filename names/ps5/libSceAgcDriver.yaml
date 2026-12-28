@@ -213,16 +213,16 @@ functions:
   errors:
   - {"code": "0x8A6D0109", "text": "count is 0."}
   - {"code": "0x8A6D0105", "text": "The mutex of the queue cannot be locked."}
-  - {"code": "0x8A6D0106", "text": "The kernel refuses the command buffers."}
-  - {"code": "0x8A6D0100", "text": "The kernel refuses to submit to the queue, and the status of the refusal is not 0x5c."}
-  - {"code": "0x8A6D0101", "text": "The kernel refuses to submit to the queue, and the status of the refusal is 0x5c."}
-  - {"code": "0x8A6D0102", "text": "The kernel refuses the default state that the first submission sends, and the status of the refusal is not 0x5c."}
-  - {"code": "0x8A6D0103", "text": "The kernel refuses the default state that the first submission sends, and the status of the refusal is 0x5c."}
+  - {"code": "0x8A6D0106", "text": "In submit mode 1, the kernel refuses the command buffers."}
+  - {"code": "0x8A6D0100", "text": "In a submit mode other than 1, the kernel refuses to submit to the queue, and the status of the refusal is not 0x5c."}
+  - {"code": "0x8A6D0101", "text": "In a submit mode other than 1, the kernel refuses to submit to the queue, and the status of the refusal is 0x5c."}
+  - {"code": "0x8A6D0102", "text": "In a submit mode other than 1, the kernel refuses the default state, and the status of the refusal is not 0x5c. The driver sends the default state with the first submission and with the first one after a suspend point."}
+  - {"code": "0x8A6D0103", "text": "In a submit mode other than 1, the kernel refuses the default state, and the status of the refusal is 0x5c. The driver sends the default state with the first submission and with the first one after a suspend point."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x4ce4", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x4c82", "insn": "call qword ptr [rcx+rax+0x58]", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x4ce4", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
-  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x4c82", "insn": "call qword ptr [rcx+rax+0x58]", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x4d30", "insn": "ud2", "model": "claude-opus-5-6"}
 - function: "sceAgcDriverSubmitDcb"
   returns: "int32_t"
   doc: "Submits one draw command buffer to the graphics queue. The function calls sceAgcDriverSubmitCommandBuffer with the graphics queue of the library."
