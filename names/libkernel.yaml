@@ -2393,6 +2393,20 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13d3e", "insn": "add eax, 0x80020000", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13d35", "insn": "call pthread_rwlock_init", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13d3e", "insn": "add eax, 0x80020000", "model": "claude-opus-5-6"}
+- function: "scePthreadBarrierWait"
+  returns: "int32_t"
+  doc: "Waits at a barrier until enough threads have come. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "barrier", "type": "pthread_barrier_t *", "doc": "Barrier.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13624", "insn": "call barrier_wait_for_sce", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13624", "insn": "call barrier_wait_for_sce", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13624", "insn": "call barrier_wait_for_sce", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13624", "insn": "call barrier_wait_for_sce", "model": "claude-opus-5-6"}]}
+  returns_doc: "-1 for the thread that comes last, and 0 for the other threads. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80020016", "text": "barrier or *barrier is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13629", "insn": "lea ecx, [rax+1]", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13624", "insn": "call barrier_wait_for_sce", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13629", "insn": "lea ecx, [rax+1]", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x45f6", "insn": "mov r14d, 0x16", "model": "claude-opus-5-6"}
 
 constants:
 - set: "clockid_t"
