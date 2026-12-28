@@ -3361,3 +3361,18 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d819", "insn": "mov dword ptr [rbp-0x30], 0x1fffc", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d85a", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d7f2", "insn": "mov ebx, 0x80020016", "model": "claude-opus-5-6"}
+- function: "scePthreadGetcpuclockid"
+  returns: "int32_t"
+  doc: "Gets the number of the clock for the processor time of a thread. The library writes 14 for each thread that is not NULL. In FreeBSD, 14 is CLOCK_THREAD_CPUTIME_ID, the clock of the thread that reads it. The function calls pthread_getcpuclockid with its arguments unchanged. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "thread", "type": "void *", "doc": "Thread.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13f84", "insn": "call pthread_getcpuclockid", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13f84", "insn": "call pthread_getcpuclockid", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13f84", "insn": "call pthread_getcpuclockid", "model": "claude-opus-5-6"}]}
+  - {"name": "clock_id", "type": "clockid_t *", "doc": "Receives the number of the clock.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13f84", "insn": "call pthread_getcpuclockid", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13f84", "insn": "call pthread_getcpuclockid", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13f84", "insn": "call pthread_getcpuclockid", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13f84", "insn": "call pthread_getcpuclockid", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  errors:
+  - {"code": "0x80020016", "text": "thread is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13f95", "insn": "ret", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13f84", "insn": "call pthread_getcpuclockid", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13f8f", "insn": "test eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13f84", "insn": "call pthread_getcpuclockid", "model": "claude-opus-5-6"}
