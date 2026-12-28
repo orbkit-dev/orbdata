@@ -2849,6 +2849,21 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x234b8", "insn": "call wait_sema_syscall", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x234d9", "insn": "test ecx, ecx", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x234d3", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
+- function: "scePthreadRwlockTrywrlock"
+  returns: "int32_t"
+  doc: "Locks a read-write lock for writing if this is possible at once, and does not wait. When *rwlock is NULL, the function creates the lock first. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "rwlock", "type": "void **", "doc": "Lock.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13e54", "insn": "call rwlock_trywrlock_for_sce", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13e54", "insn": "call rwlock_trywrlock_for_sce", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13e54", "insn": "call rwlock_trywrlock_for_sce", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13e54", "insn": "call rwlock_trywrlock_for_sce", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  errors:
+  - {"code": "0x80020010", "text": "A reader or a writer holds the lock."}
+  - {"code": "0x80020016", "text": "*rwlock is 1: the lock is already destroyed."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13e59", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13e54", "insn": "call rwlock_trywrlock_for_sce", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13e59", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0xad0a", "insn": "mov eax, 0x16", "model": "claude-opus-5-6"}
 
 constants:
 - set: "clockid_t"
