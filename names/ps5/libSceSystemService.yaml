@@ -225,3 +225,18 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4ddc", "insn": "call sceLncUtilLaunchApp", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4e26", "insn": "lea rdi, [0x395c5]", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4e21", "insn": "mov ebx, 0x816b0010", "model": "claude-opus-5-6"}
+- function: "sceSystemServiceKillApp"
+  returns: "int32_t"
+  doc: "Ends an application. The function calls sceLncUtilKillApp, which sends the request to the launch service and waits for the result. On an error the function also prints a message."
+  params:
+  - {"name": "app_id", "type": "int32_t", "doc": "ID of the application.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4e76", "insn": "call sceLncUtilKillApp", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4e76", "insn": "call sceLncUtilKillApp", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4e76", "insn": "call sceLncUtilKillApp", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4e76", "insn": "call sceLncUtilKillApp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure."
+  errors:
+  - {"code": "0x80940001", "text": "The launch library (LncUtil) of this image is not initialized."}
+  - {"code": "0x80A10009", "text": "sceLncUtilKillApp gave the error 0x80940004: there is no information about the application."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4eb0", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4e76", "insn": "call sceLncUtilKillApp", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4eb0", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4e80", "insn": "mov ebx, 0x80a10009", "model": "claude-opus-5-6"}
