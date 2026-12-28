@@ -130,3 +130,18 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x6a94", "insn": "call ioctl_get_hs_offchip_param", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x6aa7", "insn": "ret", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x6a9e", "insn": "mov eax, 0x8a6dffff", "model": "claude-opus-5-6"}
+- function: "sceAgcDriverGetReservedDmemForAgc"
+  returns: "int32_t"
+  doc: "Gets the address and the size of one part of the memory that the driver reserves, the part with the index 5. When the driver has no table of the parts, both values are 0."
+  params:
+  - {"name": "address", "type": "uint64_t *", "doc": "Receives the address.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0xa0d", "insn": "mov [rdi], rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0xa0d", "insn": "mov [rdi], rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0xa0d", "insn": "mov [rdi], rdx", "model": "claude-opus-5-6"}]}
+  - {"name": "size", "type": "uint32_t *", "doc": "Receives the size.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0xa1a", "insn": "mov [rsi], ecx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0xa1a", "insn": "mov [rsi], ecx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0xa1a", "insn": "mov [rsi], ecx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x9d0", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success, or 0x8A6D0003."
+  errors:
+  - {"code": "0x8A6D0003", "text": "address or size is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0xa1c", "insn": "ret", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0xa0d", "insn": "mov [rdi], rdx", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0xa1c", "insn": "ret", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x9d3", "insn": "mov eax, 0x8a6d0003", "model": "claude-opus-5-6"}
