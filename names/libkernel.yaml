@@ -2443,6 +2443,20 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14ceb", "insn": "call gettimeofday", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14d04", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14cf6", "insn": "mov eax, 0x8002000e", "model": "claude-opus-5-6"}
+- function: "scePthreadCondDestroy"
+  returns: "int32_t"
+  doc: "Destroys the condition variable *cond and frees its memory. If *cond was never initialized, the function does nothing and returns 0. The function converts a failure to an SCE error code."
+  params:
+  - {"name": "cond", "type": "pthread_cond_t *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13844", "insn": "call cond_destroy_for_sce", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13844", "insn": "call cond_destroy_for_sce", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13844", "insn": "call cond_destroy_for_sce", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80020016", "text": "The condition variable is already destroyed."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1384f", "insn": "test eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13844", "insn": "call cond_destroy_for_sce", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13849", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x4dfd", "insn": "mov r14d, 0x16", "model": "claude-opus-5-6"}
 
 constants:
 - set: "clockid_t"
