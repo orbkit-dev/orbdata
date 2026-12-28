@@ -2904,6 +2904,19 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1bc19", "insn": "movzx eax, ax", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1bc23", "insn": "cmp eax, 0x192", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1bc19", "insn": "movzx eax, ax", "model": "claude-opus-5-6"}
+- function: "sceKernelGetPrtAperture"
+  returns: "int32_t"
+  doc: "Gets the address range of one aperture for partially resident textures (PRT). On failure the function writes neither of the two results. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "index", "type": "int32_t", "doc": "Number of the aperture.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17539", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17539", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17539", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "address", "type": "void **", "doc": "Receives the start address.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17536", "insn": "mov r15, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1758e", "insn": "mov [r15], rax", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1758e", "insn": "mov [r15], rax", "model": "claude-opus-5-6"}]}
+  - {"name": "size", "type": "size_t *", "doc": "Receives the size in bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17549", "insn": "mov r14, rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17595", "insn": "mov [r14], rax", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17595", "insn": "mov [r14], rax", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17549", "insn": "mov r14, rdx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x175b6", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17580", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x175a1", "insn": "lea ebx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
 
 constants:
 - set: "clockid_t"
