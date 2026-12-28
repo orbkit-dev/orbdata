@@ -1,0 +1,622 @@
+# Names and types for libSceUsbd. WRITTEN BY A PERSON. ⚠ It holds no measurements — those are
+# measured/'s, libSceUsbd/ of its platform, and `atlas-cli check` refuses this file the moment it contradicts one.
+schema: "orbatlas-names/1"
+library: "libSceUsbd"
+
+functions:
+- function: "sceUsbdOpen"
+  returns: "int32_t"
+  doc: "Opens a device. The handle holds a reference to the device."
+  params:
+  - {"name": "device", "type": "void *", "doc": "Device from sceUsbdGetDeviceList.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4d4", "insn": "call libusb_open", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4d4", "insn": "call libusb_open", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4d4", "insn": "call libusb_open", "model": "claude-opus-5-6"}]}
+  - {"name": "handle", "type": "void **", "doc": "Receives the handle. The function sets it to NULL before it opens the device, so it is NULL when the open fails. When device is NULL, the function does not write it.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4d4", "insn": "call libusb_open", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4d4", "insn": "call libusb_open", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x25e2", "insn": "mov qword ptr [r14], 0", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4d4", "insn": "call libusb_open", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure. The function that opens the device can also give other SCE_USBD_ERROR codes."
+  errors:
+  - {"code": "0x80240002", "text": "device or handle is NULL."}
+  - {"code": "0x80240006", "text": "The device is open already."}
+  - {"code": "0x8024000B", "text": "There is no memory for the transfers of the device."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4d4", "insn": "call libusb_open", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4d4", "insn": "call libusb_open", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4d4", "insn": "call libusb_open", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2610", "insn": "call fn_68d0", "model": "claude-opus-5-6"}
+- function: "sceUsbdGetDevice"
+  returns: "void *"
+  doc: "Returns the device that a handle belongs to. The reference count of the device does not change."
+  params:
+  - {"name": "handle", "type": "void *", "doc": "Handle from sceUsbdOpen or sceUsbdOpenDeviceWithVidPid.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x510", "insn": "jmp fn_2920", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x510", "insn": "jmp fn_2920", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x510", "insn": "jmp fn_2920", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x510", "insn": "jmp fn_2920", "model": "claude-opus-5-6"}]}
+  returns_doc: "Device. NULL when handle is NULL."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2925", "insn": "mov rax, [rdi+0x60]", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2925", "insn": "mov rax, [rdi+0x60]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2925", "insn": "mov rax, [rdi+0x60]", "model": "claude-opus-5-6"}
+- function: "sceUsbdGetBusNumber"
+  returns: "uint8_t"
+  doc: "Returns the number of the bus that a device is connected to."
+  params:
+  - {"name": "device", "type": "void *", "doc": "Device from sceUsbdGetDeviceList.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x420", "insn": "jmp fn_2310", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x420", "insn": "jmp fn_2310", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x420", "insn": "jmp fn_2310", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x420", "insn": "jmp fn_2310", "model": "claude-opus-5-6"}]}
+  returns_doc: "Number of the bus. 0 when device is NULL."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x420", "insn": "jmp fn_2310", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x420", "insn": "jmp fn_2310", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x420", "insn": "jmp fn_2310", "model": "claude-opus-5-6"}
+- function: "sceUsbdGetDeviceAddress"
+  returns: "uint8_t"
+  doc: "Returns the address of a device on its bus."
+  params:
+  - {"name": "device", "type": "void *", "doc": "Device from sceUsbdGetDeviceList.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x430", "insn": "jmp fn_2330", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x430", "insn": "jmp fn_2330", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x430", "insn": "jmp fn_2330", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x430", "insn": "jmp fn_2330", "model": "claude-opus-5-6"}]}
+  returns_doc: "Address of the device. 0 when device is NULL."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x430", "insn": "jmp fn_2330", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x430", "insn": "jmp fn_2330", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x430", "insn": "jmp fn_2330", "model": "claude-opus-5-6"}
+- function: "sceUsbdCancelTransfer"
+  returns: "int32_t"
+  doc: "Cancels a transfer that is queued or in progress. The function sets the status of the transfer to 3. It also does this when the transfer was not submitted or has ended already, and then returns 0x80240005."
+  params:
+  - {"name": "transfer", "type": "void *", "doc": "Transfer from sceUsbdAllocTransfer.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x3171", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x3171", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x3171", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x7d4", "insn": "call libusb_cancel_transfer", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80240002", "text": "transfer is NULL."}
+  - {"code": "0x80240005", "text": "The handle of the transfer is NULL, or the transfer is not queued and not in progress."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x7d4", "insn": "call libusb_cancel_transfer", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x7d4", "insn": "call libusb_cancel_transfer", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x31f8", "insn": "mov r15d, 0xfffffffb", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x324c", "insn": "mov dword ptr [rbx+0x10], 3", "model": "claude-opus-5-6"}
+- function: "sceUsbdSubmitTransfer"
+  returns: "int32_t"
+  doc: "Queues a transfer and starts it when the endpoint is free. The function does not wait for the end of the transfer. The library calls the callback of the transfer when it completes. A failure to start does not change the result of this function: the transfer then ends with status 1."
+  params:
+  - {"name": "transfer", "type": "void *", "doc": "Transfer from sceUsbdAllocTransfer.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x3354", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x3354", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x3354", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x7b4", "insn": "call libusb_submit_transfer", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80240002", "text": "transfer is NULL, its handle is NULL, bits 4 to 6 of its endpoint address are not all 0, or the library finds no queue for the endpoint."}
+  - {"code": "0x80240006", "text": "The transfer is queued or in progress already, or it has ended and its callback has not run yet."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x7b4", "insn": "call libusb_submit_transfer", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x7b4", "insn": "call libusb_submit_transfer", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x347c", "insn": "mov [r13+0x38], r15", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x3429", "insn": "cmp qword ptr [rcx+8], 0", "model": "claude-opus-5-6"}
+- function: "sceUsbdFillControlTransfer"
+  returns: "void"
+  doc: "Fills a transfer for a control transfer: type 0 and endpoint 0. The size of the transfer is the length field of the setup packet plus 8, or 0 when buffer is NULL. The function does nothing when transfer is NULL."
+  params:
+  - {"name": "transfer", "type": "void *", "doc": "Transfer from sceUsbdAllocTransfer.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x840", "insn": "jmp fn_5d00", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x840", "insn": "jmp fn_5d00", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x840", "insn": "jmp fn_5d00", "model": "claude-opus-5-6"}]}
+  - {"name": "handle", "type": "void *", "doc": "Device handle, written at +0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d08", "insn": "mov [rdi], rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d08", "insn": "mov [rdi], rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d08", "insn": "mov [rdi], rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "buffer", "type": "void *", "doc": "Setup packet with the data after it, or NULL. The function writes it at +0x30.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d15", "insn": "mov [rdi+0x30], rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d15", "insn": "mov [rdi+0x30], rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d15", "insn": "mov [rdi+0x30], rdx", "model": "claude-opus-5-6"}]}
+  - {"name": "callback", "type": "void *", "doc": "Function that the library calls when the transfer completes. The function writes it at +0x20.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d2d", "insn": "mov [rdi+0x20], rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d2d", "insn": "mov [rdi+0x20], rcx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d2d", "insn": "mov [rdi+0x20], rcx", "model": "claude-opus-5-6"}]}
+  - {"name": "user_data", "type": "void *", "doc": "Value for the callback. The function writes it at +0x28.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d29", "insn": "mov [rdi+0x28], r8", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d29", "insn": "mov [rdi+0x28], r8", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d29", "insn": "mov [rdi+0x28], r8", "model": "claude-opus-5-6"}]}
+  - {"name": "timeout", "type": "uint32_t", "doc": "Time limit of the transfer, written at +0xc. In FreeBSD, the unit is milliseconds.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d11", "insn": "mov [rdi+0xc], r9d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d11", "insn": "mov [rdi+0xc], r9d", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d11", "insn": "mov [rdi+0xc], r9d", "model": "claude-opus-5-6"}]}
+  arity: {"value": 6, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x840", "insn": "jmp fn_5d00", "model": "claude-opus-5-6"}]}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x840", "insn": "jmp fn_5d00", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d1f", "insn": "add eax, 8", "model": "claude-opus-5-6"}
+- function: "sceUsbdGetDeviceList"
+  returns: "int64_t"
+  doc: "Makes a list of the USB devices. Each device in the list has one reference. Free the list with sceUsbdFreeDeviceList."
+  params:
+  - {"name": "list", "type": "void ***", "doc": "Receives an array of devices. A NULL entry ends the array.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x3f9", "insn": "call libusb_get_device_list", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x3f9", "insn": "call libusb_get_device_list", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x3f9", "insn": "call libusb_get_device_list", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x3f9", "insn": "call libusb_get_device_list", "model": "claude-opus-5-6"}]}
+  returns_doc: "Number of devices. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80240002", "text": "list is NULL."}
+  - {"code": "0x80240005", "text": "The library is not initialized."}
+  - {"code": "0x8024000B", "text": "There is no memory."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x3f9", "insn": "call libusb_get_device_list", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x3f9", "insn": "call libusb_get_device_list", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x3f9", "insn": "call libusb_get_device_list", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x204e", "insn": "mov rbx, 0xfffffffffffffff5", "model": "claude-opus-5-6"}
+- function: "sceUsbdFillBulkTransfer"
+  returns: "void"
+  doc: "Fills a transfer for a bulk transfer (type 2). The function does nothing when transfer is NULL."
+  params:
+  - {"name": "transfer", "type": "void *", "doc": "Transfer from sceUsbdAllocTransfer.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x850", "insn": "jmp fn_5d40", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x850", "insn": "jmp fn_5d40", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x850", "insn": "jmp fn_5d40", "model": "claude-opus-5-6"}]}
+  - {"name": "handle", "type": "void *", "doc": "Device handle, written at +0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d4e", "insn": "mov [rdi], rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d4e", "insn": "mov [rdi], rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d4e", "insn": "mov [rdi], rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "endpoint", "type": "uint8_t", "doc": "Address of the endpoint, written at +9.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d51", "insn": "mov [rdi+9], dl", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d51", "insn": "mov [rdi+9], dl", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d51", "insn": "mov [rdi+9], dl", "model": "claude-opus-5-6"}]}
+  - {"name": "buffer", "type": "void *", "doc": "Data buffer, written at +0x30.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d5b", "insn": "mov [rdi+0x30], rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d5b", "insn": "mov [rdi+0x30], rcx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d5b", "insn": "mov [rdi+0x30], rcx", "model": "claude-opus-5-6"}]}
+  - {"name": "length", "type": "int32_t", "doc": "Size of the data in bytes, written at +0x14.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d5f", "insn": "mov [rdi+0x14], r8d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d5f", "insn": "mov [rdi+0x14], r8d", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d5f", "insn": "mov [rdi+0x14], r8d", "model": "claude-opus-5-6"}]}
+  - {"name": "callback", "type": "void *", "doc": "Function that the library calls when the transfer completes. The function writes it at +0x20.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d67", "insn": "mov [rdi+0x20], r9", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d67", "insn": "mov [rdi+0x20], r9", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d67", "insn": "mov [rdi+0x20], r9", "model": "claude-opus-5-6"}]}
+  - {"name": "user_data", "type": "void *", "doc": "Value for the callback. The function writes it at +0x28.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d63", "insn": "mov [rdi+0x28], r10", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d63", "insn": "mov [rdi+0x28], r10", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d63", "insn": "mov [rdi+0x28], r10", "model": "claude-opus-5-6"}]}
+  - {"name": "timeout", "type": "uint32_t", "doc": "Time limit of the transfer, written at +0xc. In FreeBSD, the unit is milliseconds.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d58", "insn": "mov [rdi+0xc], eax", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d58", "insn": "mov [rdi+0xc], eax", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d58", "insn": "mov [rdi+0xc], eax", "model": "claude-opus-5-6"}]}
+  arity: {"value": 8, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x850", "insn": "jmp fn_5d40", "model": "claude-opus-5-6"}]}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x850", "insn": "jmp fn_5d40", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d54", "insn": "mov byte ptr [rdi+0xa], 2", "model": "claude-opus-5-6"}
+- function: "sceUsbdFillControlSetup"
+  returns: "void"
+  doc: "Writes the 8-byte setup packet of a control transfer. The function does nothing when setup is NULL."
+  params:
+  - {"name": "setup", "type": "void *", "doc": "Receives the setup packet.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x830", "insn": "jmp fn_5ce0", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x830", "insn": "jmp fn_5ce0", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x830", "insn": "jmp fn_5ce0", "model": "claude-opus-5-6"}]}
+  - {"name": "request_type", "type": "uint8_t", "doc": "Request type, written at +0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5ce5", "insn": "mov [rdi], sil", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5ce5", "insn": "mov [rdi], sil", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5ce5", "insn": "mov [rdi], sil", "model": "claude-opus-5-6"}]}
+  - {"name": "request", "type": "uint8_t", "doc": "Request number, written at +1.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5ce8", "insn": "mov [rdi+1], dl", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5ce8", "insn": "mov [rdi+1], dl", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5ce8", "insn": "mov [rdi+1], dl", "model": "claude-opus-5-6"}]}
+  - {"name": "value", "type": "uint16_t", "doc": "Value of the request, written at +2.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5ceb", "insn": "mov [rdi+2], cx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5ceb", "insn": "mov [rdi+2], cx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5ceb", "insn": "mov [rdi+2], cx", "model": "claude-opus-5-6"}]}
+  - {"name": "index", "type": "uint16_t", "doc": "Index of the request, written at +4.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5cef", "insn": "mov [rdi+4], r8w", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5cef", "insn": "mov [rdi+4], r8w", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5cef", "insn": "mov [rdi+4], r8w", "model": "claude-opus-5-6"}]}
+  - {"name": "length", "type": "uint16_t", "doc": "Size of the data after the setup packet in bytes, written at +6.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5cf4", "insn": "mov [rdi+6], r9w", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5cf4", "insn": "mov [rdi+6], r9w", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5cf4", "insn": "mov [rdi+6], r9w", "model": "claude-opus-5-6"}]}
+  arity: {"value": 6, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x830", "insn": "jmp fn_5ce0", "model": "claude-opus-5-6"}]}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x830", "insn": "jmp fn_5ce0", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x830", "insn": "jmp fn_5ce0", "model": "claude-opus-5-6"}
+- function: "sceUsbdFillInterruptTransfer"
+  returns: "void"
+  doc: "Fills a transfer for an interrupt transfer (type 3). The function does nothing when transfer is NULL."
+  params:
+  - {"name": "transfer", "type": "void *", "doc": "Transfer from sceUsbdAllocTransfer.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x860", "insn": "jmp fn_5d70", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x860", "insn": "jmp fn_5d70", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x860", "insn": "jmp fn_5d70", "model": "claude-opus-5-6"}]}
+  - {"name": "handle", "type": "void *", "doc": "Device handle, written at +0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d7e", "insn": "mov [rdi], rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d7e", "insn": "mov [rdi], rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d7e", "insn": "mov [rdi], rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "endpoint", "type": "uint8_t", "doc": "Address of the endpoint, written at +9.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d81", "insn": "mov [rdi+9], dl", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d81", "insn": "mov [rdi+9], dl", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d81", "insn": "mov [rdi+9], dl", "model": "claude-opus-5-6"}]}
+  - {"name": "buffer", "type": "void *", "doc": "Data buffer, written at +0x30.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d8b", "insn": "mov [rdi+0x30], rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d8b", "insn": "mov [rdi+0x30], rcx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d8b", "insn": "mov [rdi+0x30], rcx", "model": "claude-opus-5-6"}]}
+  - {"name": "length", "type": "int32_t", "doc": "Size of the data in bytes, written at +0x14.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d8f", "insn": "mov [rdi+0x14], r8d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d8f", "insn": "mov [rdi+0x14], r8d", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d8f", "insn": "mov [rdi+0x14], r8d", "model": "claude-opus-5-6"}]}
+  - {"name": "callback", "type": "void *", "doc": "Function that the library calls when the transfer completes. The function writes it at +0x20.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d97", "insn": "mov [rdi+0x20], r9", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d97", "insn": "mov [rdi+0x20], r9", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d97", "insn": "mov [rdi+0x20], r9", "model": "claude-opus-5-6"}]}
+  - {"name": "user_data", "type": "void *", "doc": "Value for the callback. The function writes it at +0x28.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d93", "insn": "mov [rdi+0x28], r10", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d93", "insn": "mov [rdi+0x28], r10", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d93", "insn": "mov [rdi+0x28], r10", "model": "claude-opus-5-6"}]}
+  - {"name": "timeout", "type": "uint32_t", "doc": "Time limit of the transfer, written at +0xc. In FreeBSD, the unit is milliseconds.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d88", "insn": "mov [rdi+0xc], eax", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d88", "insn": "mov [rdi+0xc], eax", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d88", "insn": "mov [rdi+0xc], eax", "model": "claude-opus-5-6"}]}
+  arity: {"value": 8, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x860", "insn": "jmp fn_5d70", "model": "claude-opus-5-6"}]}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x860", "insn": "jmp fn_5d70", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5d84", "insn": "mov byte ptr [rdi+0xa], 3", "model": "claude-opus-5-6"}
+- function: "sceUsbdFillIsoTransfer"
+  returns: "void"
+  doc: "Fills a transfer for an isochronous transfer (type 1). The function does not set the lengths of the packets: use sceUsbdSetIsoPacketLengths. The function does nothing when transfer is NULL."
+  params:
+  - {"name": "transfer", "type": "void *", "doc": "Transfer from sceUsbdAllocTransfer.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x870", "insn": "jmp fn_5da0", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x870", "insn": "jmp fn_5da0", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x870", "insn": "jmp fn_5da0", "model": "claude-opus-5-6"}]}
+  - {"name": "handle", "type": "void *", "doc": "Device handle, written at +0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5db3", "insn": "mov [rdi], rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5db3", "insn": "mov [rdi], rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5db3", "insn": "mov [rdi], rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "endpoint", "type": "uint8_t", "doc": "Address of the endpoint, written at +9.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5db6", "insn": "mov [rdi+9], dl", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5db6", "insn": "mov [rdi+9], dl", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5db6", "insn": "mov [rdi+9], dl", "model": "claude-opus-5-6"}]}
+  - {"name": "buffer", "type": "void *", "doc": "Data buffer, written at +0x30.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5dc0", "insn": "mov [rdi+0x30], rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5dc0", "insn": "mov [rdi+0x30], rcx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5dc0", "insn": "mov [rdi+0x30], rcx", "model": "claude-opus-5-6"}]}
+  - {"name": "length", "type": "int32_t", "doc": "Size of the data in bytes, written at +0x14.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5dc4", "insn": "mov [rdi+0x14], r8d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5dc4", "insn": "mov [rdi+0x14], r8d", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5dc4", "insn": "mov [rdi+0x14], r8d", "model": "claude-opus-5-6"}]}
+  - {"name": "iso_packets", "type": "int32_t", "doc": "Number of isochronous packets, written at +0x38.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5dc8", "insn": "mov [rdi+0x38], r9d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5dc8", "insn": "mov [rdi+0x38], r9d", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5dc8", "insn": "mov [rdi+0x38], r9d", "model": "claude-opus-5-6"}]}
+  - {"name": "callback", "type": "void *", "doc": "Function that the library calls when the transfer completes. The function writes it at +0x20.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5dd0", "insn": "mov [rdi+0x20], r11", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5dd0", "insn": "mov [rdi+0x20], r11", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5dd0", "insn": "mov [rdi+0x20], r11", "model": "claude-opus-5-6"}]}
+  - {"name": "user_data", "type": "void *", "doc": "Value for the callback. The function writes it at +0x28.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5dcc", "insn": "mov [rdi+0x28], r10", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5dcc", "insn": "mov [rdi+0x28], r10", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5dcc", "insn": "mov [rdi+0x28], r10", "model": "claude-opus-5-6"}]}
+  - {"name": "timeout", "type": "uint32_t", "doc": "Time limit of the transfer, written at +0xc. In FreeBSD, the unit is milliseconds.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5dbd", "insn": "mov [rdi+0xc], eax", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5dbd", "insn": "mov [rdi+0xc], eax", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5dbd", "insn": "mov [rdi+0xc], eax", "model": "claude-opus-5-6"}]}
+  arity: {"value": 9, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x870", "insn": "jmp fn_5da0", "model": "claude-opus-5-6"}]}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x870", "insn": "jmp fn_5da0", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5db9", "insn": "mov byte ptr [rdi+0xa], 1", "model": "claude-opus-5-6"}
+- function: "sceUsbdControlTransferGetSetup"
+  returns: "void *"
+  doc: "Returns the setup packet of a control transfer, which is the start of its data buffer."
+  params:
+  - {"name": "transfer", "type": "void *", "doc": "Transfer from sceUsbdAllocTransfer.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x820", "insn": "jmp fn_5cd0", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x820", "insn": "jmp fn_5cd0", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x820", "insn": "jmp fn_5cd0", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x820", "insn": "jmp fn_5cd0", "model": "claude-opus-5-6"}]}
+  returns_doc: "Setup packet. NULL when transfer is NULL or has no data buffer."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5cd5", "insn": "mov rax, [rdi+0x30]", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5cd5", "insn": "mov rax, [rdi+0x30]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5cd5", "insn": "mov rax, [rdi+0x30]", "model": "claude-opus-5-6"}
+- function: "sceUsbdAllocTransfer"
+  returns: "void *"
+  doc: "Allocates a transfer, fills it with zeros and writes iso_packets at +0x38. The memory has place for the given number of isochronous packets."
+  params:
+  - {"name": "iso_packets", "type": "int32_t", "doc": "Number of isochronous packets, 0 to 256. 0 for the other transfer types.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2ff9", "insn": "cmp edi, 0x100", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2ff9", "insn": "cmp edi, 0x100", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2ff9", "insn": "cmp edi, 0x100", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x790", "insn": "jmp fn_2fe0", "model": "claude-opus-5-6"}]}
+  returns_doc: "Transfer. NULL when the library is not initialized, iso_packets is not in the range, or there is no memory."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x3031", "insn": "add rax, 0x28", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x3031", "insn": "add rax, 0x28", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x302d", "insn": "mov [rbx+0x60], r15d", "model": "claude-opus-5-6"}
+- function: "sceUsbdControlTransferGetData"
+  returns: "void *"
+  doc: "Returns the data of a control transfer, which starts after the 8 bytes of the setup packet."
+  params:
+  - {"name": "transfer", "type": "void *", "doc": "Transfer from sceUsbdAllocTransfer.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x810", "insn": "jmp fn_5cb0", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x810", "insn": "jmp fn_5cb0", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x810", "insn": "jmp fn_5cb0", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x810", "insn": "jmp fn_5cb0", "model": "claude-opus-5-6"}]}
+  returns_doc: "Start of the data. NULL when transfer is NULL or has no data buffer."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5cb9", "insn": "lea rax, [rcx+8]", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5cb9", "insn": "lea rax, [rcx+8]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5cb9", "insn": "lea rax, [rcx+8]", "model": "claude-opus-5-6"}
+- function: "sceUsbdGetIsoPacketBuffer"
+  returns: "void *"
+  doc: "Returns the start of the data of one isochronous packet. The function adds the lengths of all packets before it."
+  params:
+  - {"name": "transfer", "type": "void *", "doc": "Transfer from sceUsbdAllocTransfer.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x7f0", "insn": "jmp fn_5c10", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x7f0", "insn": "jmp fn_5c10", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x7f0", "insn": "jmp fn_5c10", "model": "claude-opus-5-6"}]}
+  - {"name": "packet", "type": "uint32_t", "doc": "Number of the packet, from 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5c1e", "insn": "cmp ecx, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5c1e", "insn": "cmp ecx, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5c1e", "insn": "cmp ecx, esi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x7f0", "insn": "jmp fn_5c10", "model": "claude-opus-5-6"}]}
+  returns_doc: "Address in the data buffer of the transfer. NULL when transfer is NULL, the transfer has no such packet, or it has no data buffer."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5c46", "insn": "add rax, rdx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5c46", "insn": "add rax, rdx", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5c46", "insn": "add rax, rdx", "model": "claude-opus-5-6"}
+- function: "sceUsbdInterruptTransfer"
+  returns: "int32_t"
+  doc: "Does an interrupt transfer and waits for its end. Bit 7 of the endpoint address gives the direction: in FreeBSD, 1 is from the device to the host."
+  params:
+  - {"name": "handle", "type": "void *", "doc": "Handle from sceUsbdOpen or sceUsbdOpenDeviceWithVidPid.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x8c4", "insn": "call libusb_interrupt_transfer", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x8c4", "insn": "call libusb_interrupt_transfer", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x8c4", "insn": "call libusb_interrupt_transfer", "model": "claude-opus-5-6"}]}
+  - {"name": "endpoint", "type": "uint8_t", "doc": "Address of the endpoint. It must not be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5bbf", "insn": "test r14b, r14b", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5bbf", "insn": "test r14b, r14b", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5bbf", "insn": "test r14b, r14b", "model": "claude-opus-5-6"}]}
+  - {"name": "data", "type": "void *", "doc": "Data buffer.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x8c4", "insn": "call libusb_interrupt_transfer", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x8c4", "insn": "call libusb_interrupt_transfer", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x8c4", "insn": "call libusb_interrupt_transfer", "model": "claude-opus-5-6"}]}
+  - {"name": "length", "type": "int32_t", "doc": "Size of the data in bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5bca", "insn": "test ebx, ebx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5bca", "insn": "test ebx, ebx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5bca", "insn": "test ebx, ebx", "model": "claude-opus-5-6"}]}
+  - {"name": "transferred", "type": "int32_t *", "doc": "Receives the number of bytes that were transferred.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x8c4", "insn": "call libusb_interrupt_transfer", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x8c4", "insn": "call libusb_interrupt_transfer", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x8c4", "insn": "call libusb_interrupt_transfer", "model": "claude-opus-5-6"}]}
+  - {"name": "timeout", "type": "uint32_t", "doc": "Time limit of the transfer. In FreeBSD, the unit is milliseconds.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x8c4", "insn": "call libusb_interrupt_transfer", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x8c4", "insn": "call libusb_interrupt_transfer", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x8c4", "insn": "call libusb_interrupt_transfer", "model": "claude-opus-5-6"}]}
+  arity: {"value": 6, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x8c4", "insn": "call libusb_interrupt_transfer", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80240002", "text": "endpoint is 0, length is negative, handle or transferred is NULL, data is NULL and length is not 0, bits 4 to 6 of endpoint are not all 0, or the library finds no queue for the endpoint."}
+  - {"code": "0x80240004", "text": "The device is not connected."}
+  - {"code": "0x80240007", "text": "The time limit is over."}
+  - {"code": "0x80240009", "text": "The endpoint is halted."}
+  - {"code": "0x8024000B", "text": "There is no memory for the transfer."}
+  - {"code": "0x802400FF", "text": "The transfer failed or was cancelled."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x8c4", "insn": "call libusb_interrupt_transfer", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x8c4", "insn": "call libusb_interrupt_transfer", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x8c4", "insn": "call libusb_interrupt_transfer", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x8c4", "insn": "call libusb_interrupt_transfer", "model": "claude-opus-5-6"}
+- function: "sceUsbdControlTransfer"
+  returns: "int32_t"
+  doc: "Does a control transfer and waits for its end."
+  params:
+  - {"name": "handle", "type": "void *", "doc": "Handle from sceUsbdOpen or sceUsbdOpenDeviceWithVidPid.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x88f", "insn": "call libusb_control_transfer", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x88f", "insn": "call libusb_control_transfer", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x88f", "insn": "call libusb_control_transfer", "model": "claude-opus-5-6"}]}
+  - {"name": "request_type", "type": "uint8_t", "doc": "Request type. Bit 7 gives the direction: in FreeBSD, 1 is from the device to the host.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x58d0", "insn": "mov [rbp-0x20], sil", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x58d0", "insn": "mov [rbp-0x20], sil", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x58d0", "insn": "mov [rbp-0x20], sil", "model": "claude-opus-5-6"}]}
+  - {"name": "request", "type": "uint8_t", "doc": "Request number.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x58d4", "insn": "mov [rbp-0x1f], dl", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x58d4", "insn": "mov [rbp-0x1f], dl", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x58d4", "insn": "mov [rbp-0x1f], dl", "model": "claude-opus-5-6"}]}
+  - {"name": "value", "type": "uint16_t", "doc": "Value of the request.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x58d7", "insn": "mov [rbp-0x1e], cx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x58d7", "insn": "mov [rbp-0x1e], cx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x58d7", "insn": "mov [rbp-0x1e], cx", "model": "claude-opus-5-6"}]}
+  - {"name": "index", "type": "uint16_t", "doc": "Index of the request.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x58db", "insn": "mov [rbp-0x1c], r8w", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x58db", "insn": "mov [rbp-0x1c], r8w", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x58db", "insn": "mov [rbp-0x1c], r8w", "model": "claude-opus-5-6"}]}
+  - {"name": "data", "type": "void *", "doc": "Data buffer.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x58bc", "insn": "test r9, r9", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x58bc", "insn": "test r9, r9", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x58bc", "insn": "test r9, r9", "model": "claude-opus-5-6"}]}
+  - {"name": "length", "type": "uint16_t", "doc": "Size of the data in bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x58f1", "insn": "mov [rbp-0x1a], bx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x58f1", "insn": "mov [rbp-0x1a], bx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x58f1", "insn": "mov [rbp-0x1a], bx", "model": "claude-opus-5-6"}]}
+  - {"name": "timeout", "type": "uint32_t", "doc": "Time limit. The library gives it to the function that sends the request, which does not use it.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x58c8", "insn": "mov r10d, [rbp+0x18]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x58c8", "insn": "mov r10d, [rbp+0x18]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x58c8", "insn": "mov r10d, [rbp+0x18]", "model": "claude-opus-5-6"}]}
+  arity: {"value": 8, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x88f", "insn": "call libusb_control_transfer", "model": "claude-opus-5-6"}]}
+  returns_doc: "Number of bytes that were transferred. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80240002", "text": "handle is NULL, or data is NULL and length is not 0."}
+  - {"code": "0x80240004", "text": "The transfer failed. The library gives this code for each failure of the request, also when the device refused it."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x88f", "insn": "call libusb_control_transfer", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x88f", "insn": "call libusb_control_transfer", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x88f", "insn": "call libusb_control_transfer", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x88f", "insn": "call libusb_control_transfer", "model": "claude-opus-5-6"}
+- function: "sceUsbdGetDescriptor"
+  returns: "int32_t"
+  doc: "Reads a descriptor from a device with a control transfer: request 6 (get descriptor)."
+  params:
+  - {"name": "handle", "type": "void *", "doc": "Handle from sceUsbdOpen or sceUsbdOpenDeviceWithVidPid.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x774", "insn": "call libusb_get_descriptor", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x774", "insn": "call libusb_get_descriptor", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x774", "insn": "call libusb_get_descriptor", "model": "claude-opus-5-6"}]}
+  - {"name": "type", "type": "uint8_t", "doc": "Type of the descriptor.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4c26", "insn": "movzx ecx, sil", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4c26", "insn": "movzx ecx, sil", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4c26", "insn": "movzx ecx, sil", "model": "claude-opus-5-6"}]}
+  - {"name": "index", "type": "uint8_t", "doc": "Number of the descriptor.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4c36", "insn": "movzx edx, dl", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4c36", "insn": "movzx edx, dl", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4c36", "insn": "movzx edx, dl", "model": "claude-opus-5-6"}]}
+  - {"name": "data", "type": "void *", "doc": "Receives the descriptor.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x774", "insn": "call libusb_get_descriptor", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x774", "insn": "call libusb_get_descriptor", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x774", "insn": "call libusb_get_descriptor", "model": "claude-opus-5-6"}]}
+  - {"name": "length", "type": "int32_t", "doc": "Size of data in bytes. The function uses 0xffff for larger values.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x774", "insn": "call libusb_get_descriptor", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x774", "insn": "call libusb_get_descriptor", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x774", "insn": "call libusb_get_descriptor", "model": "claude-opus-5-6"}]}
+  arity: {"value": 5, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x774", "insn": "call libusb_get_descriptor", "model": "claude-opus-5-6"}]}
+  returns_doc: "Number of bytes that were read. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80240002", "text": "handle or data is NULL, or length is not more than 0."}
+  - {"code": "0x80240004", "text": "The transfer failed. The library gives this code for each failure of the request, also when the device refused it."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x774", "insn": "call libusb_get_descriptor", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x774", "insn": "call libusb_get_descriptor", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x774", "insn": "call libusb_get_descriptor", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x774", "insn": "call libusb_get_descriptor", "model": "claude-opus-5-6"}
+- function: "sceUsbdGetStringDescriptor"
+  returns: "int32_t"
+  doc: "Reads a string descriptor from a device with a control transfer: request 6 (get descriptor), descriptor type 3."
+  params:
+  - {"name": "handle", "type": "void *", "doc": "Handle from sceUsbdOpen or sceUsbdOpenDeviceWithVidPid.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x734", "insn": "call libusb_get_string_descriptor", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x734", "insn": "call libusb_get_string_descriptor", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x734", "insn": "call libusb_get_string_descriptor", "model": "claude-opus-5-6"}]}
+  - {"name": "index", "type": "uint8_t", "doc": "Number of the string.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4b72", "insn": "movzx ecx, sil", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4b72", "insn": "movzx ecx, sil", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4b72", "insn": "movzx ecx, sil", "model": "claude-opus-5-6"}]}
+  - {"name": "lang_id", "type": "uint16_t", "doc": "Language of the string.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4b83", "insn": "movzx r8d, dx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4b83", "insn": "movzx r8d, dx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4b83", "insn": "movzx r8d, dx", "model": "claude-opus-5-6"}]}
+  - {"name": "data", "type": "void *", "doc": "Receives the descriptor.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x734", "insn": "call libusb_get_string_descriptor", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x734", "insn": "call libusb_get_string_descriptor", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x734", "insn": "call libusb_get_string_descriptor", "model": "claude-opus-5-6"}]}
+  - {"name": "length", "type": "int32_t", "doc": "Size of data in bytes. The function uses 0xffff for larger values.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x734", "insn": "call libusb_get_string_descriptor", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x734", "insn": "call libusb_get_string_descriptor", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x734", "insn": "call libusb_get_string_descriptor", "model": "claude-opus-5-6"}]}
+  arity: {"value": 5, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x734", "insn": "call libusb_get_string_descriptor", "model": "claude-opus-5-6"}]}
+  returns_doc: "Number of bytes that were read. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80240002", "text": "handle or data is NULL, or length is not more than 0."}
+  - {"code": "0x80240004", "text": "The transfer failed. The library gives this code for each failure of the request, also when the device refused it."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x734", "insn": "call libusb_get_string_descriptor", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x734", "insn": "call libusb_get_string_descriptor", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x734", "insn": "call libusb_get_string_descriptor", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x734", "insn": "call libusb_get_string_descriptor", "model": "claude-opus-5-6"}
+- function: "sceUsbdGetStringDescriptorAscii"
+  returns: "int32_t"
+  doc: "Reads a string descriptor from a device as a C string."
+  params:
+  - {"name": "handle", "type": "void *", "doc": "Handle from sceUsbdOpen or sceUsbdOpenDeviceWithVidPid.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x754", "insn": "call libusb_get_string_descriptor_ascii", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x754", "insn": "call libusb_get_string_descriptor_ascii", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x754", "insn": "call libusb_get_string_descriptor_ascii", "model": "claude-opus-5-6"}]}
+  - {"name": "index", "type": "uint8_t", "doc": "Number of the string.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4bd7", "insn": "movzx esi, sil", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4bd7", "insn": "movzx esi, sil", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4bd7", "insn": "movzx esi, sil", "model": "claude-opus-5-6"}]}
+  - {"name": "data", "type": "char *", "doc": "Receives the string.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x754", "insn": "call libusb_get_string_descriptor_ascii", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x754", "insn": "call libusb_get_string_descriptor_ascii", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x754", "insn": "call libusb_get_string_descriptor_ascii", "model": "claude-opus-5-6"}]}
+  - {"name": "length", "type": "int32_t", "doc": "Size of data in bytes. The function uses 0xffff for larger values.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x754", "insn": "call libusb_get_string_descriptor_ascii", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x754", "insn": "call libusb_get_string_descriptor_ascii", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x754", "insn": "call libusb_get_string_descriptor_ascii", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x754", "insn": "call libusb_get_string_descriptor_ascii", "model": "claude-opus-5-6"}]}
+  returns_doc: "Length of the string in bytes, without the 0 at the end. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80240002", "text": "handle or data is NULL, or length is not more than 0."}
+  - {"code": "0x802400FF", "text": "The read of the string failed."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4bfa", "insn": "call strlen", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x754", "insn": "call libusb_get_string_descriptor_ascii", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4bfa", "insn": "call strlen", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4bee", "insn": "mov eax, 0xffffff9d", "model": "claude-opus-5-6"}
+- function: "sceUsbdResetDevice"
+  returns: "int32_t"
+  doc: "Resets a device."
+  params:
+  - {"name": "handle", "type": "void *", "doc": "Handle from sceUsbdOpen or sceUsbdOpenDeviceWithVidPid.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5a4", "insn": "call libusb_reset_device", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5a4", "insn": "call libusb_reset_device", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5a4", "insn": "call libusb_reset_device", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5a4", "insn": "call libusb_reset_device", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80240002", "text": "handle is NULL or has no device."}
+  - {"code": "0x802400FF", "text": "The reset failed."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5a4", "insn": "call libusb_reset_device", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5a4", "insn": "call libusb_reset_device", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5a4", "insn": "call libusb_reset_device", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2d84", "insn": "mov eax, 0xffffff9d", "model": "claude-opus-5-6"}
+- function: "sceUsbdClaimInterface"
+  returns: "int32_t"
+  doc: "Claims an interface of a device for this handle. The library only marks the interface as claimed."
+  params:
+  - {"name": "handle", "type": "void *", "doc": "Handle from sceUsbdOpen or sceUsbdOpenDeviceWithVidPid.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x564", "insn": "call libusb_claim_interface", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x564", "insn": "call libusb_claim_interface", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x564", "insn": "call libusb_claim_interface", "model": "claude-opus-5-6"}]}
+  - {"name": "interface", "type": "int32_t", "doc": "Number of the interface, 0 to 31.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2aa0", "insn": "cmp esi, 0x1f", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2aa0", "insn": "cmp esi, 0x1f", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2aa0", "insn": "cmp esi, 0x1f", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x564", "insn": "call libusb_claim_interface", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80240002", "text": "handle is NULL or has no device. Or interface is not in the range."}
+  - {"code": "0x80240006", "text": "The interface is claimed already."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x564", "insn": "call libusb_claim_interface", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2ace", "insn": "or eax, edx", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x564", "insn": "call libusb_claim_interface", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2abe", "insn": "mov ebx, 0xfffffffa", "model": "claude-opus-5-6"}
+- function: "sceUsbdReleaseInterface"
+  returns: "int32_t"
+  doc: "Releases an interface that sceUsbdClaimInterface claimed."
+  params:
+  - {"name": "handle", "type": "void *", "doc": "Handle from sceUsbdOpen or sceUsbdOpenDeviceWithVidPid.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x584", "insn": "call libusb_release_interface", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x584", "insn": "call libusb_release_interface", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x584", "insn": "call libusb_release_interface", "model": "claude-opus-5-6"}]}
+  - {"name": "interface", "type": "int32_t", "doc": "Number of the interface, 0 to 31.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2b10", "insn": "cmp esi, 0x1f", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2b10", "insn": "cmp esi, 0x1f", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2b10", "insn": "cmp esi, 0x1f", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x584", "insn": "call libusb_release_interface", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80240002", "text": "handle is NULL or has no device. Or interface is not in the range."}
+  - {"code": "0x80240005", "text": "The interface is not claimed."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x584", "insn": "call libusb_release_interface", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2b39", "insn": "andn eax, edx, eax", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x584", "insn": "call libusb_release_interface", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2b46", "insn": "lea ebx, [rcx+rcx*4-5]", "model": "claude-opus-5-6"}
+- function: "sceUsbdSetInterfaceAltSetting"
+  returns: "int32_t"
+  doc: "Selects an alternate setting of a claimed interface."
+  params:
+  - {"name": "handle", "type": "void *", "doc": "Handle from sceUsbdOpen or sceUsbdOpenDeviceWithVidPid.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x684", "insn": "call libusb_set_interface_alt_setting", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x684", "insn": "call libusb_set_interface_alt_setting", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x684", "insn": "call libusb_set_interface_alt_setting", "model": "claude-opus-5-6"}]}
+  - {"name": "interface", "type": "int32_t", "doc": "Number of the interface, 0 to 31.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x684", "insn": "call libusb_set_interface_alt_setting", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x684", "insn": "call libusb_set_interface_alt_setting", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x684", "insn": "call libusb_set_interface_alt_setting", "model": "claude-opus-5-6"}]}
+  - {"name": "alt_setting", "type": "int32_t", "doc": "Number of the alternate setting, 0 to 255.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x684", "insn": "call libusb_set_interface_alt_setting", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x684", "insn": "call libusb_set_interface_alt_setting", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x684", "insn": "call libusb_set_interface_alt_setting", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x684", "insn": "call libusb_set_interface_alt_setting", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80240002", "text": "handle is NULL or has no device. Or interface or alt_setting is not in the range."}
+  - {"code": "0x80240005", "text": "The interface is not claimed."}
+  - {"code": "0x802400FF", "text": "The change failed."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x684", "insn": "call libusb_set_interface_alt_setting", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x684", "insn": "call libusb_set_interface_alt_setting", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x684", "insn": "call libusb_set_interface_alt_setting", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2c0f", "insn": "mov eax, 0xffffff9d", "model": "claude-opus-5-6"}
+- function: "sceUsbdSetIsoPacketLengths"
+  returns: "void"
+  doc: "Sets the length of each isochronous packet of a transfer to the same value."
+  params:
+  - {"name": "transfer", "type": "void *", "doc": "Transfer from sceUsbdAllocTransfer.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x800", "insn": "jmp fn_5c90", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x800", "insn": "jmp fn_5c90", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x800", "insn": "jmp fn_5c90", "model": "claude-opus-5-6"}]}
+  - {"name": "length", "type": "uint32_t", "doc": "Length of one packet in bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5ca0", "insn": "mov [rdi], esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5ca0", "insn": "mov [rdi], esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5ca0", "insn": "mov [rdi], esi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x800", "insn": "jmp fn_5c90", "model": "claude-opus-5-6"}]}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x800", "insn": "jmp fn_5c90", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5ca0", "insn": "mov [rdi], esi", "model": "claude-opus-5-6"}
+- function: "sceUsbdGetConfiguration"
+  returns: "int32_t"
+  doc: "Reads the value of the active configuration of a device."
+  params:
+  - {"name": "handle", "type": "void *", "doc": "Handle from sceUsbdOpen or sceUsbdOpenDeviceWithVidPid.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x524", "insn": "call libusb_get_configuration", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x524", "insn": "call libusb_get_configuration", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x524", "insn": "call libusb_get_configuration", "model": "claude-opus-5-6"}]}
+  - {"name": "config", "type": "int32_t *", "doc": "Receives the value of the configuration.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2968", "insn": "mov [r14], ecx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2968", "insn": "mov [r14], ecx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2968", "insn": "mov [r14], ecx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x524", "insn": "call libusb_get_configuration", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80240002", "text": "handle or config is NULL."}
+  - {"code": "0x8024000B", "text": "The library cannot get the descriptor of the active configuration."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x524", "insn": "call libusb_get_configuration", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x524", "insn": "call libusb_get_configuration", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x524", "insn": "call libusb_get_configuration", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2974", "insn": "mov eax, 0xfffffff5", "model": "claude-opus-5-6"}
+- function: "sceUsbdSetConfiguration"
+  returns: "int32_t"
+  doc: "Selects the configuration of a device by its value."
+  params:
+  - {"name": "handle", "type": "void *", "doc": "Handle from sceUsbdOpen or sceUsbdOpenDeviceWithVidPid.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x544", "insn": "call libusb_set_configuration", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x544", "insn": "call libusb_set_configuration", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x544", "insn": "call libusb_set_configuration", "model": "claude-opus-5-6"}]}
+  - {"name": "config", "type": "int32_t", "doc": "Value of the configuration. For 0 the function selects the configuration number 0xff.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x29b0", "insn": "test esi, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x29b0", "insn": "test esi, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x29b0", "insn": "test esi, esi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x544", "insn": "call libusb_set_configuration", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80240002", "text": "handle is NULL or has no device. Or config is negative, the library finds no configuration with this value, or the change failed. The search stops at the first descriptor that the library cannot read."}
+  - {"code": "0x80240006", "text": "An interface of the device is claimed."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x544", "insn": "call libusb_set_configuration", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x544", "insn": "call libusb_set_configuration", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x544", "insn": "call libusb_set_configuration", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x29ce", "insn": "je .L2a55", "model": "claude-opus-5-6"}
+- function: "sceUsbdCheckConnected"
+  returns: "int32_t"
+  doc: "Tests if a device is still connected."
+  params:
+  - {"name": "handle", "type": "void *", "doc": "Handle from sceUsbdOpen or sceUsbdOpenDeviceWithVidPid.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x604", "insn": "call libusb_check_connected", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x604", "insn": "call libusb_check_connected", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x604", "insn": "call libusb_check_connected", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x604", "insn": "call libusb_check_connected", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 when the device is connected. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80240002", "text": "handle is NULL or has no device."}
+  - {"code": "0x80240004", "text": "The device is not connected."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x604", "insn": "call libusb_check_connected", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x604", "insn": "call libusb_check_connected", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x604", "insn": "call libusb_check_connected", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2e21", "insn": "lea eax, [rcx*4-4]", "model": "claude-opus-5-6"}
+- function: "sceUsbdGetMaxIsoPacketSize"
+  returns: "int32_t"
+  doc: "Returns the number of bytes that an endpoint can transfer in one service interval. For low and full speed this is the maximum packet size field of the endpoint descriptor. For the other speeds it is bits 0 to 10 of the field times the number of transactions: bits 11 and 12 plus 1, but not more than 3."
+  params:
+  - {"name": "device", "type": "void *", "doc": "Device from sceUsbdGetDeviceList.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x494", "insn": "call libusb_get_max_iso_packet_size", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x494", "insn": "call libusb_get_max_iso_packet_size", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x494", "insn": "call libusb_get_max_iso_packet_size", "model": "claude-opus-5-6"}]}
+  - {"name": "endpoint", "type": "uint8_t", "doc": "Address of the endpoint.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2510", "insn": "cmp [rdx-2], bl", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2510", "insn": "cmp [rdx-2], bl", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2510", "insn": "cmp [rdx-2], bl", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x494", "insn": "call libusb_get_max_iso_packet_size", "model": "claude-opus-5-6"}]}
+  returns_doc: "Number of bytes. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80240004", "text": "device is NULL."}
+  - {"code": "0x80240005", "text": "The active configuration has no such endpoint, or the library cannot read the descriptor of the active configuration."}
+  - {"code": "0x8024000B", "text": "There is no memory for the descriptor."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2572", "insn": "imul r15d, ecx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2572", "insn": "imul r15d, ecx", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2572", "insn": "imul r15d, ecx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x24b1", "insn": "mov r15d, 0xfffffffb", "model": "claude-opus-5-6"}
+- function: "sceUsbdBulkTransfer"
+  returns: "int32_t"
+  doc: "Does a bulk transfer and waits for its end. Bit 7 of the endpoint address gives the direction: in FreeBSD, 1 is from the device to the host."
+  params:
+  - {"name": "handle", "type": "void *", "doc": "Handle from sceUsbdOpen or sceUsbdOpenDeviceWithVidPid.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x8a4", "insn": "call libusb_bulk_transfer", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x8a4", "insn": "call libusb_bulk_transfer", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x8a4", "insn": "call libusb_bulk_transfer", "model": "claude-opus-5-6"}]}
+  - {"name": "endpoint", "type": "uint8_t", "doc": "Address of the endpoint. It must not be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x598f", "insn": "test r14b, r14b", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x598f", "insn": "test r14b, r14b", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x598f", "insn": "test r14b, r14b", "model": "claude-opus-5-6"}]}
+  - {"name": "data", "type": "void *", "doc": "Data buffer.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x8a4", "insn": "call libusb_bulk_transfer", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x8a4", "insn": "call libusb_bulk_transfer", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x8a4", "insn": "call libusb_bulk_transfer", "model": "claude-opus-5-6"}]}
+  - {"name": "length", "type": "int32_t", "doc": "Size of the data in bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x599a", "insn": "test ebx, ebx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x599a", "insn": "test ebx, ebx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x599a", "insn": "test ebx, ebx", "model": "claude-opus-5-6"}]}
+  - {"name": "transferred", "type": "int32_t *", "doc": "Receives the number of bytes that were transferred.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x8a4", "insn": "call libusb_bulk_transfer", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x8a4", "insn": "call libusb_bulk_transfer", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x8a4", "insn": "call libusb_bulk_transfer", "model": "claude-opus-5-6"}]}
+  - {"name": "timeout", "type": "uint32_t", "doc": "Time limit of the transfer. In FreeBSD, the unit is milliseconds.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x8a4", "insn": "call libusb_bulk_transfer", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x8a4", "insn": "call libusb_bulk_transfer", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x8a4", "insn": "call libusb_bulk_transfer", "model": "claude-opus-5-6"}]}
+  arity: {"value": 6, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x8a4", "insn": "call libusb_bulk_transfer", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80240002", "text": "endpoint is 0, length is negative, handle or transferred is NULL, data is NULL and length is not 0, bits 4 to 6 of endpoint are not all 0, or the library finds no queue for the endpoint."}
+  - {"code": "0x80240004", "text": "The device is not connected."}
+  - {"code": "0x80240007", "text": "The time limit is over."}
+  - {"code": "0x80240009", "text": "The endpoint is halted."}
+  - {"code": "0x8024000B", "text": "There is no memory for the transfer."}
+  - {"code": "0x802400FF", "text": "The transfer failed or was cancelled."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x8a4", "insn": "call libusb_bulk_transfer", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x8a4", "insn": "call libusb_bulk_transfer", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x8a4", "insn": "call libusb_bulk_transfer", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x8a4", "insn": "call libusb_bulk_transfer", "model": "claude-opus-5-6"}
+- function: "sceUsbdGetDeviceDescriptor"
+  returns: "int32_t"
+  doc: "Copies the 18-byte device descriptor of a device."
+  params:
+  - {"name": "device", "type": "void *", "doc": "Device from sceUsbdGetDeviceList.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x6a4", "insn": "call libusb_get_device_descriptor", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x6a4", "insn": "call libusb_get_device_descriptor", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x6a4", "insn": "call libusb_get_device_descriptor", "model": "claude-opus-5-6"}]}
+  - {"name": "descriptor", "type": "void *", "doc": "Receives the descriptor, 18 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4139", "insn": "mov [rbx+0x11], al", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4139", "insn": "mov [rbx+0x11], al", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4139", "insn": "mov [rbx+0x11], al", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x6a4", "insn": "call libusb_get_device_descriptor", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80240002", "text": "device or descriptor is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x6a4", "insn": "call libusb_get_device_descriptor", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x6a4", "insn": "call libusb_get_device_descriptor", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x6a4", "insn": "call libusb_get_device_descriptor", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x40c9", "insn": "mov eax, 0xfffffffe", "model": "claude-opus-5-6"}
+- function: "sceUsbdGetActiveConfigDescriptor"
+  returns: "int32_t"
+  doc: "Gets the descriptor of the active configuration of a device."
+  params:
+  - {"name": "device", "type": "void *", "doc": "Device from sceUsbdGetDeviceList.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x6c4", "insn": "call libusb_get_active_config_descriptor", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x6c4", "insn": "call libusb_get_active_config_descriptor", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x6c4", "insn": "call libusb_get_active_config_descriptor", "model": "claude-opus-5-6"}]}
+  - {"name": "config", "type": "void **", "doc": "Receives the configuration descriptor. Free it with sceUsbdFreeConfigDescriptor.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x6c4", "insn": "call libusb_get_active_config_descriptor", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x6c4", "insn": "call libusb_get_active_config_descriptor", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x6c4", "insn": "call libusb_get_active_config_descriptor", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x6c4", "insn": "call libusb_get_active_config_descriptor", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80240002", "text": "device or config is NULL."}
+  - {"code": "0x80240005", "text": "The library cannot read the descriptor."}
+  - {"code": "0x8024000B", "text": "There is no memory for the descriptor."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x6c4", "insn": "call libusb_get_active_config_descriptor", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x6c4", "insn": "call libusb_get_active_config_descriptor", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x6c4", "insn": "call libusb_get_active_config_descriptor", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4178", "insn": "jmp libusb_get_config_descriptor", "model": "claude-opus-5-6"}
+- function: "sceUsbdGetConfigDescriptor"
+  returns: "int32_t"
+  doc: "Gets a configuration descriptor of a device by its number."
+  params:
+  - {"name": "device", "type": "void *", "doc": "Device from sceUsbdGetDeviceList.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x6e4", "insn": "call libusb_get_config_descriptor", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x6e4", "insn": "call libusb_get_config_descriptor", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x6e4", "insn": "call libusb_get_config_descriptor", "model": "claude-opus-5-6"}]}
+  - {"name": "index", "type": "uint8_t", "doc": "Number of the configuration, from 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x41c2", "insn": "movzx esi, sil", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x41c2", "insn": "movzx esi, sil", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x41c2", "insn": "movzx esi, sil", "model": "claude-opus-5-6"}]}
+  - {"name": "config", "type": "void **", "doc": "Receives the configuration descriptor. Free it with sceUsbdFreeConfigDescriptor.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x6e4", "insn": "call libusb_get_config_descriptor", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x6e4", "insn": "call libusb_get_config_descriptor", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x6e4", "insn": "call libusb_get_config_descriptor", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x6e4", "insn": "call libusb_get_config_descriptor", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80240002", "text": "device or config is NULL."}
+  - {"code": "0x80240005", "text": "The library cannot read the descriptor."}
+  - {"code": "0x8024000B", "text": "There is no memory for the descriptor."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x6e4", "insn": "call libusb_get_config_descriptor", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x6e4", "insn": "call libusb_get_config_descriptor", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x6e4", "insn": "call libusb_get_config_descriptor", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4846", "insn": "mov eax, 0xfffffff5", "model": "claude-opus-5-6"}
+- function: "sceUsbdHandleEventsTimeout"
+  returns: "int32_t"
+  doc: "Handles the USB events that wait, and calls the callbacks of the transfers that completed. When another thread handles events already, the function waits for that thread, at most for the time limit, and returns 0, also when the time limit is over."
+  params:
+  - {"name": "timeout", "type": "const struct timeval *", "doc": "Longest time to wait. NULL sets no limit.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x9a4", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x9a4", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x9a4", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x9a9", "insn": "call libusb_handle_events_timeout", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80240001", "text": "The wait for events failed."}
+  - {"code": "0x80240007", "text": "The time limit is over and the error number of the thread is 35 (EAGAIN)."}
+  - {"code": "0x8024000A", "text": "A signal interrupted the wait."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x9a9", "insn": "call libusb_handle_events_timeout", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x9a9", "insn": "call libusb_handle_events_timeout", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x9a9", "insn": "call libusb_handle_events_timeout", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5306", "insn": "xor r15d, r15d", "model": "claude-opus-5-6"}
+- function: "sceUsbdGetMaxPacketSize"
+  returns: "int32_t"
+  doc: "Returns the maximum packet size of an endpoint. The function searches the active configuration of the device."
+  params:
+  - {"name": "device", "type": "void *", "doc": "Device from sceUsbdGetDeviceList.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x474", "insn": "call libusb_get_max_packet_size", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x474", "insn": "call libusb_get_max_packet_size", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x474", "insn": "call libusb_get_max_packet_size", "model": "claude-opus-5-6"}]}
+  - {"name": "endpoint", "type": "uint8_t", "doc": "Address of the endpoint.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2420", "insn": "cmp [rdx-2], bl", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2420", "insn": "cmp [rdx-2], bl", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2420", "insn": "cmp [rdx-2], bl", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x474", "insn": "call libusb_get_max_packet_size", "model": "claude-opus-5-6"}]}
+  returns_doc: "Maximum packet size field of the endpoint descriptor. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80240004", "text": "device is NULL."}
+  - {"code": "0x80240005", "text": "The active configuration has no such endpoint, or the library cannot read the descriptor of the active configuration."}
+  - {"code": "0x8024000B", "text": "There is no memory for the descriptor."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2442", "insn": "movzx r14d, word ptr [rdx]", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x474", "insn": "call libusb_get_max_packet_size", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2442", "insn": "movzx r14d, word ptr [rdx]", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x23cb", "insn": "mov r14d, 0xfffffffb", "model": "claude-opus-5-6"}
+- function: "sceUsbdGetConfigDescriptorByValue"
+  returns: "int32_t"
+  doc: "Gets the configuration descriptor of a device that has the given configuration value."
+  params:
+  - {"name": "device", "type": "void *", "doc": "Device from sceUsbdGetDeviceList.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x704", "insn": "call libusb_get_config_descriptor_by_value", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x704", "insn": "call libusb_get_config_descriptor_by_value", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x704", "insn": "call libusb_get_config_descriptor_by_value", "model": "claude-opus-5-6"}]}
+  - {"name": "value", "type": "uint8_t", "doc": "Value of the configuration.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x704", "insn": "call libusb_get_config_descriptor_by_value", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x704", "insn": "call libusb_get_config_descriptor_by_value", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x704", "insn": "call libusb_get_config_descriptor_by_value", "model": "claude-opus-5-6"}]}
+  - {"name": "config", "type": "void **", "doc": "Receives the configuration descriptor. Free it with sceUsbdFreeConfigDescriptor.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x704", "insn": "call libusb_get_config_descriptor_by_value", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x704", "insn": "call libusb_get_config_descriptor_by_value", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x704", "insn": "call libusb_get_config_descriptor_by_value", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x704", "insn": "call libusb_get_config_descriptor_by_value", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80240002", "text": "device or config is NULL."}
+  - {"code": "0x80240005", "text": "No configuration of the device has this value, or the library cannot read a descriptor."}
+  - {"code": "0x8024000B", "text": "There is no memory for the descriptor."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x704", "insn": "call libusb_get_config_descriptor_by_value", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x704", "insn": "call libusb_get_config_descriptor_by_value", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x704", "insn": "call libusb_get_config_descriptor_by_value", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4b00", "insn": "jne .L4b2e", "model": "claude-opus-5-6"}
+- function: "sceUsbdFreeTransfer"
+  returns: "void"
+  doc: "Frees a transfer. The function clears the callback of the transfer. When the transfer waits for its end and its handle is in the list of the library, the function then cancels it, and the callback does not run. When bit 1 of the flags at +8 is set, the function also frees the data buffer at +0x30."
+  params:
+  - {"name": "transfer", "type": "void *", "doc": "Transfer from sceUsbdAllocTransfer.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x3063", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x3063", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x3063", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x7a5", "insn": "jmp fn_3050", "model": "claude-opus-5-6"}]}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x7a5", "insn": "jmp fn_3050", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x3085", "insn": "mov qword ptr [rbx+0x20], 0", "model": "claude-opus-5-6"}
+- function: "sceUsbdOpenDeviceWithVidPid"
+  returns: "void *"
+  doc: "Opens the first device in the list of devices that has the given vendor and product number. The function does not try later devices when the open fails."
+  params:
+  - {"name": "vendor_id", "type": "uint16_t", "doc": "Vendor number of the device.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4f6", "insn": "jmp fn_26e0", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4f6", "insn": "jmp fn_26e0", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4f6", "insn": "jmp fn_26e0", "model": "claude-opus-5-6"}]}
+  - {"name": "product_id", "type": "uint16_t", "doc": "Product number of the device.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4f6", "insn": "jmp fn_26e0", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4f6", "insn": "jmp fn_26e0", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4f6", "insn": "jmp fn_26e0", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4f6", "insn": "jmp fn_26e0", "model": "claude-opus-5-6"}]}
+  returns_doc: "Handle of the device. NULL when the library is not initialized, the list of devices cannot be read, no device matches, or the open fails."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4f6", "insn": "jmp fn_26e0", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2785", "insn": "jne .L2760", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2714", "insn": "test r14, r14", "model": "claude-opus-5-6"}
+- function: "sceUsbdGetDeviceSpeed"
+  returns: "int32_t"
+  doc: "Returns the speed of a device."
+  params:
+  - {"name": "device", "type": "void *", "doc": "Device from sceUsbdGetDeviceList.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x440", "insn": "jmp fn_2350", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x440", "insn": "jmp fn_2350", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x440", "insn": "jmp fn_2350", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x440", "insn": "jmp fn_2350", "model": "claude-opus-5-6"}]}
+  returns_doc: "1 for low speed, 2 for full speed, 3 for high speed, 4 for super speed. 0 when the speed is not known or device is NULL."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2377", "insn": "mov ebx, [rcx+rax*4]", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2377", "insn": "mov ebx, [rcx+rax*4]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2377", "insn": "mov ebx, [rcx+rax*4]", "model": "claude-opus-5-6"}
