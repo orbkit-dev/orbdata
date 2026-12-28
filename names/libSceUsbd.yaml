@@ -587,11 +587,12 @@ functions:
   errors:
   - {"code": "0x80240002", "text": "device or config is NULL."}
   - {"code": "0x80240005", "text": "No configuration of the device has this value, or the library cannot read a descriptor."}
+  - {"code": "0x8024000B", "text": "There is no memory for the descriptor."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x704", "insn": "call libusb_get_config_descriptor_by_value", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x704", "insn": "call libusb_get_config_descriptor_by_value", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x704", "insn": "call libusb_get_config_descriptor_by_value", "model": "claude-opus-5-6"}
-  - {"for": ["errors"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4b1d", "insn": "mov eax, 0xfffffffb", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x4b00", "insn": "jne .L4b2e", "model": "claude-opus-5-6"}
 - function: "sceUsbdFreeTransfer"
   returns: "void"
   doc: "Frees a transfer. When the transfer waits for its end, the function cancels it first. When bit 1 of the flags at +8 is set, the function also frees the data buffer at +0x30."
