@@ -30,3 +30,309 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x4de3", "insn": "or byte ptr [0x10045], 2", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x4ded", "insn": "mov eax, 0x80920005", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x4ded", "insn": "mov eax, 0x80920005", "model": "claude-opus-5-6"}
+- function: "scePadInit"
+  returns: "int32_t"
+  doc: "Prepares the library for the other functions. The first call creates the mutex ScePadLock, prepares the message bus with sceMbusInit, opens /dev/hid, resets the 16 pad slots and reads the SDK version of the process. After a successful call, a later call returns 0 and does nothing."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x229", "insn": "cmp dword ptr [0x10038], 0", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. Another value on failure, from the function that failed."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x276", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x286", "insn": "lea rdi, [0x95ef]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x276", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+- function: "scePadResetLightBar"
+  returns: "int32_t"
+  doc: "Asks the pad driver to reset the light bar of a pad. The code does not show the color after the reset."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of an open pad.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x3324", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x3324", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x3324", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x3324", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more on success. A negative error code on failure. An error of the pad driver comes back unchanged."
+  errors:
+  - {"code": "0x80920003", "text": "handle is not an open pad."}
+  - {"code": "0x80920005", "text": "The library is not initialized. scePadInit does this."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x33a8", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x335b", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x339c", "insn": "cmovne ebx, ecx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x3379", "insn": "mov ebx, 0x80920005", "model": "claude-opus-5-6"}
+- function: "scePadGetControllerInformation"
+  returns: "int32_t"
+  doc: "Reads the information about the device of a pad. When no device is connected, or when the pad cannot use the device, the function returns 0 and only gives the connection count."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of an open pad.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x36e1", "insn": "mov r12d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x36e1", "insn": "mov r12d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x36e1", "insn": "mov r12d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "information", "type": "void *", "doc": "Receives the information, 0x1c bytes. +0xb is the connection count as a byte. +0xc is 1 when a device is connected, else 0. +0x10 is the device class as a 32-bit number, for a process with SDK 2.00 or newer. +0 holds a 32-bit floating-point number, +4 and +6 hold 16-bit numbers, and +8, +9 and +0xa hold bytes. The code does not show their meaning. The function clears the other bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x36d5", "insn": "mov r15, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x36d5", "insn": "mov r15, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x36d5", "insn": "mov r15, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x36d5", "insn": "mov r15, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure. An error of the pad driver comes back unchanged."
+  errors:
+  - {"code": "0x80920001", "text": "information is NULL."}
+  - {"code": "0x80920003", "text": "handle is not an open pad."}
+  - {"code": "0x80920005", "text": "The library is not initialized. scePadInit does this."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x385a", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x374c", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x385a", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x3783", "insn": "mov ebx, 0x80920005", "model": "claude-opus-5-6"}
+- function: "scePadReadState"
+  returns: "int32_t"
+  doc: "Reads the current state of a pad. When there is no new input and a device is connected, the function gives the last state again. When the device has given no input yet, the state has neutral values but is marked as connected. When no device is connected, or when the pad cannot use the device, it gives a neutral state."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of an open pad.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd05", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd05", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd05", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "data", "type": "void *", "doc": "Receives the state, 0x78 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd02", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd02", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd02", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x20a2", "insn": "jmp fn_cf0", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure."
+  errors:
+  - {"code": "0x80920001", "text": "data is NULL."}
+  - {"code": "0x80920003", "text": "handle is not an open pad."}
+  - {"code": "0x80920005", "text": "The library is not initialized. scePadInit does this."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x20a2", "insn": "jmp fn_cf0", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x20a2", "insn": "jmp fn_cf0", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd63", "insn": "call read_pad_records", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd05", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}
+- function: "scePadSetLightBar"
+  returns: "int32_t"
+  doc: "Sets the color of the light bar of a pad."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of an open pad.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x3079", "insn": "mov r12d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x3079", "insn": "mov r12d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x3079", "insn": "mov r12d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "color", "type": "const uint8_t *", "doc": "Color, 3 bytes. The code does not show the order of the colors. One of the bytes must be 13 or more.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x306d", "insn": "mov r15, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x306d", "insn": "mov r15, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x306d", "insn": "mov r15, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x3032", "insn": "jmp fn_3040", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more on success. A negative error code on failure. An error of the pad driver comes back unchanged."
+  errors:
+  - {"code": "0x80920001", "text": "color is NULL."}
+  - {"code": "0x80920003", "text": "handle is not an open pad."}
+  - {"code": "0x80920005", "text": "The library is not initialized. scePadInit does this."}
+  - {"code": "0x80920006", "text": "All three values of color are below 13."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x3032", "insn": "jmp fn_3040", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x30f4", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x3032", "insn": "jmp fn_3040", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x30ba", "insn": "mov ebx, 0x80920006", "model": "claude-opus-5-6"}
+- function: "scePadResetOrientation"
+  returns: "int32_t"
+  doc: "Sets the orientation of a pad back to the start value, the quaternion 0, 0, 0, 1. For some devices the function also tells the pad driver, and it ignores an error of the driver there."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of an open pad.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x2d77", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x2d77", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x2d77", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x2d42", "insn": "jmp fn_2d50", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure."
+  errors:
+  - {"code": "0x80920003", "text": "handle is not an open pad."}
+  - {"code": "0x80920005", "text": "The library is not initialized. scePadInit does this."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x2d42", "insn": "jmp fn_2d50", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x2db1", "insn": "vmovups [rax+rcx+0x1bc], xmm0", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x2d42", "insn": "jmp fn_2d50", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x2dee", "insn": "mov r15d, 0x80920005", "model": "claude-opus-5-6"}
+- function: "scePadOutputReport"
+  returns: "int32_t"
+  doc: "Sends an output report to the device of a pad that was opened with a device filter."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of an open pad.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x4853", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x4853", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x4853", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "report_id", "type": "uint8_t", "doc": "Number of the report, from 0x30 to 0x4f.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x483e", "insn": "mov r13d, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x483e", "insn": "mov r13d, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x483e", "insn": "mov r13d, esi", "model": "claude-opus-5-6"}]}
+  - {"name": "data", "type": "const void *", "doc": "Data of the report.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x4822", "insn": "mov rbx, rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x4822", "insn": "mov rbx, rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x4822", "insn": "mov rbx, rdx", "model": "claude-opus-5-6"}]}
+  - {"name": "size", "type": "size_t", "doc": "Size of data in bytes, at most 0x40.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x4804", "insn": "mov r12, rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x4804", "insn": "mov r12, rcx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x4804", "insn": "mov r12, rcx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x4b16", "insn": "jmp fn_47f0", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more on success. A negative error code on failure. When handle is not an open pad, the function returns 0 and sends nothing. An error of the pad driver comes back unchanged."
+  errors:
+  - {"code": "0x80920001", "text": "data is NULL."}
+  - {"code": "0x80920005", "text": "The library is not initialized. scePadInit does this."}
+  - {"code": "0x80920007", "text": "No device is connected, the device does not match the filter of the pad, or the byte at +0x29 of the device information is 0. The code does not show the meaning of this byte."}
+  - {"code": "0x80920101", "text": "The pad was opened without a device filter, or its type is not 0, 2 or 16."}
+  - {"code": "0x80920102", "text": "size is above 0x40."}
+  - {"code": "0x80920104", "text": "report_id is not from 0x30 to 0x4f."}
+  - {"code": "0x80920105", "text": "The device is busy. The function gives this error only when bit 0 of the option byte in the filter is 1."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x4b16", "insn": "jmp fn_47f0", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x4a8e", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x4b16", "insn": "jmp fn_47f0", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x4960", "insn": "cmp byte ptr [rbp-0x47], 0", "model": "claude-opus-5-6"}
+- function: "scePadClose"
+  returns: "int32_t"
+  doc: "Closes a pad. The function resets the slot of the pad, removes the handle from the message bus with sceMbusRemoveHandle, and closes the handle in the pad driver."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of an open pad.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x9a8", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x9a8", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x9a8", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x9a8", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more on success. A negative error code on failure. When sceMbusRemoveHandle fails, the function returns its error, and else the result of the pad driver."
+  errors:
+  - {"code": "0x80920003", "text": "handle is not an open pad."}
+  - {"code": "0x80920005", "text": "The library is not initialized. scePadInit does this."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xa9e", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xa30", "insn": "call sceMbusRemoveHandle", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xa5a", "insn": "mov ebx, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xa5e", "insn": "mov ebx, 0x80920005", "model": "claude-opus-5-6"}
+- function: "scePadSetVibration"
+  returns: "int32_t"
+  doc: "Sets the vibration of a pad."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of an open pad.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x2f5f", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x2f5f", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x2f5f", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "vibration", "type": "const uint8_t *", "doc": "Two bytes with the strength of the vibration, one for each motor. The code does not show which byte is for which motor.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x2f57", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x2f57", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x2f57", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x2f57", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more on success. A negative error code on failure. An error of the pad driver comes back unchanged."
+  errors:
+  - {"code": "0x80920001", "text": "vibration is NULL."}
+  - {"code": "0x80920003", "text": "handle is not an open pad."}
+  - {"code": "0x80920005", "text": "The library is not initialized. scePadInit does this."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x300b", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x2fb6", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x300b", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x2fd4", "insn": "mov ebx, 0x80920005", "model": "claude-opus-5-6"}
+- function: "scePadSetProcessPrivilege"
+  returns: "int32_t"
+  doc: "Sends a privilege value for the pad to the pad driver."
+  params:
+  - {"name": "privilege", "type": "uint32_t", "doc": "New privilege value. The function uses only the low 8 bits. The code does not show the meaning of the values.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x5f63", "insn": "movzx eax, al", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x5f63", "insn": "movzx eax, al", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x5f63", "insn": "movzx eax, al", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x5f50", "insn": "mov eax, edi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more on success. A negative error code on failure. An error of the pad driver comes back unchanged."
+  errors:
+  - {"code": "0x80920005", "text": "The device /dev/hid is not open. scePadInit opens it."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x5f90", "insn": "add rsp, 0x18", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x5f7b", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x5f7b", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x5f82", "insn": "mov eax, 0x80920005", "model": "claude-opus-5-6"}
+- function: "scePadGetBluetoothAddress"
+  returns: "int32_t"
+  doc: "Gets the Bluetooth address of the device of a pad. The device must have the vendor ID 0x54c and the product ID 0x3d5, 0x5c4, 0xbb2 or 0xc5e."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of an open pad.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x71eb", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x71eb", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x71eb", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "address", "type": "uint64_t *", "doc": "Receives the address.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x71e3", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x71e3", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x71e3", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x71e3", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure."
+  errors:
+  - {"code": "0x80920001", "text": "address is NULL."}
+  - {"code": "0x80920003", "text": "handle is not an open pad."}
+  - {"code": "0x80920005", "text": "The library is not initialized. scePadInit does this."}
+  - {"code": "0x80920007", "text": "No device is connected, or the device has another vendor ID or product ID."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x72a3", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x7276", "insn": "mov rax, [rax+0x40]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x72a3", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x729d", "insn": "mov r15d, 0x80920007", "model": "claude-opus-5-6"}
+- function: "scePadGetExtControllerInformation"
+  returns: "int32_t"
+  doc: "Reads the information about the device of a pad that was opened with a device filter. The function calls scePadGetControllerInformation and adds more values. When no device is connected, it returns 0 and adds nothing."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of an open pad.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x438c", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x438c", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x438c", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "information", "type": "void *", "doc": "Receives the information, 0x30 bytes. The first 0x1c bytes are the information of scePadGetControllerInformation. +0x1c is the vendor ID and +0x1e the product ID of the device, as 16-bit numbers. The bytes from +0x20 to +0x2a come from the device information. The code does not show their meaning. The function clears the other bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x4389", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x4389", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x4389", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x4389", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure. For a process with an SDK before 4.00, the function returns 0 when the pad was closed during the call."
+  errors:
+  - {"code": "0x80920001", "text": "information is NULL."}
+  - {"code": "0x80920003", "text": "handle is not an open pad."}
+  - {"code": "0x80920005", "text": "The library is not initialized. scePadInit does this."}
+  - {"code": "0x80920101", "text": "A device is connected, but the pad was opened without a device filter."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x442e", "insn": "ret", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x4393", "insn": "call scePadGetControllerInformation", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x442e", "insn": "ret", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x446e", "insn": "mov eax, 0x80920101", "model": "claude-opus-5-6"}
+- function: "scePadOpen"
+  returns: "int32_t"
+  doc: "Opens a pad for a user and returns its handle. The function takes a free slot of 16, gets a handle from the pad driver, and registers the handle for the user with sceMbusAddHandleByUserId. Use scePadClose to close the pad."
+  params:
+  - {"name": "user_id", "type": "int32_t", "doc": "User who owns the pad. The type 16 needs the user ID 255.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x5cc", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x5cc", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x5cc", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "type", "type": "int32_t", "doc": "Type of the pad: 0, 2 or 16.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x5ac", "insn": "mov r12d, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x5ac", "insn": "mov r12d, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x5ac", "insn": "mov r12d, esi", "model": "claude-opus-5-6"}]}
+  - {"name": "index", "type": "int32_t", "doc": "Index of the pad. The function does not check it.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x5e9", "insn": "mov [rbp-0x44], edx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x5e9", "insn": "mov [rbp-0x44], edx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x5e9", "insn": "mov [rbp-0x44], edx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x5ac", "insn": "mov r12d, esi", "model": "claude-opus-5-6"}]}
+  returns_doc: "Handle of the pad on success. A negative error code on failure. An error of the pad driver or of sceMbusAddHandleByUserId comes back unchanged."
+  errors:
+  - {"code": "0x80920001", "text": "type is not 0, 2 or 16, or type is 16 and user_id is not 255."}
+  - {"code": "0x80920004", "text": "A pad with the same user, type and index is already open, without a device filter or with a filter whose vendor ID and lowest product ID are 0, or no pad slot is free."}
+  - {"code": "0x80920005", "text": "The library is not initialized. scePadInit does this."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x699", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x8f5", "insn": "call sceMbusAddHandleByUserId", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x908", "insn": "mov ebx, [r15+4]", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x657", "insn": "cmp word ptr [rax+r13+0x3c3c], 0", "model": "claude-opus-5-6"}
+- function: "scePadGetHandle"
+  returns: "int32_t"
+  doc: "Finds the open pad of a user by its type and index. The function does not find a pad that was opened with a device filter."
+  params:
+  - {"name": "user_id", "type": "int32_t", "doc": "User who owns the pad.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xc44", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xc44", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xc44", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "type", "type": "int32_t", "doc": "Type that the pad was opened with.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xc50", "insn": "mov r15d, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xc50", "insn": "mov r15d, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xc50", "insn": "mov r15d, esi", "model": "claude-opus-5-6"}]}
+  - {"name": "index", "type": "int32_t", "doc": "Index that the pad was opened with.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xc4d", "insn": "mov r14d, edx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xc4d", "insn": "mov r14d, edx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xc4d", "insn": "mov r14d, edx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xc44", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
+  returns_doc: "Handle of the pad on success. A negative error code on failure."
+  errors:
+  - {"code": "0x80920005", "text": "The library is not initialized. scePadInit does this."}
+  - {"code": "0x80920008", "text": "The user has no open pad with this type and index, or the pad was opened with a device filter."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xce2", "insn": "mov eax, r12d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xca9", "insn": "cmp dword ptr [rax+rcx+0x3c38], 0", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xce2", "insn": "mov eax, r12d", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xcc5", "insn": "mov r12d, 0x80920008", "model": "claude-opus-5-6"}
+- function: "scePadRead"
+  returns: "int32_t"
+  doc: "Reads up to count input entries of a pad, the oldest of them first. When no device is connected, or when the pad cannot use the device, the function writes one neutral entry and returns 1."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of an open pad.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xf0e", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xf0e", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xf0e", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "data", "type": "void *", "doc": "Receives the entries, 0x78 bytes each.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xf1b", "insn": "mov [rbp-0x78], rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xf1b", "insn": "mov [rbp-0x78], rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xf1b", "insn": "mov [rbp-0x78], rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "count", "type": "int32_t", "doc": "From 1 to 0x40. The number of entries that data can hold.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xee6", "insn": "mov r13d, edx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xee6", "insn": "mov r13d, edx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xee6", "insn": "mov r13d, edx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x20b2", "insn": "jmp read_pad_records", "model": "claude-opus-5-6"}]}
+  returns_doc: "Number of entries that the function wrote. It is 0 when there is no new entry. A negative error code on failure."
+  errors:
+  - {"code": "0x80920001", "text": "data is NULL, or count is not from 1 to 0x40."}
+  - {"code": "0x80920003", "text": "handle is not an open pad."}
+  - {"code": "0x80920005", "text": "The library is not initialized. scePadInit does this."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x20b2", "insn": "jmp read_pad_records", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x20b2", "insn": "jmp read_pad_records", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1016", "insn": "mov edx, 0x80920005", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xf0e", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}
+- function: "scePadReadStateExt"
+  returns: "int32_t"
+  doc: "Reads the current state of a pad that was opened with a device filter. When there is no new input and a device is connected, the function gives the last state again. When the device has given no input yet, the state has neutral values but is marked as connected. When no device is connected, or when the pad cannot use the device, it gives a neutral state."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of an open pad.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd05", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd05", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd05", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "data", "type": "void *", "doc": "Receives the state, 0x80 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd02", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd02", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd02", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x20c5", "insn": "jmp fn_cf0", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure."
+  errors:
+  - {"code": "0x80920001", "text": "data is NULL."}
+  - {"code": "0x80920003", "text": "handle is not an open pad."}
+  - {"code": "0x80920005", "text": "The library is not initialized. scePadInit does this."}
+  - {"code": "0x80920101", "text": "The pad was opened without a device filter."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x20c5", "insn": "jmp fn_cf0", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x20c5", "insn": "jmp fn_cf0", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd63", "insn": "call read_pad_records", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xd05", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}
+- function: "scePadReadExt"
+  returns: "int32_t"
+  doc: "Reads up to count input entries of a pad that was opened with a device filter, the oldest of them first. When no device is connected, or when the pad cannot use the device, the function writes one neutral entry and returns 1."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of an open pad.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xf0e", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xf0e", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xf0e", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "data", "type": "void *", "doc": "Receives the entries, 0x80 bytes each.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xf1b", "insn": "mov [rbp-0x78], rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xf1b", "insn": "mov [rbp-0x78], rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xf1b", "insn": "mov [rbp-0x78], rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "count", "type": "int32_t", "doc": "From 1 to 0x40. The number of entries that data can hold.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xee6", "insn": "mov r13d, edx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xee6", "insn": "mov r13d, edx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xee6", "insn": "mov r13d, edx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x20d5", "insn": "jmp read_pad_records", "model": "claude-opus-5-6"}]}
+  returns_doc: "Number of entries that the function wrote. It is 0 when there is no new entry. A negative error code on failure."
+  errors:
+  - {"code": "0x80920001", "text": "data is NULL, or count is not from 1 to 0x40."}
+  - {"code": "0x80920003", "text": "handle is not an open pad."}
+  - {"code": "0x80920005", "text": "The library is not initialized. scePadInit does this."}
+  - {"code": "0x80920101", "text": "The pad was opened without a device filter."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x20d5", "insn": "jmp read_pad_records", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x20d5", "insn": "jmp read_pad_records", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xf49", "insn": "cmp dword ptr [r14+0x20], 0", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0xf0e", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}
+- function: "scePadOpenExt"
+  returns: "int32_t"
+  doc: "Opens a pad with a device filter for a user and returns its handle. The pad only accepts a device that matches the filter. Use scePadClose to close the pad."
+  params:
+  - {"name": "user_id", "type": "int32_t", "doc": "User who owns the pad.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x3f7b", "insn": "mov [rbp-0x44], edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x3f7b", "insn": "mov [rbp-0x44], edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x3f7b", "insn": "mov [rbp-0x44], edi", "model": "claude-opus-5-6"}]}
+  - {"name": "type", "type": "uint32_t", "doc": "Type of the pad: 0 or 2.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x3f1c", "insn": "mov r15d, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x3f1c", "insn": "mov r15d, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x3f1c", "insn": "mov r15d, esi", "model": "claude-opus-5-6"}]}
+  - {"name": "index", "type": "int32_t", "doc": "Index of the pad. It must be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x3f3d", "insn": "test edx, edx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x3f3d", "insn": "test edx, edx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x3f3d", "insn": "test edx, edx", "model": "claude-opus-5-6"}]}
+  - {"name": "filter", "type": "const void *", "doc": "Device filter, 7 bytes: the vendor ID at +0, the lowest product ID at +2 and the highest product ID at +4 as 16-bit numbers, and an option byte at +6, from 0 to 3. For a process with an SDK before 2.50, the function reads the option byte only for the vendor ID 0x46d.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x3f45", "insn": "movzx eax, word ptr [r12+2]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x3f45", "insn": "movzx eax, word ptr [r12+2]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x3f45", "insn": "movzx eax, word ptr [r12+2]", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x3f31", "insn": "mov r12, rcx", "model": "claude-opus-5-6"}]}
+  returns_doc: "Handle of the pad on success. A negative error code on failure. An error of the pad driver or of sceMbusAddHandleByUserId comes back unchanged."
+  errors:
+  - {"code": "0x80920001", "text": "type is not 0 or 2, index is not 0, filter is NULL, the lowest product ID is above the highest, or the function reads the option byte and it is above 3."}
+  - {"code": "0x80920004", "text": "The user already has an open pad with this type, the index 0 and the same vendor ID, whose product ID range contains the lowest or the highest product ID of filter. Or no pad slot is free."}
+  - {"code": "0x80920005", "text": "The library is not initialized. scePadInit does this."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x40d4", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x4285", "insn": "movzx eax, word ptr [r12]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x431b", "insn": "mov r14d, [r12]", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x3f75", "insn": "ja .L40c7", "model": "claude-opus-5-6"}
