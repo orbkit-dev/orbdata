@@ -24,3 +24,26 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceZlib.sprx", "at": "0x19f", "insn": "call sceKernelCreateEqueue", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceZlib.sprx", "at": "0x1d3", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceZlib.sprx", "at": "0x16c", "insn": "mov ebx, 0x811200ff", "model": "claude-opus-5-6"}
+- function: "sceZlibInflate"
+  returns: "int32_t"
+  doc: "Starts the decompression of data with the zlib hardware. The function does not wait for the end. Use sceZlibWaitForDone to wait and sceZlibGetResult to get the result."
+  params:
+  - {"name": "source", "type": "const void *", "doc": "The compressed data.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceZlib.sprx", "at": "0x3c6", "insn": "mov [rbp-0x40], rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceZlib.sprx", "at": "0x3c6", "insn": "mov [rbp-0x40], rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceZlib.sprx", "at": "0x3c6", "insn": "mov [rbp-0x40], rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "source_size", "type": "uint32_t", "doc": "The size of source in bytes, not 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceZlib.sprx", "at": "0x3ce", "insn": "mov [rbp-0x30], esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceZlib.sprx", "at": "0x368", "insn": "test esi, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceZlib.sprx", "at": "0x368", "insn": "test esi, esi", "model": "claude-opus-5-6"}]}
+  - {"name": "destination", "type": "void *", "doc": "The buffer for the data after the decompression.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceZlib.sprx", "at": "0x3ca", "insn": "mov [rbp-0x38], rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceZlib.sprx", "at": "0x3ca", "insn": "mov [rbp-0x38], rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceZlib.sprx", "at": "0x3ca", "insn": "mov [rbp-0x38], rdx", "model": "claude-opus-5-6"}]}
+  - {"name": "destination_size", "type": "uint32_t", "doc": "The size of destination in bytes, a multiple of 2048 up to 65536.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceZlib.sprx", "at": "0x3d1", "insn": "mov [rbp-0x2c], ecx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceZlib.sprx", "at": "0x390", "insn": "test ecx, 0x7ff", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceZlib.sprx", "at": "0x390", "insn": "test ecx, 0x7ff", "model": "claude-opus-5-6"}]}
+  - {"name": "request_id", "type": "uint64_t *", "doc": "Receives the number of the request, for sceZlibGetResult.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceZlib.sprx", "at": "0x39a", "insn": "test r8, r8", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceZlib.sprx", "at": "0x44b", "insn": "mov [r15], rax", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceZlib.sprx", "at": "0x44b", "insn": "mov [r15], rax", "model": "claude-opus-5-6"}]}
+  arity: {"value": 5, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceZlib.sprx", "at": "0x39a", "insn": "test r8, r8", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or a negative SCE_ZLIB_ERROR code."
+  errors:
+  - {"code": "SCE_ZLIB_ERROR_NOT_INITIALIZED", "text": "sceZlibInitialize did not run, or sceZlibFinalize ran after it."}
+  - {"code": "SCE_ZLIB_ERROR_INVALID", "text": "source, destination or request_id is NULL, source_size is 0, or destination_size is 0, more than 65536 or not a multiple of 2048. The driver can also refuse the values."}
+  - {"code": "SCE_ZLIB_ERROR_FAULT", "text": "The driver could not use the memory."}
+  - {"code": "SCE_ZLIB_ERROR_AGAIN", "text": "The driver is busy."}
+  - {"code": "SCE_ZLIB_ERROR_NOT_SUPPORTED", "text": "The driver does not support the request."}
+  - {"code": "SCE_ZLIB_ERROR_FATAL", "text": "The driver failed for another reason."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceZlib.sprx", "at": "0x385", "insn": "mov eax, 0x81120016", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceZlib.sprx", "at": "0x3f0", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceZlib.sprx", "at": "0x44e", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceZlib.sprx", "at": "0x452", "insn": "mov eax, 0x811200ff", "model": "claude-opus-5-6"}
