@@ -69,3 +69,21 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0xe78", "insn": "call service_destroy_context", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0xe78", "insn": "call service_destroy_context", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0xe5e", "insn": "mov eax, 0x80551609", "model": "claude-opus-5-6"}
+- function: "sceNpTrophyShowTrophyList"
+  returns: "int32_t"
+  doc: "Asks the trophy service to show the list of trophies of a context to the user."
+  params:
+  - {"name": "context", "type": "int32_t", "doc": "Number of the trophy context from sceNpTrophyCreateContext.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x2fab", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x2fab", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x2fab", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "handle", "type": "int32_t", "doc": "Handle from sceNpTrophyCreateHandle.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x2fa8", "insn": "mov r15d, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x2fa8", "insn": "mov r15d, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x2fa8", "insn": "mov r15d, esi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x2fa8", "insn": "mov r15d, esi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or a negative error code. An error of the trophy service comes back unchanged."
+  errors:
+  - {"code": "SCE_NP_TROPHY_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_NP_TROPHY_ERROR_INVALID_CONTEXT", "text": "context is not a trophy context."}
+  - {"code": "SCE_NP_TROPHY_ERROR_INVALID_HANDLE", "text": "handle is not a trophy handle."}
+  - {"code": "SCE_NP_TROPHY_ERROR_CONTEXT_USER_LOGOUT", "text": "The user of the context has logged out."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x3056", "insn": "mov eax, 0x80551609", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x3048", "insn": "call service_show_trophy_list", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x3052", "insn": "and eax, ecx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x92e8", "insn": "mov eax, 0x8055161e", "model": "claude-opus-5-6"}
