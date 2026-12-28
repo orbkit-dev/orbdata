@@ -72,16 +72,17 @@ functions:
   returns: "int32_t"
   doc: "Unmounts save data. When the flags that the server returns have a bit of 0x26 set, the function allows the suspend of the application again."
   params:
-  - {"name": "mount_point", "type": "const char *", "doc": "Mount point, at most 15 characters and a 0 byte.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x35041", "insn": "mov r15, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x35041", "insn": "mov r15, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x35041", "insn": "mov r15, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "mount_point", "type": "const char *", "doc": "Mount point: \"/savedata\" and a number from 0 to 15, with a 0 byte in the first 16 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x35041", "insn": "mov r15, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x35041", "insn": "mov r15, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x35041", "insn": "mov r15, rdi", "model": "claude-opus-5-6"}]}
   arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x35041", "insn": "mov r15, rdi", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative SCE error code on failure. The function converts the errors of the library and of the server."
   errors:
   - {"code": "0x809F0001", "text": "The library is not initialized."}
+  - {"code": "0x809F0000", "text": "mount_point is not a valid mount point, or another argument is not valid."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x350c0", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x3507c", "insn": "call send_request", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x3509f", "insn": "call convert_client_error", "model": "claude-opus-5-6"}
-  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x350b1", "insn": "mov ebx, 0x809f0001", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x3507c", "insn": "call send_request", "model": "claude-opus-5-6"}
 - function: "sceSaveDataUmountWithBackup"
   returns: "int32_t"
   doc: "Unmounts save data and asks for a backup. When the flags that the server returns have a bit of 6 set, the function allows the suspend of the application again."
