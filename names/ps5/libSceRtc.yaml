@@ -1,0 +1,27 @@
+# Names and types for libSceRtc. WRITTEN BY A PERSON. ⚠ It holds no measurements — those are
+# measured/'s, libSceRtc/ of its platform, and `atlas-cli check` refuses this file the moment it contradicts one.
+schema: "orbatlas-names/1"
+library: "libSceRtc"
+
+functions:
+- function: "sceRtcCheckValid"
+  returns: "int32_t"
+  doc: "Checks that a date and time is valid. The function checks the fields in the order year, month, day, hour, minute, second, microsecond, and returns the error code of the first one that is wrong. The year must be 1 to 9999. The number of days in February follows the leap years of the Gregorian calendar."
+  params:
+  - {"name": "date_time", "type": "const void *", "doc": "The date and time to check, 16 bytes: the year at +0x0, the month at +0x2, the day at +0x4, the hour at +0x6, the minute at +0x8 and the second at +0xa, 16 bits each, and the microsecond at +0xc, 32 bits.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x25e5", "insn": "mov edx, [rdi]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2694", "insn": "mov eax, 0x80b5000e", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2694", "insn": "mov eax, 0x80b5000e", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x25e0", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 when all the fields are valid, or an SCE_RTC_ERROR code."
+  errors:
+  - {"code": "SCE_RTC_ERROR_INVALID_POINTER", "text": "date_time is NULL."}
+  - {"code": "SCE_RTC_ERROR_INVALID_YEAR", "text": "The year is 0 or more than 9999."}
+  - {"code": "SCE_RTC_ERROR_INVALID_MONTH", "text": "The month is not 1 to 12."}
+  - {"code": "SCE_RTC_ERROR_INVALID_DAY", "text": "The day is 0, or more than the number of days in the month."}
+  - {"code": "SCE_RTC_ERROR_INVALID_HOUR", "text": "The hour is more than 23."}
+  - {"code": "SCE_RTC_ERROR_INVALID_MINUTE", "text": "The minute is more than 59."}
+  - {"code": "SCE_RTC_ERROR_INVALID_SECOND", "text": "The second is more than 59."}
+  - {"code": "SCE_RTC_ERROR_INVALID_MICROSECOND", "text": "The microsecond is more than 999999."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x25e7", "insn": "mov eax, 0x80b50008", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x25f2", "insn": "cmp cx, 0xd8f1", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2699", "insn": "cmovb eax, ecx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2694", "insn": "mov eax, 0x80b5000e", "model": "claude-opus-5-6"}
