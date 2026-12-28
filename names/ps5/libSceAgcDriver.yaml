@@ -285,3 +285,27 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x4d4f", "insn": "jmp sceAgcDriverSubmitMultiCommandBuffers", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x4d4f", "insn": "jmp sceAgcDriverSubmitMultiCommandBuffers", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x4d4f", "insn": "jmp sceAgcDriverSubmitMultiCommandBuffers", "model": "claude-opus-5-6"}
+- function: "sceAgcDriverSubmitMultiAcbs"
+  returns: "int32_t"
+  doc: "Submits count command buffers to a compute queue. The function finds the queue of queue_id and calls sceAgcDriverSubmitMultiCommandBuffers."
+  params:
+  - {"name": "queue_id", "type": "uint32_t", "doc": "Id of the compute queue, 0x20 to 0x5f. The function does not check for a value below 0x20 or above 0x5f.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x4dc0", "insn": "cmp edi, 0x57", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x4dc0", "insn": "cmp edi, 0x57", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x4dc0", "insn": "cmp edi, 0x57", "model": "claude-opus-5-6"}]}
+  - {"name": "addresses", "type": "const uint64_t *", "doc": "GPU address of each command buffer.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x4e08", "insn": "jmp sceAgcDriverSubmitMultiCommandBuffers", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x4e08", "insn": "jmp sceAgcDriverSubmitMultiCommandBuffers", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x4e08", "insn": "jmp sceAgcDriverSubmitMultiCommandBuffers", "model": "claude-opus-5-6"}]}
+  - {"name": "sizes", "type": "const uint32_t *", "doc": "Size of each command buffer in 32-bit words.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x4e08", "insn": "jmp sceAgcDriverSubmitMultiCommandBuffers", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x4e08", "insn": "jmp sceAgcDriverSubmitMultiCommandBuffers", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x4e08", "insn": "jmp sceAgcDriverSubmitMultiCommandBuffers", "model": "claude-opus-5-6"}]}
+  - {"name": "count", "type": "uint32_t", "doc": "Number of command buffers. It must not be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x4e08", "insn": "jmp sceAgcDriverSubmitMultiCommandBuffers", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x4e08", "insn": "jmp sceAgcDriverSubmitMultiCommandBuffers", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x4e08", "insn": "jmp sceAgcDriverSubmitMultiCommandBuffers", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x4dc0", "insn": "cmp edi, 0x57", "model": "claude-opus-5-6"}]}
+  returns_doc: "The result of sceAgcDriverSubmitMultiCommandBuffers, or 0x8A6D0003."
+  errors:
+  - {"code": "0x8A6D0003", "text": "queue_id is from 0x48 to 0x57, and the process does not have these queues."}
+  - {"code": "0x8A6D0109", "text": "count is 0."}
+  - {"code": "0x8A6D0105", "text": "The mutex of the queue cannot be locked."}
+  - {"code": "0x8A6D0106", "text": "The kernel refuses the command buffers."}
+  - {"code": "0x8A6D0100", "text": "The kernel refuses to submit to the queue, and the status of the refusal is not 0x5c."}
+  - {"code": "0x8A6D0101", "text": "The kernel refuses to submit to the queue, and the status of the refusal is 0x5c."}
+  - {"code": "0x8A6D0102", "text": "The kernel refuses the default state that the first submission sends, and the status of the refusal is not 0x5c."}
+  - {"code": "0x8A6D0103", "text": "The kernel refuses the default state that the first submission sends, and the status of the refusal is 0x5c."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x4e08", "insn": "jmp sceAgcDriverSubmitMultiCommandBuffers", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x4e08", "insn": "jmp sceAgcDriverSubmitMultiCommandBuffers", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x4e08", "insn": "jmp sceAgcDriverSubmitMultiCommandBuffers", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x4e08", "insn": "jmp sceAgcDriverSubmitMultiCommandBuffers", "model": "claude-opus-5-6"}
