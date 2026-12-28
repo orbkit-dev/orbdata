@@ -1,0 +1,65 @@
+# Names and types for libScePigletv2VSH. WRITTEN BY A PERSON. ⚠ It holds no measurements — those are
+# measured/'s, libScePigletv2VSH/ of its platform, and `atlas-cli check` refuses this file the moment it contradicts one.
+schema: "orbatlas-names/1"
+library: "libScePigletv2VSH"
+
+functions:
+- function: "scePigletGetConfigurationVSH"
+  returns: "int32_t"
+  doc: "Gets the configuration of the OpenGL ES library. The function sets the buffer to 0 first."
+  params:
+  - {"name": "config", "type": "void *", "doc": "Receives the configuration, at most 0x88 bytes. On entry the 32-bit value at +0 must be the size of the buffer in bytes. The function keeps this value.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27e37", "insn": "mov rdi, rbx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27e37", "insn": "mov rdi, rbx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27e37", "insn": "mov rdi, rbx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27e07", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "1 on success, or 0 when config is NULL or its size is 0. Only the low byte is valid on success."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27e46", "insn": "mov al, 1", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27e41", "insn": "call memcpy", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27e46", "insn": "mov al, 1", "model": "claude-opus-5-6"}
+- function: "scePigletSetConfigurationVSH"
+  returns: "int32_t"
+  doc: "Sets the configuration of the OpenGL ES library. Call it before the library is initialized: a later call prints a message, but still copies the configuration. For a size below 0x88 the function also prints a message, copies the bytes that the structure has, and sets the rest to 0."
+  params:
+  - {"name": "config", "type": "const void *", "doc": "Structure of 0x88 bytes. The 32-bit value at +0 is its size in bytes. The meaning of the other bytes is not known here.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27dd5", "insn": "mov rsi, rbx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27dd5", "insn": "mov rsi, rbx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27dd5", "insn": "mov rsi, rbx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27d36", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "The low byte is 1 on success, and 0 when config is NULL. The other bytes are not valid."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27d39", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27d39", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27dd8", "insn": "call copy_memory", "model": "claude-opus-5-6"}
+- function: "scePigletHeapGetInfo"
+  returns: "int32_t"
+  doc: "Gets the state of a heap of the OpenGL ES library."
+  params:
+  - {"name": "info", "type": "void *", "doc": "Receives 0x28 bytes: the start address at +0, for heap 2 of its last part, the size at +8, the number of free bytes at +0x10, the number of free pieces at +0x18, the number of allocations at +0x1c and the number of parts of the heap at +0x20. For heap 0 the two numbers at +0x18 and +0x1c are 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27f20", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27f20", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27f20", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "heap", "type": "uint32_t", "doc": "The heap: 0 is the system memory, 1 the video memory and 2 the flexible memory.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27f25", "insn": "cmp esi, 2", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27f25", "insn": "cmp esi, 2", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27f25", "insn": "cmp esi, 2", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27f25", "insn": "cmp esi, 2", "model": "claude-opus-5-6"}]}
+  returns_doc: "The low byte is 1 on success, and the other bytes are not valid then. 0 when info is NULL or heap is more than 2."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27f2f", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27f2a", "insn": "jmp fn_27800", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27f2f", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+- function: "scePigletHeapDump"
+  returns: "int32_t"
+  doc: "Writes the state of a heap of the OpenGL ES library as text to an open file."
+  params:
+  - {"name": "stream", "type": "FILE *", "doc": "The open file that receives the text.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27f40", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27f40", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27f40", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "heap", "type": "uint32_t", "doc": "The heap: 0 is the system memory, 1 the video memory and 2 the flexible memory.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27f45", "insn": "cmp esi, 2", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27f45", "insn": "cmp esi, 2", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27f45", "insn": "cmp esi, 2", "model": "claude-opus-5-6"}]}
+  - {"name": "mode", "type": "uint32_t", "doc": "0 for one line with the free bytes, the free pieces and the number of allocations, 1 for the allocations by kind of memory, or 2 for a list of all pieces of the heap, free and allocated, with one line for each piece. Heap 0 has only mode 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27f4a", "insn": "cmp edx, 2", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27f4a", "insn": "cmp edx, 2", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27f4a", "insn": "cmp edx, 2", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27f4a", "insn": "cmp edx, 2", "model": "claude-opus-5-6"}]}
+  returns_doc: "The low byte is 1 on success and 0 on failure. The other bytes are not valid. The result is 0 when stream is NULL, when heap or mode is more than 2, and for heap 0 with mode 1 or 2. In mode 1 it is also 0 when the heap, or one part of heap 2, has no allocations, or when a write fails."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27f54", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27f4f", "insn": "jmp fn_27a30", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27f54", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+- function: "scePigletGetInteger"
+  returns: "int32_t"
+  doc: "Gets a number from the state of the display. The meaning of the value 1 is not known here. Without a display the function prints a message."
+  params:
+  - {"name": "name", "type": "int32_t", "doc": "Number of the value. The function knows only 1.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27f76", "insn": "cmp ebx, 1", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27f76", "insn": "cmp ebx, 1", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27f76", "insn": "cmp ebx, 1", "model": "claude-opus-5-6"}]}
+  - {"name": "value", "type": "int64_t *", "doc": "Receives the value. The function does not check for NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27f84", "insn": "mov [r14], rax", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27f84", "insn": "mov [r14], rax", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27f84", "insn": "mov [r14], rax", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27f67", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "1 on success, and 0 when there is no display or name is not 1."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27fae", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27f84", "insn": "mov [r14], rax", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePigletv2VSH.sprx", "at": "0x27fae", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}

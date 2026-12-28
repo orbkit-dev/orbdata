@@ -1,0 +1,24 @@
+# Names and types for libSceShellUIUtil. WRITTEN BY A PERSON. ⚠ It holds no measurements — those are
+# measured/'s, libSceShellUIUtil/ of its platform, and `atlas-cli check` refuses this file the moment it contradicts one.
+schema: "orbatlas-names/1"
+library: "libSceShellUIUtil"
+
+functions:
+- function: "sceShellUIUtilLaunchByUri"
+  returns: "int32_t"
+  doc: "Asks the shell of the system to open an address (URI). Call sceShellUIUtilInitialize first."
+  params:
+  - {"name": "uri", "type": "const char *", "doc": "The address to open, shorter than 0x1000 characters.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceShellUIUtil.sprx", "at": "0x433", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceShellUIUtil.sprx", "at": "0x433", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceShellUIUtil.sprx", "at": "0x433", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "param", "type": "const void *", "doc": "Structure of 8 bytes. The 32-bit value at +0 is its size and must be 8. The function sends all 8 bytes to the shell. The meaning of the value at +4 is not known here.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceShellUIUtil.sprx", "at": "0x430", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceShellUIUtil.sprx", "at": "0x430", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceShellUIUtil.sprx", "at": "0x430", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceShellUIUtil.sprx", "at": "0x430", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure. An error of the shell service with the facility 0xBA comes back unchanged. A negative status that the shell service gives when the function connects also comes back unchanged."
+  errors:
+  - {"code": "0x80BA0020", "text": "uri is NULL or has 0x1000 characters or more, or param is NULL or its size is not 8."}
+  - {"code": "0x80BA0001", "text": "sceShellUIUtilInitialize was not called."}
+  - {"code": "0x80BA001F", "text": "The function cannot reach the shell service, or it lost the connection and the second try failed too."}
+  - {"code": "0x80BA001E", "text": "The function cannot set up the connection, or the shell service gave another error."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceShellUIUtil.sprx", "at": "0xab0", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceShellUIUtil.sprx", "at": "0x43d", "insn": "jmp fn_a00", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceShellUIUtil.sprx", "at": "0xa8f", "insn": "call fn_760", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceShellUIUtil.sprx", "at": "0xab0", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
