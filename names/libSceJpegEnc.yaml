@@ -1,0 +1,55 @@
+# Names and types for libSceJpegEnc. WRITTEN BY A PERSON. ⚠ It holds no measurements — those are
+# measured/'s, libSceJpegEnc/ of its platform, and `atlas-cli check` refuses this file the moment it contradicts one.
+schema: "orbatlas-names/1"
+library: "libSceJpegEnc"
+
+functions:
+- function: "sceJpegEncQueryMemorySize"
+  returns: "int32_t"
+  doc: "Gets the size of the work memory that a JPEG encoder needs. The size is always 2048 bytes."
+  params:
+  - {"name": "param", "type": "const void *", "doc": "The creation parameters, 8 bytes: their size, 8, at +0x0 and an attribute at +0x4 that must be 0, 32 bits each.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceJpegEnc.sprx", "at": "0x105", "insn": "cmp dword ptr [rdi], 8", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceJpegEnc.sprx", "at": "0x10f", "insn": "cmp dword ptr [rdi+4], 0", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceJpegEnc.sprx", "at": "0x10f", "insn": "cmp dword ptr [rdi+4], 0", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceJpegEnc.sprx", "at": "0x100", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "2048, or a negative SCE_JPEG_ENC_ERROR code."
+  errors:
+  - {"code": "SCE_JPEG_ENC_ERROR_INVALID_ADDR", "text": "param is NULL."}
+  - {"code": "SCE_JPEG_ENC_ERROR_INVALID_SIZE", "text": "The size at +0x0 is not 8."}
+  - {"code": "SCE_JPEG_ENC_ERROR_INVALID_PARAM", "text": "The attribute is not 0."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceJpegEnc.sprx", "at": "0x121", "insn": "mov eax, 0x80650101", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceJpegEnc.sprx", "at": "0x113", "insn": "mov ecx, 0x800", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceJpegEnc.sprx", "at": "0x11d", "insn": "cmove eax, ecx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceJpegEnc.sprx", "at": "0x118", "insn": "mov eax, 0x80650103", "model": "claude-opus-5-6"}
+- function: "sceJpegEncDelete"
+  returns: "int32_t"
+  doc: "Deletes a JPEG encoder. The function only clears the first 8 bytes of the encoder, so that the handle is not valid any more. The work memory belongs to the caller."
+  params:
+  - {"name": "handle", "type": "void *", "doc": "Handle from sceJpegEncCreate.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceJpegEnc.sprx", "at": "0x420", "insn": "cmp [rdi], rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceJpegEnc.sprx", "at": "0x420", "insn": "cmp [rdi], rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceJpegEnc.sprx", "at": "0x420", "insn": "cmp [rdi], rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceJpegEnc.sprx", "at": "0x415", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or SCE_JPEG_ENC_ERROR_INVALID_HANDLE."
+  errors:
+  - {"code": "SCE_JPEG_ENC_ERROR_INVALID_HANDLE", "text": "handle is NULL, is not a multiple of 32, or is not the handle of an encoder."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceJpegEnc.sprx", "at": "0x410", "insn": "mov eax, 0x80650104", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceJpegEnc.sprx", "at": "0x427", "insn": "mov qword ptr [rdi], 0", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceJpegEnc.sprx", "at": "0x425", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceJpegEnc.sprx", "at": "0x410", "insn": "mov eax, 0x80650104", "model": "claude-opus-5-6"}
+- function: "sceJpegEncCreate"
+  returns: "int32_t"
+  doc: "Creates a JPEG encoder in the memory that the caller gives."
+  params:
+  - {"name": "param", "type": "const void *", "doc": "The creation parameters, 8 bytes: their size, 8, at +0x0 and an attribute at +0x4 that must be 0, 32 bits each.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceJpegEnc.sprx", "at": "0x135", "insn": "cmp dword ptr [rdi], 8", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceJpegEnc.sprx", "at": "0x13f", "insn": "cmp dword ptr [rdi+4], 0", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceJpegEnc.sprx", "at": "0x13f", "insn": "cmp dword ptr [rdi+4], 0", "model": "claude-opus-5-6"}]}
+  - {"name": "work_memory", "type": "void *", "doc": "The memory for the encoder. The function moves the address up to a multiple of 32. The memory must stay valid until sceJpegEncDelete.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceJpegEnc.sprx", "at": "0x14b", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceJpegEnc.sprx", "at": "0x16d", "insn": "and rsi, 0xffffffffffffffe0", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceJpegEnc.sprx", "at": "0x16d", "insn": "and rsi, 0xffffffffffffffe0", "model": "claude-opus-5-6"}]}
+  - {"name": "work_memory_size", "type": "uint32_t", "doc": "The size of work_memory in bytes, at least 2048.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceJpegEnc.sprx", "at": "0x150", "insn": "cmp edx, 0x800", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceJpegEnc.sprx", "at": "0x150", "insn": "cmp edx, 0x800", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceJpegEnc.sprx", "at": "0x150", "insn": "cmp edx, 0x800", "model": "claude-opus-5-6"}]}
+  - {"name": "handle", "type": "void **", "doc": "Receives the handle of the encoder.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceJpegEnc.sprx", "at": "0x15d", "insn": "test rcx, rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceJpegEnc.sprx", "at": "0x17c", "insn": "mov [rcx], rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceJpegEnc.sprx", "at": "0x17c", "insn": "mov [rcx], rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceJpegEnc.sprx", "at": "0x15d", "insn": "test rcx, rcx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or a negative SCE_JPEG_ENC_ERROR code."
+  errors:
+  - {"code": "SCE_JPEG_ENC_ERROR_INVALID_ADDR", "text": "param, work_memory or handle is NULL."}
+  - {"code": "SCE_JPEG_ENC_ERROR_INVALID_SIZE", "text": "The size at +0x0 of param is not 8, or work_memory_size is less than 2048."}
+  - {"code": "SCE_JPEG_ENC_ERROR_INVALID_PARAM", "text": "The attribute is not 0."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceJpegEnc.sprx", "at": "0x138", "insn": "mov eax, 0x80650102", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceJpegEnc.sprx", "at": "0x171", "insn": "mov [rsi], rsi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceJpegEnc.sprx", "at": "0x16b", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceJpegEnc.sprx", "at": "0x143", "insn": "mov eax, 0x80650103", "model": "claude-opus-5-6"}

@@ -1,0 +1,222 @@
+# Names and types for libSceRtc. WRITTEN BY A PERSON. ⚠ It holds no measurements — those are
+# measured/'s, libSceRtc/ of its platform, and `atlas-cli check` refuses this file the moment it contradicts one.
+schema: "orbatlas-names/1"
+library: "libSceRtc"
+
+functions:
+- function: "sceRtcGetCurrentClockLocalTime"
+  returns: "int32_t"
+  doc: "Reads the current time and converts it to a local date and time. The function reads the clock 0 with sceKernelClockGettime, adds the offset that sceKernelConvertUtcToLocaltime gives for the time zone and the daylight saving time, in full minutes, and calls sceRtcSetTick."
+  params:
+  - {"name": "date_time", "type": "void *", "doc": "Receives the local date and time, 16 bytes: the year at +0x0, the month at +0x2, the day at +0x4, the hour at +0x6, the minute at +0x8 and the second at +0xa, 16 bits each, and the microsecond at +0xc, 32 bits.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x4a8", "insn": "mov rdi, r14", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x4a8", "insn": "mov rdi, r14", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x4a8", "insn": "mov rdi, r14", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3fb", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or a negative error code: SCE_RTC_ERROR_INVALID_POINTER, or the one of the kernel function that failed. When a kernel function fails, date_time does not change."
+  errors:
+  - {"code": "SCE_RTC_ERROR_INVALID_POINTER", "text": "date_time is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x4b5", "insn": "mov ebx, 0x80b50002", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x46c", "insn": "call sceKernelConvertUtcToLocaltime", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x4ba", "insn": "mov rax, [r12]", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x4b5", "insn": "mov ebx, 0x80b50002", "model": "claude-opus-5-6"}
+- function: "sceRtcTickAddMicroseconds"
+  returns: "int32_t"
+  doc: "Adds a number of microseconds, one tick each, to a tick and writes the sum to result. The function does not check for an overflow."
+  params:
+  - {"name": "result", "type": "uint64_t *", "doc": "Receives the new tick. It can be the same address as tick.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x32d4", "insn": "mov [rdi], rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x32d4", "insn": "mov [rdi], rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x32d4", "insn": "mov [rdi], rdx", "model": "claude-opus-5-6"}]}
+  - {"name": "tick", "type": "const uint64_t *", "doc": "The tick to add to, a number of microseconds.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x32cf", "insn": "add rdx, [rsi]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x32cf", "insn": "add rdx, [rsi]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x32cf", "insn": "add rdx, [rsi]", "model": "claude-opus-5-6"}]}
+  - {"name": "microseconds", "type": "int64_t", "doc": "The number of microseconds to add. It can be negative.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x32cf", "insn": "add rdx, [rsi]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x32cf", "insn": "add rdx, [rsi]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x32cf", "insn": "add rdx, [rsi]", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x32cf", "insn": "add rdx, [rsi]", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or SCE_RTC_ERROR_INVALID_POINTER."
+  errors:
+  - {"code": "SCE_RTC_ERROR_INVALID_POINTER", "text": "result or tick is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x32c3", "insn": "mov eax, 0x80b50002", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x32cf", "insn": "add rdx, [rsi]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x32c3", "insn": "mov eax, 0x80b50002", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x32c3", "insn": "mov eax, 0x80b50002", "model": "claude-opus-5-6"}
+- function: "sceRtcTickAddHours"
+  returns: "int32_t"
+  doc: "Adds a number of hours, 3600000000 ticks each, to a tick and writes the sum to result. The function does not check for an overflow."
+  params:
+  - {"name": "result", "type": "uint64_t *", "doc": "Receives the new tick. It can be the same address as tick.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3390", "insn": "mov [rdi], rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3390", "insn": "mov [rdi], rcx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3390", "insn": "mov [rdi], rcx", "model": "claude-opus-5-6"}]}
+  - {"name": "tick", "type": "const uint64_t *", "doc": "The tick to add to, a number of microseconds.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x338d", "insn": "add rcx, [rsi]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x338d", "insn": "add rcx, [rsi]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x338d", "insn": "add rcx, [rsi]", "model": "claude-opus-5-6"}]}
+  - {"name": "hours", "type": "int32_t", "doc": "The number of hours to add. It can be negative.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x337f", "insn": "movsxd rax, edx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x337f", "insn": "movsxd rax, edx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x337f", "insn": "movsxd rax, edx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x337f", "insn": "movsxd rax, edx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or SCE_RTC_ERROR_INVALID_POINTER."
+  errors:
+  - {"code": "SCE_RTC_ERROR_INVALID_POINTER", "text": "result or tick is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3373", "insn": "mov eax, 0x80b50002", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x338d", "insn": "add rcx, [rsi]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3373", "insn": "mov eax, 0x80b50002", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3373", "insn": "mov eax, 0x80b50002", "model": "claude-opus-5-6"}
+- function: "sceRtcTickAddTicks"
+  returns: "int32_t"
+  doc: "Adds a number of ticks to a tick and writes the sum to result. The function does not check for an overflow."
+  params:
+  - {"name": "result", "type": "uint64_t *", "doc": "Receives the new tick. It can be the same address as tick.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3264", "insn": "mov [rdi], rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3264", "insn": "mov [rdi], rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3264", "insn": "mov [rdi], rdx", "model": "claude-opus-5-6"}]}
+  - {"name": "tick", "type": "const uint64_t *", "doc": "The tick to add to, a number of microseconds.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x325f", "insn": "add rdx, [rsi]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x325f", "insn": "add rdx, [rsi]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x325f", "insn": "add rdx, [rsi]", "model": "claude-opus-5-6"}]}
+  - {"name": "ticks", "type": "int64_t", "doc": "The number of ticks to add. It can be negative.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x325f", "insn": "add rdx, [rsi]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x325f", "insn": "add rdx, [rsi]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x325f", "insn": "add rdx, [rsi]", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x325f", "insn": "add rdx, [rsi]", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or SCE_RTC_ERROR_INVALID_POINTER."
+  errors:
+  - {"code": "SCE_RTC_ERROR_INVALID_POINTER", "text": "result or tick is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3253", "insn": "mov eax, 0x80b50002", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x325f", "insn": "add rdx, [rsi]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3253", "insn": "mov eax, 0x80b50002", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3253", "insn": "mov eax, 0x80b50002", "model": "claude-opus-5-6"}
+- function: "sceRtcTickAddSeconds"
+  returns: "int32_t"
+  doc: "Adds a number of seconds, 1000000 ticks each, to a tick and writes the sum to result. The function does not check for an overflow."
+  params:
+  - {"name": "result", "type": "uint64_t *", "doc": "Receives the new tick. It can be the same address as tick.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x32f9", "insn": "mov [rdi], rax", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x32f9", "insn": "mov [rdi], rax", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x32f9", "insn": "mov [rdi], rax", "model": "claude-opus-5-6"}]}
+  - {"name": "tick", "type": "const uint64_t *", "doc": "The tick to add to, a number of microseconds.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x32f6", "insn": "add rax, [rsi]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x32f6", "insn": "add rax, [rsi]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x32f6", "insn": "add rax, [rsi]", "model": "claude-opus-5-6"}]}
+  - {"name": "seconds", "type": "int64_t", "doc": "The number of seconds to add. It can be negative.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x32ef", "insn": "imul rax, rdx, 0xf4240", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x32ef", "insn": "imul rax, rdx, 0xf4240", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x32ef", "insn": "imul rax, rdx, 0xf4240", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x32ef", "insn": "imul rax, rdx, 0xf4240", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or SCE_RTC_ERROR_INVALID_POINTER."
+  errors:
+  - {"code": "SCE_RTC_ERROR_INVALID_POINTER", "text": "result or tick is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x32e3", "insn": "mov eax, 0x80b50002", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x32f6", "insn": "add rax, [rsi]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x32e3", "insn": "mov eax, 0x80b50002", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x32e3", "insn": "mov eax, 0x80b50002", "model": "claude-opus-5-6"}
+- function: "sceRtcTickAddMinutes"
+  returns: "int32_t"
+  doc: "Adds a number of minutes, 60000000 ticks each, to a tick and writes the sum to result. The function does not check for an overflow."
+  params:
+  - {"name": "result", "type": "uint64_t *", "doc": "Receives the new tick. It can be the same address as tick.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3319", "insn": "mov [rdi], rax", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3319", "insn": "mov [rdi], rax", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3319", "insn": "mov [rdi], rax", "model": "claude-opus-5-6"}]}
+  - {"name": "tick", "type": "const uint64_t *", "doc": "The tick to add to, a number of microseconds.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3316", "insn": "add rax, [rsi]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3316", "insn": "add rax, [rsi]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3316", "insn": "add rax, [rsi]", "model": "claude-opus-5-6"}]}
+  - {"name": "minutes", "type": "int64_t", "doc": "The number of minutes to add. It can be negative.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x330f", "insn": "imul rax, rdx, 0x3938700", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x330f", "insn": "imul rax, rdx, 0x3938700", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x330f", "insn": "imul rax, rdx, 0x3938700", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x330f", "insn": "imul rax, rdx, 0x3938700", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or SCE_RTC_ERROR_INVALID_POINTER."
+  errors:
+  - {"code": "SCE_RTC_ERROR_INVALID_POINTER", "text": "result or tick is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3303", "insn": "mov eax, 0x80b50002", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3316", "insn": "add rax, [rsi]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3303", "insn": "mov eax, 0x80b50002", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3303", "insn": "mov eax, 0x80b50002", "model": "claude-opus-5-6"}
+- function: "sceRtcTickAddDays"
+  returns: "int32_t"
+  doc: "Adds a number of days, 86400000000 ticks each, to a tick and writes the sum to result. The function does not check for an overflow."
+  params:
+  - {"name": "result", "type": "uint64_t *", "doc": "Receives the new tick. It can be the same address as tick.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x33c5", "insn": "mov [rdi], rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x33c5", "insn": "mov [rdi], rcx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x33c5", "insn": "mov [rdi], rcx", "model": "claude-opus-5-6"}]}
+  - {"name": "tick", "type": "const uint64_t *", "doc": "The tick to add to, a number of microseconds.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x33c2", "insn": "add rcx, [rsi]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x33c2", "insn": "add rcx, [rsi]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x33c2", "insn": "add rcx, [rsi]", "model": "claude-opus-5-6"}]}
+  - {"name": "days", "type": "int32_t", "doc": "The number of days to add. It can be negative.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x33af", "insn": "movsxd rax, edx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x33af", "insn": "movsxd rax, edx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x33af", "insn": "movsxd rax, edx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x33af", "insn": "movsxd rax, edx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or SCE_RTC_ERROR_INVALID_POINTER."
+  errors:
+  - {"code": "SCE_RTC_ERROR_INVALID_POINTER", "text": "result or tick is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x33a3", "insn": "mov eax, 0x80b50002", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x33c2", "insn": "add rcx, [rsi]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x33a3", "insn": "mov eax, 0x80b50002", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x33a3", "insn": "mov eax, 0x80b50002", "model": "claude-opus-5-6"}
+- function: "sceRtcTickAddWeeks"
+  returns: "int32_t"
+  doc: "Adds a number of weeks, 604800000000 ticks each, to a tick and writes the sum to result. The function does not check for an overflow."
+  params:
+  - {"name": "result", "type": "uint64_t *", "doc": "Receives the new tick. It can be the same address as tick.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x33f5", "insn": "mov [rdi], rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x33f5", "insn": "mov [rdi], rcx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x33f5", "insn": "mov [rdi], rcx", "model": "claude-opus-5-6"}]}
+  - {"name": "tick", "type": "const uint64_t *", "doc": "The tick to add to, a number of microseconds.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x33f2", "insn": "add rcx, [rsi]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x33f2", "insn": "add rcx, [rsi]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x33f2", "insn": "add rcx, [rsi]", "model": "claude-opus-5-6"}]}
+  - {"name": "weeks", "type": "int32_t", "doc": "The number of weeks to add. It can be negative.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x33df", "insn": "movsxd rax, edx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x33df", "insn": "movsxd rax, edx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x33df", "insn": "movsxd rax, edx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x33df", "insn": "movsxd rax, edx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or SCE_RTC_ERROR_INVALID_POINTER."
+  errors:
+  - {"code": "SCE_RTC_ERROR_INVALID_POINTER", "text": "result or tick is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x33d3", "insn": "mov eax, 0x80b50002", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x33f2", "insn": "add rcx, [rsi]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x33d3", "insn": "mov eax, 0x80b50002", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x33d3", "insn": "mov eax, 0x80b50002", "model": "claude-opus-5-6"}
+- function: "sceRtcTickAddYears"
+  returns: "int32_t"
+  doc: "Adds a number of years to a tick: converts the tick to a date and time, changes the year, and converts the date back. When the date is February 29 and the new year is not a leap year, the function takes February 28. When the new year is not 1 to 9999, the function does not write result, but it also returns 0."
+  params:
+  - {"name": "result", "type": "uint64_t *", "doc": "Receives the new tick. It can be the same address as tick.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3768", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3768", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3768", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "tick", "type": "const uint64_t *", "doc": "The tick to add to, a number of microseconds since 0001-01-01 00:00:00.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x378f", "insn": "call sceRtcSetTick", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x378f", "insn": "call sceRtcSetTick", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x378f", "insn": "call sceRtcSetTick", "model": "claude-opus-5-6"}]}
+  - {"name": "years", "type": "int32_t", "doc": "The number of years to add. It can be negative. The function uses only the low 16 bits.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x378d", "insn": "mov ebx, edx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3794", "insn": "add bx, [rbp-0x40]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3794", "insn": "add bx, [rbp-0x40]", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x378d", "insn": "mov ebx, edx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, also when the new date is out of range and the function did not write result, or SCE_RTC_ERROR_INVALID_POINTER."
+  errors:
+  - {"code": "SCE_RTC_ERROR_INVALID_POINTER", "text": "result or tick is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3772", "insn": "mov eax, 0x80b50002", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3812", "insn": "mov [rbp-0x3c], di", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x381c", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3772", "insn": "mov eax, 0x80b50002", "model": "claude-opus-5-6"}
+- function: "sceRtcSetTick"
+  returns: "int32_t"
+  doc: "Converts a tick to a date and time. A tick is the number of microseconds since 0001-01-01 00:00:00. The function does not use a time zone, and does not check that the year fits in the 16 bits of its field."
+  params:
+  - {"name": "date_time", "type": "void *", "doc": "Receives the date and time, 16 bytes: the year at +0x0, the month at +0x2, the day at +0x4, the hour at +0x6, the minute at +0x8 and the second at +0xa, 16 bits each, and the microsecond at +0xc, 32 bits.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x29c3", "insn": "mov [rdi+0xc], ecx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x29c3", "insn": "mov [rdi+0xc], ecx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x29c3", "insn": "mov [rdi+0xc], ecx", "model": "claude-opus-5-6"}]}
+  - {"name": "tick", "type": "const uint64_t *", "doc": "The tick to convert, a number of microseconds since 0001-01-01 00:00:00.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2967", "insn": "mov rsi, [rsi]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2967", "insn": "mov rsi, [rsi]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2967", "insn": "mov rsi, [rsi]", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x295e", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or SCE_RTC_ERROR_INVALID_POINTER."
+  errors:
+  - {"code": "SCE_RTC_ERROR_INVALID_POINTER", "text": "date_time or tick is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2953", "insn": "mov eax, 0x80b50002", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2b13", "insn": "mov [rdi], cx", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2b88", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2953", "insn": "mov eax, 0x80b50002", "model": "claude-opus-5-6"}
+- function: "sceRtcTickAddMonths"
+  returns: "int32_t"
+  doc: "Adds a number of months to a tick: converts the tick to a date and time, changes the month and the year, and converts the date back. When the day does not exist in the new month, for example February 30, the function takes the last day of that month. It uses only the low 16 bits of the new year. When the new year is not 1 to 9999, the function does not write result, but it also returns 0."
+  params:
+  - {"name": "result", "type": "uint64_t *", "doc": "Receives the new tick. It can be the same address as tick.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3418", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3418", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3418", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "tick", "type": "const uint64_t *", "doc": "The tick to add to, a number of microseconds since 0001-01-01 00:00:00.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x343f", "insn": "call sceRtcSetTick", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x343f", "insn": "call sceRtcSetTick", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x343f", "insn": "call sceRtcSetTick", "model": "claude-opus-5-6"}]}
+  - {"name": "months", "type": "int32_t", "doc": "The number of months to add. It can be negative.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x343d", "insn": "mov ebx, edx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x343d", "insn": "mov ebx, edx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x343d", "insn": "mov ebx, edx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x343d", "insn": "mov ebx, edx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, also when the new date is out of range and the function did not write result, or SCE_RTC_ERROR_INVALID_POINTER."
+  errors:
+  - {"code": "SCE_RTC_ERROR_INVALID_POINTER", "text": "result or tick is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3422", "insn": "mov eax, 0x80b50002", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x34f9", "insn": "mov [rbp-0x3c], bx", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3503", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3422", "insn": "mov eax, 0x80b50002", "model": "claude-opus-5-6"}
+- function: "sceRtcGetTick"
+  returns: "int32_t"
+  doc: "Converts a date and time to a tick, the number of microseconds since 0001-01-01 00:00:00. The function checks the fields first, in the order year, month, day, hour, minute, second, microsecond, and does not write tick when one of them is wrong. It does not use a time zone."
+  params:
+  - {"name": "date_time", "type": "const void *", "doc": "The date and time to convert, 16 bytes: the year at +0x0, the month at +0x2, the day at +0x4, the hour at +0x6, the minute at +0x8 and the second at +0xa, 16 bits each, and the microsecond at +0xc, 32 bits.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2d27", "insn": "mov edx, [rdi]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2ddf", "insn": "cmp dword ptr [rdi+0xc], 0xf423f", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2ddf", "insn": "cmp dword ptr [rdi+0xc], 0xf423f", "model": "claude-opus-5-6"}]}
+  - {"name": "tick", "type": "uint64_t *", "doc": "Receives the number of microseconds from the start of the year 1 to date_time.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2d1e", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2d1e", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2d1e", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2d1e", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or an SCE_RTC_ERROR code."
+  errors:
+  - {"code": "SCE_RTC_ERROR_INVALID_POINTER", "text": "date_time or tick is NULL."}
+  - {"code": "SCE_RTC_ERROR_INVALID_YEAR", "text": "The year is 0 or more than 9999."}
+  - {"code": "SCE_RTC_ERROR_INVALID_MONTH", "text": "The month is not 1 to 12."}
+  - {"code": "SCE_RTC_ERROR_INVALID_DAY", "text": "The day is 0, or more than the number of days in the month."}
+  - {"code": "SCE_RTC_ERROR_INVALID_HOUR", "text": "The hour is more than 23."}
+  - {"code": "SCE_RTC_ERROR_INVALID_MINUTE", "text": "The minute is more than 59."}
+  - {"code": "SCE_RTC_ERROR_INVALID_SECOND", "text": "The second is more than 59."}
+  - {"code": "SCE_RTC_ERROR_INVALID_MICROSECOND", "text": "The microsecond is more than 999999."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2d13", "insn": "mov eax, 0x80b50002", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2deb", "insn": "jbe .L2dee", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2ded", "insn": "ret", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2de6", "insn": "mov eax, 0x80b5000e", "model": "claude-opus-5-6"}
+- function: "sceRtcCheckValid"
+  returns: "int32_t"
+  doc: "Checks that a date and time is valid. The function checks the fields in the order year, month, day, hour, minute, second, microsecond, and returns the error code of the first one that is wrong. The year must be 1 to 9999. The number of days in February follows the leap years of the Gregorian calendar."
+  params:
+  - {"name": "date_time", "type": "const void *", "doc": "The date and time to check, 16 bytes: the year at +0x0, the month at +0x2, the day at +0x4, the hour at +0x6, the minute at +0x8 and the second at +0xa, 16 bits each, and the microsecond at +0xc, 32 bits.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2655", "insn": "mov edx, [rdi]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2717", "insn": "mov eax, 0x80b5000e", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2717", "insn": "mov eax, 0x80b5000e", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2650", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 when all the fields are valid, or an SCE_RTC_ERROR code."
+  errors:
+  - {"code": "SCE_RTC_ERROR_INVALID_POINTER", "text": "date_time is NULL."}
+  - {"code": "SCE_RTC_ERROR_INVALID_YEAR", "text": "The year is 0 or more than 9999."}
+  - {"code": "SCE_RTC_ERROR_INVALID_MONTH", "text": "The month is not 1 to 12."}
+  - {"code": "SCE_RTC_ERROR_INVALID_DAY", "text": "The day is 0, or more than the number of days in the month."}
+  - {"code": "SCE_RTC_ERROR_INVALID_HOUR", "text": "The hour is more than 23."}
+  - {"code": "SCE_RTC_ERROR_INVALID_MINUTE", "text": "The minute is more than 59."}
+  - {"code": "SCE_RTC_ERROR_INVALID_SECOND", "text": "The second is more than 59."}
+  - {"code": "SCE_RTC_ERROR_INVALID_MICROSECOND", "text": "The microsecond is more than 999999."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x265d", "insn": "mov eax, 0x80b50008", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x267a", "insn": "cmp si, 0xb", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x271c", "insn": "cmovb eax, ecx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2717", "insn": "mov eax, 0x80b5000e", "model": "claude-opus-5-6"}

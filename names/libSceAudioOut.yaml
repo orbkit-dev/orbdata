@@ -98,3 +98,54 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x435", "insn": "call open_port", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x435", "insn": "call open_port", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x729", "insn": "call fn_3320", "model": "claude-opus-5-6"}
+- function: "sceAudioOutMasteringGetState"
+  returns: "int32_t"
+  doc: "Gets the state of the mastering functions. The function copies it from the shared memory that sceAudioOutMasteringInit makes."
+  params:
+  - {"name": "state", "type": "void *", "doc": "Receives the state, 336 bytes. The 32-bit number at +0 must be 1 before the call. The meaning of the other fields is not established.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0xa8fe", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0xa9be", "insn": "jmp 0xa9d1", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0xa9be", "insn": "jmp 0xa9d1", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0xa8fe", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure."
+  errors:
+  - {"code": "0x80260201", "text": "state is NULL."}
+  - {"code": "0x80260203", "text": "sceAudioOutMasteringInit was not called."}
+  - {"code": "0x80260204", "text": "The number at +0 of state is not the number of the state in the shared memory, which is 1."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0xa998", "insn": "mov r14d, 0x80260201", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0xa9be", "insn": "jmp 0xa9d1", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0xa998", "insn": "mov r14d, 0x80260201", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0xa9be", "insn": "jmp 0xa9d1", "model": "claude-opus-5-6"}
+- function: "sceAudioOutOutputs"
+  returns: "int32_t"
+  doc: "Gives sound data to several ports in one call. When a port still has data from an earlier call, the function waits until the mixer has taken it."
+  params:
+  - {"name": "outputs", "type": "const void *", "doc": "Array of entries of 16 bytes: the handle of the port as a 32-bit number at offset 0 and the address of the sound data at offset 8. With NULL as the address of the data the port gets no new sound.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x1989", "insn": "call submit_port_data", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x1989", "insn": "call submit_port_data", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x1989", "insn": "call submit_port_data", "model": "claude-opus-5-6"}]}
+  - {"name": "count", "type": "uint32_t", "doc": "Number of entries, 1 to 25.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x172a", "insn": "mov r14d, 0x80260005", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x172a", "insn": "mov r14d, 0x80260005", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x172a", "insn": "mov r14d, 0x80260005", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x170e", "insn": "call sceKernelGetCompiledSdkVersion", "model": "claude-opus-5-6"}]}
+  returns_doc: "The number of samples for each channel that each port takes in one call, on success. A negative error code on failure. An error of sceKernelWaitEventFlag comes back unchanged."
+  errors:
+  - {"code": "0x8026000f", "text": "The library is not initialized."}
+  - {"code": "0x80260005", "text": "count is 0 or above 25."}
+  - {"code": "0x80260004", "text": "outputs is NULL."}
+  - {"code": "0x80260003", "text": "An entry has a handle that is not valid. In a program with an SDK version of 4.50 or later also when two entries have the same handle."}
+  - {"code": "0x80260001", "text": "A port is not open."}
+  - {"code": "0x80260006", "text": "The ports do not all take the same number of samples."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x172a", "insn": "mov r14d, 0x80260005", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x1a8e", "insn": "call sceKernelWaitEventFlag", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x1a8e", "insn": "call sceKernelWaitEventFlag", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x1bee", "insn": "mov r14d, 0x80260006", "model": "claude-opus-5-6"}
+- function: "sceAudioOutMasteringInit"
+  returns: "int32_t"
+  doc: "Prepares the mastering functions of the audio output library: makes the shared memory for the mastering parameters and tells the audio service about it. When mastering is already prepared, the function releases the old shared memory first."
+  params:
+  - {"name": "flags", "type": "int32_t", "doc": "It must be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x9f40", "insn": "test edi, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x9f40", "insn": "test edi, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x9f40", "insn": "test edi, edi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0xa12b", "insn": "call register_mastering", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure. The result is -1 when the function cannot make the shared memory. An error of the audio service comes back unchanged."
+  errors:
+  - {"code": "0x8026000f", "text": "The library is not initialized."}
+  - {"code": "0x80260201", "text": "flags is not 0."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0xa03a", "insn": "mov ebx, 0x8026000f", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0xa118", "insn": "call create_shared_memory", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x9f3b", "insn": "mov ebx, 0x80260201", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0xa12b", "insn": "call register_mastering", "model": "claude-opus-5-6"}
