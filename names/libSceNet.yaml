@@ -579,7 +579,7 @@ functions:
   - {"name": "value", "type": "void *", "doc": "Receives the value of the option.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x7b3e", "insn": "mov r15, rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x7b3e", "insn": "mov r15, rcx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x7b3e", "insn": "mov r15, rcx", "model": "claude-opus-5-6"}]}
   - {"name": "value_size", "type": "socklen_t *", "doc": "Size of the buffer on entry. Receives the size of the value.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x7b35", "insn": "mov [rbp-0x30], r8", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x7b35", "insn": "mov [rbp-0x30], r8", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x7b35", "insn": "mov [rbp-0x30], r8", "model": "claude-opus-5-6"}]}
   arity: {"value": 5, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x46f0", "insn": "jmp fn_7b20", "model": "claude-opus-5-6"}]}
-  returns_doc: "0 on success. A negative error code on failure: 0x80410100 + the error number. The function also stores the error number for sceNetErrnoLoc, but not when the library is not initialized."
+  returns_doc: "0 on success. A negative error code on failure: 0x80410100 + the error number. The function also stores the error number for sceNetErrnoLoc, but not when the library is not initialized. When the error number has a bit of 0xFFF0000, the function returns it as a negative number without a change and stores 205 for sceNetErrnoLoc."
   errors:
   - {"code": "0x804101C8", "text": "The library is not initialized."}
   - {"code": "0x80410109", "text": "The descriptor is not valid (error number 9), or it is not a socket (error number 38)."}
@@ -587,8 +587,8 @@ functions:
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x7b67", "insn": "test eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x7b60", "insn": "call _getsockopt", "model": "claude-opus-5-6"}
-  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x7bc5", "insn": "or ebx, 0x80410100", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x7b9c", "insn": "mov ebx, 0xfffffffc", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x7bc5", "insn": "or ebx, 0x80410100", "model": "claude-opus-5-6"}
 - function: "sceNetSetsockopt"
   returns: "int32_t"
   doc: "Sets a socket option. When a signal interrupts the call, the function repeats it."
