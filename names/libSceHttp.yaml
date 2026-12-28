@@ -275,3 +275,31 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11b5f", "insn": "call create_request", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11b5f", "insn": "call create_request", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11b5f", "insn": "call create_request", "model": "claude-opus-5-6"}
+- function: "sceHttpSendRequest"
+  returns: "int32_t"
+  doc: "Sends a request and receives the header of the response. The function connects to the server when the connection is not open. For a method with a body, the program can call the function again with the next part of the data until the whole content length is sent."
+  params:
+  - {"name": "request_id", "type": "int32_t", "doc": "Request id from one of the sceHttpCreateRequest functions.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x12022", "insn": "mov r15, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x12022", "insn": "mov r15, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x12022", "insn": "mov r15, rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "data", "type": "const void *", "doc": "Data for the body of the request, or NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x12025", "insn": "mov r12d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x12025", "insn": "mov r12d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x12025", "insn": "mov r12d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "size", "type": "size_t", "doc": "Size of the data in bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x12028", "insn": "mov [rbp-0x58], rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x12028", "insn": "mov [rbp-0x58], rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x12028", "insn": "mov [rbp-0x58], rdx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x12028", "insn": "mov [rbp-0x58], rdx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure, also an error of the thread functions that check the stack. The function also returns errors of the network and SSL functions."
+  errors:
+  - {"code": "0x80431001", "text": "The library is not started, or the context of the id is not active."}
+  - {"code": "0x80431076", "text": "The calling thread has less than 0x3FD0 bytes of stack left. Programs for an SDK older than 1.00 do not get this check."}
+  - {"code": "0x80431100", "text": "request_id is not a valid id."}
+  - {"code": "0x80431066", "text": "The response header has already arrived. A program for an SDK older than 2.00 gets this only after the whole body was read. The request fails after this error."}
+  - {"code": "0x80431082", "text": "The operation is not complete in the non-blocking mode."}
+  - {"code": "0x80431080", "text": "The request was aborted."}
+  - {"code": "0x80431068", "text": "A time limit passed."}
+  - {"code": "0x804311fe", "text": "The request sends a body with a content length that is not 0, but data is NULL or size is 0. With chunked sending, size 0 ends the body and is not an error."}
+  - {"code": "0x80431022", "text": "The memory of the context is too small."}
+  - {"code": "0x80431021", "text": "Another request uses the connection, and the request is in the non-blocking mode. A program for an SDK older than 1.70 gets this also when the wait for the connection passes the time limit."}
+  - {"code": "0x80431064", "text": "The server sent no valid response, or a redirect without a target address."}
+  - {"code": "0x80431075", "text": "The proxy asks for authentication while the library opens a tunnel for HTTPS, and the authentication fails."}
+  - {"code": "0x80431084", "text": "The connection uses a proxy, and the library could not find it, connect to it or open the tunnel through it."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x12077", "insn": "mov ebx, 0x80431001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x120e7", "insn": "call send_request", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x120e7", "insn": "call send_request", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x120e7", "insn": "call send_request", "model": "claude-opus-5-6"}
