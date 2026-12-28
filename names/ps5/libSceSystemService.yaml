@@ -130,3 +130,19 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4f05", "insn": "vpinsrd xmm0, xmm0, [rbp-0x40], 3", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4f75", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4f3c", "insn": "mov ebx, 0x80940005", "model": "claude-opus-5-6"}
+- function: "sceSystemServiceLaunchWebBrowser"
+  returns: "int32_t"
+  doc: "Opens the web browser with an address. The function adds the kind of program, the SDK version and the title id in front of the address and calls sceShellCoreUtilLaunchByUri for the initial user."
+  params:
+  - {"name": "uri", "type": "const char *", "doc": "Address to open. It must start with \"http:\", \"https:\" or \"psno:\" and be shorter than 0x1780 characters.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0xaac", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0xaac", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0xaac", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0xaac", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure, also an error of the functions that it calls."
+  errors:
+  - {"code": "0x80A10003", "text": "uri is NULL, or sceShellCoreUtilLaunchByUri gave 0x80e30003 or 0x80e30005."}
+  - {"code": "0x80A10007", "text": "uri is too long, or sceShellCoreUtilLaunchByUri gave 0x80e30006."}
+  - {"code": "0x80A10008", "text": "uri does not start with one of the three allowed schemes."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0xc87", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0xc53", "insn": "call sceShellCoreUtilLaunchByUri", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0xc87", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0xb0f", "insn": "mov eax, 0x80a10008", "model": "claude-opus-5-6"}
