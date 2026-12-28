@@ -175,11 +175,11 @@ functions:
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppInstUtil.sprx", "at": "0xb0c3", "insn": "mov eax, 0x80a31000", "model": "claude-opus-5-6"}
 - function: "sceAppInstUtilInitialize"
   returns: "int32_t"
-  doc: "Prepares the library. The function adds 1 to the number of calls. When the number was 0, it also makes a mutex and a client and connects the client to the installer service. It does not check if the client connected."
+  doc: "Prepares the library. The function adds 1 to the number of calls. When the number was 0, it also makes a mutex and a client and connects the client to the installer service. When it cannot make or connect the client, it prints a message and still returns 0."
   params: []
   arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAppInstUtil.sprx", "at": "0x65d7", "insn": "jmp fn_9c70", "model": "claude-opus-5-6"}]}
-  returns_doc: "Always 0. The function does not check if the client connected."
+  returns_doc: "Always 0, also when the library could not make or connect the client."
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceAppInstUtil.sprx", "at": "0x9d91", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppInstUtil.sprx", "at": "0x9c97", "insn": "test ecx, ecx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppInstUtil.sprx", "at": "0x9d74", "insn": "test eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppInstUtil.sprx", "at": "0x9d91", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
