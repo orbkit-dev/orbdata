@@ -1685,6 +1685,16 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x182f6", "insn": "call map_flexible_memory", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x182fb", "insn": "test eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x182f6", "insn": "call map_flexible_memory", "model": "claude-opus-5-6"}
+- function: "sceKernelHasNeoMode"
+  returns: "int32_t"
+  doc: "Tells whether the program runs on a PlayStation 4 Pro (Neo) that is not in the base mode. The function tests the processor signature like sceKernelIsAuthenticNeo, and then reads the system value machdep.bootparams.base_ps4_mode."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d1c5", "insn": "call sysctlbyname", "model": "claude-opus-5-6"}]}
+  returns_doc: "1 when the processor is the one of a Neo and base_ps4_mode is 0. 0 in all other cases. A failed read counts as 0 for base_ps4_mode."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d1d0", "insn": "sete al", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d1c5", "insn": "call sysctlbyname", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d1d0", "insn": "sete al", "model": "claude-opus-5-6"}
 
 constants:
 - set: "clockid_t"
