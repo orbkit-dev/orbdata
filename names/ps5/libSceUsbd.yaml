@@ -55,3 +55,18 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x341c", "insn": "mov dword ptr [r14+0x10], 3", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x524", "insn": "call libusb_cancel_transfer", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x14c", "insn": "mov eax, 0x80240005", "model": "claude-opus-5-6"}
+- function: "sceUsbdCheckConnected"
+  returns: "int32_t"
+  doc: "Tests if a device is still connected."
+  params:
+  - {"name": "handle", "type": "void *", "doc": "Handle from sceUsbdOpen or sceUsbdOpenDeviceWithVidPid.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x354", "insn": "call libusb_check_connected", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x354", "insn": "call libusb_check_connected", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x354", "insn": "call libusb_check_connected", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x354", "insn": "call libusb_check_connected", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 when the device is connected. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80240002", "text": "handle is NULL or has no device."}
+  - {"code": "0x80240004", "text": "The device is not connected."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x354", "insn": "call libusb_check_connected", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x354", "insn": "call libusb_check_connected", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x354", "insn": "call libusb_check_connected", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x116", "insn": "mov eax, 0x80240004", "model": "claude-opus-5-6"}
