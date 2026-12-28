@@ -56,3 +56,20 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceZlib.sprx", "at": "0x255", "insn": "call sceKernelCreateEqueue", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceZlib.sprx", "at": "0x29b", "insn": "mov r14d, eax", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceZlib.sprx", "at": "0x234", "insn": "mov r14d, 0x811200ff", "model": "claude-opus-5-6"}
+- function: "sceZlibWaitForDone"
+  returns: "int32_t"
+  doc: "Waits until a decompression request ends."
+  params:
+  - {"name": "request_id", "type": "uint64_t *", "doc": "Receives the number of a request that has ended.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceZlib.sprx", "at": "0x585", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceZlib.sprx", "at": "0x585", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceZlib.sprx", "at": "0x585", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "timeout", "type": "uint32_t *", "doc": "The longest time to wait in microseconds, or NULL to wait without a limit. The function gives it to sceKernelWaitEqueue.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceZlib.sprx", "at": "0x591", "insn": "mov r8, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceZlib.sprx", "at": "0x5a1", "insn": "call sceKernelWaitEqueue", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceZlib.sprx", "at": "0x5a1", "insn": "call sceKernelWaitEqueue", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceZlib.sprx", "at": "0x591", "insn": "mov r8, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or a negative error code. An error of sceKernelWaitEqueue other than the timeout comes back unchanged."
+  errors:
+  - {"code": "SCE_ZLIB_ERROR_NOT_INITIALIZED", "text": "sceZlibInitialize did not run, or sceZlibFinalize ran after it."}
+  - {"code": "SCE_ZLIB_ERROR_INVALID", "text": "request_id is NULL."}
+  - {"code": "SCE_ZLIB_ERROR_TIMEDOUT", "text": "No request ended in the given time."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceZlib.sprx", "at": "0x5c1", "insn": "mov eax, 0x81120032", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceZlib.sprx", "at": "0x5a1", "insn": "call sceKernelWaitEqueue", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceZlib.sprx", "at": "0x5bd", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceZlib.sprx", "at": "0x5ba", "insn": "mov [rbx], rax", "model": "claude-opus-5-6"}
