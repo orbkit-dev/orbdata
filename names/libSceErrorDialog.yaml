@@ -23,3 +23,22 @@ functions:
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceErrorDialog.sprx", "at": "0x8e5", "insn": "ret", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceErrorDialog.sprx", "at": "0xa33", "insn": "mov r15d, 0x80ed0004", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceErrorDialog.sprx", "at": "0x94e", "insn": "call send_open_request", "model": "claude-opus-5-6"}
+- function: "sceErrorDialogOpenWithReport"
+  returns: "int32_t"
+  doc: "Opens the dialog that shows an error code to the user, and gives the dialog service a report text."
+  params:
+  - {"name": "param", "type": "const void *", "doc": "The parameters, 16 bytes: the size of the structure, 16, at +0x0, the error code to show at +0x4 and the user ID at +0x8, 32 bits each. The 32 bits at +0xc must be 0. The error code must be negative.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceErrorDialog.sprx", "at": "0x473", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceErrorDialog.sprx", "at": "0x473", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceErrorDialog.sprx", "at": "0x473", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "report", "type": "const char *", "doc": "The text of the report, up to 16383 characters.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceErrorDialog.sprx", "at": "0x470", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceErrorDialog.sprx", "at": "0x470", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceErrorDialog.sprx", "at": "0x470", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceErrorDialog.sprx", "at": "0x470", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or a negative error code. An SCE_ERROR_DIALOG_ERROR code of the dialog service comes back unchanged, and also a negative status that the service gives for the connection."
+  errors:
+  - {"code": "SCE_ERROR_DIALOG_ERROR_PARAM_INVALID", "text": "param is NULL, its size is wrong, the last field is not 0, the error code is not negative, or report is NULL or too long."}
+  - {"code": "SCE_ERROR_DIALOG_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_ERROR_DIALOG_ERROR_INVALID_STATE", "text": "The dialog is already open."}
+  - {"code": "SCE_ERROR_DIALOG_ERROR_SERVICE_BUSY", "text": "The connection to the dialog service failed with SCE_KERNEL_ERROR_ESRCH, or the request failed with SCE_KERNEL_ERROR_ESRCH or SCE_KERNEL_ERROR_EBADRPC also after a new connection."}
+  - {"code": "SCE_ERROR_DIALOG_ERROR_UNEXPECTED_FATAL", "text": "The function could not create the client, the connection failed for another reason, or the request gave a negative code that is not an SCE_ERROR_DIALOG_ERROR code."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceErrorDialog.sprx", "at": "0xa77", "insn": "mov eax, r12d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceErrorDialog.sprx", "at": "0xaf7", "insn": "call request_open_with_report", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceErrorDialog.sprx", "at": "0xb9f", "insn": "mov r12d, 0x80ed0006", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceErrorDialog.sprx", "at": "0xb9f", "insn": "mov r12d, 0x80ed0006", "model": "claude-opus-5-6"}
