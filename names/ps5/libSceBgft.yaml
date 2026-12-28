@@ -20,3 +20,18 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x61ba", "insn": "call bgft_request_find_active_patch_task", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x61ba", "insn": "call bgft_request_find_active_patch_task", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x618b", "insn": "mov r12d, 0x80990004", "model": "claude-opus-5-6"}
+- function: "sceBgftServiceDownloadFindActivePupTask"
+  returns: "int32_t"
+  doc: "Finds the active download task of a system software update (PUP)."
+  params:
+  - {"name": "task_id", "type": "int32_t *", "doc": "Receives the number of the task.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x19a", "insn": "jmp fn_60b0", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x19a", "insn": "jmp fn_60b0", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x19a", "insn": "jmp fn_60b0", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x19a", "insn": "jmp fn_60b0", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure. After the library checked the arguments, this is the result of the request to the service."
+  errors:
+  - {"code": "0x80990002", "text": "The library has no client: sceBgftServiceInit or sceBgftServiceIntInit did not make one, or sceBgftServiceTerm or sceBgftServiceIntTerm removed it."}
+  - {"code": "0x80990004", "text": "task_id is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x19a", "insn": "jmp fn_60b0", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x60fe", "insn": "call bgft_request_find_active_pup_task", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x60fe", "insn": "call bgft_request_find_active_pup_task", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x6108", "insn": "mov r15d, 0x80990004", "model": "claude-opus-5-6"}
