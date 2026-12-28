@@ -240,3 +240,14 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppInstUtil.sprx", "at": "0x716c", "insn": "call app_inst_request_get_title_id_from_pkg", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppInstUtil.sprx", "at": "0x716c", "insn": "call app_inst_request_get_title_id_from_pkg", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppInstUtil.sprx", "at": "0x717f", "insn": "mov eax, 0x80a31000", "model": "claude-opus-5-6"}
+- function: "sceAppInstUtilAppIsInInstalling"
+  returns: "bool"
+  doc: "Tests if an application is being installed. The function sends the request to the installer service and waits for the result."
+  params:
+  - {"name": "id", "type": "const char *", "doc": "Identifier of the application as a string. The library sends it to the service with its terminating 0 and does not check its form.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppInstUtil.sprx", "at": "0x372a", "insn": "jmp fn_69e0", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppInstUtil.sprx", "at": "0x372a", "insn": "jmp fn_69e0", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppInstUtil.sprx", "at": "0x372a", "insn": "jmp fn_69e0", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAppInstUtil.sprx", "at": "0x372a", "insn": "jmp fn_69e0", "model": "claude-opus-5-6"}]}
+  returns_doc: "true when an installation is in progress. Also true when id is NULL, the library is not initialized or the request fails."
+  sources:
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppInstUtil.sprx", "at": "0x6a0d", "insn": "call app_inst_request_is_in_installing", "model": "claude-opus-5-6"}
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAppInstUtil.sprx", "at": "0x6a0d", "insn": "call app_inst_request_is_in_installing", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppInstUtil.sprx", "at": "0x6a20", "insn": "mov al, 1", "model": "claude-opus-5-6"}
