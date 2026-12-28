@@ -116,3 +116,17 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x9d4", "insn": "call sceMbusAcquireControlWithStateFlag", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x9f1", "insn": "jmp sceShellCoreUtilSetBgmProhibition", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x9d4", "insn": "call sceMbusAcquireControlWithStateFlag", "model": "claude-opus-5-6"}
+- function: "sceSystemServiceGetAppStatus"
+  returns: "int32_t"
+  doc: "Gets the status of the application. The function calls sceLncUtilGetAppStatus and copies the first 12 bytes of its result and the 4 bytes at +0x20 to status."
+  params:
+  - {"name": "status", "type": "void *", "doc": "Receives 0x10 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4ee0", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4ee0", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4ee0", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4ee0", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "The result of sceLncUtilGetAppStatus, or 0x80940005 when status is NULL."
+  errors:
+  - {"code": "0x80940005", "text": "status is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4f75", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4f05", "insn": "vpinsrd xmm0, xmm0, [rbp-0x40], 3", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4f75", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x4f3c", "insn": "mov ebx, 0x80940005", "model": "claude-opus-5-6"}
