@@ -417,3 +417,20 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x1179", "insn": "call bgft_request_register_task", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x1179", "insn": "call bgft_request_register_task", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x1044", "insn": "mov r15d, 0x80990004", "model": "claude-opus-5-6"}
+- function: "sceBgftServiceIntDownloadRegisterTaskStore"
+  returns: "int32_t"
+  doc: "Registers a download task in the download service and can also read its progress."
+  params:
+  - {"name": "param", "type": "const void *", "doc": "The structure holds two 32-bit numbers at +0 and +4, a required string of at most 0x30 bytes at +8, optional strings at +0x10 (at most 0x7ff bytes), +0x20 (at most 0x258 bytes), +0x28 (at most 0x7ff bytes), +0x30, +0x40 and +0x48, a 32-bit number at +0x38, required strings at +0x50 and +0x58, and a 64-bit number at +0x60. For an optional string that is NULL the library sends an empty string.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x4c0", "insn": "jmp fn_11c0", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x4c0", "insn": "jmp fn_11c0", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x4c0", "insn": "jmp fn_11c0", "model": "claude-opus-5-6"}]}
+  - {"name": "task_id", "type": "int32_t *", "doc": "Receives the number of the task.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x4c0", "insn": "jmp fn_11c0", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x4c0", "insn": "jmp fn_11c0", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x4c0", "insn": "jmp fn_11c0", "model": "claude-opus-5-6"}]}
+  - {"name": "progress", "type": "void *", "doc": "Receives 0x40 bytes from the service. When it is NULL, the library writes them to a buffer of its own. The size is the same as for sceBgftServiceIntDownloadGetProgress.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x135d", "insn": "cmovne rbx, rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x135d", "insn": "cmovne rbx, rcx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x135d", "insn": "cmovne rbx, rcx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x4c0", "insn": "jmp fn_11c0", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure. After the library checked the arguments, this is the result of the request to the service."
+  errors:
+  - {"code": "0x80990002", "text": "sceBgftServiceIntInit did not make the client yet."}
+  - {"code": "0x80990004", "text": "param or task_id is NULL, a required string is NULL, or one of the strings with a limit is too long."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x4c0", "insn": "jmp fn_11c0", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x137c", "insn": "call bgft_request_register_task_store", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x137c", "insn": "call bgft_request_register_task_store", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x120a", "insn": "mov r12d, 0x80990004", "model": "claude-opus-5-6"}
