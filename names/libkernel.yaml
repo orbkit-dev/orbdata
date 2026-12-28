@@ -1374,6 +1374,16 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x16516", "insn": "ret", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x164f4", "insn": "call pwritev", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x164f9", "insn": "test rax, rax", "model": "claude-opus-5-6"}
+- function: "sceKernelGetCurrentCpu"
+  returns: "int32_t"
+  doc: "Returns the number of the processor core that runs the calling thread. The function reads the initial APIC id with the instruction cpuid (leaf 1, ebx bits 24 to 31) and returns 7 - id."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14f06", "insn": "cpuid", "model": "claude-opus-5-6"}]}
+  returns_doc: "Number of the core: 7 - the APIC id."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14f10", "insn": "sub eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14f06", "insn": "cpuid", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14f10", "insn": "sub eax, ebx", "model": "claude-opus-5-6"}
 
 constants:
 - set: "clockid_t"
