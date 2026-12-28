@@ -1,0 +1,21 @@
+# Names and types for libSceKeyboard. WRITTEN BY A PERSON. ⚠ It holds no measurements — those are
+# measured/'s, libSceKeyboard/ of its platform, and `atlas-cli check` refuses this file the moment it contradicts one.
+schema: "orbatlas-names/1"
+library: "libSceKeyboard"
+
+functions:
+- function: "sceKeyboardClose"
+  returns: "int32_t"
+  doc: "Closes a keyboard. The function clears the slot of the keyboard, removes the handle from the message bus with sceMbusRemoveHandle, and closes the handle in the driver."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of an open keyboard.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x5b4", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x5b4", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x5b4", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x5b4", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more on success. A negative error code on failure. When sceMbusRemoveHandle fails, the function returns its error, and else the result of the driver."
+  errors:
+  - {"code": "0x80DA0003", "text": "handle is not an open keyboard."}
+  - {"code": "0x80DA0005", "text": "The library is not initialized. sceKeyboardInit does this."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x669", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x5fb", "insn": "call sceMbusRemoveHandle", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x625", "insn": "mov ebx, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x629", "insn": "mov ebx, 0x80da0005", "model": "claude-opus-5-6"}
