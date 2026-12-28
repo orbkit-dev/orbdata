@@ -317,19 +317,19 @@ functions:
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x27b7", "insn": "cmp qword ptr [rdi+0x40], 0", "model": "claude-opus-5-6"}
 - function: "sceAgcDriverSuspendPointSubmit"
   returns: "int32_t"
-  doc: "Submits one command buffer to the graphics queue as a suspend point. The function calls sceAgcDriverSuspendPointSubmitCdbg with 0 as the third argument."
+  doc: "Requests a suspend point for the graphics queue. The driver keeps the command buffer and sends it in front of the next submission. When the driver uses its second graphics queue, with the id 4, the function handles that queue first. The function calls sceAgcDriverSuspendPointSubmitCdbg with 0 as the third argument."
   params:
-  - {"name": "command_buffer", "type": "const void *", "doc": "Command buffer to send. The function reads the GPU address, 64 bits at +0, the size in 32-bit words, 32 bits at +8, and a byte at +0xc.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x2012", "insn": "jmp kAPt2J4U3v8", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x2012", "insn": "jmp kAPt2J4U3v8", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x2012", "insn": "jmp kAPt2J4U3v8", "model": "claude-opus-5-6"}]}
+  - {"name": "command_buffer", "type": "const void *", "doc": "Command buffer to keep for the next submission. The function copies the 32 bytes of the description: the GPU address, 64 bits at +0, the size in 32-bit words, 32 bits at +8, and a byte at +0xc.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x2012", "insn": "jmp kAPt2J4U3v8", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x2012", "insn": "jmp kAPt2J4U3v8", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x2012", "insn": "jmp kAPt2J4U3v8", "model": "claude-opus-5-6"}]}
   - {"name": "status", "type": "uint32_t *", "doc": "Receives a 32-bit status from the kernel, or NULL. The code of this library does not show the meaning of the status.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x2012", "insn": "jmp kAPt2J4U3v8", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x2012", "insn": "jmp kAPt2J4U3v8", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x2012", "insn": "jmp kAPt2J4U3v8", "model": "claude-opus-5-6"}]}
   arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x2010", "insn": "xor edx, edx", "model": "claude-opus-5-6"}]}
   returns_doc: "The result of sceAgcDriverSuspendPointSubmitCdbg: 0 on success, a negative SCE error code on failure."
   errors:
-  - {"code": "0x8A6D0105", "text": "The mutex of the graphics queue cannot be locked."}
-  - {"code": "0x8A6D0107", "text": "The kernel refuses the request for the status of the suspend point."}
+  - {"code": "0x8A6D0105", "text": "The mutex of the graphics queue cannot be locked. When the function handled the second graphics queue first, it returns the result for that queue instead."}
+  - {"code": "0x8A6D0107", "text": "The kernel refuses the request for the suspend point."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x2012", "insn": "jmp kAPt2J4U3v8", "model": "claude-opus-5-6"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x2012", "insn": "jmp kAPt2J4U3v8", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x2012", "insn": "jmp kAPt2J4U3v8", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x2012", "insn": "jmp kAPt2J4U3v8", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x2012", "insn": "jmp kAPt2J4U3v8", "model": "claude-opus-5-6"}
 - function: "sceAgcDriverSetFlip"
   returns: "int32_t"
