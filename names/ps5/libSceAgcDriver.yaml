@@ -301,20 +301,20 @@ functions:
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x4e08", "insn": "jmp sceAgcDriverSubmitMultiCommandBuffers", "model": "claude-opus-5-6"}
 - function: "sceAgcDriverDestroyQueue"
   returns: "int32_t"
-  doc: "Removes a queue from sceAgcDriverCreateQueue. For a compute queue the function unmaps the queue in the kernel and destroys its mutex. For a graphics queue it only prints a warning, or, in submit mode 1, closes the device of the GPU so that sceAgcDriverCreateQueue opens it again."
+  doc: "Removes a queue that sceAgcDriverCreateQueue made. For a compute queue it unmaps the queue in the kernel. For a graphics queue in submit mode 1 it closes the device of the GPU, so that sceAgcDriverCreateQueue opens it again. For a graphics queue in the other modes it returns 0x8A6D0003, because sceAgcDriverCreateQueue leaves the entry address at +0x40 of a graphics queue 0."
   params:
   - {"name": "queue", "type": "void *", "doc": "Queue from sceAgcDriverCreateQueue.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x2795", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x2795", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x2795", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
   arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x2795", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative SCE error code on failure."
   errors:
-  - {"code": "0x8A6D0003", "text": "queue is NULL or has no address of a queue entry at +0x40."}
+  - {"code": "0x8A6D0003", "text": "queue is NULL, or the entry address at +0x40 of the queue is 0. In submit mode 1 the function does not check the entry address of a graphics queue."}
   - {"code": "0x8A6D0007", "text": "The kernel cannot unmap the compute queue."}
   - {"code": "0x8A6D0008", "text": "The device of the GPU cannot be closed."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x2876", "insn": "ret", "model": "claude-opus-5-6"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x27ed", "insn": "call unmap_compute_queue", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x2876", "insn": "ret", "model": "claude-opus-5-6"}
-  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x281e", "insn": "mov eax, 0x8a6d0008", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x27b7", "insn": "cmp qword ptr [rdi+0x40], 0", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x27b7", "insn": "cmp qword ptr [rdi+0x40], 0", "model": "claude-opus-5-6"}
 - function: "sceAgcDriverSuspendPointSubmit"
   returns: "int32_t"
   doc: "Submits one command buffer to the graphics queue as a suspend point. The function calls sceAgcDriverSuspendPointSubmitCdbg with 0 as the third argument."
