@@ -2237,6 +2237,23 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2346b", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x23464", "insn": "call delete_sema_syscall", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2346b", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+- function: "sceKernelCreateEventFlag"
+  returns: "int32_t"
+  doc: "Creates an event flag and stores its 32-bit number, sign-extended to 64 bits, in *event_flag. name is the name of the event flag; the kernel gets it unchanged. The function passes name and the third and fourth arguments to system call 538 unchanged; their meaning is not established. reserved must be 0. On failure the function does not write *event_flag."
+  params:
+  - {"name": "event_flag", "type": "int64_t *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x231e7", "insn": "mov [rbx], rax", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x231e7", "insn": "mov [rbx], rax", "model": "claude-opus-5-6"}]}
+  - {"name": "name", "type": "const char *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x231d3", "insn": "mov rdi, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x231d3", "insn": "mov rdi, rsi", "model": "claude-opus-5-6"}]}
+  - {"type": "uint32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x231d6", "insn": "mov esi, edx", "model": "claude-opus-5-6"}]}
+  - {"type": "uint64_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x231d8", "insn": "mov rdx, rcx", "model": "claude-opus-5-6"}]}
+  - {"name": "reserved", "type": "uint64_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x231cb", "insn": "test r8, r8", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x231cb", "insn": "test r8, r8", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + errno when the system call fails."
+  errors:
+  - {"code": "0x80020016", "text": "reserved is not 0."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x231fd", "insn": "cmove eax, ecx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x231db", "insn": "call create_event_flag_syscall", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x231f5", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x231c6", "insn": "mov eax, 0x80020016", "model": "claude-opus-5-6"}
 
 constants:
 - set: "clockid_t"
