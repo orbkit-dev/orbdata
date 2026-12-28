@@ -47,3 +47,18 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceUserService.sprx", "at": "0x2cce", "insn": "mov esi, [rcx]", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUserService.sprx", "at": "0x2d22", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceUserService.sprx", "at": "0x2c9f", "insn": "mov eax, 0x80960005", "model": "claude-opus-5-6"}
+- function: "sceUserServiceGetRegisteredUserIdList"
+  returns: "int32_t"
+  doc: "Gets the IDs of the users who are registered on the console from the user service. The function jumps through the function table of the library. The texts here describe the default entry of the table, which the start code of the library sets."
+  params:
+  - {"name": "user_ids", "type": "int32_t *", "doc": "Receives 0x50 bytes: 20 user IDs.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUserService.sprx", "at": "0x2d30", "insn": "jmp qword ptr [0x1c2d8]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUserService.sprx", "at": "0x2d30", "insn": "jmp qword ptr [0x1c2d8]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUserService.sprx", "at": "0x2d30", "insn": "jmp qword ptr [0x1c2d8]", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUserService.sprx", "at": "0x2d30", "insn": "jmp qword ptr [0x1c2d8]", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure. When the arguments are valid, this is the result of the request to the user service."
+  errors:
+  - {"code": "0x80960002", "text": "The library is not initialized."}
+  - {"code": "0x80960005", "text": "user_ids is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUserService.sprx", "at": "0x2d30", "insn": "jmp qword ptr [0x1c2d8]", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUserService.sprx", "at": "0x2d30", "insn": "jmp qword ptr [0x1c2d8]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUserService.sprx", "at": "0x2d30", "insn": "jmp qword ptr [0x1c2d8]", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceUserService.sprx", "at": "0x2d30", "insn": "jmp qword ptr [0x1c2d8]", "model": "claude-opus-5-6"}
