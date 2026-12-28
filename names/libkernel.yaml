@@ -1866,6 +1866,18 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13cd4", "insn": "call mutex_unlock_for_sce", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13cd9", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x32944", "insn": "mov r12d, 0x16", "model": "claude-opus-5-6"}
+- function: "scePthreadMutexInit"
+  returns: "int32_t"
+  doc: "Creates a mutex with pthread_mutex_init and stores its address in *mutex. attr can be NULL for the default attributes. When name is not NULL, the function also registers the mutex in the kernel as a named object with that name; if this fails, it destroys the mutex again. On failure it does not write *mutex."
+  params:
+  - {"name": "mutex", "type": "pthread_mutex_t *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13b04", "insn": "mov [r14], rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13b04", "insn": "mov [r14], rcx", "model": "claude-opus-5-6"}]}
+  - {"name": "attr", "type": "const pthread_mutexattr_t *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13ac5", "insn": "call pthread_mutex_init", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13ac5", "insn": "call pthread_mutex_init", "model": "claude-opus-5-6"}]}
+  - {"name": "name", "type": "const char *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13ae6", "insn": "call __sys_namedobj_create", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13ae6", "insn": "call __sys_namedobj_create", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13ace", "insn": "add eax, 0x80020000", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13ac5", "insn": "call pthread_mutex_init", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13ace", "insn": "add eax, 0x80020000", "model": "claude-opus-5-6"}
 
 constants:
 - set: "clockid_t"
