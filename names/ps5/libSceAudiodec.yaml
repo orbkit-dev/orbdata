@@ -82,3 +82,18 @@ functions:
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAudiodec.sprx", "at": "0x524", "insn": "cmovne eax, ecx", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceAudiodec.sprx", "at": "0x429", "insn": "mov eax, 0x807f0007", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceAudiodec.sprx", "at": "0x47b", "insn": "call decode_m4aac", "model": "claude-opus-5-6"}
+- function: "sceAudiodecClearContext"
+  returns: "int32_t"
+  doc: "Clears the state of a decoder, so that the next unit of audio does not depend on the ones before it. The function waits for the audio job manager to finish."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle from sceAudiodecCreateDecoder.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAudiodec.sprx", "at": "0x566", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAudiodec.sprx", "at": "0x566", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAudiodec.sprx", "at": "0x566", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAudiodec.sprx", "at": "0x566", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or a negative SCE_AUDIODEC_ERROR code."
+  errors:
+  - {"code": "SCE_AUDIODEC_ERROR_INVALID_HANDLE", "text": "handle is not the handle of a decoder."}
+  - {"code": "SCE_AUDIODEC_ERROR_API_FAIL", "text": "A job of the audio job manager failed."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAudiodec.sprx", "at": "0x56d", "insn": "mov ecx, 0x807f000f", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAudiodec.sprx", "at": "0x5fe", "insn": "cmovne ecx, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAudiodec.sprx", "at": "0x13c0", "insn": "mov eax, 0x807f0000", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAudiodec.sprx", "at": "0x595", "insn": "call clear_m4aac", "model": "claude-opus-5-6"}
