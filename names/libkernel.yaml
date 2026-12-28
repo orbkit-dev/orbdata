@@ -2160,6 +2160,25 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x143a4", "insn": "call pthread_attr_setinheritsched", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x143a9", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x143a9", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
+- function: "sceKernelGetModuleList"
+  returns: "int32_t"
+  doc: "Lists the modules that the process has loaded. The function holds the lock of the module list during the system call. For a program that was built with an SDK before 5.00, or whose SDK version the function cannot get, it uses system call 592, and __sys_dynlib_get_list2 in all other cases; the code does not show how the two lists differ."
+  params:
+  - {"name": "handles", "type": "int32_t *", "doc": "Receives the handles of the modules.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2c7fc", "insn": "mov rdi, rbx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2c7fc", "insn": "mov rdi, rbx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2c7fc", "insn": "mov rdi, rbx", "model": "claude-opus-5-6"}]}
+  - {"name": "max_count", "type": "size_t", "doc": "Number of entries in handles.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2c7ff", "insn": "mov rsi, r15", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2c7ff", "insn": "mov rsi, r15", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2c7ff", "insn": "mov rsi, r15", "model": "claude-opus-5-6"}]}
+  - {"name": "count", "type": "size_t *", "doc": "Receives the number of modules.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2c802", "insn": "mov rdx, r14", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2c802", "insn": "mov rdx, r14", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2c802", "insn": "mov rdx, r14", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2c7c6", "insn": "mov r14, rdx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80020001", "text": "The system call failed with errno 1 (EPERM)."}
+  - {"code": "0x8002000c", "text": "The system call failed with errno 0xc (ENOMEM)."}
+  - {"code": "0x8002000e", "text": "The system call failed with errno 0xe (EFAULT)."}
+  - {"code": "0x80020000", "text": "The system call failed with another errno value."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2c864", "insn": "add rsp, 0x70", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2c85f", "insn": "mov eax, 0x80020000", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2c85f", "insn": "mov eax, 0x80020000", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2c7f3", "insn": "cmp dword ptr [rbp-0x24], 0x5000000", "model": "claude-opus-5-6"}
 
 constants:
 - set: "clockid_t"
