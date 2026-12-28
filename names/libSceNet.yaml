@@ -599,7 +599,7 @@ functions:
   - {"name": "value", "type": "const void *", "doc": "The new value of the option.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x7a7e", "insn": "mov r15, rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x7a7e", "insn": "mov r15, rcx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x7a7e", "insn": "mov r15, rcx", "model": "claude-opus-5-6"}]}
   - {"name": "value_size", "type": "uint32_t", "doc": "Size of the value in bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x7a75", "insn": "mov [rbp-0x2c], r8d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x7a75", "insn": "mov [rbp-0x2c], r8d", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x7a75", "insn": "mov [rbp-0x2c], r8d", "model": "claude-opus-5-6"}]}
   arity: {"value": 5, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x46e0", "insn": "jmp fn_7a60", "model": "claude-opus-5-6"}]}
-  returns_doc: "0 on success. A negative error code on failure: 0x80410100 + the error number. The function also stores the error number for sceNetErrnoLoc, but not when the library is not initialized."
+  returns_doc: "0 on success. A negative error code on failure: 0x80410100 + the error number. The function also stores the error number for sceNetErrnoLoc, but not when the library is not initialized. When the error number has a bit of 0xFFF0000, the function returns it as a negative number without a change and stores 205 for sceNetErrnoLoc."
   errors:
   - {"code": "0x804101C8", "text": "The library is not initialized."}
   - {"code": "0x80410109", "text": "The descriptor is not valid (error number 9), or it is not a socket (error number 38)."}
@@ -607,5 +607,5 @@ functions:
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x7aa7", "insn": "test eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x7aa0", "insn": "call _setsockopt", "model": "claude-opus-5-6"}
-  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x7b05", "insn": "or ebx, 0x80410100", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x7adc", "insn": "mov ebx, 0xfffffffc", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x7b05", "insn": "or ebx, 0x80410100", "model": "claude-opus-5-6"}
