@@ -353,7 +353,7 @@ functions:
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x7289", "insn": "mov r14d, 0x8029000a", "model": "claude-opus-5-6"}
 - function: "sceAgcDriverPatchClearState"
   returns: "int32_t"
-  doc: "Changes the default values of context registers for the clear state. The function compares registers with the default values that the library has and gives only the different ones to the kernel. In submit mode 0 it also clears the register memory of the driver and submits a command buffer of the driver."
+  doc: "Changes the default values of context registers for the clear state. The function compares registers with the default values that the library has and gives only the different ones to the kernel. A register without a default value counts as 0. In submit mode 0 it also clears the register memory of the driver and submits a command buffer of the driver."
   params:
   - {"name": "registers", "type": "const uint32_t *", "doc": "Array of pairs of 32-bit values: the number of a context register and its new value. The function skips a pair whose number is above 0x3ff.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x36cc", "insn": "mov eax, [rcx+r14*8]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x36cc", "insn": "mov eax, [rcx+r14*8]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x36cc", "insn": "mov eax, [rcx+r14*8]", "model": "claude-opus-5-6"}]}
   - {"name": "count", "type": "uint32_t", "doc": "Number of pairs, at most 0x400. For 0 the function does nothing and returns 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x35b9", "insn": "test esi, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x35b9", "insn": "test esi, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x35b9", "insn": "test esi, esi", "model": "claude-opus-5-6"}]}
@@ -363,9 +363,9 @@ functions:
   - {"code": "0x8A6D0003", "text": "count is above 0x400, or the kernel refuses the values."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x37e1", "insn": "mov rcx, [rcx]", "model": "claude-opus-5-6"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x373e", "insn": "call ioctl_patch_clear_state", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x37d7", "insn": "cmove eax, ecx", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x35c1", "insn": "mov eax, 0x8a6d0003", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAgcDriver.sprx", "at": "0x36ec", "insn": "cmp r15d, [rax+0x20]", "model": "claude-opus-5-6"}
 - function: "sceAgcDriverCreateQueue"
   returns: "int32_t"
   doc: "Gives a queue for the submit functions. For a compute queue the function maps the ring of the queue in the kernel. When the compute queue exists already, the function prints a warning, returns 0 and does not write queue."
