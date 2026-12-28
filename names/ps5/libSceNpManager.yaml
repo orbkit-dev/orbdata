@@ -1,0 +1,22 @@
+# Names and types for libSceNpManager. WRITTEN BY A PERSON. ⚠ It holds no measurements — those are
+# measured/'s, libSceNpManager/ of its platform, and `atlas-cli check` refuses this file the moment it contradicts one.
+schema: "orbatlas-names/1"
+library: "libSceNpManager"
+
+functions:
+- function: "sceNpGetOnlineId"
+  returns: "int32_t"
+  doc: "Gets the online ID of a user."
+  params:
+  - {"name": "user_id", "type": "int32_t", "doc": "ID of the user, not -1.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpManager.sprx", "at": "0x17d69", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpManager.sprx", "at": "0x17d69", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpManager.sprx", "at": "0x17d69", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "online_id", "type": "void *", "doc": "Receives the online ID of the user, 20 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpManager.sprx", "at": "0x17d66", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpManager.sprx", "at": "0x17dc0", "insn": "mov [rbx+0x10], eax", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpManager.sprx", "at": "0x17dc0", "insn": "mov [rbx+0x10], eax", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceNpManager.sprx", "at": "0x17d66", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more, or a negative error code. An error of the NP manager comes back unchanged."
+  errors:
+  - {"code": "SCE_NP_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_NP_ERROR_INVALID_ARGUMENT", "text": "user_id is -1 or online_id is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceNpManager.sprx", "at": "0x17d6c", "insn": "mov r14d, 0x80550002", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceNpManager.sprx", "at": "0x17db1", "insn": "call sceNpManagerIntGetNpIdSdk", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNpManager.sprx", "at": "0x17dbb", "insn": "js .L17dcc", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceNpManager.sprx", "at": "0x17d87", "insn": "mov r14d, 0x80550003", "model": "claude-opus-5-6"}
