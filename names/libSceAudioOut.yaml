@@ -18,3 +18,22 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0xe34", "insn": "call open_state_memory", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0xf8a", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0xfe8", "insn": "mov ebx, 0x80260012", "model": "claude-opus-5-6"}
+- function: "sceAudioOutGetLastOutputTime"
+  returns: "int32_t"
+  doc: "Gets the time of the last output of a sound port."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle from sceAudioOutOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2a92", "insn": "jmp fn_2aa0", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2a92", "insn": "jmp fn_2aa0", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2a92", "insn": "jmp fn_2aa0", "model": "claude-opus-5-6"}]}
+  - {"name": "output_time", "type": "uint64_t *", "doc": "Receives the process time of the last output of the port that had to wait for room in the queue.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2a92", "insn": "jmp fn_2aa0", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2a92", "insn": "jmp fn_2aa0", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2a92", "insn": "jmp fn_2aa0", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2a92", "insn": "jmp fn_2aa0", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x8026000f", "text": "The library is not started."}
+  - {"code": "0x80260003", "text": "handle is not a port handle: its low 8 bits are above 0x19, or the bits of 0x3f000000 are not 0x20000000."}
+  - {"code": "0x80260004", "text": "output_time is NULL."}
+  - {"code": "0x8026000a", "text": "handle has a port type that the function does not accept."}
+  - {"code": "0x80260001", "text": "The port is not open."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2a92", "insn": "jmp fn_2aa0", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2a92", "insn": "jmp fn_2aa0", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2a92", "insn": "jmp fn_2aa0", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2b74", "insn": "mov ebx, 0x80260001", "model": "claude-opus-5-6"}
