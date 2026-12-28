@@ -275,3 +275,19 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x7cf0", "insn": "call bgft_request_resume_all_tasks", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x7cf0", "insn": "call bgft_request_resume_all_tasks", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x7ce3", "insn": "mov r14d, 0x80990002", "model": "claude-opus-5-6"}
+- function: "sceBgftServiceDownloadFindActivePatchTask"
+  returns: "int32_t"
+  doc: "Finds the active patch download task of a content."
+  params:
+  - {"name": "content_id", "type": "const char *", "doc": "Content ID, at most 0x30 bytes without the terminating 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x2fd", "insn": "jmp fn_7a70", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x2fd", "insn": "jmp fn_7a70", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x2fd", "insn": "jmp fn_7a70", "model": "claude-opus-5-6"}]}
+  - {"name": "task_id", "type": "int32_t *", "doc": "Receives the number of the task.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x2fd", "insn": "jmp fn_7a70", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x2fd", "insn": "jmp fn_7a70", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x2fd", "insn": "jmp fn_7a70", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x2fd", "insn": "jmp fn_7a70", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure. After the library checked the arguments, this is the result of the request to the service."
+  errors:
+  - {"code": "0x80990002", "text": "sceBgftServiceIntInit did not make the client yet."}
+  - {"code": "0x80990004", "text": "content_id or task_id is NULL, or content_id is longer than 0x30 bytes."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x2fd", "insn": "jmp fn_7a70", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x7ae4", "insn": "call bgft_request_find_active_patch_task", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x7ae4", "insn": "call bgft_request_find_active_patch_task", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceBgft.sprx", "at": "0x7abb", "insn": "mov r12d, 0x80990004", "model": "claude-opus-5-6"}
