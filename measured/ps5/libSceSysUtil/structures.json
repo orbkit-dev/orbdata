@@ -1,0 +1,175 @@
+{
+  "digest": "3d08a054c1cdf47b36d64006f4f5902100c59cf4b959813402a019d019cc4d79",
+  "kind": "structures",
+  "library": "libSceSysUtil",
+  "methods": {
+    "06099973a85b": "write extent of the accesses above: the highest offset written plus the width of that write. An extent, not a sizeof",
+    "0c6093a400d5": "access extent of the accesses above: the highest offset any access reached, a read, a write or an execute, plus the width of that access. An extent, not a sizeof",
+    "3aba566b230e": "the object begins at the pointer the function was given, and every access the run made through it lies inside it, so this bounds the structure from below. ⚠ Only from below: a read shows the object reaches that far, never where it ends, so this is never asserted as a size",
+    "568ce544c4b9": "each caller run to its call site with every instruction's writes recorded; for an argument register pointing at the caller's stack or module, every write into the 512 bytes after the pointer that no later write wholly covered, as the bytes held it at the call. Aggregated over call sites by offset and width",
+    "d1328895784e": "each caller run to its call sites of this library's functions, the argument registers read at every call: two positions of two calls, or of one call, that held one address of the caller's stack, of its module, or of memory it was given, in the same run",
+    "d3fa386ea6f7": "one address passed to both is one object, which both functions take. ⚠ A compiler may give two locals whose lifetimes do not overlap one stack slot, and an object may begin with another: an address says where both begin, not that both are one type. Only positions within each callee's measured floor count, since a register left over from an earlier call reaches a callee whether or not it is an argument. Callers: system modules, /system/common/lib, PS5 firmware 13.60",
+    "ef73e97721bf": "sigprobe: one access through this pointer argument, aimed at a trapped region (reproduce)",
+    "eff494ef4626": "what a caller wrote before passing a pointer is what that caller passes, on the path the run took. ⚠ A neighbouring local of the caller's is indistinguishable from a field, so a write here may belong to another object; one many callers agree on is stronger. Never a size: nothing here says where the object ends. Callers: system modules, /system/common/lib, PS5 firmware 13.60",
+    "fb5f6a49aef7": "the object begins at the pointer the function was given, and the call wrote every field it had a value for. A field this call had no value for is not written and does not extend the extent, so this bounds the structure from below"
+  },
+  "schema": "orbatlas/2",
+  "structures": {
+    "libSceSysUtil:-+7YODtoVLM:arg0": {
+      "access_extent": {
+        "assumes": "3aba566b230e",
+        "bytes": 20,
+        "method": "0c6093a400d5",
+        "task": "ABI-151"
+      },
+      "accesses": [
+        {
+          "access": "write",
+          "at": "0x12fa",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 0,
+          "task": "ABI-1",
+          "width": 4,
+          "zero": false
+        },
+        {
+          "access": "write",
+          "at": "0x12fd",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 4,
+          "task": "ABI-1",
+          "width": 16,
+          "zero": false
+        }
+      ],
+      "from": {
+        "arg": 0,
+        "function_nid": "-+7YODtoVLM"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "reads": "write_extent is how far the call wrote: a field the function only reads does not extend it, and access_extent, which reads extend, is kept apart. A structure larger than either is not excluded"
+      },
+      "shared_objects": {
+        "assumes": "d3fa386ea6f7",
+        "method": "d1328895784e",
+        "task": "ABI-48",
+        "with": [
+          {
+            "call_sites": [
+              {
+                "caller": "libSceContentExport.sprx:fn_d0:0xf8",
+                "other": "libSceContentExport.sprx:fn_d0:0x11b",
+                "region": "stack"
+              }
+            ],
+            "key": "libSceSysUtil:f21DEbadT98:arg0",
+            "sites": 1
+          }
+        ]
+      },
+      "write_extent": {
+        "assumes": "fb5f6a49aef7",
+        "bytes": 20,
+        "method": "06099973a85b",
+        "task": "ABI-1"
+      }
+    },
+    "libSceSysUtil:Eu7QNB9x1r0:arg0": {
+      "accesses": [],
+      "caller_writes": {
+        "assumes": "eff494ef4626",
+        "method": "568ce544c4b9",
+        "sites": 1,
+        "task": "ABI-24",
+        "writes": [
+          {
+            "offset": 0,
+            "sites": 1,
+            "values": ["4e70506172747900"],
+            "width": 8
+          }
+        ]
+      },
+      "from": {
+        "arg": 0,
+        "function_nid": "Eu7QNB9x1r0"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "size": "no access through this argument was seen in the callee, so nothing bounds its size; caller_writes lists what callers wrote there"
+      }
+    },
+    "libSceSysUtil:f21DEbadT98:arg0": {
+      "access_extent": {
+        "assumes": "3aba566b230e",
+        "bytes": 2620,
+        "method": "0c6093a400d5",
+        "task": "ABI-151"
+      },
+      "accesses": [
+        {
+          "access": "read",
+          "at": "0x139a",
+          "evidence": "observed",
+          "method": "ef73e97721bf",
+          "offset": 2616,
+          "task": "ABI-1",
+          "width": 4,
+          "zero": null
+        }
+      ],
+      "caller_writes": {
+        "assumes": "eff494ef4626",
+        "method": "568ce544c4b9",
+        "sites": 1,
+        "task": "ABI-24",
+        "writes": [
+          {
+            "offset": 4,
+            "sites": 1,
+            "values": ["ffffffff04000000"],
+            "width": 8
+          },
+          {
+            "offset": 12,
+            "sites": 1,
+            "values": ["2a010000"],
+            "width": 4
+          }
+        ]
+      },
+      "from": {
+        "arg": 0,
+        "function_nid": "f21DEbadT98"
+      },
+      "holes": [],
+      "not_established": {
+        "fields_complete": "an offset absent from accesses was not accessed on the path this run took; it may still exist",
+        "write_extent": "no write through this argument was seen, so there is no write extent. access_extent is a lower bound of the size and nothing here bounds it from above. A read extent needs the page-boundary search (ABI-9)"
+      },
+      "shared_objects": {
+        "assumes": "d3fa386ea6f7",
+        "method": "d1328895784e",
+        "task": "ABI-48",
+        "with": [
+          {
+            "call_sites": [
+              {
+                "caller": "libSceContentExport.sprx:fn_d0:0x11b",
+                "other": "libSceContentExport.sprx:fn_d0:0xf8",
+                "region": "stack"
+              }
+            ],
+            "key": "libSceSysUtil:-+7YODtoVLM:arg0",
+            "sites": 1
+          }
+        ]
+      }
+    }
+  }
+}
