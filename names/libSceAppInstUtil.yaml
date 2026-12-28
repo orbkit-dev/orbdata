@@ -207,3 +207,19 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppInstUtil.sprx", "at": "0x6abd", "insn": "call app_inst_request_recover_app", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppInstUtil.sprx", "at": "0x6abd", "insn": "call app_inst_request_recover_app", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppInstUtil.sprx", "at": "0x6ad7", "insn": "mov eax, 0x80a31000", "model": "claude-opus-5-6"}
+- function: "sceAppInstUtilGetPrimaryAppSlot"
+  returns: "int32_t"
+  doc: "Reads the number of the primary slot of an application. The function sends the request to the installer service and waits for the result."
+  params:
+  - {"name": "id", "type": "const char *", "doc": "Identifier of the application as a string. The library sends it to the service with its terminating 0 and does not check its form.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppInstUtil.sprx", "at": "0x383d", "insn": "jmp fn_7060", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppInstUtil.sprx", "at": "0x383d", "insn": "jmp fn_7060", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppInstUtil.sprx", "at": "0x383d", "insn": "jmp fn_7060", "model": "claude-opus-5-6"}]}
+  - {"name": "slot", "type": "int32_t *", "doc": "Receives the number of the slot, 4 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppInstUtil.sprx", "at": "0x383d", "insn": "jmp fn_7060", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppInstUtil.sprx", "at": "0x383d", "insn": "jmp fn_7060", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppInstUtil.sprx", "at": "0x383d", "insn": "jmp fn_7060", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAppInstUtil.sprx", "at": "0x383d", "insn": "jmp fn_7060", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure. After the library checked the arguments, this is the result of the request to the service."
+  errors:
+  - {"code": "0x80A30003", "text": "id or slot is NULL."}
+  - {"code": "0x80A31000", "text": "sceAppInstUtilInitialize was not called, or sceAppInstUtilTerminate was called as many times."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAppInstUtil.sprx", "at": "0x383d", "insn": "jmp fn_7060", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppInstUtil.sprx", "at": "0x709e", "insn": "call app_inst_request_get_primary_app_slot", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppInstUtil.sprx", "at": "0x709e", "insn": "call app_inst_request_get_primary_app_slot", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppInstUtil.sprx", "at": "0x70b1", "insn": "mov eax, 0x80a31000", "model": "claude-opus-5-6"}
