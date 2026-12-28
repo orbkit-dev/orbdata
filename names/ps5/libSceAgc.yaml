@@ -241,7 +241,7 @@ functions:
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAgc.sprx", "at": "0x3b37", "insn": "cmove rax, rdx", "model": "claude-opus-5-6"}
 - function: "sceAgcDcbSetUcRegistersIndirect"
   returns: "uint32_t *"
-  doc: "Writes a packet (0x64) that sets user config registers from an array in memory. On a GPU with the id 0x840F00 the function sets one more bit in the header of the packet."
+  doc: "Writes a packet (0x64) that sets user config registers from an array in memory. On a GPU with an id from 0x840F00 to 0x840F1F the function sets one more bit in the header of the packet."
   params:
   - {"name": "dcb", "type": "void *", "doc": "Command buffer object: the write position is at +0x10, the end of the space at +0x18, a callback that gets more space at +0x20 with its argument at +0x28, and the number of reserved 32-bit words at +0x30.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAgc.sprx", "at": "0x4d75", "insn": "mov rcx, [rdi+0x10]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAgc.sprx", "at": "0x4d75", "insn": "mov rcx, [rdi+0x10]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAgc.sprx", "at": "0x4d75", "insn": "mov rcx, [rdi+0x10]", "model": "claude-opus-5-6"}]}
   - {"name": "address", "type": "uint64_t", "doc": "GPU address of the array with a register number and a value, 32 bits each, for each register. The packet gets it without the low 2 bits.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAgc.sprx", "at": "0x4e12", "insn": "mov edi, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAgc.sprx", "at": "0x4e12", "insn": "mov edi, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAgc.sprx", "at": "0x4e12", "insn": "mov edi, esi", "model": "claude-opus-5-6"}]}
@@ -250,8 +250,8 @@ functions:
   returns_doc: "Address of the first packet, or NULL when the command buffer has no space and its callback gives none."
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceAgc.sprx", "at": "0x4e50", "insn": "ret", "model": "claude-opus-5-6"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAgc.sprx", "at": "0x4e2f", "insn": "mov [rcx], eax", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAgc.sprx", "at": "0x4e50", "insn": "ret", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAgc.sprx", "at": "0x4d81", "insn": "and eax, 0xffffffe0", "model": "claude-opus-5-6"}
 - function: "sceAgcDcbWaitRegMem"
   returns: "uint32_t *"
   doc: "Writes the commands that make the GPU wait until a value in memory meets a condition. The packet for 32 bits is WAIT_REG_MEM (0x3c), the packet for 64 bits is 0x93."
