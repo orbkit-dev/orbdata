@@ -52,3 +52,27 @@ functions:
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x3698", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x3641", "insn": "mov ebx, 0x80551608", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x362a", "insn": "call service_show_trophy_list", "model": "claude-opus-5-6"}
+- function: "sceNpTrophyCreateContext"
+  returns: "int32_t"
+  doc: "Creates a trophy context for a user and a service label."
+  params:
+  - {"name": "context", "type": "int32_t *", "doc": "Receives the number of the new context, or -1 on failure.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x12c1", "insn": "mov r12, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x12c1", "insn": "mov r12, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x12c1", "insn": "mov r12, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "user_id", "type": "int32_t", "doc": "ID of the user, not -1.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x12be", "insn": "mov r15d, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x12be", "insn": "mov r15d, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x12be", "insn": "mov r15d, esi", "model": "claude-opus-5-6"}]}
+  - {"name": "service_label", "type": "uint32_t", "doc": "The NP service label of the trophies, 0 to 99.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x12bb", "insn": "mov r14d, edx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1301", "insn": "cmp r14d, 0x63", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1301", "insn": "cmp r14d, 0x63", "model": "claude-opus-5-6"}]}
+  - {"name": "options", "type": "uint64_t", "doc": "Must be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x12b8", "insn": "mov r13, rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x12b8", "insn": "mov r13, rcx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x12b8", "insn": "mov r13, rcx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x12b8", "insn": "mov r13, rcx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or a negative error code. An error of the trophy service or of sceUserServiceRegisterEventCallback comes back unchanged."
+  errors:
+  - {"code": "SCE_NP_TROPHY_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_NP_TROPHY_ERROR_INVALID_ARGUMENT", "text": "context is NULL or options is not 0."}
+  - {"code": "SCE_NP_TROPHY_ERROR_INVALID_USER_ID", "text": "user_id is -1."}
+  - {"code": "SCE_NP_TROPHY_ERROR_INVALID_NP_SERVICE_LABEL", "text": "service_label is more than 99."}
+  - {"code": "SCE_NP_TROPHY_ERROR_CONTEXT_EXCEEDS_MAX", "text": "8 contexts exist already."}
+  - {"code": "SCE_NP_TROPHY_ERROR_CONTEXT_ALREADY_EXISTS", "text": "A context that matches the new one exists already."}
+  - {"code": "SCE_NP_TROPHY_ERROR_OUT_OF_MEMORY", "text": "There is no memory for the context."}
+  - {"code": "SCE_NP_TROPHY_ERROR_EXCEEDS_MAX", "text": "The function could not put the context into the list of contexts."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x12e2", "insn": "mov ebx, 0x80551604", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1324", "insn": "call service_create_context", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1324", "insn": "call service_create_context", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x12fc", "insn": "mov ebx, 0x80551621", "model": "claude-opus-5-6"}
