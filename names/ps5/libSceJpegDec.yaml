@@ -23,3 +23,19 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceJpegDec.sprx", "at": "0x2e6", "insn": "call read_jpeg_headers", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceJpegDec.sprx", "at": "0x318", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceJpegDec.sprx", "at": "0x344", "insn": "mov eax, 0x80650012", "model": "claude-opus-5-6"}
+- function: "sceJpegDecQueryMemorySize"
+  returns: "int32_t"
+  doc: "Gets the size of the work memory that a JPEG decoder needs. sceJpegDecCreate takes a buffer of this size."
+  params:
+  - {"name": "param", "type": "const void *", "doc": "The creation parameters, 12 bytes: their size, 12, at +0x0, an attribute at +0x4, 1 or 2, and the largest image width at +0x8, 1 to 65535. All are 32 bits. The decoder needs more work memory with the attribute 2.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceJpegDec.sprx", "at": "0xd5", "insn": "cmp dword ptr [rdi], 0xc", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceJpegDec.sprx", "at": "0x119", "insn": "cmove eax, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceJpegDec.sprx", "at": "0x119", "insn": "cmove eax, esi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceJpegDec.sprx", "at": "0xd0", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "The size in bytes, or a negative SCE_JPEG_DEC_ERROR code."
+  errors:
+  - {"code": "SCE_JPEG_DEC_ERROR_INVALID_ADDR", "text": "param is NULL."}
+  - {"code": "SCE_JPEG_DEC_ERROR_INVALID_SIZE", "text": "The size at +0x0 is not 12."}
+  - {"code": "SCE_JPEG_DEC_ERROR_INVALID_PARAM", "text": "The attribute is not 1 or 2, or the width is not 1 to 65535."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceJpegDec.sprx", "at": "0x125", "insn": "mov eax, 0x80650001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceJpegDec.sprx", "at": "0x11f", "insn": "add eax, 0x7360", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceJpegDec.sprx", "at": "0x11f", "insn": "add eax, 0x7360", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceJpegDec.sprx", "at": "0xe2", "insn": "mov eax, 0x80650003", "model": "claude-opus-5-6"}
