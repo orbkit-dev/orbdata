@@ -25,3 +25,18 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x25f2", "insn": "cmp cx, 0xd8f1", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2699", "insn": "cmovb eax, ecx", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2694", "insn": "mov eax, 0x80b5000e", "model": "claude-opus-5-6"}
+- function: "sceRtcSetTick"
+  returns: "int32_t"
+  doc: "Converts a tick to a date and time. A tick is the number of microseconds since 0001-01-01 00:00:00. The function does not use a time zone, and does not check that the year fits in the 16 bits of its field."
+  params:
+  - {"name": "date_time", "type": "void *", "doc": "Receives the date and time, 16 bytes: the year at +0x0, the month at +0x2, the day at +0x4, the hour at +0x6, the minute at +0x8 and the second at +0xa, 16 bits each, and the microsecond at +0xc, 32 bits.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2916", "insn": "mov [rdi+0xc], edx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2916", "insn": "mov [rdi+0xc], edx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2916", "insn": "mov [rdi+0xc], edx", "model": "claude-opus-5-6"}]}
+  - {"name": "tick", "type": "const uint64_t *", "doc": "The tick to convert, a number of microseconds since 0001-01-01 00:00:00.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x28c9", "insn": "mov rax, [rsi]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x28c9", "insn": "mov rax, [rsi]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x28c9", "insn": "mov rax, [rsi]", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x28b6", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or SCE_RTC_ERROR_INVALID_POINTER."
+  errors:
+  - {"code": "SCE_RTC_ERROR_INVALID_POINTER", "text": "date_time or tick is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x28be", "insn": "mov eax, 0x80b50002", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2a8a", "insn": "mov [rdi], cx", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2af8", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x28be", "insn": "mov eax, 0x80b50002", "model": "claude-opus-5-6"}
