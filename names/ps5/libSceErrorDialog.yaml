@@ -1,0 +1,25 @@
+# Names and types for libSceErrorDialog. WRITTEN BY A PERSON. ⚠ It holds no measurements — those are
+# measured/'s, libSceErrorDialog/ of its platform, and `atlas-cli check` refuses this file the moment it contradicts one.
+schema: "orbatlas-names/1"
+library: "libSceErrorDialog"
+
+functions:
+- function: "sceErrorDialogOpen"
+  returns: "int32_t"
+  doc: "Opens the dialog that shows an error code to the user."
+  params:
+  - {"name": "param", "type": "const void *", "doc": "The parameters, 16 bytes: the size of the structure, 16, at +0x0, the error code to show at +0x4, the user ID at +0x8 and 0 at +0xc, 32 bits each. The error code must be negative.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceErrorDialog.sprx", "at": "0x220", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceErrorDialog.sprx", "at": "0x65a", "insn": "cmp dword ptr [rsi], 0x10", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceErrorDialog.sprx", "at": "0x65a", "insn": "cmp dword ptr [rsi], 0x10", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceErrorDialog.sprx", "at": "0x220", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or a negative SCE_ERROR_DIALOG_ERROR code. An error of the dialog service comes back unchanged."
+  errors:
+  - {"code": "SCE_ERROR_DIALOG_ERROR_PARAM_INVALID", "text": "param is NULL, its size is wrong, the last field is not 0, or the error code is not negative."}
+  - {"code": "SCE_ERROR_DIALOG_ERROR_INVALID_USER_ID", "text": "The user ID is not valid."}
+  - {"code": "SCE_ERROR_DIALOG_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_ERROR_DIALOG_ERROR_INVALID_STATE", "text": "The dialog is already open."}
+  - {"code": "SCE_ERROR_DIALOG_ERROR_SERVICE_BUSY", "text": "The connection to the dialog service failed or was lost."}
+  - {"code": "SCE_ERROR_DIALOG_ERROR_UNEXPECTED_FATAL", "text": "The dialog service returned an unknown error."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceErrorDialog.sprx", "at": "0x650", "insn": "mov eax, 0x80ed0003", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceErrorDialog.sprx", "at": "0x6e3", "insn": "call send_open_request", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceErrorDialog.sprx", "at": "0x665", "insn": "ret", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceErrorDialog.sprx", "at": "0x7e1", "insn": "mov ecx, 0x80ed0004", "model": "claude-opus-5-6"}
