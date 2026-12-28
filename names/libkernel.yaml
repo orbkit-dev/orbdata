@@ -1560,6 +1560,17 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x169d5", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x169a3", "insn": "mov esi, 0x801066b8", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x169d5", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+- function: "sceKernelIccSetBuzzer"
+  returns: "int32_t"
+  doc: "Sounds the buzzer of the console. The function opens /dev/icc_indicator, sends the request 0x80019501 with the pattern, and closes the device."
+  params:
+  - {"name": "pattern", "type": "uint8_t", "doc": "Pattern of the sound.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1fb66", "insn": "mov [rbp-0x29], dil", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1fb66", "insn": "mov [rbp-0x29], dil", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1fb66", "insn": "mov [rbp-0x29], dil", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1fb66", "insn": "mov [rbp-0x29], dil", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1fbbd", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1fb80", "insn": "mov esi, 0x80019501", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1fbbd", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
 
 constants:
 - set: "clockid_t"
