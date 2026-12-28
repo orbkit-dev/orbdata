@@ -213,7 +213,7 @@ functions:
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x12369", "insn": "mov r12d, 0x80431065", "model": "claude-opus-5-6"}
 - function: "sceHttpCreateRequestWithURL2"
   returns: "int32_t"
-  doc: "Makes a request object for a connection from a URL, with the method as text. sceHttpSendRequest sends the request. When method is an empty text, the function returns the id of a request that is already deleted, not an error."
+  doc: "Makes a request object for a connection from a URL, with the method as text. sceHttpSendRequest sends the request. When method is an empty text, or when the memory is too small for the name of another method, the function returns the id of a request that is already deleted, not an error."
   params:
   - {"name": "connection_id", "type": "int32_t", "doc": "Connection id from sceHttpCreateConnection or sceHttpCreateConnectionWithURL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11872", "insn": "mov r12, rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11872", "insn": "mov r12, rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x11872", "insn": "mov r12, rdx", "model": "claude-opus-5-6"}]}
   - {"name": "method", "type": "const char *", "doc": "The method: \"GET\", \"HEAD\", \"POST\", \"PUT\", \"TRACE\" or \"DELETE\", or the name of another method. The function compares only the start of the text.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1187c", "insn": "mov [rbp-0x58], rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1187c", "insn": "mov [rbp-0x58], rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1187c", "insn": "mov [rbp-0x58], rsi", "model": "claude-opus-5-6"}]}
@@ -231,9 +231,9 @@ functions:
   - {"code": "0x80433060", "text": "url is NULL or is not a valid URL."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x118cb", "insn": "mov ebx, 0x80431001", "model": "claude-opus-5-6"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1194d", "insn": "call create_request_with_url", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1194d", "insn": "call create_request_with_url", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1194d", "insn": "call create_request_with_url", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1194d", "insn": "call create_request_with_url", "model": "claude-opus-5-6"}
 - function: "sceHttpsEnableOption"
   returns: "int32_t"
   doc: "Turns on SSL options. The function sets the bits of flags in the options of a template, a connection or a request."
