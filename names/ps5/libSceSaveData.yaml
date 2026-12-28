@@ -35,7 +35,7 @@ functions:
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x34743", "insn": "call create_client", "model": "claude-opus-5-6"}
 - function: "sceSaveDataMount2"
   returns: "int32_t"
-  doc: "Mounts save data. When the mount mode has a bit of 0x26 set, the function blocks the suspend of the application until the unmount. When another part has the block, it tries up to 10 times and waits 1 second after each try."
+  doc: "Mounts save data. When the mount mode has a bit of 0x26 set, the function blocks the suspend of the application until the unmount. When the block fails with 0x80940025 (SCE_LNC_UTIL_ERROR_AGAIN), it tries up to 10 times and waits 1 second after each try."
   params:
   - {"name": "mount_param", "type": "const void *", "doc": "Structure of 0x3c bytes: a 32-bit number at +0, an address at +8, a 64-bit number at +0x10 and the mount mode at +0x18. The 0x20 bytes at +0x1c must be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x34ba4", "insn": "mov r15, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x34ba4", "insn": "mov r15, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x34ba4", "insn": "mov r15, rdi", "model": "claude-opus-5-6"}]}
   - {"name": "mount_result", "type": "void *", "doc": "Structure that receives the result of the mount.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x34bb0", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x34bb0", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x34bb0", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}]}
@@ -43,8 +43,8 @@ functions:
   returns_doc: "0 on success. A negative SCE error code on failure. The function converts the errors of the library and of the server."
   errors:
   - {"code": "0x809F0001", "text": "The library is not initialized."}
-  - {"code": "0x809F0000", "text": "mount_param is NULL, or one of the 0x20 bytes at +0x1c is not 0."}
-  - {"code": "0x809F000B", "text": "All 10 tries to block the suspend failed."}
+  - {"code": "0x809F0000", "text": "mount_param is NULL, or one of the 0x20 bytes at +0x1c is not 0, or the mount mode is not valid. The check of the request gives the same error, for example when mount_result is NULL."}
+  - {"code": "0x809F000B", "text": "All 10 tries to block the suspend failed with 0x80940025."}
   - {"code": "0x809F000A", "text": "The server gave this error. For SDK 11.50 or newer, the function moves the 64-bit number at +0x10 of mount_result to a global and sets it to 0."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x34eb6", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
