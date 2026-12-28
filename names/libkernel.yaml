@@ -1816,14 +1816,14 @@ functions:
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1976f", "insn": "cmove eax, ecx", "model": "claude-opus-5-6"}
 - function: "sceKernelIsKratos"
   returns: "int32_t"
-  doc: "Tests if the console has the type 0xa0, or is a development kit (type 0x81) with DIP switch 0x61 set to 1. The type is the byte at +5 of the console identifier (IDPS). The function reads the DIP switch from /dev/dipsw with the request 0xc0088803."
+  doc: "Tests if the console has the type 0xa0, or is a development kit (type 0x81) with DIP switch 0x61 set to 1. The function compares the two bytes at +4 of the console identifier (IDPS): the first must be 1 and the second is the type. The function reads the DIP switch from /dev/dipsw with the request 0xc0088803."
   params: []
   arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1be36", "insn": "mov esi, 0xc0088803", "model": "claude-opus-5-6"}]}
-  returns_doc: "1 when one of the tests succeeds, and also when the first read of the identifier failed. 0 in all other cases."
+  returns_doc: "1 when one of the tests succeeds, and also when the first read of the identifier failed. When only the second read failed, the function tests the DIP switch as for a development kit. 0 in all other cases."
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1be75", "insn": "sete al", "model": "claude-opus-5-6"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1be36", "insn": "mov esi, 0xc0088803", "model": "claude-opus-5-6"}
-  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1be75", "insn": "sete al", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1be04", "insn": "cmp ecx, 0x8101", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1be0f", "insn": "cmovne edx, eax", "model": "claude-opus-5-6"}
 - function: "sceKernelBatchMap2"
   returns: "int32_t"
   doc: "Does several map operations in one system call."
