@@ -181,3 +181,19 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x16d1", "insn": "call ioctl", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x16d1", "insn": "call ioctl", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x16d8", "insn": "mov eax, 0x80da0005", "model": "claude-opus-5-6"}
+- function: "sceKeyboardGetDeviceInfo"
+  returns: "int32_t"
+  doc: "Reads the information about a device from the driver."
+  params:
+  - {"name": "device_id", "type": "uint32_t", "doc": "Number of the device.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x1710", "insn": "mov eax, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x1710", "insn": "mov eax, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x1710", "insn": "mov eax, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "information", "type": "void *", "doc": "Receives the device information. The code of this function does not show its size.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x1723", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x1723", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x1723", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x1723", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more on success. A negative error code on failure. An error of the driver comes back unchanged."
+  errors:
+  - {"code": "0x80DA0001", "text": "information is NULL."}
+  - {"code": "0x80DA0005", "text": "The device /dev/hid is not open. sceKeyboardInit opens it."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x173a", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x173a", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x173a", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x1741", "insn": "mov eax, 0x80da0005", "model": "claude-opus-5-6"}
