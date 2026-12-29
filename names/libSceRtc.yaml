@@ -287,6 +287,20 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x1d0", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x1d0", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x1d0", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+- function: "sceRtcIsLeapYear"
+  returns: "int32_t"
+  doc: "Checks if a year is a leap year of the Gregorian calendar."
+  params:
+  - {"name": "year", "type": "int32_t", "doc": "The year, 1 or more.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x20f0", "insn": "test edi, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x20f0", "insn": "test edi, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x20f0", "insn": "test edi, edi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x20f0", "insn": "test edi, edi", "model": "claude-opus-5-6"}]}
+  returns_doc: "1 for a leap year, 0 for another year, or SCE_RTC_ERROR_INVALID_YEAR."
+  errors:
+  - {"code": "SCE_RTC_ERROR_INVALID_YEAR", "text": "year is 0 or negative."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2117", "insn": "sete al", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2113", "insn": "test dil, 3", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2117", "insn": "sete al", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x211b", "insn": "mov eax, 0x80b50008", "model": "claude-opus-5-6"}
 
 structures:
 - structure: "SceRtcDateTime"
