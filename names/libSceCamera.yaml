@@ -289,3 +289,22 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x7962", "insn": "mov edx, 0x25", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x799f", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x7962", "insn": "mov edx, 0x25", "model": "claude-opus-5-6"}
+- function: "sceCameraSetLensCorrection"
+  returns: "int32_t"
+  doc: "Sets the lens correction of a channel of the camera in the camera driver."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of the camera from sceCameraOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x79b9", "insn": "mov edx, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x79b9", "insn": "mov edx, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x79b9", "insn": "mov edx, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "channel", "type": "int32_t", "doc": "Channel of the camera, from 1 to 3.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x79f2", "insn": "lea ecx, [rsi-1]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x79f2", "insn": "lea ecx, [rsi-1]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x79f2", "insn": "lea ecx, [rsi-1]", "model": "claude-opus-5-6"}]}
+  - {"name": "lens_correction", "type": "uint32_t", "doc": "The new state, 0 or 1.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x79b7", "insn": "mov eax, edx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x79b7", "insn": "mov eax, edx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x79b7", "insn": "mov eax, edx", "model": "claude-opus-5-6"}]}
+  - {"name": "option", "type": "const void *", "doc": "Must be NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x79bf", "insn": "test rcx, rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x79bf", "insn": "test rcx, rcx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x79bf", "insn": "test rcx, rcx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x79bf", "insn": "test rcx, rcx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more on success. A negative SCE error code on failure. An error of the camera driver or of the mutex functions comes back unchanged."
+  errors:
+  - {"code": "0x802E0000", "text": "handle is not positive, channel is not 1 to 3, lens_correction is above 1 or option is not NULL."}
+  - {"code": "0x802E0004", "text": "The camera is not open."}
+  - {"code": "0x802E00FF", "text": "The driver did not take the value in 200 tries."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x7a56", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x7a01", "insn": "mov edx, 0x25", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x7a56", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x7a01", "insn": "mov edx, 0x25", "model": "claude-opus-5-6"}
