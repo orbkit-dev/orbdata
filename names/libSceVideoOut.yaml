@@ -438,6 +438,22 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xc541", "insn": "movzx ecx, word ptr [rdi+6]", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xc58a", "insn": "mov eax, 0xc", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xc53a", "insn": "mov eax, 0x8029000d", "model": "claude-opus-5-6"}
+- function: "sceVideoOutGetEventData"
+  returns: "int32_t"
+  doc: "Gets the value of a video output event: its field data without the low 16 bits. When the upper 16 bits of the field ident are 6, the function keeps the sign."
+  params:
+  - {"name": "event", "type": "const struct kevent *", "doc": "Event from an event queue. Its filter must be -13.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xc5df", "insn": "cmp word ptr [rdi+8], 0xfff3", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xc5df", "insn": "cmp word ptr [rdi+8], 0xfff3", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xc5df", "insn": "cmp word ptr [rdi+8], 0xfff3", "model": "claude-opus-5-6"}]}
+  - {"name": "data", "type": "int64_t *", "doc": "Receives the value.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xc617", "insn": "mov [rsi], rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xc617", "insn": "mov [rsi], rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xc617", "insn": "mov [rsi], rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xc5da", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80290002", "text": "event or data is NULL."}
+  - {"code": "0x8029000D", "text": "event is not a video output event."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xc615", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xc600", "insn": "shr rcx, 0x10", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xc615", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xc5e4", "insn": "mov eax, 0x8029000d", "model": "claude-opus-5-6"}
 
 structures:
 - structure: "SceVideoOutBufferAttribute"
