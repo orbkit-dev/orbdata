@@ -659,6 +659,32 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xf3db", "insn": "mov dword ptr [rsp+0x20], 1", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xf2ff", "insn": "mov ebx, 0x8029000a", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xf42c", "insn": "mov ebx, 0x802900ff", "model": "claude-opus-5-6"}
+- function: "sceVideoOutCursorEnable"
+  returns: "int32_t"
+  doc: "Enables a cursor of an open port and sets the address of its image. The function checks the memory type of 0x4000 bytes at the address: the memory of a cursor must be WC_GARLIC. For other memory the library can print a warning, but the result does not change."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of the port from sceVideoOutOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xeb12", "insn": "call get_cursor_port", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xeb12", "insn": "call get_cursor_port", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xeb12", "insn": "call get_cursor_port", "model": "claude-opus-5-6"}]}
+  - {"name": "index", "type": "uint32_t", "doc": "Index of the cursor, 0 or 1.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xeab7", "insn": "cmp esi, 1", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xeab7", "insn": "cmp esi, 1", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xeab7", "insn": "cmp esi, 1", "model": "claude-opus-5-6"}]}
+  - {"name": "address", "type": "const void *", "doc": "Address of the image.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xea80", "insn": "mov rcx, rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xea80", "insn": "mov rcx, rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xea80", "insn": "mov rcx, rdx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xeab7", "insn": "cmp esi, 1", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x8029000A", "text": "index is not 0 or 1."}
+  - {"code": "0x8029000B", "text": "handle is not the handle of an open port."}
+  - {"code": "0x8029001B", "text": "The kind of the port has no cursor."}
+  - {"code": "0x81230002", "text": "The driver request fails with EPERM."}
+  - {"code": "0x81230003", "text": "The driver request fails with ESRCH."}
+  - {"code": "0x80290013", "text": "The driver request fails with ENOMEM."}
+  - {"code": "0x80290002", "text": "The driver request fails with EFAULT."}
+  - {"code": "0x80290001", "text": "The driver request fails with EINVAL."}
+  - {"code": "0x81230001", "text": "The driver request fails with ENOTTY."}
+  - {"code": "0x80290017", "text": "The driver request fails with EAGAIN."}
+  - {"code": "0x802900FF", "text": "handle is -1, or the driver request fails for another reason."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xec36", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xea80", "insn": "mov rcx, rdx", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xeab2", "insn": "mov ebx, 0x8029000a", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xec24", "insn": "mov ebx, 0x802900ff", "model": "claude-opus-5-6"}
 
 structures:
 - structure: "SceVideoOutBufferAttribute"
