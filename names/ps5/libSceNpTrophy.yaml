@@ -112,7 +112,7 @@ functions:
   - {"code": "SCE_NP_TROPHY_ERROR_INVALID_TROPHY_ID", "text": "trophy_id is not 0 to 127."}
   - {"code": "SCE_NP_TROPHY_ERROR_INVALID_ARGUMENT", "text": "other_trophy_id is NULL."}
   - {"code": "SCE_NP_TROPHY_ERROR_BUSY", "text": "The handle is in use by another request."}
-  - {"code": "SCE_NP_TROPHY_ERROR_ABORT", "text": "The request was aborted."}
+  - {"code": "SCE_NP_TROPHY_ERROR_ABORT", "text": "The request was aborted, or the handle was aborted before the call."}
   - {"code": "SCE_NP_TROPHY_ERROR_UNKNOWN", "text": "The request could not start for an unknown reason, or the wait for the answer timed out."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x3141", "insn": "mov r13d, 0x80551604", "model": "claude-opus-5-6"}
@@ -138,7 +138,7 @@ functions:
   - {"code": "SCE_NP_TROPHY_ERROR_INVALID_TROPHY_ID", "text": "trophy_id is not 0 to 127."}
   - {"code": "SCE_NP_TROPHY_ERROR_INVALID_ARGUMENT", "text": "details and data are both NULL, or the size in one of the structures is wrong."}
   - {"code": "SCE_NP_TROPHY_ERROR_BUSY", "text": "The handle is in use by another request."}
-  - {"code": "SCE_NP_TROPHY_ERROR_ABORT", "text": "The request was aborted."}
+  - {"code": "SCE_NP_TROPHY_ERROR_ABORT", "text": "The request was aborted, or the handle was aborted before the call."}
   - {"code": "SCE_NP_TROPHY_ERROR_UNKNOWN", "text": "The request could not start for an unknown reason, or the wait for the answer timed out."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1ef6", "insn": "mov ebx, 0x8055160a", "model": "claude-opus-5-6"}
@@ -162,10 +162,202 @@ functions:
   - {"code": "SCE_NP_TROPHY_ERROR_INVALID_ARGUMENT", "text": "options is not 0."}
   - {"code": "SCE_NP_TROPHY_ERROR_INVALID_NP_TITLE_ID", "text": "The NP title ID or the title secret of the application has only zeros."}
   - {"code": "SCE_NP_TROPHY_ERROR_BUSY", "text": "The handle is in use by another request."}
-  - {"code": "SCE_NP_TROPHY_ERROR_ABORT", "text": "The request was aborted."}
+  - {"code": "SCE_NP_TROPHY_ERROR_ABORT", "text": "The request was aborted, or the handle was aborted before the call."}
   - {"code": "SCE_NP_TROPHY_ERROR_UNKNOWN", "text": "The service returned an unknown state of the context, the request could not start for an unknown reason, or the wait for the answer timed out."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x228a", "insn": "mov r13d, 0x80551604", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x259f", "insn": "call receive_register_state", "model": "claude-opus-5-6"}
-  - {"for": ["errors"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x25df", "insn": "mov r13d, 0x80551600", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x259f", "insn": "call receive_register_state", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x25df", "insn": "mov r13d, 0x80551600", "model": "claude-opus-5-6"}
+- function: "sceNpTrophyAbortHandle"
+  returns: "int32_t"
+  doc: "Aborts the request that uses a trophy handle. A function that waits for the storage lock with this handle fails with SCE_NP_TROPHY_ERROR_ABORT. When the handle has no request in progress, the next request with it fails with that error. For a request in progress, the trophy service decides which error the waiting function gets."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle from sceNpTrophyCreateHandle.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0xfd4", "insn": "mov esi, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0xfd4", "insn": "mov esi, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0xfd4", "insn": "mov esi, edi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0xfd4", "insn": "mov esi, edi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or a negative error code. An error of the service client comes back unchanged."
+  errors:
+  - {"code": "SCE_NP_TROPHY_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_NP_TROPHY_ERROR_INVALID_HANDLE", "text": "handle is not a trophy handle, or the service client does not know it."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0xfdf", "insn": "sar ecx, 0x1f", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0xfdf", "insn": "sar ecx, 0x1f", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0xe170", "insn": "mov dword ptr [rcx+0x34], 0x80551607", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0xe18d", "insn": "mov ecx, 0x80551608", "model": "claude-opus-5-6"}
+- function: "sceNpTrophyGetGameIcon"
+  returns: "int32_t"
+  doc: "Gets the icon of the game of a context. The function takes the lock of the trophy storage for the user, sends the request and waits for the trophy service."
+  params:
+  - {"name": "context", "type": "int32_t", "doc": "Number of the trophy context from sceNpTrophyCreateContext.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1067", "insn": "mov r13d, 0x80551609", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1067", "insn": "mov r13d, 0x80551609", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1067", "insn": "mov r13d, 0x80551609", "model": "claude-opus-5-6"}]}
+  - {"name": "handle", "type": "int32_t", "doc": "Handle from sceNpTrophyCreateHandle.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x106f", "insn": "mov r13d, 0x80551608", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x106f", "insn": "mov r13d, 0x80551608", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x106f", "insn": "mov r13d, 0x80551608", "model": "claude-opus-5-6"}]}
+  - {"name": "buffer", "type": "void *", "doc": "Receives the data of the icon. When it is NULL, the function only stores the size of the icon to size.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x11b8", "insn": "call read_icon", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x11b8", "insn": "call read_icon", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x11b8", "insn": "call read_icon", "model": "claude-opus-5-6"}]}
+  - {"name": "size", "type": "uint64_t *", "doc": "When buffer is not NULL, the caller stores the size of buffer in bytes here before the call, and the function replaces it with the number of bytes that it read. When buffer is NULL, it receives the size of the icon in bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x105a", "insn": "cmp qword ptr [rax], 0", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x105a", "insn": "cmp qword ptr [rax], 0", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x105a", "insn": "cmp qword ptr [rax], 0", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x105a", "insn": "cmp qword ptr [rax], 0", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or a negative error code. The function changes size only on success. An error of the trophy service comes back unchanged."
+  errors:
+  - {"code": "SCE_NP_TROPHY_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_NP_TROPHY_ERROR_INVALID_CONTEXT", "text": "context is not a trophy context."}
+  - {"code": "SCE_NP_TROPHY_ERROR_INVALID_HANDLE", "text": "handle is not a trophy handle."}
+  - {"code": "SCE_NP_TROPHY_ERROR_CONTEXT_USER_LOGOUT", "text": "The user of the context has logged out."}
+  - {"code": "SCE_NP_TROPHY_ERROR_BUSY", "text": "The handle is in use by another request."}
+  - {"code": "SCE_NP_TROPHY_ERROR_ABORT", "text": "The request was aborted, or the handle was aborted before the call."}
+  - {"code": "SCE_NP_TROPHY_ERROR_UNKNOWN", "text": "The request could not start for an unknown reason, or the wait for the answer timed out."}
+  - {"code": "SCE_NP_TROPHY_ERROR_INVALID_ARGUMENT", "text": "size is NULL, or buffer is not NULL and the size in size is 0."}
+  - {"code": "SCE_NP_TROPHY_ERROR_INSUFFICIENT_BUFFER", "text": "The icon has more bytes than buffer. buffer then holds the first part of the icon."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1046", "insn": "mov r13d, 0x80551604", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1182", "insn": "call open_game_icon", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1182", "insn": "call open_game_icon", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x11b8", "insn": "call read_icon", "model": "claude-opus-5-6"}
+- function: "sceNpTrophyGetGameInfo"
+  returns: "int32_t"
+  doc: "Gets the information about the game of a context. The function takes the lock of the trophy storage for the user, sends the request and waits for the trophy service."
+  params:
+  - {"name": "context", "type": "int32_t", "doc": "Number of the trophy context from sceNpTrophyCreateContext.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1804", "insn": "mov r13d, 0x80551609", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1804", "insn": "mov r13d, 0x80551609", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1804", "insn": "mov r13d, 0x80551609", "model": "claude-opus-5-6"}]}
+  - {"name": "handle", "type": "int32_t", "doc": "Handle from sceNpTrophyCreateHandle.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x180c", "insn": "mov r13d, 0x80551608", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x180c", "insn": "mov r13d, 0x80551608", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x180c", "insn": "mov r13d, 0x80551608", "model": "claude-opus-5-6"}]}
+  - {"name": "details", "type": "void *", "doc": "A structure of 1184 bytes that receives the details of the game from +0x8 on. The caller stores the size of the structure, 1184, 64 bits, at +0x0 before the call. It can be NULL when data is not NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x17e2", "insn": "cmp qword ptr [rcx], 0x4a0", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x17e2", "insn": "cmp qword ptr [rcx], 0x4a0", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x17e2", "insn": "cmp qword ptr [rcx], 0x4a0", "model": "claude-opus-5-6"}]}
+  - {"name": "data", "type": "void *", "doc": "A structure of 32 bytes that receives the state of the game from +0x8 on. The caller stores the size of the structure, 32, 64 bits, at +0x0 before the call. It can be NULL when details is not NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x17f7", "insn": "cmp qword ptr [rax], 0x20", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x17f7", "insn": "cmp qword ptr [rax], 0x20", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x17f7", "insn": "cmp qword ptr [rax], 0x20", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x17f7", "insn": "cmp qword ptr [rax], 0x20", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or a negative error code. The function changes the two structures only on success. An error of the trophy service comes back unchanged."
+  errors:
+  - {"code": "SCE_NP_TROPHY_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_NP_TROPHY_ERROR_INVALID_CONTEXT", "text": "context is not a trophy context."}
+  - {"code": "SCE_NP_TROPHY_ERROR_INVALID_HANDLE", "text": "handle is not a trophy handle."}
+  - {"code": "SCE_NP_TROPHY_ERROR_CONTEXT_USER_LOGOUT", "text": "The user of the context has logged out."}
+  - {"code": "SCE_NP_TROPHY_ERROR_BUSY", "text": "The handle is in use by another request."}
+  - {"code": "SCE_NP_TROPHY_ERROR_ABORT", "text": "The request was aborted, or the handle was aborted before the call."}
+  - {"code": "SCE_NP_TROPHY_ERROR_UNKNOWN", "text": "The request could not start for an unknown reason, or the wait for the answer timed out."}
+  - {"code": "SCE_NP_TROPHY_ERROR_INVALID_ARGUMENT", "text": "details and data are both NULL, or the size in one of the structures is wrong."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x17cf", "insn": "mov r13d, 0x80551604", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x19cf", "insn": "call receive_game_info", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x19cf", "insn": "call receive_game_info", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x17cf", "insn": "mov r13d, 0x80551604", "model": "claude-opus-5-6"}
+- function: "sceNpTrophyGetGroupInfo"
+  returns: "int32_t"
+  doc: "Gets the information about a trophy group of a context. The function takes the lock of the trophy storage for the user, sends the request and waits for the trophy service."
+  params:
+  - {"name": "context", "type": "int32_t", "doc": "Number of the trophy context from sceNpTrophyCreateContext.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1ba3", "insn": "mov ebx, 0x80551609", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1ba3", "insn": "mov ebx, 0x80551609", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1ba3", "insn": "mov ebx, 0x80551609", "model": "claude-opus-5-6"}]}
+  - {"name": "handle", "type": "int32_t", "doc": "Handle from sceNpTrophyCreateHandle.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1baa", "insn": "mov ebx, 0x80551608", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1baa", "insn": "mov ebx, 0x80551608", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1baa", "insn": "mov ebx, 0x80551608", "model": "claude-opus-5-6"}]}
+  - {"name": "group_id", "type": "int32_t", "doc": "Number of the trophy group, -1 to 31. The code does not show what -1 selects.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1b56", "insn": "mov ebx, 0x8055160b", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1b56", "insn": "mov ebx, 0x8055160b", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1b56", "insn": "mov ebx, 0x8055160b", "model": "claude-opus-5-6"}]}
+  - {"name": "details", "type": "void *", "doc": "A structure of 1184 bytes that receives the details of a trophy group from +0x8 on. The caller stores the size of the structure, 1184, 64 bits, at +0x0 before the call. It can be NULL when data is not NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1b82", "insn": "cmp qword ptr [rdx], 0x4a0", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1b82", "insn": "cmp qword ptr [rdx], 0x4a0", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1b82", "insn": "cmp qword ptr [rdx], 0x4a0", "model": "claude-opus-5-6"}]}
+  - {"name": "data", "type": "void *", "doc": "A structure of 40 bytes that receives the state of a trophy group from +0x8 on. The caller stores the size of the structure, 40, 64 bits, at +0x0 before the call. It can be NULL when details is not NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1b97", "insn": "cmp qword ptr [rax], 0x28", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1b97", "insn": "cmp qword ptr [rax], 0x28", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1b97", "insn": "cmp qword ptr [rax], 0x28", "model": "claude-opus-5-6"}]}
+  arity: {"value": 5, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1b97", "insn": "cmp qword ptr [rax], 0x28", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or a negative error code. The function changes the two structures only on success. An error of the trophy service comes back unchanged."
+  errors:
+  - {"code": "SCE_NP_TROPHY_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_NP_TROPHY_ERROR_INVALID_CONTEXT", "text": "context is not a trophy context."}
+  - {"code": "SCE_NP_TROPHY_ERROR_INVALID_HANDLE", "text": "handle is not a trophy handle."}
+  - {"code": "SCE_NP_TROPHY_ERROR_CONTEXT_USER_LOGOUT", "text": "The user of the context has logged out."}
+  - {"code": "SCE_NP_TROPHY_ERROR_BUSY", "text": "The handle is in use by another request."}
+  - {"code": "SCE_NP_TROPHY_ERROR_ABORT", "text": "The request was aborted, or the handle was aborted before the call."}
+  - {"code": "SCE_NP_TROPHY_ERROR_UNKNOWN", "text": "The request could not start for an unknown reason, or the wait for the answer timed out."}
+  - {"code": "SCE_NP_TROPHY_ERROR_INVALID_GROUP_ID", "text": "group_id is not -1 to 31."}
+  - {"code": "SCE_NP_TROPHY_ERROR_INVALID_ARGUMENT", "text": "details and data are both NULL, or the size in one of the structures is wrong."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1b70", "insn": "mov ebx, 0x80551604", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1d79", "insn": "call receive_group_info", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1d79", "insn": "call receive_group_info", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1b70", "insn": "mov ebx, 0x80551604", "model": "claude-opus-5-6"}
+- function: "sceNpTrophyCaptureScreenshot"
+  returns: "int32_t"
+  doc: "Asks the trophy service to capture a screenshot for a list of trophies. The function takes the lock of the trophy storage for the user of each context, sends the request and waits for the trophy service."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle from sceNpTrophyCreateHandle.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x2aaf", "insn": "mov r12d, 0x80551608", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x2aaf", "insn": "mov r12d, 0x80551608", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x2aaf", "insn": "mov r12d, 0x80551608", "model": "claude-opus-5-6"}]}
+  - {"name": "targets", "type": "const void *", "doc": "Array of target_count entries of 8 bytes: the number of a trophy context, 32 bits, and the number of a trophy, 0 to 127, 32 bits. It can be NULL when target_count is 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x2a86", "insn": "cmp dword ptr [rcx+rax*8+4], 0x80", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x2a86", "insn": "cmp dword ptr [rcx+rax*8+4], 0x80", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x2a86", "insn": "cmp dword ptr [rcx+rax*8+4], 0x80", "model": "claude-opus-5-6"}]}
+  - {"name": "target_count", "type": "uint32_t", "doc": "Number of entries in targets, 0 to 4.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x2a51", "insn": "cmp edx, 4", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x2a51", "insn": "cmp edx, 4", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x2a51", "insn": "cmp edx, 4", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x2a51", "insn": "cmp edx, 4", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or a negative error code. An error of the trophy service comes back unchanged."
+  errors:
+  - {"code": "SCE_NP_TROPHY_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_NP_TROPHY_ERROR_INVALID_CONTEXT", "text": "The context of an entry in targets is not a trophy context."}
+  - {"code": "SCE_NP_TROPHY_ERROR_INVALID_HANDLE", "text": "handle is not a trophy handle."}
+  - {"code": "SCE_NP_TROPHY_ERROR_CONTEXT_USER_LOGOUT", "text": "The user of a context has logged out."}
+  - {"code": "SCE_NP_TROPHY_ERROR_INVALID_TROPHY_ID", "text": "The trophy number of an entry in targets is not 0 to 127."}
+  - {"code": "SCE_NP_TROPHY_ERROR_INVALID_ARGUMENT", "text": "target_count is more than 4, or targets is NULL and target_count is not 0."}
+  - {"code": "SCE_NP_TROPHY_ERROR_BUSY", "text": "The handle is in use by another request."}
+  - {"code": "SCE_NP_TROPHY_ERROR_ABORT", "text": "The request was aborted, or the handle was aborted before the call."}
+  - {"code": "SCE_NP_TROPHY_ERROR_UNKNOWN", "text": "The request could not start for an unknown reason, or the wait for the answer timed out."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x2a3b", "insn": "mov r12d, 0x80551604", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x2ece", "insn": "call request_screenshot", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x2ece", "insn": "call request_screenshot", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0xf17b", "insn": "call wait_for_request", "model": "claude-opus-5-6"}
+- function: "sceNpTrophyGetTrophyUnlockState"
+  returns: "int32_t"
+  doc: "Gets the unlock state of the trophies of a context. The function takes the lock of the trophy storage for the user, sends the request and waits for the trophy service."
+  params:
+  - {"name": "context", "type": "int32_t", "doc": "Number of the trophy context from sceNpTrophyCreateContext.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x32f2", "insn": "mov r13d, 0x80551609", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x32f2", "insn": "mov r13d, 0x80551609", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x32f2", "insn": "mov r13d, 0x80551609", "model": "claude-opus-5-6"}]}
+  - {"name": "handle", "type": "int32_t", "doc": "Handle from sceNpTrophyCreateHandle.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x32fa", "insn": "mov r13d, 0x80551608", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x32fa", "insn": "mov r13d, 0x80551608", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x32fa", "insn": "mov r13d, 0x80551608", "model": "claude-opus-5-6"}]}
+  - {"name": "flags", "type": "void *", "doc": "Receives 16 bytes from the trophy service, or NULL. The size is one bit for each trophy number from 0 to 127. The code does not show the order of the bits. It can be NULL when count is not NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x33e7", "insn": "vmovups [rax], xmm0", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x33e7", "insn": "vmovups [rax], xmm0", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x33e7", "insn": "vmovups [rax], xmm0", "model": "claude-opus-5-6"}]}
+  - {"name": "count", "type": "uint32_t *", "doc": "Receives a 32-bit number from the trophy service, or NULL. The code does not show its meaning. It can be NULL when flags is not NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x33f9", "insn": "mov [rcx], eax", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x33f9", "insn": "mov [rcx], eax", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x33f9", "insn": "mov [rcx], eax", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x33f9", "insn": "mov [rcx], eax", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or a negative error code. The function changes flags and count only on success. An error of the trophy service comes back unchanged."
+  errors:
+  - {"code": "SCE_NP_TROPHY_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_NP_TROPHY_ERROR_INVALID_CONTEXT", "text": "context is not a trophy context."}
+  - {"code": "SCE_NP_TROPHY_ERROR_INVALID_HANDLE", "text": "handle is not a trophy handle."}
+  - {"code": "SCE_NP_TROPHY_ERROR_CONTEXT_USER_LOGOUT", "text": "The user of the context has logged out."}
+  - {"code": "SCE_NP_TROPHY_ERROR_BUSY", "text": "The handle is in use by another request."}
+  - {"code": "SCE_NP_TROPHY_ERROR_ABORT", "text": "The request was aborted, or the handle was aborted before the call."}
+  - {"code": "SCE_NP_TROPHY_ERROR_UNKNOWN", "text": "The request could not start for an unknown reason, or the wait for the answer timed out."}
+  - {"code": "SCE_NP_TROPHY_ERROR_INVALID_ARGUMENT", "text": "flags and count are both NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x32e0", "insn": "mov r13d, 0x80551604", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x33cd", "insn": "call request_unlock_state", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x33cd", "insn": "call request_unlock_state", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x32e0", "insn": "mov r13d, 0x80551604", "model": "claude-opus-5-6"}
+- function: "sceNpTrophyGetGroupIcon"
+  returns: "int32_t"
+  doc: "Gets the icon of a trophy group of a context. The function takes the lock of the trophy storage for the user, sends the request and waits for the trophy service."
+  params:
+  - {"name": "context", "type": "int32_t", "doc": "Number of the trophy context from sceNpTrophyCreateContext.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x12ea", "insn": "mov ebx, 0x80551609", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x12ea", "insn": "mov ebx, 0x80551609", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x12ea", "insn": "mov ebx, 0x80551609", "model": "claude-opus-5-6"}]}
+  - {"name": "handle", "type": "int32_t", "doc": "Handle from sceNpTrophyCreateHandle.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x12f1", "insn": "mov ebx, 0x80551608", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x12f1", "insn": "mov ebx, 0x80551608", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x12f1", "insn": "mov ebx, 0x80551608", "model": "claude-opus-5-6"}]}
+  - {"name": "group_id", "type": "int32_t", "doc": "Number of the trophy group, -1 to 31. The code does not show what -1 selects.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x12bb", "insn": "mov ebx, 0x8055160b", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x12bb", "insn": "mov ebx, 0x8055160b", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x12bb", "insn": "mov ebx, 0x8055160b", "model": "claude-opus-5-6"}]}
+  - {"name": "buffer", "type": "void *", "doc": "Receives the data of the icon. When it is NULL, the function only stores the size of the icon to size.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x143f", "insn": "call read_icon", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x143f", "insn": "call read_icon", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x143f", "insn": "call read_icon", "model": "claude-opus-5-6"}]}
+  - {"name": "size", "type": "uint64_t *", "doc": "When buffer is not NULL, the caller stores the size of buffer in bytes here before the call, and the function replaces it with the number of bytes that it read. When buffer is NULL, it receives the size of the icon in bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x12de", "insn": "cmp qword ptr [rax], 0", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x12de", "insn": "cmp qword ptr [rax], 0", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x12de", "insn": "cmp qword ptr [rax], 0", "model": "claude-opus-5-6"}]}
+  arity: {"value": 5, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x12de", "insn": "cmp qword ptr [rax], 0", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or a negative error code. The function changes size only on success. An error of the trophy service comes back unchanged."
+  errors:
+  - {"code": "SCE_NP_TROPHY_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_NP_TROPHY_ERROR_INVALID_CONTEXT", "text": "context is not a trophy context."}
+  - {"code": "SCE_NP_TROPHY_ERROR_INVALID_HANDLE", "text": "handle is not a trophy handle."}
+  - {"code": "SCE_NP_TROPHY_ERROR_CONTEXT_USER_LOGOUT", "text": "The user of the context has logged out."}
+  - {"code": "SCE_NP_TROPHY_ERROR_BUSY", "text": "The handle is in use by another request."}
+  - {"code": "SCE_NP_TROPHY_ERROR_ABORT", "text": "The request was aborted, or the handle was aborted before the call."}
+  - {"code": "SCE_NP_TROPHY_ERROR_UNKNOWN", "text": "The request could not start for an unknown reason, or the wait for the answer timed out."}
+  - {"code": "SCE_NP_TROPHY_ERROR_INVALID_GROUP_ID", "text": "group_id is not -1 to 31."}
+  - {"code": "SCE_NP_TROPHY_ERROR_INVALID_ARGUMENT", "text": "size is NULL, or buffer is not NULL and the size in size is 0."}
+  - {"code": "SCE_NP_TROPHY_ERROR_INSUFFICIENT_BUFFER", "text": "The icon has more bytes than buffer. buffer then holds the first part of the icon."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x12cc", "insn": "mov ebx, 0x80551604", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x140a", "insn": "call open_group_icon", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x140a", "insn": "call open_group_icon", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x143f", "insn": "call read_icon", "model": "claude-opus-5-6"}
+- function: "sceNpTrophyGetTrophyIcon"
+  returns: "int32_t"
+  doc: "Gets the icon of a trophy of a context. The function takes the lock of the trophy storage for the user, sends the request and waits for the trophy service."
+  params:
+  - {"name": "context", "type": "int32_t", "doc": "Number of the trophy context from sceNpTrophyCreateContext.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1574", "insn": "mov ebx, 0x80551609", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1574", "insn": "mov ebx, 0x80551609", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1574", "insn": "mov ebx, 0x80551609", "model": "claude-opus-5-6"}]}
+  - {"name": "handle", "type": "int32_t", "doc": "Handle from sceNpTrophyCreateHandle.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x157b", "insn": "mov ebx, 0x80551608", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x157b", "insn": "mov ebx, 0x80551608", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x157b", "insn": "mov ebx, 0x80551608", "model": "claude-opus-5-6"}]}
+  - {"name": "trophy_id", "type": "int32_t", "doc": "Number of the trophy, 0 to 127.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x154a", "insn": "mov ebx, 0x8055160a", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x154a", "insn": "mov ebx, 0x8055160a", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x154a", "insn": "mov ebx, 0x8055160a", "model": "claude-opus-5-6"}]}
+  - {"name": "buffer", "type": "void *", "doc": "Receives the data of the icon. When it is NULL, the function only stores the size of the icon to size.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x16c9", "insn": "call read_icon", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x16c9", "insn": "call read_icon", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x16c9", "insn": "call read_icon", "model": "claude-opus-5-6"}]}
+  - {"name": "size", "type": "uint64_t *", "doc": "When buffer is not NULL, the caller stores the size of buffer in bytes here before the call, and the function replaces it with the number of bytes that it read. When buffer is NULL, it receives the size of the icon in bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1568", "insn": "cmp qword ptr [rax], 0", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1568", "insn": "cmp qword ptr [rax], 0", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1568", "insn": "cmp qword ptr [rax], 0", "model": "claude-opus-5-6"}]}
+  arity: {"value": 5, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1568", "insn": "cmp qword ptr [rax], 0", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or a negative error code. The function changes size only on success. An error of the trophy service comes back unchanged."
+  errors:
+  - {"code": "SCE_NP_TROPHY_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_NP_TROPHY_ERROR_INVALID_CONTEXT", "text": "context is not a trophy context."}
+  - {"code": "SCE_NP_TROPHY_ERROR_INVALID_HANDLE", "text": "handle is not a trophy handle."}
+  - {"code": "SCE_NP_TROPHY_ERROR_CONTEXT_USER_LOGOUT", "text": "The user of the context has logged out."}
+  - {"code": "SCE_NP_TROPHY_ERROR_BUSY", "text": "The handle is in use by another request."}
+  - {"code": "SCE_NP_TROPHY_ERROR_ABORT", "text": "The request was aborted, or the handle was aborted before the call."}
+  - {"code": "SCE_NP_TROPHY_ERROR_UNKNOWN", "text": "The request could not start for an unknown reason, or the wait for the answer timed out."}
+  - {"code": "SCE_NP_TROPHY_ERROR_INVALID_TROPHY_ID", "text": "trophy_id is not 0 to 127."}
+  - {"code": "SCE_NP_TROPHY_ERROR_INVALID_ARGUMENT", "text": "size is NULL, or buffer is not NULL and the size in size is 0."}
+  - {"code": "SCE_NP_TROPHY_ERROR_INSUFFICIENT_BUFFER", "text": "The icon has more bytes than buffer. buffer then holds the first part of the icon."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1556", "insn": "mov ebx, 0x80551604", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1694", "insn": "call open_trophy_icon", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x1694", "insn": "call open_trophy_icon", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x16c9", "insn": "call read_icon", "model": "claude-opus-5-6"}
