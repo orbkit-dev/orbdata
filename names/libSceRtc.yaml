@@ -241,6 +241,22 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2ffc", "insn": "call date_time_to_tick", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3056", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2fee", "insn": "mov eax, 0x80b5000e", "model": "claude-opus-5-6"}
+- function: "sceRtcSetTime_t"
+  returns: "int32_t"
+  doc: "Converts a number of seconds since 1970-01-01 00:00:00 to a date and time. The function does not use a time zone."
+  params:
+  - {"name": "date_time", "type": "SceRtcDateTime *", "doc": "Receives the date and time, 16 bytes: the year at +0x0, the month at +0x2, the day at +0x4, the hour at +0x6, the minute at +0x8 and the second at +0xa, 16 bits each, and the microsecond at +0xc, 32 bits. The microsecond is 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2ebc", "insn": "call sceRtcSetTick", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2ebc", "insn": "call sceRtcSetTick", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2ebc", "insn": "call sceRtcSetTick", "model": "claude-opus-5-6"}]}
+  - {"name": "time", "type": "int64_t", "doc": "Number of seconds since 1970-01-01 00:00:00. In a program with an SDK version below 3.00 the function uses only the low 32 bits, without a sign.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2e86", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2e86", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2e86", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2e90", "insn": "imul rax, rsi, 0xf4240", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or an SCE_RTC_ERROR code."
+  errors:
+  - {"code": "SCE_RTC_ERROR_INVALID_POINTER", "text": "date_time is NULL."}
+  - {"code": "SCE_RTC_ERROR_INVALID_VALUE", "text": "time is negative. A program with an SDK version below 3.00 does not get this error."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2ec1", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2eb8", "insn": "mov [rbp-0x18], rcx", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2ec1", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2ecc", "insn": "mov eax, 0x80b50003", "model": "claude-opus-5-6"}
 
 structures:
 - structure: "SceRtcDateTime"
