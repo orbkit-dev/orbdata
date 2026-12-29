@@ -194,3 +194,22 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x75e2", "insn": "mov edx, 0x20", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x7629", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x75e2", "insn": "mov edx, 0x20", "model": "claude-opus-5-6"}
+- function: "sceCameraSetGamma"
+  returns: "int32_t"
+  doc: "Sets the gamma of a channel of the camera in the camera driver."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of the camera from sceCameraOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x771a", "insn": "mov edx, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x771a", "insn": "mov edx, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x771a", "insn": "mov edx, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "channel", "type": "int32_t", "doc": "Channel of the camera, from 1 to 3.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x7753", "insn": "lea eax, [rsi-1]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x7753", "insn": "lea eax, [rsi-1]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x7753", "insn": "lea eax, [rsi-1]", "model": "claude-opus-5-6"}]}
+  - {"name": "gamma", "type": "const void *", "doc": "The structure with the new values. The function reads a 32-bit value at +0x04 and makes a gamma table of 15 bytes for the driver from it.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x7717", "insn": "mov r8, rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x7717", "insn": "mov r8, rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x7717", "insn": "mov r8, rdx", "model": "claude-opus-5-6"}]}
+  - {"name": "option", "type": "const void *", "doc": "Must be NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x7720", "insn": "test rcx, rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x7720", "insn": "test rcx, rcx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x7720", "insn": "test rcx, rcx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x7720", "insn": "test rcx, rcx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more on success. A negative SCE error code on failure. An error of the camera driver or of the mutex functions comes back unchanged."
+  errors:
+  - {"code": "0x802E0000", "text": "handle is not positive, channel is not 1 to 3, gamma is NULL or option is not NULL."}
+  - {"code": "0x802E0004", "text": "The camera is not open."}
+  - {"code": "0x802E00FF", "text": "The driver did not take the value in 200 tries."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x77a9", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x7762", "insn": "mov edx, 0x22", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x77a9", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x7762", "insn": "mov edx, 0x22", "model": "claude-opus-5-6"}
