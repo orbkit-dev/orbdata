@@ -666,3 +666,14 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x58da", "insn": "call mmap", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x5a03", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x5a35", "insn": "mov ebx, 0x802e00ff", "model": "claude-opus-5-6"}
+- function: "sceCameraIsConfigChangeDone"
+  returns: "int32_t"
+  doc: "Tells if the camera driver has finished the last change of the configuration."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of the camera from sceCameraOpen. The function gives it to the driver without a check.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x4376", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x4376", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x4376", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x4376", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}]}
+  returns_doc: "1 when the change is done, 0 when not. A negative value on failure: an error of the mutex functions, an error code of the camera driver or -1 when the request to the driver fails; errno then has the reason."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x4422", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x43e5", "insn": "cmp dword ptr [rbp-0x34], 0", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x4422", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
