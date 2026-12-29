@@ -254,3 +254,20 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x1d5", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x1d5", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x188", "insn": "cmp dword ptr [0x8038], 0", "model": "claude-opus-5-6"}
+- function: "sceKeyboardGetHandle"
+  returns: "int32_t"
+  doc: "Gets the handle of an open keyboard of a user. The function looks for a keyboard that sceKeyboardOpen opened with the same user, type and index."
+  params:
+  - {"name": "user_id", "type": "int32_t", "doc": "User who owns the keyboard.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x7b4", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x7b4", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x7b4", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "type", "type": "int32_t", "doc": "Type of the keyboard.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x7c0", "insn": "mov r15d, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x7c0", "insn": "mov r15d, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x7c0", "insn": "mov r15d, esi", "model": "claude-opus-5-6"}]}
+  - {"name": "index", "type": "int32_t", "doc": "Index of the keyboard.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x7bd", "insn": "mov r14d, edx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x7bd", "insn": "mov r14d, edx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x7bd", "insn": "mov r14d, edx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x7bd", "insn": "mov r14d, edx", "model": "claude-opus-5-6"}]}
+  returns_doc: "Handle of the keyboard on success. A negative error code on failure. An error of the mutex functions comes back unchanged."
+  errors:
+  - {"code": "0x80DA0005", "text": "The library is not initialized. sceKeyboardInit does this."}
+  - {"code": "0x80DA0008", "text": "No keyboard with this user, type and index is open."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x848", "insn": "mov eax, r12d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x7fc", "insn": "cmp [rax+rcx+0x211c], ebx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x82b", "insn": "mov r12d, 0x80da0008", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceKeyboard.sprx", "at": "0x83f", "insn": "cmovs r12d, eax", "model": "claude-opus-5-6"}
