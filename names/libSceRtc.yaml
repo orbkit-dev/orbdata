@@ -376,6 +376,21 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3a97", "insn": "cmp [rdi], rcx", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3a9c", "insn": "seta al", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x3a83", "insn": "mov eax, 0x80b50002", "model": "claude-opus-5-6"}
+- function: "sceRtcSetDosTime"
+  returns: "int32_t"
+  doc: "Converts an MS-DOS date and time to a date and time. The function does not check that the fields have valid values."
+  params:
+  - {"name": "date_time", "type": "SceRtcDateTime *", "doc": "Receives the date and time, 16 bytes: the year at +0x0, the month at +0x2, the day at +0x4, the hour at +0x6, the minute at +0x8 and the second at +0xa, 16 bits each, and the microsecond at +0xc, 32 bits. The microsecond is 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2775", "insn": "mov [rdi], si", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2775", "insn": "mov [rdi], si", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2775", "insn": "mov [rdi], si", "model": "claude-opus-5-6"}]}
+  - {"name": "dos_time", "type": "uint32_t", "doc": "The MS-DOS date and time: the seconds divided by 2 in bits 0 to 4, the minute in bits 5 to 10, the hour in bits 11 to 15, the day in bits 16 to 20, the month in bits 21 to 24, and the year minus 1980 in bits 25 to 31.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2766", "insn": "shr esi, 0x19", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2766", "insn": "shr esi, 0x19", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2766", "insn": "shr esi, 0x19", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2720", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or SCE_RTC_ERROR_INVALID_POINTER."
+  errors:
+  - {"code": "SCE_RTC_ERROR_INVALID_POINTER", "text": "date_time is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2773", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2769", "insn": "add esi, 0x7bc", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2773", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2779", "insn": "mov eax, 0x80b50002", "model": "claude-opus-5-6"}
 
 structures:
 - structure: "SceRtcDateTime"
