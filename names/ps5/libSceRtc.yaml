@@ -376,6 +376,21 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x26e9", "insn": "add esi, 0x7bc", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x26f3", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x26f9", "insn": "mov eax, 0x80b50002", "model": "claude-opus-5-6"}
+- function: "sceRtcSetWin32FileTime"
+  returns: "int32_t"
+  doc: "Converts a Win32 file time to a date and time. The function drops the part below one microsecond."
+  params:
+  - {"name": "date_time", "type": "SceRtcDateTime *", "doc": "Receives the date and time, 16 bytes: the year at +0x0, the month at +0x2, the day at +0x4, the hour at +0x6, the minute at +0x8 and the second at +0xa, 16 bits each, and the microsecond at +0xc, 32 bits.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2887", "insn": "call sceRtcSetTick", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2887", "insn": "call sceRtcSetTick", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2887", "insn": "call sceRtcSetTick", "model": "claude-opus-5-6"}]}
+  - {"name": "file_time", "type": "uint64_t", "doc": "The Win32 file time, a number of 100-nanosecond units since 1601-01-01 00:00:00.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x285f", "insn": "mov rax, 0xcccccccccccccccd", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x285f", "insn": "mov rax, 0xcccccccccccccccd", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x285f", "insn": "mov rax, 0xcccccccccccccccd", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2840", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or SCE_RTC_ERROR_INVALID_POINTER."
+  errors:
+  - {"code": "SCE_RTC_ERROR_INVALID_POINTER", "text": "date_time is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x288c", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2869", "insn": "mov rcx, 0xb36168b6a58000", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x288c", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2890", "insn": "mov eax, 0x80b50002", "model": "claude-opus-5-6"}
 
 structures:
 - structure: "SceRtcDateTime"
