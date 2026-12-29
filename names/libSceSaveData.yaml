@@ -470,7 +470,7 @@ functions:
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2bdd5", "insn": "mov ebx, 0x809f000b", "model": "claude-opus-5-6"}
 - function: "sceSaveDataGetSaveDataMemory"
   returns: "int32_t"
-  doc: "Reads from the save data memory of a user. The function blocks the suspend of the application during the work. When the block fails with 0x80940025 (SCE_LNC_UTIL_ERROR_AGAIN), it tries up to 10 times and waits 5 milliseconds after each try."
+  doc: "Reads from the save data memory of a user. While the memory is busy, the function waits. The function blocks the suspend of the application during the work. When the block fails with 0x80940025 (SCE_LNC_UTIL_ERROR_AGAIN), it tries up to 10 times and waits 5 milliseconds after each try."
   params:
   - {"name": "user_id", "type": "int32_t", "doc": "User id.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2be8a", "insn": "call read_memory", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2be8a", "insn": "call read_memory", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2be8a", "insn": "call read_memory", "model": "claude-opus-5-6"}]}
   - {"name": "buffer", "type": "void *", "doc": "Receives the data.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2be8a", "insn": "call read_memory", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2be8a", "insn": "call read_memory", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2be8a", "insn": "call read_memory", "model": "claude-opus-5-6"}]}
@@ -483,7 +483,6 @@ functions:
   - {"code": "0x809F0000", "text": "buffer is NULL, or size and offset do not fit the memory."}
   - {"code": "0x809F0011", "text": "No user with this user_id is logged in."}
   - {"code": "0x809F0012", "text": "The save data memory of the user is not prepared. Use sceSaveDataSetupSaveDataMemory first."}
-  - {"code": "0x809F0003", "text": "The save data memory is busy."}
   - {"code": "0x809F000B", "text": "All 10 tries to block the suspend failed with 0x80940025. An internal error without a conversion also gives this code."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2be8a", "insn": "call read_memory", "model": "claude-opus-5-6"}
