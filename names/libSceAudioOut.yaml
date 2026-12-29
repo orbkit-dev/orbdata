@@ -210,3 +210,22 @@ functions:
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x12bb", "insn": "mov rcx, [r14]", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x12b6", "insn": "call set_channel_volumes", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x12b6", "insn": "call set_channel_volumes", "model": "claude-opus-5-6"}
+- function: "sceAudioOutSetMixLevelPadSpk"
+  returns: "int32_t"
+  doc: "Sets the mix level of the speaker of the pad for a sound port. The port must have the type 4."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle from sceAudioOutOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x15e7", "insn": "mov eax, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x15e7", "insn": "mov eax, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x15e7", "insn": "mov eax, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "level", "type": "uint32_t", "doc": "Mix level, from 0 to 0x8000.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x163a", "insn": "mov r15d, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x163a", "insn": "mov r15d, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x163a", "insn": "mov r15d, esi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x163a", "insn": "mov r15d, esi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x8026000F", "text": "The library is not started."}
+  - {"code": "0x80260003", "text": "handle is not a port handle: the bits of 0x3f000000 are not 0x20000000, or its low 8 bits are not 0x11 to 0x15."}
+  - {"code": "0x8026000A", "text": "The type of the port is not 4."}
+  - {"code": "0x80260001", "text": "The port is not open."}
+  - {"code": "0x80260014", "text": "level is above 0x8000."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x169f", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x168c", "insn": "mov [r13+r12+0x40], r15w", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x169f", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x165a", "insn": "mov eax, 0x80260014", "model": "claude-opus-5-6"}
