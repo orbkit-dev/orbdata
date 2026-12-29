@@ -119,7 +119,7 @@ functions:
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x292f", "insn": "mov eax, 0x80bc0031", "model": "claude-opus-5-6"}
 - function: "sceImeDialogGetPanelSize"
   returns: "int32_t"
-  doc: "Gives the size of the panel of a dialog with the given parameters, without a dialog. The width is 370 for the type 4 and 793 for the other types. The height depends on the type, option flag 1 and the SDK version of the program. With option flag 0x4000 the function multiplies the size by 2."
+  doc: "Gives the size of the panel of a dialog with the given parameters, without a dialog. The width is 370 for the type 4 and 793 for the other types. The height depends on the type, the option flags 1, 4, 0x40000000 and 0x80000000, and the SDK version of the program. With option flag 0x4000 the function multiplies the size by 2."
   params:
   - {"name": "param", "type": "const void *", "doc": "Parameters of the dialog, as for sceImeDialogInit. The function uses the type, the supported languages and the option flags.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x30e", "insn": "mov eax, 0x80bc0011", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x30e", "insn": "mov eax, 0x80bc0011", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x30e", "insn": "mov eax, 0x80bc0011", "model": "claude-opus-5-6"}]}
   - {"name": "width", "type": "uint32_t *", "doc": "Receives the width in pixels.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x46f", "insn": "mov dword ptr [r15], 0x319", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x46f", "insn": "mov dword ptr [r15], 0x319", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x46f", "insn": "mov dword ptr [r15], 0x319", "model": "claude-opus-5-6"}]}
@@ -133,9 +133,9 @@ functions:
   - {"code": "SCE_IME_ERROR_INVALID_SUPPORTED_LANGUAGES", "text": "The supported languages contain a language that is not allowed for the SDK version of the program."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x4c3", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x4c3", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x4c3", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x413", "insn": "mov eax, 0x80bc0012", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x46f", "insn": "mov dword ptr [r15], 0x319", "model": "claude-opus-5-6"}
 - function: "sceImeDialogGetPanelSizeExtended"
   returns: "int32_t"
   doc: "Gives the size of the panel of a dialog with the given parameters and extended parameters. When extended_param is NULL, the function does the same as sceImeDialogGetPanelSize. Otherwise it asks the IME server for the settings of the user, for SDK 1.70 or newer. When no dialog is in use, it makes a connection for that and removes it at the end. When the panel fills the screen, the size is 1920 x 1080. With option flag 0x4000 the function multiplies the size by 2."
