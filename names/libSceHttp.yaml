@@ -1027,10 +1027,10 @@ functions:
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x16229", "insn": "mov ebx, 0x8043506b", "model": "claude-opus-5-6"}
 - function: "sceHttpSetSocketCreationCallback"
   returns: "int32_t"
-  doc: "Sets the function that can change a new socket before the library connects it. The setting of a template goes to new connections, and that of a connection to new requests."
+  doc: "Sets the function that gets the socket of a request. The setting of a template goes to new connections, and that of a connection to new requests."
   params:
   - {"name": "id", "type": "int32_t", "doc": "Id of a template, a connection or a request.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x17c77", "insn": "call set_option", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x17c77", "insn": "call set_option", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x17c77", "insn": "call set_option", "model": "claude-opus-5-6"}]}
-  - {"name": "callback", "type": "void *", "doc": "Function that the library calls after it makes a socket, or NULL. Its arguments are the request id (int32_t), the socket (int32_t) and user_arg.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x17c77", "insn": "call set_option", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x17c77", "insn": "call set_option", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x17c77", "insn": "call set_option", "model": "claude-opus-5-6"}]}
+  - {"name": "callback", "type": "void *", "doc": "Function that the library calls after it makes a socket and before it connects it, and also when a request uses an open connection again. It can be NULL. Its arguments are the request id (int32_t), the socket (int32_t) and user_arg.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x17c77", "insn": "call set_option", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x17c77", "insn": "call set_option", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x17c77", "insn": "call set_option", "model": "claude-opus-5-6"}]}
   - {"name": "user_arg", "type": "void *", "doc": "Value that the library passes to the callback.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x17c77", "insn": "call set_option", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x17c77", "insn": "call set_option", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x17c77", "insn": "call set_option", "model": "claude-opus-5-6"}]}
   arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x17b70", "insn": "push rbp", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative error code on failure, also an error of the thread functions."
@@ -1038,6 +1038,7 @@ functions:
   - {"code": "0x80431001", "text": "The library is not started."}
   - {"code": "0x80431076", "text": "The calling thread has less than 0x3FD0 bytes of stack left. Programs for an SDK older than 1.00 do not get this check."}
   - {"code": "0x80431100", "text": "id is not a valid id."}
+  - {"code": "0x804311FE", "text": "The program is for an SDK older than 1.50."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x17c77", "insn": "call set_option", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x17c77", "insn": "call set_option", "model": "claude-opus-5-6"}
