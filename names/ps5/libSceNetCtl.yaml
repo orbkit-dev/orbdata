@@ -132,3 +132,129 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x4385", "insn": "call ipmi_get_nat_info", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x439f", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x436f", "insn": "mov eax, 0x80412111", "model": "claude-opus-5-6"}
+- function: "sceNetCtlRegisterCallbackV6"
+  returns: "int32_t"
+  doc: "Registers a callback for IPv6 network connection events. The library has a table of 8 callbacks and uses the first free entry."
+  params:
+  - {"name": "callback", "type": "void (*)(int32_t, void *)", "doc": "Function that sceNetCtlCheckCallback calls for an event. It receives the number of the event (1 or 3) and argument.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x3dbb", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x3dbb", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x3dbb", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}]}
+  - {"name": "argument", "type": "void *", "doc": "Value that sceNetCtlCheckCallback gives to callback.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x3dbb", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x3dbb", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x3dbb", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}]}
+  - {"name": "callback_id", "type": "int32_t *", "doc": "Receives the number of the callback, 0 to 7, for sceNetCtlUnregisterCallbackV6.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x3dbb", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x3dbb", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x3dbb", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x3da0", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure: an SCE error code of the library, or the error of the mutex lock."
+  errors:
+  - {"code": "0x80412101", "text": "The library is not initialized."}
+  - {"code": "0x80412107", "text": "callback or callback_id is NULL."}
+  - {"code": "0x80412103", "text": "All 8 entries are in use."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x3dbb", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x3dbb", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x3dbb", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x3e43", "insn": "mov r12d, 0x80412103", "model": "claude-opus-5-6"}
+- function: "sceNetCtlUnregisterCallbackV6"
+  returns: "int32_t"
+  doc: "Removes a callback for IPv6 network connection events."
+  params:
+  - {"name": "callback_id", "type": "int32_t", "doc": "Number of the callback from sceNetCtlRegisterCallbackV6.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x3ff0", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x3ff0", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x3ff0", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x3fe0", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure: an SCE error code of the library, or the error of the mutex lock."
+  errors:
+  - {"code": "0x80412101", "text": "The library is not initialized."}
+  - {"code": "0x80412105", "text": "callback_id is not 0 to 7."}
+  - {"code": "0x80412104", "text": "No callback has this number."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x3ff0", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x3ff0", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x3ff0", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x4039", "insn": "mov r14d, 0x80412104", "model": "claude-opus-5-6"}
+- function: "sceNetCtlGetResultV6"
+  returns: "int32_t"
+  doc: "Gets the error code of a IPv6 connection event."
+  params:
+  - {"name": "event_type", "type": "int32_t", "doc": "Event that a callback received.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x40ff", "insn": "jmp fn_b60", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x40ff", "insn": "jmp fn_b60", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x40ff", "insn": "jmp fn_b60", "model": "claude-opus-5-6"}]}
+  - {"name": "error_code", "type": "int32_t *", "doc": "Receives the error code of the event.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x40ff", "insn": "jmp fn_b60", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x40ff", "insn": "jmp fn_b60", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x40ff", "insn": "jmp fn_b60", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x40e0", "insn": "cmp byte ptr [0x10030], 1", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure: an SCE error code of the library, of the server or of the IPMI call."
+  errors:
+  - {"code": "0x80412101", "text": "The library is not initialized."}
+  - {"code": "0x80412107", "text": "error_code is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x40ff", "insn": "jmp fn_b60", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x40ff", "insn": "jmp fn_b60", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x40ff", "insn": "jmp fn_b60", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x4104", "insn": "mov eax, 0x80412107", "model": "claude-opus-5-6"}
+- function: "sceNetCtlGetStateV6"
+  returns: "int32_t"
+  doc: "Gets the state of the IPv6 network connection."
+  params:
+  - {"name": "state", "type": "int32_t *", "doc": "Receives the state of the connection.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x4184", "insn": "call rax", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x4184", "insn": "call rax", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x4184", "insn": "call rax", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x4140", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure: an SCE error code of the library, of the server or of the IPMI call, or the error of the mutex lock. When the library has an override function for this request, the function returns its result."
+  errors:
+  - {"code": "0x80412101", "text": "The library is not initialized."}
+  - {"code": "0x80412107", "text": "state is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x4184", "insn": "call rax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x4184", "insn": "call rax", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x4184", "insn": "call rax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x4199", "insn": "mov eax, 0x80412107", "model": "claude-opus-5-6"}
+- function: "sceNetCtlGetInfoV6"
+  returns: "int32_t"
+  doc: "Gets one piece of information about the IPv6 network connection."
+  params:
+  - {"name": "code", "type": "int32_t", "doc": "Number of the piece of information.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x428b", "insn": "call rax", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x428b", "insn": "call rax", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x428b", "insn": "call rax", "model": "claude-opus-5-6"}]}
+  - {"name": "info", "type": "void *", "doc": "Receives the information. The server can write up to 0x100 bytes; the code does not show the size for each code.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x428b", "insn": "call rax", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x428b", "insn": "call rax", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x428b", "insn": "call rax", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x4240", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure: an SCE error code of the library, of the server or of the IPMI call, or the error of the mutex lock. When the library has an override function for this request, the function returns its result."
+  errors:
+  - {"code": "0x80412101", "text": "The library is not initialized."}
+  - {"code": "0x80412107", "text": "info is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x428b", "insn": "call rax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x428b", "insn": "call rax", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x428b", "insn": "call rax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x42a3", "insn": "mov eax, 0x80412107", "model": "claude-opus-5-6"}
+- function: "sceNetCtlGetIfStat"
+  returns: "int32_t"
+  doc: "Gets information about the network interface from the network control service."
+  params:
+  - {"name": "if_stat", "type": "void *", "doc": "Receives the information, 0x38 bytes. The code does not show the fields.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x3664", "insn": "call rax", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x3664", "insn": "call rax", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x3664", "insn": "call rax", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x3620", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure: an SCE error code of the library, of the server or of the IPMI call, or the error of the mutex lock. When the library has an override function for this request, the function returns its result."
+  errors:
+  - {"code": "0x80412101", "text": "The library is not initialized."}
+  - {"code": "0x80412107", "text": "if_stat is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x3664", "insn": "call rax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x3664", "insn": "call rax", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x3664", "insn": "call rax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x3679", "insn": "mov eax, 0x80412107", "model": "claude-opus-5-6"}
+- function: "sceNetCtlGetEtherLinkMode"
+  returns: "int32_t"
+  doc: "Gets the link mode of the Ethernet connection from the network control service."
+  params:
+  - {"name": "link_mode", "type": "int32_t *", "doc": "Receives the link mode. The code does not show the meaning of the values.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x36d6", "insn": "call ipmi_get_ether_link_mode", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x36d6", "insn": "call ipmi_get_ether_link_mode", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x36d6", "insn": "call ipmi_get_ether_link_mode", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x36a0", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure: an SCE error code of the library, of the server or of the IPMI call, or the error of the mutex lock."
+  errors:
+  - {"code": "0x80412101", "text": "The library is not initialized."}
+  - {"code": "0x80412107", "text": "link_mode is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x36d6", "insn": "call ipmi_get_ether_link_mode", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x36d6", "insn": "call ipmi_get_ether_link_mode", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x36d6", "insn": "call ipmi_get_ether_link_mode", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x36dd", "insn": "mov eax, 0x80412107", "model": "claude-opus-5-6"}
+- function: "sceNetCtlGetWifiType"
+  returns: "int32_t"
+  doc: "Gets the type of the Wi-Fi connection from the network control service."
+  params:
+  - {"name": "wifi_type", "type": "int32_t *", "doc": "Receives the type. The code does not show the meaning of the values.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x3736", "insn": "call ipmi_get_wifi_type", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x3736", "insn": "call ipmi_get_wifi_type", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x3736", "insn": "call ipmi_get_wifi_type", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x3700", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure: an SCE error code of the library, of the server or of the IPMI call, or the error of the mutex lock."
+  errors:
+  - {"code": "0x80412101", "text": "The library is not initialized."}
+  - {"code": "0x80412107", "text": "wifi_type is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x3736", "insn": "call ipmi_get_wifi_type", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x3736", "insn": "call ipmi_get_wifi_type", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x3736", "insn": "call ipmi_get_wifi_type", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceNetCtl.sprx", "at": "0x373d", "insn": "mov eax, 0x80412107", "model": "claude-opus-5-6"}

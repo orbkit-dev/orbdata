@@ -1,0 +1,365 @@
+# Names and types for libSceMouse. WRITTEN BY A PERSON. ⚠ It holds no measurements — those are
+# measured/'s, libSceMouse/ of its platform, and `atlas-cli check` refuses this file the moment it contradicts one.
+schema: "orbatlas-names/1"
+library: "libSceMouse"
+
+functions:
+- function: "sceMouseInit"
+  returns: "int32_t"
+  doc: "Starts the mouse library. Most of the other sceMouse functions need this call first. The function makes the mutex of the library, starts the message bus of the system, opens the device /dev/hid and clears the table of the open mice. When the library is already started, the function does nothing."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0xd0", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success, also when the library is already started. A negative value on failure: the error of the mutex functions, of the message bus or of sceKernelGetCompiledSdkVersion, or -1 when the device does not open."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x47c", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x47c", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x47c", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}
+- function: "sceMouseClose"
+  returns: "int32_t"
+  doc: "Closes a mouse. The function clears the slot of the mouse, removes the handle from the message bus with sceMbusRemoveHandle, and closes the handle in the driver. For a mouse that sceMouseOpen opened with the merge option, it closes both handles."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of an open mouse.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x115f", "insn": "call ioctl", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x115f", "insn": "call ioctl", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x115f", "insn": "call ioctl", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0xdf0", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more on success. A negative error code on failure. An error of the driver, of the message bus or of the mutex functions comes back unchanged."
+  errors:
+  - {"code": "0x80df0003", "text": "handle is not an open mouse."}
+  - {"code": "0x80df0005", "text": "The library is not initialized. sceMouseInit does this."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x115f", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x115f", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x115f", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0xefd", "insn": "mov eax, 0x80df0005", "model": "claude-opus-5-6"}
+- function: "sceMouseOpen"
+  returns: "int32_t"
+  doc: "Opens a mouse for a user and returns its handle. The function takes a free slot of 8, gets a handle from the driver, and registers the handle with sceMbusAddHandleByUserId. Use sceMouseClose to close the mouse."
+  params:
+  - {"name": "user_id", "type": "int32_t", "doc": "User who owns the mouse.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x794", "insn": "call sceMbusAddHandleByUserId", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x794", "insn": "call sceMbusAddHandleByUserId", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x794", "insn": "call sceMbusAddHandleByUserId", "model": "claude-opus-5-6"}]}
+  - {"name": "type", "type": "int32_t", "doc": "Type of the mouse. It must be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x794", "insn": "call sceMbusAddHandleByUserId", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x794", "insn": "call sceMbusAddHandleByUserId", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x794", "insn": "call sceMbusAddHandleByUserId", "model": "claude-opus-5-6"}]}
+  - {"name": "index", "type": "int32_t", "doc": "Index of the mouse. The function does not check the value. With the merge option it is not used.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x794", "insn": "call sceMbusAddHandleByUserId", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x794", "insn": "call sceMbusAddHandleByUserId", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x794", "insn": "call sceMbusAddHandleByUserId", "model": "claude-opus-5-6"}]}
+  - {"name": "param", "type": "const void *", "doc": "Options, or NULL. When bit 0 of the first byte is 1, the function merges two mice: it opens the mice with index 0 and 1 and returns one handle for both. The option has an effect only when the program was made with SDK version 2.00 or later.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x794", "insn": "call sceMbusAddHandleByUserId", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x794", "insn": "call sceMbusAddHandleByUserId", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x794", "insn": "call sceMbusAddHandleByUserId", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x490", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "Handle of the mouse on success. A negative error code on failure. An error of the driver, of the message bus or of the mutex functions comes back unchanged."
+  errors:
+  - {"code": "0x80df0001", "text": "type is not 0."}
+  - {"code": "0x80df0004", "text": "A mouse with the same user and index is already open, or no slot is free. With the merge option: a mouse with index 0 or 1 is already open for the user, or fewer than two slots are free."}
+  - {"code": "0x80df0005", "text": "The library is not initialized. sceMouseInit does this."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x794", "insn": "call sceMbusAddHandleByUserId", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x794", "insn": "call sceMbusAddHandleByUserId", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x794", "insn": "call sceMbusAddHandleByUserId", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x593", "insn": "mov eax, 0x80df0005", "model": "claude-opus-5-6"}
+- function: "sceMouseGetHandle"
+  returns: "int32_t"
+  doc: "Finds the handle of a mouse that sceMouseOpen opened."
+  params:
+  - {"name": "user_id", "type": "int32_t", "doc": "User who owns the mouse.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x1554", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x1554", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x1554", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}]}
+  - {"name": "type", "type": "int32_t", "doc": "Type of the mouse, 0 for a mouse from sceMouseOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x1554", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x1554", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x1554", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}]}
+  - {"name": "index", "type": "int32_t", "doc": "Index of the mouse. The function handles each value other than 0 as 1. When there is no mouse with index 0, it gives the one with index 1. For a merged mouse, each index gives the same handle.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x1554", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x1554", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x1554", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x1190", "insn": "cmp dword ptr [0xc018], 0", "model": "claude-opus-5-6"}]}
+  returns_doc: "Handle of the mouse on success. A negative error code on failure. An error of the mutex functions comes back unchanged."
+  errors:
+  - {"code": "0x80df0005", "text": "The library is not initialized. sceMouseInit does this."}
+  - {"code": "0x80df0008", "text": "No open mouse has this user, type and index."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x1554", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x1554", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x1554", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x1530", "insn": "mov r15d, 0x80df0008", "model": "claude-opus-5-6"}
+- function: "sceMouseRead"
+  returns: "int32_t"
+  doc: "Reads the new input entries of a mouse, in the order that the driver gives them. When no mouse is connected and there is no entry, the function writes one entry with zeros and returns 1."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of an open mouse.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x1582", "insn": "jmp read_mouse_entries", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x1582", "insn": "jmp read_mouse_entries", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x1582", "insn": "jmp read_mouse_entries", "model": "claude-opus-5-6"}]}
+  - {"name": "data", "type": "void *", "doc": "Receives the entries. An entry has 0x28 bytes: a 64-bit value from the driver at +0, whose meaning the code does not show, 1 at +8 when a mouse is connected, else 0, and the buttons at +0xc, one bit each. In the buttons, the bit 0x80000000 is a flag from the driver whose meaning the code does not show. The movement in x is at +0x10 and in y at +0x14, in 32 bits each, changed for the pointer speed. Two more values, 8 bits each in the driver, are at +0x18 and +0x1c in 32 bits; the code does not show what they are. For hand type 1 the function swaps the lowest two button bits.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x1582", "insn": "jmp read_mouse_entries", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x1582", "insn": "jmp read_mouse_entries", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x1582", "insn": "jmp read_mouse_entries", "model": "claude-opus-5-6"}]}
+  - {"name": "count", "type": "int32_t", "doc": "From 1 to 0x40. The number of entries that data can hold.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x1582", "insn": "jmp read_mouse_entries", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x1582", "insn": "jmp read_mouse_entries", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x1582", "insn": "jmp read_mouse_entries", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x1580", "insn": "xor ecx, ecx", "model": "claude-opus-5-6"}]}
+  returns_doc: "Number of entries that the function wrote. It is 0 when there is no new entry. A negative error code on failure. An error of the driver or of the mutex functions comes back unchanged."
+  errors:
+  - {"code": "0x80df0001", "text": "data is NULL, or count is not from 1 to 0x40."}
+  - {"code": "0x80df0003", "text": "handle is not an open mouse."}
+  - {"code": "0x80df0005", "text": "The library is not initialized. sceMouseInit does this."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x1582", "insn": "jmp read_mouse_entries", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x1582", "insn": "jmp read_mouse_entries", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x1582", "insn": "jmp read_mouse_entries", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x16e5", "insn": "mov r14d, 0x80df0005", "model": "claude-opus-5-6"}
+- function: "sceMouseDeviceOpen"
+  returns: "int32_t"
+  doc: "Opens a mouse for a device and returns its handle. The function takes a free slot of 8, gets a handle from the driver, and registers the handle with sceMbusAddHandleByDeviceId. Use sceMouseClose to close the mouse. sceMouseGetHandle does not find this mouse."
+  params:
+  - {"name": "device_id", "type": "uint64_t", "doc": "Number of the device for the message bus.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2efa", "insn": "call sceMbusAddHandleByDeviceId", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2efa", "insn": "call sceMbusAddHandleByDeviceId", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2efa", "insn": "call sceMbusAddHandleByDeviceId", "model": "claude-opus-5-6"}]}
+  - {"name": "type", "type": "int32_t", "doc": "Type that the slot of the mouse gets. The function also passes it to sceMbusAddHandleByDeviceId as the fifth argument, and does not check it.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2efa", "insn": "call sceMbusAddHandleByDeviceId", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2efa", "insn": "call sceMbusAddHandleByDeviceId", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2efa", "insn": "call sceMbusAddHandleByDeviceId", "model": "claude-opus-5-6"}]}
+  - {"name": "bus_argument", "type": "int32_t", "doc": "Fourth argument of sceMbusAddHandleByDeviceId. The code does not show its meaning.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2efa", "insn": "call sceMbusAddHandleByDeviceId", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2efa", "insn": "call sceMbusAddHandleByDeviceId", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2efa", "insn": "call sceMbusAddHandleByDeviceId", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2d40", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "Handle of the mouse on success. A negative error code on failure. An error of the driver, of the message bus or of the mutex functions comes back unchanged."
+  errors:
+  - {"code": "0x80df0004", "text": "No slot is free."}
+  - {"code": "0x80df0005", "text": "The library is not initialized. sceMouseInit does this."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2efa", "insn": "call sceMbusAddHandleByDeviceId", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2efa", "insn": "call sceMbusAddHandleByDeviceId", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2efa", "insn": "call sceMbusAddHandleByDeviceId", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2de3", "insn": "mov eax, 0x80df0005", "model": "claude-opus-5-6"}
+- function: "sceMouseSetProcessPrivilege"
+  returns: "int32_t"
+  doc: "Sends a privilege value for the mouse to the driver."
+  params:
+  - {"name": "privilege", "type": "uint32_t", "doc": "New privilege value. The function uses only the low 8 bits. The code does not show the meaning of the values.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x300b", "insn": "call ioctl", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x300b", "insn": "call ioctl", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x300b", "insn": "call ioctl", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2fd0", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more on success. A negative error code on failure. An error of the driver comes back unchanged."
+  errors:
+  - {"code": "0x80df0005", "text": "The device /dev/hid is not open. sceMouseInit opens it."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x300b", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x300b", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x300b", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3012", "insn": "mov eax, 0x80df0005", "model": "claude-opus-5-6"}
+- function: "sceMouseSetHandType"
+  returns: "int32_t"
+  doc: "Sets the hand type of a mouse in the driver."
+  params:
+  - {"name": "first_value", "type": "uint32_t", "doc": "First word of the request. The code does not show its meaning.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3099", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3099", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3099", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}]}
+  - {"name": "hand_type", "type": "int32_t", "doc": "0 or 1. With 1, sceMouseRead swaps the lowest two button bits.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3099", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3099", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3099", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3030", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more on success. A negative error code on failure. An error of the driver comes back unchanged. An error of the mutex functions also comes back unchanged."
+  errors:
+  - {"code": "0x80df0001", "text": "hand_type is not 0 or 1."}
+  - {"code": "0x80df0005", "text": "The library is not initialized. sceMouseInit does this."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3099", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3099", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3099", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x30ac", "insn": "mov eax, 0x80df0005", "model": "claude-opus-5-6"}
+- function: "sceMouseSetPointerSpeed"
+  returns: "int32_t"
+  doc: "Sets the pointer speed of a mouse in the driver."
+  params:
+  - {"name": "first_value", "type": "uint32_t", "doc": "First word of the request. The code does not show its meaning.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3139", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3139", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3139", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}]}
+  - {"name": "speed", "type": "uint32_t", "doc": "From 0 to 8. With 4, sceMouseRead does not change the movement. A smaller value makes large movements smaller, and a larger value makes them larger.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3139", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3139", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3139", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x30d0", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more on success. A negative error code on failure. An error of the driver comes back unchanged. An error of the mutex functions also comes back unchanged."
+  errors:
+  - {"code": "0x80df0001", "text": "speed is more than 8."}
+  - {"code": "0x80df0005", "text": "The library is not initialized. sceMouseInit does this."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3139", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3139", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3139", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x314c", "insn": "mov eax, 0x80df0005", "model": "claude-opus-5-6"}
+- function: "sceMouseMbusInit"
+  returns: "int32_t"
+  doc: "Opens the device /dev/hid when it is not open."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3170", "insn": "cmp dword ptr [0xc01c], 0", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. The error of open on failure."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3188", "insn": "call open", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3188", "insn": "call open", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3188", "insn": "call open", "model": "claude-opus-5-6"}
+- function: "sceMouseConnectPort"
+  returns: "int32_t"
+  doc: "Asks the driver to connect a port."
+  params:
+  - {"name": "first_value", "type": "uint32_t", "doc": "First word of the request. The code does not show its meaning.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x31d4", "insn": "call ioctl", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x31d4", "insn": "call ioctl", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x31d4", "insn": "call ioctl", "model": "claude-opus-5-6"}]}
+  - {"name": "second_value", "type": "uint32_t", "doc": "Second word of the request. The code does not show its meaning.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x31d4", "insn": "call ioctl", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x31d4", "insn": "call ioctl", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x31d4", "insn": "call ioctl", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x31a0", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more on success. A negative error code on failure. An error of the driver comes back unchanged."
+  errors:
+  - {"code": "0x80df0005", "text": "The device /dev/hid is not open. sceMouseInit opens it."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x31d4", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x31d4", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x31d4", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x31db", "insn": "mov eax, 0x80df0005", "model": "claude-opus-5-6"}
+- function: "sceMouseDisconnectPort"
+  returns: "int32_t"
+  doc: "Asks the driver to disconnect a port."
+  params:
+  - {"name": "first_value", "type": "uint32_t", "doc": "First word of the request. The code does not show its meaning.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3234", "insn": "call ioctl", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3234", "insn": "call ioctl", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3234", "insn": "call ioctl", "model": "claude-opus-5-6"}]}
+  - {"name": "second_value", "type": "uint32_t", "doc": "Second word of the request. The code does not show its meaning.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3234", "insn": "call ioctl", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3234", "insn": "call ioctl", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3234", "insn": "call ioctl", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3200", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more on success. A negative error code on failure. An error of the driver comes back unchanged."
+  errors:
+  - {"code": "0x80df0005", "text": "The device /dev/hid is not open. sceMouseInit opens it."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3234", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3234", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3234", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x323b", "insn": "mov eax, 0x80df0005", "model": "claude-opus-5-6"}
+- function: "sceMouseDisconnectDevice"
+  returns: "int32_t"
+  doc: "Asks the driver to disconnect a device."
+  params:
+  - {"name": "device_id", "type": "uint32_t", "doc": "Number of the device.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3291", "insn": "call ioctl", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3291", "insn": "call ioctl", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3291", "insn": "call ioctl", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3260", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more on success. A negative error code on failure. An error of the driver comes back unchanged."
+  errors:
+  - {"code": "0x80df0005", "text": "The device /dev/hid is not open. sceMouseInit opens it."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3291", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3291", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3291", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3298", "insn": "mov eax, 0x80df0005", "model": "claude-opus-5-6"}
+- function: "sceMouseGetDeviceInfo"
+  returns: "int32_t"
+  doc: "Reads the information about a device from the driver."
+  params:
+  - {"name": "device_id", "type": "uint32_t", "doc": "Number of the device.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x32fe", "insn": "call ioctl", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x32fe", "insn": "call ioctl", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x32fe", "insn": "call ioctl", "model": "claude-opus-5-6"}]}
+  - {"name": "information", "type": "void *", "doc": "Receives the information about the device. The code of this function does not show its size.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x32fe", "insn": "call ioctl", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x32fe", "insn": "call ioctl", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x32fe", "insn": "call ioctl", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x32c0", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more on success. A negative error code on failure. An error of the driver comes back unchanged."
+  errors:
+  - {"code": "0x80df0001", "text": "information is NULL."}
+  - {"code": "0x80df0005", "text": "The device /dev/hid is not open. sceMouseInit opens it."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x32fe", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x32fe", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x32fe", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3305", "insn": "mov eax, 0x80df0005", "model": "claude-opus-5-6"}
+- function: "sceMouseDebugGetDeviceId"
+  returns: "int32_t"
+  doc: "Gets the device number that the last sceMouseRead or sceMouseReadAbsolutePosition stored for an open mouse. The function does not ask the driver, and does not lock the mutex of the library."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of an open mouse.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x385f", "insn": "ret", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x385f", "insn": "ret", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x385f", "insn": "ret", "model": "claude-opus-5-6"}]}
+  - {"name": "device_id", "type": "int32_t *", "doc": "Receives the number of the device. It is -1 when no read got input from a device yet, when the last read found that no device is connected, or when handle is not an open mouse.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x385f", "insn": "ret", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x385f", "insn": "ret", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x385f", "insn": "ret", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3730", "insn": "cmp dword ptr [0xc018], 0", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure."
+  errors:
+  - {"code": "0x80df0001", "text": "device_id is NULL."}
+  - {"code": "0x80df0003", "text": "handle is not an open mouse."}
+  - {"code": "0x80df0005", "text": "The library is not initialized. sceMouseInit does this."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x385f", "insn": "ret", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x385f", "insn": "ret", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x385f", "insn": "ret", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x380a", "insn": "mov eax, 0x80df0005", "model": "claude-opus-5-6"}
+- function: "sceMouseReadAbsolutePosition"
+  returns: "int32_t"
+  doc: "Reads the new input entries of a mouse, in the order that the driver gives them, with the position of the pointer. The library makes the position from the movements and keeps it inside the virtual screen: see sceMouseSetAbsoluteVirtualScreenSize. When no mouse is connected and there is no entry, the function writes one entry with zeros and returns 1."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of an open mouse.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2015", "insn": "jmp read_mouse_entries", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2015", "insn": "jmp read_mouse_entries", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2015", "insn": "jmp read_mouse_entries", "model": "claude-opus-5-6"}]}
+  - {"name": "data", "type": "void *", "doc": "Receives the entries. An entry has 0x28 bytes: a 64-bit value from the driver at +0, whose meaning the code does not show, 1 at +8 when a mouse is connected, else 0, and the buttons at +0xc, one bit each. In the buttons, the bit 0x80000000 is a flag from the driver whose meaning the code does not show. The position of the pointer in x is at +0x10 and in y at +0x12, in 16 bits each. Two more values, 8 bits each in the driver, are at +0x14 and +0x18 in 32 bits; the code does not show what they are. The function does not write +0x1c to +0x27 of an entry, except in the entry with zeros. For hand type 1 the function swaps the lowest two button bits.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2015", "insn": "jmp read_mouse_entries", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2015", "insn": "jmp read_mouse_entries", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2015", "insn": "jmp read_mouse_entries", "model": "claude-opus-5-6"}]}
+  - {"name": "count", "type": "int32_t", "doc": "From 1 to 0x40. The number of entries that data can hold.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2015", "insn": "jmp read_mouse_entries", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2015", "insn": "jmp read_mouse_entries", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2015", "insn": "jmp read_mouse_entries", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2010", "insn": "mov ecx, 2", "model": "claude-opus-5-6"}]}
+  returns_doc: "Number of entries that the function wrote. It is 0 when there is no new entry. A negative error code on failure. An error of the driver or of the mutex functions comes back unchanged."
+  errors:
+  - {"code": "0x80df0001", "text": "data is NULL, or count is not from 1 to 0x40."}
+  - {"code": "0x80df0003", "text": "handle is not an open mouse."}
+  - {"code": "0x80df0005", "text": "The library is not initialized. sceMouseInit does this."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2015", "insn": "jmp read_mouse_entries", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2015", "insn": "jmp read_mouse_entries", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2015", "insn": "jmp read_mouse_entries", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x16e5", "insn": "mov r14d, 0x80df0005", "model": "claude-opus-5-6"}
+- function: "sceMouseResetAbsolutePosition"
+  returns: "int32_t"
+  doc: "Sets the position that sceMouseReadAbsolutePosition uses for the next movement."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of an open mouse.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x21e9", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x21e9", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x21e9", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}]}
+  - {"name": "x", "type": "uint16_t", "doc": "New position in x. It must be less than the width of the virtual screen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x21e9", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x21e9", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x21e9", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}]}
+  - {"name": "y", "type": "uint16_t", "doc": "New position in y. It must be less than the height of the virtual screen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x21e9", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x21e9", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x21e9", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2020", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more on success. A negative error code on failure. An error of the mutex functions comes back unchanged."
+  errors:
+  - {"code": "0x80df0001", "text": "x or y is outside the virtual screen."}
+  - {"code": "0x80df0003", "text": "handle is not an open mouse."}
+  - {"code": "0x80df0005", "text": "The library is not initialized. sceMouseInit does this."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x21e9", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x21e9", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x21e9", "insn": "call scePthreadMutexUnlock", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2125", "insn": "mov eax, 0x80df0005", "model": "claude-opus-5-6"}
+- function: "sceMouseSetAbsoluteVirtualScreenSize"
+  returns: "int32_t"
+  doc: "Sets the size of the virtual screen for sceMouseReadAbsolutePosition. The function changes the current position in proportion to the new size."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of an open mouse.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x23dc", "insn": "jmp scePthreadMutexUnlock", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x23dc", "insn": "jmp scePthreadMutexUnlock", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x23dc", "insn": "jmp scePthreadMutexUnlock", "model": "claude-opus-5-6"}]}
+  - {"name": "size", "type": "uint32_t", "doc": "0: 1280 x 720. 1: 1920 x 1080. 2: 2560 x 1440. 3: 3840 x 2160.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x23dc", "insn": "jmp scePthreadMutexUnlock", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x23dc", "insn": "jmp scePthreadMutexUnlock", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x23dc", "insn": "jmp scePthreadMutexUnlock", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2200", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more on success. A negative error code on failure. An error of the mutex functions comes back unchanged."
+  errors:
+  - {"code": "0x80df0001", "text": "size is more than 3."}
+  - {"code": "0x80df0003", "text": "handle is not an open mouse."}
+  - {"code": "0x80df0005", "text": "The library is not initialized. sceMouseInit does this."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x23dc", "insn": "jmp scePthreadMutexUnlock", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x23dc", "insn": "jmp scePthreadMutexUnlock", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x23dc", "insn": "jmp scePthreadMutexUnlock", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2313", "insn": "mov eax, 0x80df0005", "model": "claude-opus-5-6"}
+- function: "sceMouseSetAbsoluteHighPrecisionMode"
+  returns: "int32_t"
+  doc: "Sets the high precision mode for sceMouseReadAbsolutePosition. In this mode the library changes each movement with a curve that depends on the length of the movement and on the pointer speed, and keeps the fraction of the position for the next movement."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of an open mouse.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2550", "insn": "jmp scePthreadMutexUnlock", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2550", "insn": "jmp scePthreadMutexUnlock", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2550", "insn": "jmp scePthreadMutexUnlock", "model": "claude-opus-5-6"}]}
+  - {"name": "enable", "type": "uint8_t", "doc": "0 turns the mode off, another value turns it on.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2550", "insn": "jmp scePthreadMutexUnlock", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2550", "insn": "jmp scePthreadMutexUnlock", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2550", "insn": "jmp scePthreadMutexUnlock", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x23f0", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more on success. A negative error code on failure. An error of the mutex functions comes back unchanged."
+  errors:
+  - {"code": "0x80df0003", "text": "handle is not an open mouse."}
+  - {"code": "0x80df0005", "text": "The library is not initialized. sceMouseInit does this."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2550", "insn": "jmp scePthreadMutexUnlock", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2550", "insn": "jmp scePthreadMutexUnlock", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x2550", "insn": "jmp scePthreadMutexUnlock", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x24ec", "insn": "mov eax, 0x80df0005", "model": "claude-opus-5-6"}
+- function: "sceMouseDisconnectAll"
+  returns: "int32_t"
+  doc: "Asks the driver to disconnect all mice."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3330", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure."
+  errors:
+  - {"code": "0x80df0005", "text": "The device /dev/hid is not open. sceMouseInit opens it."}
+  - {"code": "0x80df00ff", "text": "The driver gave an error."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3363", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3363", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3363", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x336c", "insn": "mov eax, 0x80df00ff", "model": "claude-opus-5-6"}
+- function: "sceMouseVirtualDeviceAddDevice"
+  returns: "int32_t"
+  doc: "Adds a virtual mouse in the driver."
+  params:
+  - {"name": "param", "type": "const void *", "doc": "Structure with a 32-bit value for the driver at +0, whose meaning the code does not show, and a byte at +4 that must be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x346f", "insn": "call ioctl", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x346f", "insn": "call ioctl", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x346f", "insn": "call ioctl", "model": "claude-opus-5-6"}]}
+  - {"name": "data", "type": "void *", "doc": "Address for the driver. The code does not show if the driver reads or writes there.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x346f", "insn": "call ioctl", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x346f", "insn": "call ioctl", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x346f", "insn": "call ioctl", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x33a0", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more on success. A negative error code on failure. An error of the driver comes back unchanged."
+  errors:
+  - {"code": "0x803b0001", "text": "The byte at +4 of param is not 0."}
+  - {"code": "0x80df0001", "text": "param or data is NULL."}
+  - {"code": "0x80df0005", "text": "The library is not initialized, or the device /dev/hid is not open. sceMouseInit does both."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x346f", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x346f", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x346f", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x33d4", "insn": "mov eax, 0x80df0005", "model": "claude-opus-5-6"}
+- function: "sceMouseVirtualDeviceDeleteDevice"
+  returns: "int32_t"
+  doc: "Removes a virtual mouse from the driver."
+  params:
+  - {"name": "device_id", "type": "uint32_t", "doc": "Number of the virtual device.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x34d3", "insn": "call ioctl", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x34d3", "insn": "call ioctl", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x34d3", "insn": "call ioctl", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3490", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more on success. A negative error code on failure. An error of the driver comes back unchanged."
+  errors:
+  - {"code": "0x80df0005", "text": "The library is not initialized, or the device /dev/hid is not open. sceMouseInit does both."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x34d3", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x34d3", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x34d3", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x34a7", "insn": "mov eax, 0x80df0005", "model": "claude-opus-5-6"}
+- function: "sceMouseVirtualDeviceGetCursor"
+  returns: "int32_t"
+  doc: "Asks the driver for the cursor of a virtual mouse."
+  params:
+  - {"name": "device_id", "type": "uint32_t", "doc": "Number of the virtual device.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3708", "insn": "call ioctl", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3708", "insn": "call ioctl", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3708", "insn": "call ioctl", "model": "claude-opus-5-6"}]}
+  - {"name": "cursor", "type": "void *", "doc": "Address for the information about the cursor. The code does not show its size.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3708", "insn": "call ioctl", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3708", "insn": "call ioctl", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3708", "insn": "call ioctl", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x36c0", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more on success. A negative error code on failure. An error of the driver comes back unchanged."
+  errors:
+  - {"code": "0x80df0001", "text": "cursor is NULL."}
+  - {"code": "0x80df0005", "text": "The library is not initialized, or the device /dev/hid is not open. sceMouseInit does both."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3708", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3708", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x3708", "insn": "call ioctl", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceMouse.sprx", "at": "0x36d7", "insn": "mov eax, 0x80df0005", "model": "claude-opus-5-6"}
