@@ -303,3 +303,17 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x24f9", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x24f9", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x24f4", "insn": "call set_power_tick_flag", "model": "claude-opus-5-6"}
+- function: "sceSystemServiceReportAbnormalTermination"
+  returns: "int32_t"
+  doc: "Ends the program with a report: the function raises the debug exception 0xA0020318 and calls abort. It does not return when information is NULL."
+  params:
+  - {"name": "information", "type": "const void *", "doc": "It must be NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x27c0", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x27c0", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x27c0", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x27c0", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0x80A10003 when information is not NULL. Otherwise the function does not return."
+  errors:
+  - {"code": "0x80A10003", "text": "information is not NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x27c5", "insn": "mov eax, 0x80a10003", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x27d6", "insn": "call sceKernelDebugRaiseException", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x27c5", "insn": "mov eax, 0x80a10003", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x27c5", "insn": "mov eax, 0x80a10003", "model": "claude-opus-5-6"}
