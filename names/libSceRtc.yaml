@@ -496,6 +496,25 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x1874", "insn": "call sceRtcGetDayOfWeek", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x17d6", "insn": "mov eax, 0x80b50003", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x185f", "insn": "call sceRtcCheckValid", "model": "claude-opus-5-6"}
+- function: "sceRtcFormatRFC3339Precise"
+  returns: "int32_t"
+  doc: "Writes a time as a text in the format of RFC 3339, with a selected number of digits for the part of the second. The text looks like \"2000-01-01T12:30:45.67+01:00\". The function drops the digits that it does not write."
+  params:
+  - {"name": "text", "type": "char *", "doc": "Receives the text with the zero at the end: at most 33 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x1b98", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x1b98", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x1b98", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "tick", "type": "const uint64_t *", "doc": "The time to write, a number of microseconds since 0001-01-01 00:00:00, in UTC. When it is NULL, the function uses the current time.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x1bae", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x1bae", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x1bae", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "time_zone", "type": "int32_t", "doc": "The time zone of the text, as the difference from UTC in minutes, from -1439 to 1439. The function adds it to the time. For 0 the text ends with \"Z\".", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x1bd6", "insn": "cmp eax, 0xb3e", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x1bd6", "insn": "cmp eax, 0xb3e", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x1bd6", "insn": "cmp eax, 0xb3e", "model": "claude-opus-5-6"}]}
+  - {"name": "digits", "type": "int32_t", "doc": "The number of digits after the decimal point of the second, 0 to 6. For 0 the text has no decimal point.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x1be6", "insn": "cmp r15d, 6", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x1be6", "insn": "cmp r15d, 6", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x1be6", "insn": "cmp r15d, 6", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x1b80", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or an SCE_RTC_ERROR code."
+  errors:
+  - {"code": "SCE_RTC_ERROR_INVALID_POINTER", "text": "text is NULL."}
+  - {"code": "SCE_RTC_ERROR_INVALID_VALUE", "text": "time_zone is not -1439 to 1439, digits is not 0 to 6, or the local time does not fit in 64 bits. In a program with an SDK version below 3.00 the function does not check the local time."}
+  - {"code": "SCE_RTC_ERROR_INVALID_YEAR", "text": "The year of the result is not 1 to 9999."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x1bdb", "insn": "mov eax, 0x80b50003", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x1be6", "insn": "cmp r15d, 6", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x1bdb", "insn": "mov eax, 0x80b50003", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x1c2f", "insn": "call sceRtcCheckValid", "model": "claude-opus-5-6"}
 
 structures:
 - structure: "SceRtcDateTime"
