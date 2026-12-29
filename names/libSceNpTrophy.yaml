@@ -138,13 +138,13 @@ functions:
   - {"code": "SCE_NP_TROPHY_ERROR_INVALID_TROPHY_ID", "text": "trophy_id is not 0 to 127."}
   - {"code": "SCE_NP_TROPHY_ERROR_INVALID_ARGUMENT", "text": "details and data are both NULL, or the size in one of the structures is wrong."}
   - {"code": "SCE_NP_TROPHY_ERROR_BUSY", "text": "The handle is in use by another request."}
-  - {"code": "SCE_NP_TROPHY_ERROR_ABORT", "text": "The request was aborted."}
+  - {"code": "SCE_NP_TROPHY_ERROR_ABORT", "text": "The request was aborted, or the handle was aborted before the call."}
   - {"code": "SCE_NP_TROPHY_ERROR_UNKNOWN", "text": "The request could not start for an unknown reason, or the wait for the answer timed out."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x2598", "insn": "mov r15d, 0x8055160a", "model": "claude-opus-5-6"}
-  - {"for": ["errors"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x26bb", "insn": "mov r15d, 0x80551609", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x27b7", "insn": "call receive_trophy_info", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x27b7", "insn": "call receive_trophy_info", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x26bb", "insn": "mov r15d, 0x80551609", "model": "claude-opus-5-6"}
 - function: "sceNpTrophyRegisterContext"
   returns: "int32_t"
   doc: "Registers the trophies of a context with the trophy service. The function checks the NP title ID and the title secret of the application, takes the lock of the trophy storage for the user, and sends the request that the state of the context needs. It waits for the service."
