@@ -522,3 +522,20 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x8198", "insn": "test edi, edi", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x81ff", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x8198", "insn": "test edi, edi", "model": "claude-opus-5-6"}
+- function: "sceCameraSetVideoSync"
+  returns: "int32_t"
+  doc: "Sets the video synchronization of the camera."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of the camera from sceCameraOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6b38", "insn": "test edi, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6b38", "insn": "test edi, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6b38", "insn": "test edi, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "parameter", "type": "const void *", "doc": "The parameters, 0x10 bytes. The 32-bit value at +0x00 is this size. The 32-bit value at +0x04 is the mode, 0 or 1. The 64-bit value at +0x08 is an option and must be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6b41", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6b41", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6b41", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6b41", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more on success. A negative SCE error code on failure. An error of the camera driver or of the mutex functions comes back unchanged."
+  errors:
+  - {"code": "0x802E0000", "text": "handle is not positive, parameter is NULL, its size is not 0x10, its mode is above 1 or its option is not 0."}
+  - {"code": "0x802E0004", "text": "The camera is not open."}
+  - {"code": "0x802E00FF", "text": "The request to the camera driver failed."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6b80", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6b38", "insn": "test edi, edi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6b80", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6b38", "insn": "test edi, edi", "model": "claude-opus-5-6"}
