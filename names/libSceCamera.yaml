@@ -558,19 +558,19 @@ functions:
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6e54", "insn": "test edi, edi", "model": "claude-opus-5-6"}
 - function: "sceCameraCloseByHandle"
   returns: "int32_t"
-  doc: "Closes the camera. The last close unmaps the memory of the frames. The function does the same as sceCameraClose, but gives the driver the module number -2 in place of -1."
+  doc: "Closes the camera. The last close unmaps the memory of the frames. The function does the same as sceCameraClose, but gives the driver the module number -2 in place of -1, and sends the request to the driver on every close and not only on the last one."
   params:
   - {"name": "handle", "type": "int32_t", "doc": "Handle of the camera from sceCameraOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6638", "insn": "test edi, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6638", "insn": "test edi, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6638", "insn": "test edi, edi", "model": "claude-opus-5-6"}]}
   arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6638", "insn": "test edi, edi", "model": "claude-opus-5-6"}]}
-  returns_doc: "0 or more on success. A negative SCE error code on failure. An error of the camera driver, of the mutex functions, of sceKernelMunmap or of sceMbusRemoveHandle comes back unchanged."
+  returns_doc: "0 on success. The result is also 0 when an unmap, the camera driver or sceMbusRemoveHandle fails: the function only prints these errors. When an unmap or the driver fails, the library still counts the camera as open. A negative SCE error code on failure. An error of the mutex functions comes back unchanged."
   errors:
   - {"code": "0x802E0000", "text": "handle is not positive."}
   - {"code": "0x802E0004", "text": "The camera is not open."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6681", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6638", "insn": "test edi, edi", "model": "claude-opus-5-6"}
-  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6681", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6638", "insn": "test edi, edi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6681", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6638", "insn": "test edi, edi", "model": "claude-opus-5-6"}
 - function: "sceCameraStopByHandle"
   returns: "int32_t"
   doc: "Stops the frames of the camera. The function does the same as sceCameraStop, but gives the driver the module number -2 in place of -1 and does not give the control back to sceMbus."
