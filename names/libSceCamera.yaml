@@ -635,3 +635,21 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x30e0", "insn": "movzx esi, word ptr [rdi+0xfdc4ca]", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x30cc", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x314c", "insn": "mov eax, 0x802e00ff", "model": "claude-opus-5-6"}
+- function: "sceCameraIsValidFrameData"
+  returns: "int32_t"
+  doc: "Asks the camera driver if the data of a frame are still valid. On most failures the function waits 5 milliseconds before it returns."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of the camera from sceCameraOpen. The function only checks that it is positive.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6d06", "insn": "test edi, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6d06", "insn": "test edi, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6d06", "insn": "test edi, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "frame_data", "type": "const void *", "doc": "The frame from sceCameraGetFrameData. The 32-bit value at +0x00 is its size, from 0x158 to 0x248. The function gives the 32-bit value at +0x138 to the driver.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x31e5", "insn": "mov eax, [r14+0x138]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x31e5", "insn": "mov eax, [r14+0x138]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x31e5", "insn": "mov eax, [r14+0x138]", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x31e5", "insn": "mov eax, [r14+0x138]", "model": "claude-opus-5-6"}]}
+  returns_doc: "The answer of the camera driver, which is 0 or more. The library does not show what each value means. A negative SCE error code on failure. An error of the camera driver or of the mutex functions comes back unchanged."
+  errors:
+  - {"code": "0x802E0000", "text": "handle is not positive, frame_data is NULL or its size is not from 0x158 to 0x248."}
+  - {"code": "0x802E0004", "text": "The camera is not open."}
+  - {"code": "0x802E0010", "text": "The request to the camera driver failed. The name of the code says that no camera is connected."}
+  - {"code": "0x802E00FF", "text": "The memory of the frames is not mapped."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x32c1", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x31f6", "insn": "mov esi, 0xc0048e23", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x32c1", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x3280", "insn": "mov ebx, 0x802e00ff", "model": "claude-opus-5-6"}
