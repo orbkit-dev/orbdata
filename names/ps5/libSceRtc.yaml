@@ -592,6 +592,28 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2838", "insn": "mov [rsi], edi", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x270e", "insn": "mov eax, 0x80b50002", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x27e5", "insn": "mov eax, 0x80b5000e", "model": "claude-opus-5-6"}
+- function: "sceRtcGetWin32FileTime"
+  returns: "int32_t"
+  doc: "Converts a date and time to a Win32 file time. The function first checks the fields in the same way as sceRtcCheckValid."
+  params:
+  - {"name": "date_time", "type": "const SceRtcDateTime *", "doc": "The date and time, 16 bytes: the year at +0x0, the month at +0x2, the day at +0x4, the hour at +0x6, the minute at +0x8 and the second at +0xa, 16 bits each, and the microsecond at +0xc, 32 bits.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2b14", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2b14", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2b14", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "file_time", "type": "uint64_t *", "doc": "Receives the Win32 file time, a number of 100-nanosecond units since 1601-01-01 00:00:00. It receives 0 for a valid date before 1601.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2c3c", "insn": "mov rcx, 0xf8fe31e8dd890000", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2c3c", "insn": "mov rcx, 0xf8fe31e8dd890000", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2c3c", "insn": "mov rcx, 0xf8fe31e8dd890000", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2b00", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or an SCE_RTC_ERROR code."
+  errors:
+  - {"code": "SCE_RTC_ERROR_INVALID_POINTER", "text": "date_time or file_time is NULL."}
+  - {"code": "SCE_RTC_ERROR_INVALID_YEAR", "text": "The year is 0 or more than 9999, or it is before 1601."}
+  - {"code": "SCE_RTC_ERROR_INVALID_MONTH", "text": "The month is not 1 to 12."}
+  - {"code": "SCE_RTC_ERROR_INVALID_DAY", "text": "The day is 0, or more than the number of days in the month."}
+  - {"code": "SCE_RTC_ERROR_INVALID_HOUR", "text": "The hour is more than 23."}
+  - {"code": "SCE_RTC_ERROR_INVALID_MINUTE", "text": "The minute is more than 59."}
+  - {"code": "SCE_RTC_ERROR_INVALID_SECOND", "text": "The second is more than 59."}
+  - {"code": "SCE_RTC_ERROR_INVALID_MICROSECOND", "text": "The microsecond is more than 999999."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2c06", "insn": "test eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2c3c", "insn": "mov rcx, 0xf8fe31e8dd890000", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2c06", "insn": "test eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2bf3", "insn": "mov eax, 0x80b5000e", "model": "claude-opus-5-6"}
 
 structures:
 - structure: "SceRtcDateTime"
