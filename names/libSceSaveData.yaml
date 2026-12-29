@@ -560,3 +560,20 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2c6b0", "insn": "call send_request", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2c6b0", "insn": "call send_request", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2c6b0", "insn": "call send_request", "model": "claude-opus-5-6"}
+- function: "sceSaveDataSetSaveDataLibraryUser"
+  returns: "int32_t"
+  doc: "Tells the server which of two users of the library the program is. The code of the library does not show what the values 1 and 2 stand for. The function blocks the suspend of the application during the work. When the block fails with 0x80940025 (SCE_LNC_UTIL_ERROR_AGAIN), it tries up to 10 times and waits 1 second after each try."
+  params:
+  - {"name": "library_user", "type": "int32_t", "doc": "Which use of the library: 1 or 2.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2c75f", "insn": "call send_request", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2c75f", "insn": "call send_request", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2c75f", "insn": "call send_request", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2c700", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure. The function converts the errors of the library and of the server."
+  errors:
+  - {"code": "0x809F0001", "text": "The library is not initialized."}
+  - {"code": "0x809F0000", "text": "library_user is not 1 or 2."}
+  - {"code": "0x809FA013", "text": "The library was used already."}
+  - {"code": "0x809F000B", "text": "All 10 tries to block the suspend failed with 0x80940025. An internal error without a conversion also gives this code."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2c75f", "insn": "call send_request", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2c75f", "insn": "call send_request", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2c75f", "insn": "call send_request", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2c8b3", "insn": "mov ebx, 0x809f000b", "model": "claude-opus-5-6"}
