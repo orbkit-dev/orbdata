@@ -287,3 +287,19 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1d50", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1d50", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1d5a", "insn": "mov r14d, 0x80bc00ff", "model": "claude-opus-5-6"}
+- function: "sceImeDisableController"
+  returns: "int32_t"
+  doc: "Asks the server to stop the use of the controller for the open IME."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1de0", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure."
+  errors:
+  - {"code": "0x80bc0002", "text": "The IME is not open."}
+  - {"code": "0x80bc0009", "text": "The IME server is suspended."}
+  - {"code": "0x80bc0033", "text": "The server does not allow the request at this time."}
+  - {"code": "0x80bc00ff", "text": "The lock of the mutex of the library failed, or the server gave an error."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1ded", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1ded", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1ded", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1df7", "insn": "mov ebx, 0x80bc00ff", "model": "claude-opus-5-6"}
