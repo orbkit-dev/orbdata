@@ -188,3 +188,25 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0xcbd", "insn": "call sceKernelWaitEventFlag", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0xd26", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0xc66", "insn": "mov ebx, 0x80260002", "model": "claude-opus-5-6"}
+- function: "sceAudioOutSetVolume"
+  returns: "int32_t"
+  doc: "Sets the volume of channels of a port. The other channels keep their volume."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle from sceAudioOutOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x10e4", "insn": "mov r8d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x10e4", "insn": "mov r8d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x10e4", "insn": "mov r8d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "channel_mask", "type": "int32_t", "doc": "Channels to change: bit N is for channel N. At least one of the low 8 bits must be 1.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x1117", "insn": "mov eax, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x1117", "insn": "mov eax, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x1117", "insn": "mov eax, esi", "model": "claude-opus-5-6"}]}
+  - {"name": "volumes", "type": "const int32_t *", "doc": "Volumes of the channels, one number for each channel, also for those that do not change. A volume is 0 to 0x8000, and 0x8000 gives the factor 1.0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x12dd", "insn": "mov ecx, [rdx+rax*4]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x12dd", "insn": "mov ecx, [rdx+rax*4]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x12dd", "insn": "mov ecx, [rdx+rax*4]", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x110e", "insn": "test rdx, rdx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure."
+  errors:
+  - {"code": "0x8026000f", "text": "The library is not started."}
+  - {"code": "0x80260003", "text": "handle is not a port handle: its low 8 bits are above 0x19, or the bits of 0x3f000000 are not 0x20000000."}
+  - {"code": "0x80260004", "text": "volumes is NULL."}
+  - {"code": "0x80260013", "text": "The low 8 bits of channel_mask are 0."}
+  - {"code": "0x8026000a", "text": "handle has a port type that the function does not accept. It accepts 0 to 4, 14, 0x7d and 0x7f."}
+  - {"code": "0x80260001", "text": "The port is not open."}
+  - {"code": "0x80260009", "text": "A volume is more than 0x8000 or negative."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x12bb", "insn": "mov rcx, [r14]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x12bb", "insn": "mov rcx, [r14]", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x12b6", "insn": "call set_channel_volumes", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x12b6", "insn": "call set_channel_volumes", "model": "claude-opus-5-6"}
