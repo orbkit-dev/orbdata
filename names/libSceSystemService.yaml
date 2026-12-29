@@ -242,3 +242,16 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x1ff1", "insn": "call sceRegMgrNonSysGetInt", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x202c", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x1ff8", "insn": "mov eax, 0x80a10001", "model": "claude-opus-5-6"}
+- function: "sceSystemServiceShowDisplaySafeAreaSettings"
+  returns: "int32_t"
+  doc: "Opens the page of the system settings for the display safe area. The function calls sceShellCoreUtilLaunchByUri with the address of the page and the id of this program."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x20e3", "insn": "call sceShellCoreUtilLaunchByUri", "model": "claude-opus-5-6"}]}
+  returns_doc: "The result of sceShellCoreUtilLaunchByUri, or 0x80A10001."
+  errors:
+  - {"code": "0x80A10001", "text": "The id of this program is not known."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x20ff", "insn": "pop rbx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x20e3", "insn": "call sceShellCoreUtilLaunchByUri", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x20ff", "insn": "pop rbx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x20ea", "insn": "mov eax, 0x80a10001", "model": "claude-opus-5-6"}
