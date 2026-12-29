@@ -662,6 +662,21 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x480", "insn": "call sceKernelConvertUtcToLocaltime", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x485", "insn": "test eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x4b7", "insn": "call add_ticks_checked", "model": "claude-opus-5-6"}
+- function: "sceRtcConvertLocalTimeToUtc"
+  returns: "int32_t"
+  doc: "Converts a tick from the local time to UTC. The function uses the time zone and the daylight saving time of the system, in full minutes. It gets both from sceKernelConvertLocaltimeToUtc."
+  params:
+  - {"name": "local_time", "type": "const uint64_t *", "doc": "The tick to convert, a number of microseconds since 0001-01-01 00:00:00.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x50a", "insn": "add rdx, [rdi]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x50a", "insn": "add rdx, [rdi]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x50a", "insn": "add rdx, [rdi]", "model": "claude-opus-5-6"}]}
+  - {"name": "utc", "type": "uint64_t *", "doc": "Receives the new tick. It can be the same address as local_time.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x567", "insn": "call sceRtcTickAddMinutes", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x567", "insn": "call sceRtcTickAddMinutes", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x567", "insn": "call sceRtcTickAddMinutes", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x4e0", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or a negative error code: SCE_RTC_ERROR_INVALID_POINTER, or the one of sceKernelConvertLocaltimeToUtc."
+  errors:
+  - {"code": "SCE_RTC_ERROR_INVALID_POINTER", "text": "local_time or utc is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x53b", "insn": "test eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x536", "insn": "call sceKernelConvertLocaltimeToUtc", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x53b", "insn": "test eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x56e", "insn": "mov eax, 0x80b50002", "model": "claude-opus-5-6"}
 
 structures:
 - structure: "SceRtcDateTime"
