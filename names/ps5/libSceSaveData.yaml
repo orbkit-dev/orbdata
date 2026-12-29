@@ -459,3 +459,23 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x351ba", "insn": "jmp fn_351c0", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x351ba", "insn": "jmp fn_351c0", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x351ba", "insn": "jmp fn_351c0", "model": "claude-opus-5-6"}
+- function: "sceSaveDataCheckBackupData"
+  returns: "int32_t"
+  doc: "Checks whether save data has a backup, and reads the parameters and the icon of the backup. The function blocks the suspend of the application during the work. When the block fails with 0x80940025 (SCE_LNC_UTIL_ERROR_AGAIN), it tries up to 10 times and waits 1 second after each try."
+  params:
+  - {"name": "param", "type": "const void *", "doc": "Structure of 0x48 bytes: the user id at +0, the address of a title id (16 bytes, the last 6 are 0) or NULL for the title of the program at +8, the address of the directory name (32 bytes, not empty) at +0x10, at +0x18 the address of 0x530 bytes that receive the parameters of the save data, or NULL, and at +0x20 the address of a structure for the icon, or NULL. The bytes from +0x28 to +0x47 must be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x353f2", "insn": "jmp fn_35400", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x353f2", "insn": "jmp fn_35400", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x353f2", "insn": "jmp fn_35400", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x353f0", "insn": "xor esi, esi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure. The function converts the errors of the library and of the server."
+  errors:
+  - {"code": "0x809F0001", "text": "The library is not initialized."}
+  - {"code": "0x809F0000", "text": "param or a value in it is not valid."}
+  - {"code": "0x809F0011", "text": "No user with this user_id is logged in."}
+  - {"code": "0x809F0003", "text": "The save data is mounted."}
+  - {"code": "0x809F0008", "text": "There is no backup of the save data."}
+  - {"code": "0x809F0013", "text": "A backup is in progress."}
+  - {"code": "0x809F000B", "text": "All 10 tries to block the suspend failed with 0x80940025. An internal error without a conversion also gives this code."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x353f2", "insn": "jmp fn_35400", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x353f2", "insn": "jmp fn_35400", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x353f2", "insn": "jmp fn_35400", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x353f2", "insn": "jmp fn_35400", "model": "claude-opus-5-6"}
