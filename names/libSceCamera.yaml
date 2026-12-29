@@ -374,7 +374,7 @@ functions:
   - {"name": "sharpness", "type": "uint32_t", "doc": "The new value. For a program with SDK 3.50 or later, it is from 0 to 10; else the function does not check it.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x7d17", "insn": "mov eax, edx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x7d17", "insn": "mov eax, edx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x7d17", "insn": "mov eax, edx", "model": "claude-opus-5-6"}]}
   - {"name": "option", "type": "const void *", "doc": "Must be NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x7d1f", "insn": "test rcx, rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x7d1f", "insn": "test rcx, rcx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x7d1f", "insn": "test rcx, rcx", "model": "claude-opus-5-6"}]}
   arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x7d1f", "insn": "test rcx, rcx", "model": "claude-opus-5-6"}]}
-  returns_doc: "0 or more on success. A negative SCE error code on failure. An error of the camera driver or of the mutex functions comes back unchanged."
+  returns_doc: "0 on success. A negative SCE error code on failure. An error of the camera driver or of the mutex functions comes back unchanged. While the request to the driver fails with -1, the function repeats it without a limit."
   errors:
   - {"code": "0x802E0000", "text": "handle is not positive, channel is not 1 to 3, sharpness is above 10 in a program with SDK 3.50 or later or option is not NULL."}
   - {"code": "0x802E0004", "text": "The camera is not open."}
@@ -382,8 +382,8 @@ functions:
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x7da6", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x7d5c", "insn": "mov edx, 0xd", "model": "claude-opus-5-6"}
-  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x7da6", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x7d5c", "insn": "mov edx, 0xd", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x7da6", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
 - function: "sceCameraSetWhiteBalance"
   returns: "int32_t"
   doc: "Sets the white balance of a channel of the camera in the camera driver."
