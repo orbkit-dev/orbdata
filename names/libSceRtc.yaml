@@ -550,6 +550,23 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x1781", "insn": "call sceRtcFormatRFC2822", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x1757", "insn": "test eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x1781", "insn": "call sceRtcFormatRFC2822", "model": "claude-opus-5-6"}
+- function: "sceRtcFormatRFC3339LocalTime"
+  returns: "int32_t"
+  doc: "Writes a time as a text of the local time, in the format of RFC 3339, with two digits after the decimal point of the second. The text looks like \"2000-01-01T12:30:45.67+01:00\". The function uses the time zone and the daylight saving time of the system, and calls sceRtcFormatRFC3339Precise."
+  params:
+  - {"name": "text", "type": "char *", "doc": "Receives the text, at most 29 bytes with the zero at the end.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2024", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2024", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2024", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "tick", "type": "const uint64_t *", "doc": "The time to write, a number of microseconds since 0001-01-01 00:00:00, in UTC. When it is NULL, the function uses the current time.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2036", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2036", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2036", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2010", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or a negative error code: an SCE_RTC_ERROR code, or the one of sceKernelConvertUtcToLocaltime."
+  errors:
+  - {"code": "SCE_RTC_ERROR_INVALID_POINTER", "text": "text is NULL."}
+  - {"code": "SCE_RTC_ERROR_INVALID_VALUE", "text": "The local time does not fit in 64 bits. In a program with an SDK version below 3.00 the function does not check the local time."}
+  - {"code": "SCE_RTC_ERROR_INVALID_YEAR", "text": "The year of the result is not 1 to 9999."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2077", "insn": "test eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x20a6", "insn": "call sceRtcFormatRFC3339Precise", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2077", "insn": "test eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x20a6", "insn": "call sceRtcFormatRFC3339Precise", "model": "claude-opus-5-6"}
 
 structures:
 - structure: "SceRtcDateTime"
