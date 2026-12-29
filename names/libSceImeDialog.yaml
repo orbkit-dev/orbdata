@@ -158,6 +158,20 @@ functions:
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x87a", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x895", "insn": "mov dword ptr [r15], 0x780", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x83b", "insn": "mov eax, 0x80bc0004", "model": "claude-opus-5-6"}
+- function: "sceImeDialogForceClose"
+  returns: "int32_t"
+  doc: "Closes the IME dialog without waiting for it to finish. The function ends the connection to the server of the dialog, frees the dialog object of the library and marks the dialog as not in use. It frees the object also when there was no connection to end."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x2817", "insn": "mov rdi, [0xc070]", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80BC0107", "text": "The dialog is not in use."}
+  - {"code": "0x80BC0004", "text": "The dialog has no connection to its server. The function frees the dialog object all the same."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x2827", "insn": "call disconnect_client", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x28ba", "insn": "mov qword ptr [0xc070], 0", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x2827", "insn": "call disconnect_client", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x2827", "insn": "call disconnect_client", "model": "claude-opus-5-6"}
 
 constants:
 - set: "SceImeDialogStatus"
