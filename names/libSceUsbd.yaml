@@ -766,6 +766,14 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x8e6", "insn": "call libusb_try_lock_events", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x8e6", "insn": "call libusb_try_lock_events", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x8e6", "insn": "call libusb_try_lock_events", "model": "claude-opus-5-6"}
+- function: "sceUsbdLockEvents"
+  returns: "void"
+  doc: "Takes the lock for the event handling and waits for it when needed. The thread is then the event handler, unless there is one already. Release the lock with sceUsbdUnlockEvents. Call sceUsbdInit first: the function does not check that."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x900", "insn": "xor edi, edi", "model": "claude-opus-5-6"}]}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x902", "insn": "jmp libusb_lock_events", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x902", "insn": "jmp libusb_lock_events", "model": "claude-opus-5-6"}
 
 structures:
 - structure: "SceUsbdControlSetup"
