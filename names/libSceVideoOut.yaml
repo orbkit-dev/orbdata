@@ -581,6 +581,32 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xed38", "insn": "mov dword ptr [rsp+0x20], 4", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xecaf", "insn": "mov r12d, 0x8029000a", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xedb6", "insn": "mov r12d, 0x802900ff", "model": "claude-opus-5-6"}
+- function: "sceVideoOutCursorSet2xMagnify"
+  returns: "int32_t"
+  doc: "Sets the double magnification of a cursor of an open port."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of the port from sceVideoOutOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xf1d8", "insn": "call get_cursor_port", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xf1d8", "insn": "call get_cursor_port", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xf1d8", "insn": "call get_cursor_port", "model": "claude-opus-5-6"}]}
+  - {"name": "index", "type": "uint32_t", "doc": "Index of the cursor, 0 or 1.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xf183", "insn": "cmp esi, 1", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xf183", "insn": "cmp esi, 1", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xf183", "insn": "cmp esi, 1", "model": "claude-opus-5-6"}]}
+  - {"name": "magnify", "type": "uint32_t", "doc": "Setting of the double magnification. The function gives it to the driver and does not check it.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xf213", "insn": "mov [rsp+0x2c], r14d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xf213", "insn": "mov [rsp+0x2c], r14d", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xf213", "insn": "mov [rsp+0x2c], r14d", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xf183", "insn": "cmp esi, 1", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x8029000A", "text": "index is not 0 or 1."}
+  - {"code": "0x8029000B", "text": "handle is not the handle of an open port."}
+  - {"code": "0x8029001B", "text": "The kind of the port has no cursor."}
+  - {"code": "0x81230002", "text": "The driver request fails with EPERM."}
+  - {"code": "0x81230003", "text": "The driver request fails with ESRCH."}
+  - {"code": "0x80290013", "text": "The driver request fails with ENOMEM."}
+  - {"code": "0x80290002", "text": "The driver request fails with EFAULT."}
+  - {"code": "0x80290001", "text": "The driver request fails with EINVAL."}
+  - {"code": "0x81230001", "text": "The driver request fails with ENOTTY."}
+  - {"code": "0x80290017", "text": "The driver request fails with EAGAIN."}
+  - {"code": "0x802900FF", "text": "handle is -1, or the driver request fails for another reason."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xf290", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xf203", "insn": "mov dword ptr [rsp+0x20], 5", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xf17d", "insn": "mov r15d, 0x8029000a", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xf27c", "insn": "mov r15d, 0x802900ff", "model": "claude-opus-5-6"}
 
 structures:
 - structure: "SceVideoOutBufferAttribute"
