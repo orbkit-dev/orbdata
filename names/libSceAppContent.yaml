@@ -1,0 +1,24 @@
+# Names and types for libSceAppContent. WRITTEN BY A PERSON. ⚠ It holds no measurements — those are
+# measured/'s, libSceAppContent/ of its platform, and `atlas-cli check` refuses this file the moment it contradicts one.
+schema: "orbatlas-names/1"
+library: "libSceAppContent"
+
+functions:
+- function: "sceAppContentInitialize"
+  returns: "int32_t"
+  doc: "Prepares the library for use. The function checks the two structures and tells the application content server the SDK version of the program."
+  params:
+  - {"name": "init_param", "type": "const void *", "doc": "Structure of 0x20 bytes. All bytes must be 0 for SDK 1.50 or newer.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1f14", "insn": "call ipmi_initialize", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1f14", "insn": "call ipmi_initialize", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1f14", "insn": "call ipmi_initialize", "model": "claude-opus-5-6"}]}
+  - {"name": "boot_param", "type": "void *", "doc": "Structure of 0x28 bytes that receives information about the start. For SDK 1.50 or newer, the bytes 0 to 3 and 8 to 0x27 must be 0 before the call.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1f14", "insn": "call ipmi_initialize", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1f14", "insn": "call ipmi_initialize", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1f14", "insn": "call ipmi_initialize", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1610", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_APP_CONTENT_ERROR_NOT_INITIALIZED", "text": "The start code of the library has not run, or the library is stopped."}
+  - {"code": "SCE_APP_CONTENT_ERROR_PARAMETER", "text": "init_param or boot_param is NULL or has a byte that must be 0 and is not. The function checks this only for SDK 1.50 or newer."}
+  - {"code": "SCE_APP_CONTENT_ERROR_BUSY", "text": "The library is initialized already. The function checks this only for SDK 1.50 or newer."}
+  - {"code": "SCE_APP_CONTENT_ERROR_INTERNAL", "text": "The server gave an error that the library does not pass on."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1f28", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1f14", "insn": "call ipmi_initialize", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1f28", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1f28", "insn": "call convert_error", "model": "claude-opus-5-6"}
