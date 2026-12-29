@@ -536,15 +536,15 @@ functions:
   - {"name": "handle", "type": "uint32_t", "doc": "The pad to change. The function does not check it.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x6a4d", "insn": "mov [rbp-0x38], r14d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x6a4d", "insn": "mov [rbp-0x38], r14d", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x6a4d", "insn": "mov [rbp-0x38], r14d", "model": "claude-opus-5-6"}]}
   - {"name": "parameter", "type": "const uint8_t *", "doc": "The two bytes of motor values.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x6a4b", "insn": "mov al, [rbx]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x6a4b", "insn": "mov al, [rbx]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x6a4b", "insn": "mov al, [rbx]", "model": "claude-opus-5-6"}]}
   arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x6a4b", "insn": "mov al, [rbx]", "model": "claude-opus-5-6"}]}
-  returns_doc: "0 or more on success. A negative error code on failure, also an error of the pad driver."
+  returns_doc: "0 or more on success. A negative value on failure: an SCE error code, an error code of the pad driver, which comes back unchanged, or -1 when the request itself fails; errno then has the reason. An error of the mutex functions comes back unchanged."
   errors:
   - {"code": "0x80920005", "text": "scePadInit was not called."}
   - {"code": "0x80920001", "text": "parameter is NULL."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x6a7e", "insn": "cmovns eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x6a62", "insn": "call ioctl", "model": "claude-opus-5-6"}
-  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x6a7e", "insn": "cmovns eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x6a8a", "insn": "mov eax, 0x80920001", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x6a79", "insn": "cmovs eax, ebx", "model": "claude-opus-5-6"}
 - function: "scePadGetVersionInfo"
   returns: "int32_t"
   doc: "Reads the version information of a pad from the pad driver."
