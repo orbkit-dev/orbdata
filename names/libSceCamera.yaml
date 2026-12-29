@@ -23,3 +23,22 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6f39", "insn": "mov edx, 0x1e", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6f70", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6f39", "insn": "mov edx, 0x1e", "model": "claude-opus-5-6"}
+- function: "sceCameraSetAutoExposureGain"
+  returns: "int32_t"
+  doc: "Sets the automatic exposure gain of a channel of the camera in the camera driver."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of the camera from sceCameraOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6f8c", "insn": "mov edx, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6f8c", "insn": "mov edx, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6f8c", "insn": "mov edx, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "channel", "type": "int32_t", "doc": "Channel of the camera, from 1 to 3.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6f92", "insn": "lea eax, [rsi-1]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6f92", "insn": "lea eax, [rsi-1]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6f92", "insn": "lea eax, [rsi-1]", "model": "claude-opus-5-6"}]}
+  - {"name": "auto_exposure_gain", "type": "uint32_t", "doc": "The new value. The function does not check it.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6f8a", "insn": "mov ecx, edx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6f8a", "insn": "mov ecx, edx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6f8a", "insn": "mov ecx, edx", "model": "claude-opus-5-6"}]}
+  - {"name": "option", "type": "const void *", "doc": "NULL, or the target of the gain. It has 8 bytes: the 32-bit value at +0x00 is this size, and the 32-bit value at +0x04 is the target: 0, 2, 4, 6, 8, 0x10, 0x12, 0x14, 0x16 or 0x20. A program with an SDK before 3.00 must give NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6f87", "insn": "mov r9, rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6f87", "insn": "mov r9, rcx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6f87", "insn": "mov r9, rcx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6f87", "insn": "mov r9, rcx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more on success. A negative SCE error code on failure. An error of the camera driver or of the mutex functions comes back unchanged."
+  errors:
+  - {"code": "0x802E0000", "text": "handle is not positive, channel is not 1 to 3 or option is not valid."}
+  - {"code": "0x802E0004", "text": "The camera is not open."}
+  - {"code": "0x802E00FF", "text": "The driver did not take the value in 200 tries."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6ff8", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6f9c", "insn": "mov edx, 0x1e", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6ff8", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6f9c", "insn": "mov edx, 0x1e", "model": "claude-opus-5-6"}
