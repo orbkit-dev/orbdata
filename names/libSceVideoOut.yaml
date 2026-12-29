@@ -385,6 +385,25 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xca06", "insn": "mov rax, [rbx+0x40]", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xca33", "insn": "xor r14d, r14d", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xca58", "insn": "mov r14d, 0x8029000c", "model": "claude-opus-5-6"}
+- function: "sceVideoOutDeletePreVblankStartEvent"
+  returns: "int32_t"
+  doc: "Removes the event for the time before the start of the vertical blank of an open port from an event queue. The function calls kevent with the filter -13 and the event id at +0x40 of the port."
+  params:
+  - {"name": "eq", "type": "int64_t", "doc": "Event queue. The function uses only the low 32 bits, the descriptor of the kqueue.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xceea", "insn": "mov edi, r15d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xceea", "insn": "mov edi, r15d", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xceea", "insn": "mov edi, r15d", "model": "claude-opus-5-6"}]}
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of the port from sceVideoOutOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xceb9", "insn": "mov edi, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xceb9", "insn": "mov edi, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xceb9", "insn": "mov edi, esi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xceb6", "insn": "mov r15, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x8029000B", "text": "handle is not the handle of an open port."}
+  - {"code": "0x802900FF", "text": "The port has no event of this kind, or kevent fails for a reason other than those below."}
+  - {"code": "0x8029100C", "text": "kevent fails with ENOMEM: there is no memory for the event."}
+  - {"code": "0x8029000C", "text": "kevent fails with EBADF: eq is not a valid event queue."}
+  - {"code": "0x8029000D", "text": "kevent fails with ENOENT: the event is not in the event queue."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xcf59", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xcedd", "insn": "mov rax, [rbx+0x40]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xcf0d", "insn": "xor r14d, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xcf8f", "insn": "mov r14d, 0x8029000d", "model": "claude-opus-5-6"}
 
 structures:
 - structure: "SceVideoOutBufferAttribute"
