@@ -530,9 +530,9 @@ functions:
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2c09b", "insn": "call read_memory_slot_request", "model": "claude-opus-5-6"}
 - function: "sceSaveDataSetSaveDataMemory2"
   returns: "int32_t"
-  doc: "Writes to the save data memory. The function blocks the suspend of the application during the work. When the block fails with 0x80940025 (SCE_LNC_UTIL_ERROR_AGAIN), it tries again every 5 milliseconds without a limit."
+  doc: "Writes to the save data memory. While the memory is busy, the function waits. The function blocks the suspend of the application during the work. When the block fails with 0x80940025 (SCE_LNC_UTIL_ERROR_AGAIN), it tries again every 5 milliseconds without a limit."
   params:
-  - {"name": "set_param", "type": "const void *", "doc": "Structure of 0x40 bytes: the user id at +0, at +8 the address of a structure with the address of the buffer (+0), the size (+8) and the offset (+0x10) or NULL, at +0x10 the address of the parameters (0x530 bytes) or NULL, and at +0x18 the address of the icon structure or NULL. For SDK 6.50 or newer, +0x24 is the number of the slot, 0 to 3.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2c37b", "insn": "call write_memory_slot_request", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2c37b", "insn": "call write_memory_slot_request", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2c37b", "insn": "call write_memory_slot_request", "model": "claude-opus-5-6"}]}
+  - {"name": "set_param", "type": "const void *", "doc": "Structure of 0x40 bytes: the user id at +0, at +8 the address of a structure with the address of the buffer (+0), the size (+8) and the offset (+0x10) or NULL, at +0x10 the address of the parameters (0x530 bytes) or NULL, and at +0x18 the address of the icon structure or NULL. For SDK 6.50 or newer, +0x24 is the number of the slot, 0 to 3. +0x20 is the number of data structures at +8, 0 to 5; 0 counts as one, and it must be 0 when +8 is NULL. Each data structure has 0x40 bytes, and its bytes from +0x18 must be 0. The bytes from +4 to +7 and from +0x28 to +0x3F must be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2c37b", "insn": "call write_memory_slot_request", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2c37b", "insn": "call write_memory_slot_request", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2c37b", "insn": "call write_memory_slot_request", "model": "claude-opus-5-6"}]}
   arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2c300", "insn": "push rbp", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative SCE error code on failure. The function converts the errors of the library and of the server."
   errors:
@@ -540,7 +540,6 @@ functions:
   - {"code": "0x809F0000", "text": "An argument is not valid."}
   - {"code": "0x809F0011", "text": "No user with this user_id is logged in."}
   - {"code": "0x809F0012", "text": "The save data memory of the user is not prepared. Use sceSaveDataSetupSaveDataMemory first."}
-  - {"code": "0x809F0003", "text": "The save data memory is busy."}
   - {"code": "0x809F000B", "text": "An internal error without a conversion."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2c37b", "insn": "call write_memory_slot_request", "model": "claude-opus-5-6"}
