@@ -628,6 +628,24 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x134", "insn": "jmp set_time_zone", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x134", "insn": "jmp set_time_zone", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x134", "insn": "jmp set_time_zone", "model": "claude-opus-5-6"}
+- function: "sceRtcGetDayOfWeek"
+  returns: "int32_t"
+  doc: "Returns the day of the week of a date of the Gregorian calendar."
+  params:
+  - {"name": "year", "type": "int32_t", "doc": "The year, 1 to 9999. In a program with an SDK version below 3.00 the function does not check the upper limit.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2127", "insn": "test edi, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2127", "insn": "test edi, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2127", "insn": "test edi, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "month", "type": "int32_t", "doc": "The month, 1 to 12.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x20ff", "insn": "lea eax, [rsi-0xd]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x20ff", "insn": "lea eax, [rsi-0xd]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x20ff", "insn": "lea eax, [rsi-0xd]", "model": "claude-opus-5-6"}]}
+  - {"name": "day", "type": "int32_t", "doc": "The day of the month, from 1.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x21ab", "insn": "test edx, edx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x21ab", "insn": "test edx, edx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x21ab", "insn": "test edx, edx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x20f0", "insn": "lea rax, [0xc014]", "model": "claude-opus-5-6"}]}
+  returns_doc: "The day of the week, from 0 for Sunday to 6 for Saturday, or an SCE_RTC_ERROR code."
+  errors:
+  - {"code": "SCE_RTC_ERROR_INVALID_YEAR", "text": "year is 0 or negative, or more than 9999. In a program with an SDK version below 3.00 the function accepts a year above 9999."}
+  - {"code": "SCE_RTC_ERROR_INVALID_MONTH", "text": "month is not 1 to 12."}
+  - {"code": "SCE_RTC_ERROR_INVALID_DAY", "text": "day is 0 or negative, or more than the number of days in the month."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2217", "insn": "imul rdx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x21e9", "insn": "mov rdx, 0x4924924924924925", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2217", "insn": "imul rdx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x21a6", "insn": "mov ecx, 0x80b5000a", "model": "claude-opus-5-6"}
 
 structures:
 - structure: "SceRtcDateTime"
