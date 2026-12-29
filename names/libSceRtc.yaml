@@ -746,7 +746,7 @@ functions:
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x1593", "insn": "mov eax, 0x80b5000d", "model": "claude-opus-5-6"}
 - function: "sceRtcParseDateTime"
   returns: "int32_t"
-  doc: "Reads a time from a text. The text can have the format of RFC 3339, \"2000-01-01T12:30:45Z\", the format of RFC 2822, \"Sat, 01 Jan 2000 12:30:45 +0100\", or the format of the C function asctime, \"Sat Jan  1 12:30:45 2000\". The function uses RFC 3339 when the text starts with four digits. In the format of RFC 2822 the characters between the day, the month and the year can be \"-\", the year can have two digits, for 1950 to 2049, the second is optional, and the time zone can be a name. The function converts the time to UTC. It does not check that the day of the week fits the date. In the formats of RFC 2822 and asctime it also returns 0 for a date or a time that does not exist, and then the value in tick is not valid."
+  doc: "Reads a time from a text. The text can have the format of RFC 3339, \"2000-01-01T12:30:45Z\", the format of RFC 2822, \"Sat, 01 Jan 2000 12:30:45 +0100\", or the format of the C function asctime, \"Sat Jan  1 12:30:45 2000\". The function uses RFC 3339 when the text starts with four digits. In the other two formats the text must start with the name of the day of the week, in full or its first three letters, and the comma after it is optional. In the format of RFC 2822 the characters between the day, the month and the year can be \"-\", the year can have two digits, for 1950 to 2049, and the second is optional. The function converts the time to UTC. The time zone of RFC 2822 can be a difference such as \"+0100\", a name such as \"EST\", or one letter. When there is no space before the time zone, or a difference does not have four digits, the function takes the time as UTC. When the second is missing, the function reads the time zone only after two spaces; after one space it takes the time as UTC. It does not check that the day of the week fits the date. In the formats of RFC 2822 and asctime it also returns 0 for a date or a time that does not exist, and then the value in tick is not valid."
   params:
   - {"name": "tick", "type": "uint64_t *", "doc": "Receives the tick, a number of microseconds since 0001-01-01 00:00:00, in UTC.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0xa88", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0xa88", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0xa88", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
   - {"name": "text", "type": "const char *", "doc": "The text to read. The function skips spaces and tabs at the start.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0xa9e", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0xa9e", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0xa9e", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
@@ -754,13 +754,13 @@ functions:
   returns_doc: "0, or an SCE_RTC_ERROR code."
   errors:
   - {"code": "SCE_RTC_ERROR_INVALID_POINTER", "text": "tick or text is NULL."}
-  - {"code": "SCE_RTC_ERROR_BAD_PARSE", "text": "text has none of the formats."}
+  - {"code": "SCE_RTC_ERROR_BAD_PARSE", "text": "text has none of the formats, or the hour is more than 25 in the format of RFC 2822."}
   - {"code": "SCE_RTC_ERROR_INVALID_YEAR", "text": "In the format of RFC 3339: the year is 0."}
   - {"code": "SCE_RTC_ERROR_INVALID_MONTH", "text": "In the format of RFC 3339: the month is not 1 to 12."}
   - {"code": "SCE_RTC_ERROR_INVALID_DAY", "text": "In the format of RFC 3339: the day is 0, or more than the number of days in the month."}
   - {"code": "SCE_RTC_ERROR_INVALID_HOUR", "text": "In the format of RFC 3339: the hour is more than 23."}
   - {"code": "SCE_RTC_ERROR_INVALID_MINUTE", "text": "In the format of RFC 3339: the minute is more than 59."}
-  - {"code": "SCE_RTC_ERROR_INVALID_SECOND", "text": "In the format of RFC 3339: the second is more than 60."}
+  - {"code": "SCE_RTC_ERROR_INVALID_SECOND", "text": "In the format of RFC 3339: the second is more than 60. The function accepts 60, but then it does not set tick correctly."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0xa8b", "insn": "mov r12d, 0x80b50002", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0xede", "insn": "call sceRtcGetTick", "model": "claude-opus-5-6"}
