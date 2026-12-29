@@ -180,3 +180,19 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2602", "insn": "call ipmi_get_entitlement_key", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2609", "insn": "call convert_error", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2609", "insn": "call convert_error", "model": "claude-opus-5-6"}
+- function: "sceAppContentTemporaryDataMount"
+  returns: "int32_t"
+  doc: "Mounts the temporary data of the application. The function does the same as sceAppContentTemporaryDataMount2 with the option 1."
+  params:
+  - {"name": "mount_point", "type": "char *", "doc": "Receives the mount point, 16 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x268f", "insn": "call ipmi_temporary_data_mount2", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x268f", "insn": "call ipmi_temporary_data_mount2", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x268f", "insn": "call ipmi_temporary_data_mount2", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1720", "insn": "mov rdx, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_APP_CONTENT_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_APP_CONTENT_ERROR_PARAMETER", "text": "mount_point is NULL."}
+  - {"code": "SCE_APP_CONTENT_ERROR_INTERNAL", "text": "The server gave an error that the library does not pass on."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2696", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x268f", "insn": "call ipmi_temporary_data_mount2", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2696", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2696", "insn": "call convert_error", "model": "claude-opus-5-6"}
