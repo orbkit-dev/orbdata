@@ -169,3 +169,22 @@ functions:
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0xb44", "insn": "mov eax, r12d", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0xb2c", "insn": "call close_port", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0xb2c", "insn": "call close_port", "model": "claude-opus-5-6"}
+- function: "sceAudioOutOutput"
+  returns: "int32_t"
+  doc: "Gives one block of sound data to a port. The function copies the data. When the port still has data from an earlier call, the function waits until the mixer has taken it, also when data is NULL."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle from sceAudioOutOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0xb89", "insn": "mov ecx, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0xb89", "insn": "mov ecx, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0xb89", "insn": "mov ecx, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "data", "type": "const void *", "doc": "Sound data, as many samples for each channel as the length of the port, or NULL for no new data.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0xc09", "insn": "mov r15, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0xc09", "insn": "mov r15, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0xc09", "insn": "mov r15, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0xc09", "insn": "mov r15, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "The length of the port on success, which is the number of samples for each channel. A negative error code on failure. An error of sceKernelWaitEventFlag comes back unchanged."
+  errors:
+  - {"code": "0x8026000f", "text": "The library is not started."}
+  - {"code": "0x80260003", "text": "handle is not a port handle: its low 8 bits are above 0x19, or the bits of 0x3f000000 are not 0x20000000."}
+  - {"code": "0x8026000a", "text": "handle has a port type that the function does not accept. It accepts 0 to 8, 14, 0x7d and 0x7f."}
+  - {"code": "0x80260001", "text": "The port is not open."}
+  - {"code": "0x80260002", "text": "Another thread already waits in this function for the port."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0xd26", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0xcbd", "insn": "call sceKernelWaitEventFlag", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0xd26", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0xc66", "insn": "mov ebx, 0x80260002", "model": "claude-opus-5-6"}
