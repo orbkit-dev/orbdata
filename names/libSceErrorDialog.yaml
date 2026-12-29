@@ -100,3 +100,13 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceErrorDialog.sprx", "at": "0xeff", "insn": "mov r14d, [rbx+0x4010]", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceErrorDialog.sprx", "at": "0xeff", "insn": "mov r14d, [rbx+0x4010]", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceErrorDialog.sprx", "at": "0xeff", "insn": "mov r14d, [rbx+0x4010]", "model": "claude-opus-5-6"}
+- function: "sceErrorDialogUpdateStatus"
+  returns: "int32_t"
+  doc: "Asks the dialog service for the status of the dialog and returns the new state. The function ignores an error of the service."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceErrorDialog.sprx", "at": "0x4c0", "insn": "lea rdi, [0x8060]", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 when the library is not initialized, 1 when it is initialized and no dialog was open, 2 when a dialog is open, 3 when the dialog is finished."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceErrorDialog.sprx", "at": "0xed7", "insn": "mov r14d, [rbx+0x4010]", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceErrorDialog.sprx", "at": "0xeca", "insn": "call update_dialog_state", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceErrorDialog.sprx", "at": "0xed7", "insn": "mov r14d, [rbx+0x4010]", "model": "claude-opus-5-6"}
