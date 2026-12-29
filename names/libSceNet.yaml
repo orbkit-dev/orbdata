@@ -909,3 +909,18 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x1ff0", "insn": "call sleep_microseconds", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x1ff0", "insn": "call sleep_microseconds", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x1ff0", "insn": "call sleep_microseconds", "model": "claude-opus-5-6"}
+- function: "sceNetGetRandom"
+  returns: "int32_t"
+  doc: "Gets a random number of 32 bits from the generator of the library. The generator is not made for secrets such as keys."
+  params:
+  - {"name": "random", "type": "uint32_t *", "doc": "Receives the random number.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x1eb4", "insn": "call get_random", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x1eb4", "insn": "call get_random", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x1eb4", "insn": "call get_random", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x1e70", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure. The function also stores the error number for sceNetErrnoLoc."
+  errors:
+  - {"code": "0x804101C8", "text": "The library is not initialized."}
+  - {"code": "0x80410116", "text": "random is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x1eb4", "insn": "call get_random", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x1eb4", "insn": "call get_random", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x1eb4", "insn": "call get_random", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x1edf", "insn": "mov ebx, 0x80410116", "model": "claude-opus-5-6"}
