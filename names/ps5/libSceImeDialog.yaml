@@ -102,3 +102,18 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x4179", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x4179", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x19c0", "insn": "mov eax, 0x80bc0107", "model": "claude-opus-5-6"}
+- function: "sceImeDialogGetCurrentStarState"
+  returns: "int32_t"
+  doc: "Asks the IME server for the current star state. The function ignores an error of the request, also when it wrote no value."
+  params:
+  - {"name": "star_state", "type": "uint8_t *", "doc": "Receives the state, one byte.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x62cb", "insn": "call fn_45b0", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x62cb", "insn": "call fn_45b0", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x62cb", "insn": "call fn_45b0", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x62b0", "insn": "lea rax, [0x10020]", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success, or an SCE_IME error code."
+  errors:
+  - {"code": "SCE_IME_DIALOG_ERROR_NOT_IN_USE", "text": "The dialog is not in use."}
+  - {"code": "SCE_IME_ERROR_INVALID_ADDRESS", "text": "star_state is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x62d0", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x62d0", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x62d0", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x62da", "insn": "mov eax, 0x80bc0031", "model": "claude-opus-5-6"}
