@@ -1318,10 +1318,10 @@ functions:
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x17fd8", "insn": "call set_option", "model": "claude-opus-5-6"}
 - function: "sceHttpTryGetNonblock"
   returns: "int32_t"
-  doc: "Gets the setting of the non-blocking mode, but does not wait when another thread uses the object."
+  doc: "Gets the setting of the non-blocking mode, but does not wait when another thread uses the object. It can still wait for the lock of the context."
   params:
   - {"name": "id", "type": "int32_t", "doc": "Id of a template, a connection or a request.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x13d59", "insn": "call get_option_ex", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x13d59", "insn": "call get_option_ex", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x13d59", "insn": "call get_option_ex", "model": "claude-opus-5-6"}]}
-  - {"name": "is_enabled", "type": "int32_t *", "doc": "Receives 1 when the non-blocking mode is on, else 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x13d59", "insn": "call get_option_ex", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x13d59", "insn": "call get_option_ex", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x13d59", "insn": "call get_option_ex", "model": "claude-opus-5-6"}]}
+  - {"name": "is_enabled", "type": "int32_t *", "doc": "Receives the value that was set.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x13d59", "insn": "call get_option_ex", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x13d59", "insn": "call get_option_ex", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x13d59", "insn": "call get_option_ex", "model": "claude-opus-5-6"}]}
   arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x13c20", "insn": "push rbp", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative error code on failure, also an error of the thread functions."
   errors:
@@ -1330,6 +1330,7 @@ functions:
   - {"code": "0x804311FE", "text": "is_enabled is NULL."}
   - {"code": "0x80431100", "text": "id is not a valid id."}
   - {"code": "0x80431021", "text": "Another thread uses the object."}
+  - {"code": "0x80020010", "text": "Another thread uses the request."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x13d59", "insn": "call get_option_ex", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x13d59", "insn": "call get_option_ex", "model": "claude-opus-5-6"}
