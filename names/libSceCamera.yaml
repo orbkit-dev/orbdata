@@ -730,19 +730,19 @@ functions:
   returns: "int32_t"
   doc: "Gets the newest sound of the camera. The samples stay in the memory that sceCameraAudioOpen maps."
   params:
-  - {"name": "audio_data", "type": "void *", "doc": "Receives 0x68 bytes. At +0x08 is a 64-bit value of the driver. At +0x20, +0x30, +0x40 and +0x50 are four entries of 0x10 bytes: a 32-bit value of the driver at +0x00, and the address of the 16-bit samples at +0x08. The values at +0x60 and +0x64 come from the configuration of the device. The function sets +0x10 and +0x18 to 0 and does not write +0x00.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x5a68", "insn": "mov r12, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x5a68", "insn": "mov r12, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x5a68", "insn": "mov r12, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "audio_data", "type": "void *", "doc": "Receives 0x68 bytes. At +0x08 is a 64-bit value of the driver. At +0x20, +0x30, +0x40 and +0x50 are four entries of 0x10 bytes: a 32-bit value of the driver at +0x00, and the address of the 16-bit samples at +0x08. The values at +0x60 and +0x64 are the frame rates of the two channels in the configuration of the device. The function sets the 32-bit value at +0x10 and the 64-bit value at +0x18 to 0. It does not write +0x00 to +0x07, +0x14 to +0x17 and the 4 bytes after the 32-bit value of each entry.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x5a68", "insn": "mov r12, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x5a68", "insn": "mov r12, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x5a68", "insn": "mov r12, rdi", "model": "claude-opus-5-6"}]}
   - {"name": "is_waiting", "type": "int32_t", "doc": "0 returns at once. Any other value first waits for new sound.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x5a72", "insn": "mov ebx, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x5a72", "insn": "mov ebx, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x5a72", "insn": "mov ebx, esi", "model": "claude-opus-5-6"}]}
   arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x5a72", "insn": "mov ebx, esi", "model": "claude-opus-5-6"}]}
-  returns_doc: "0 on success, or 1 when is_waiting is not 0. A negative SCE error code on failure. An error of the mutex functions comes back unchanged."
+  returns_doc: "0 on success, or 1 when is_waiting is not 0. A negative SCE error code on failure. An error of the mutex functions comes back unchanged. When the driver gives an error code other than -1, the function only prints it and returns 0 or 1 as on success; then it has written only the 32-bit values of the four entries, as 0."
   errors:
   - {"code": "0x802E0000", "text": "audio_data is NULL."}
-  - {"code": "0x802E0010", "text": "The request to the camera driver failed. The name of the code says that no camera is connected."}
+  - {"code": "0x802E0010", "text": "The request to the camera driver failed with -1. The name of the code says that no camera is connected."}
   - {"code": "0x802E00FF", "text": "The wait for new sound failed."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x5c7c", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x5b07", "insn": "mov esi, 0x40308e24", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x5c7c", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
-  - {"for": ["errors"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x5b86", "insn": "mov r14d, 0x802e00ff", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x5b24", "insn": "mov r14d, 0x802e0010", "model": "claude-opus-5-6"}
 - function: "sceCameraAudioGetData2"
   returns: "int32_t"
   doc: "Gets the newest sound of the camera, with one more value than sceCameraAudioGetData. The samples stay in the memory that sceCameraAudioOpen maps."
