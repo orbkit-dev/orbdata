@@ -317,6 +317,20 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2189", "insn": "movsx eax, byte ptr [rcx]", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2189", "insn": "movsx eax, byte ptr [rcx]", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2136", "insn": "mov eax, 0x80b50009", "model": "claude-opus-5-6"}
+- function: "sceRtcGetCurrentTick"
+  returns: "int32_t"
+  doc: "Reads the current time as a tick. The function reads the clock 0 with sceKernelClockGettime."
+  params:
+  - {"name": "tick", "type": "uint64_t *", "doc": "Receives the current tick, a number of microseconds since 0001-01-01 00:00:00.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2e6", "insn": "mov [rbx], rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2e6", "insn": "mov [rbx], rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2e6", "insn": "mov [rbx], rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x280", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or a negative error code: SCE_RTC_ERROR_INVALID_POINTER, or the one of sceKernelClockGettime. On an error, tick does not change."
+  errors:
+  - {"code": "SCE_RTC_ERROR_INVALID_POINTER", "text": "tick is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2ae", "insn": "test eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2a7", "insn": "call sceKernelClockGettime", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2ae", "insn": "test eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2eb", "insn": "mov ecx, 0x80b50002", "model": "claude-opus-5-6"}
 
 structures:
 - structure: "SceRtcDateTime"
