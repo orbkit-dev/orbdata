@@ -229,3 +229,17 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x168c", "insn": "mov [r13+r12+0x40], r15w", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x169f", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x165a", "insn": "mov eax, 0x80260014", "model": "claude-opus-5-6"}
+- function: "sceAudioOutGetInfoOpenNum"
+  returns: "int32_t"
+  doc: "Counts the open sound ports of a port type."
+  params:
+  - {"name": "type", "type": "int32_t", "doc": "Type of the ports: 0 to 4, 14, 125 or 127.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x254b", "insn": "call count_open_ports", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x254b", "insn": "call count_open_ports", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x254b", "insn": "call count_open_ports", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x254b", "insn": "call count_open_ports", "model": "claude-opus-5-6"}]}
+  returns_doc: "The number of open ports of this type. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x8026000A", "text": "type is not a port type that the function knows."}
+  sources:
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2173", "insn": "mov r12d, 0x8026000a", "model": "claude-opus-5-6"}
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x254b", "insn": "call count_open_ports", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x254b", "insn": "call count_open_ports", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x254b", "insn": "call count_open_ports", "model": "claude-opus-5-6"}
