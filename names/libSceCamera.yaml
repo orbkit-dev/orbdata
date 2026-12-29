@@ -422,3 +422,21 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x7e31", "insn": "mov edx, 0x21", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x7e71", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x7e31", "insn": "mov edx, 0x21", "model": "claude-opus-5-6"}
+- function: "sceCameraOpen"
+  returns: "int32_t"
+  doc: "Opens the camera. The first open maps the memory for the frames."
+  params:
+  - {"name": "user_id", "type": "int32_t", "doc": "User. It must be 0xFF.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x64b6", "insn": "cmp edi, 0xff", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x64b6", "insn": "cmp edi, 0xff", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x64b6", "insn": "cmp edi, 0xff", "model": "claude-opus-5-6"}]}
+  - {"name": "type", "type": "int32_t", "doc": "Type of the camera. It must be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x64be", "insn": "mov ebx, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x64be", "insn": "mov ebx, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x64be", "insn": "mov ebx, esi", "model": "claude-opus-5-6"}]}
+  - {"name": "index", "type": "int32_t", "doc": "Index of the camera. It must be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x64c0", "insn": "mov eax, edx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x64c0", "insn": "mov eax, edx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x64c0", "insn": "mov eax, edx", "model": "claude-opus-5-6"}]}
+  - {"name": "option", "type": "void *", "doc": "The function gives this value to the camera driver and does not read it.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x64dc", "insn": "call printf", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x64dc", "insn": "call printf", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x64dc", "insn": "call printf", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x64dc", "insn": "call printf", "model": "claude-opus-5-6"}]}
+  returns_doc: "Handle of the camera on success. A negative SCE error code on failure. An error of the camera driver, of the mutex functions or of sceMbusAddHandleByUserId comes back unchanged."
+  errors:
+  - {"code": "0x802E0000", "text": "user_id is not 0xFF, or type or index is not 0."}
+  - {"code": "0x802E00FF", "text": "The memory of the frames could not be mapped, or the request to the camera driver failed."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6537", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x64b6", "insn": "cmp edi, 0xff", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6537", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x64b6", "insn": "cmp edi, 0xff", "model": "claude-opus-5-6"}
