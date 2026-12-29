@@ -816,3 +816,21 @@ functions:
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6745", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x66e4", "insn": "call write_config", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x66e4", "insn": "call write_config", "model": "claude-opus-5-6"}
+- function: "sceCameraGetFrameData"
+  returns: "int32_t"
+  doc: "Gets the newest frame of the camera. The images stay in the memory that sceCameraOpen maps. On most failures the function waits 5 milliseconds before it returns."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of the camera from sceCameraOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6ca6", "insn": "test edi, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6ca6", "insn": "test edi, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6ca6", "insn": "test edi, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "frame_data", "type": "void *", "doc": "The caller sets the 32-bit value at +0x00 to the size, from 0x158 to 0x248, and the 32-bit value at +0x04 to the read mode, which is a sum of flags: 1 takes the addresses from the direct memory map, 0x10 does not wait for a new frame, and 0x20 compares the frame with the last one of this handle. The function writes the rest. For each channel there are four addresses, for the base image and three smaller images, at +0x88 for channel 1 and +0xA8 for channel 2, and four 32-bit sizes at +0xC8 and +0xD8. The 32-bit states of the channels are at +0xE8 and +0xEC. The function writes an address and a size only for the images that are active.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x1b73", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x1b73", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x1b73", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x1b73", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure. An error of the camera driver or of the mutex functions comes back unchanged."
+  errors:
+  - {"code": "0x802E0000", "text": "handle is not positive, frame_data is NULL or its size is not from 0x158 to 0x248. With SDK 1.70 or later also when the read mode has a flag other than 1, 0x10 and 0x20."}
+  - {"code": "0x802E0004", "text": "The camera is not open."}
+  - {"code": "0x802E0010", "text": "The wait for a new frame, the read from the camera driver or the request to the driver failed. The name of the code says that no camera is connected."}
+  - {"code": "0x802E00FF", "text": "The memory of the frames is not mapped, the wait gave no event, or the driver was busy for 200 tries."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x2995", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x1d4f", "insn": "mov esi, 0xc0388e1d", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x2995", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x1cef", "insn": "mov r15d, 0x802e00ff", "model": "claude-opus-5-6"}
