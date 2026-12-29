@@ -35,6 +35,304 @@ functions:
   returns: "int32_t"
   sources:
   - {"for": ["returns"], "kind": "measurement", "fact": "returns: a 32-bit write to eax before the ret (ABI-18); the signedness is a choice", "note": "⚠ No parameters are named, and that is the point. The run reached the function's two calls without touching an argument register, so measured/libSceIme.json carries no arity for it at all. The generated declaration is sceImeClose(), with unspecified arguments, which claims nothing — never sceImeClose(void), which would claim there are none."}
+- function: "sceImeParamInit"
+  returns: "void"
+  doc: "Sets the first values of the parameters for sceImeOpen: the user ID becomes -1 and all other bytes become 0. The function does nothing when param is NULL."
+  params:
+  - {"name": "param", "type": "SceImeParam *", "doc": "Parameters to set, 0x60 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x590", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x590", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x590", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x590", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x590", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x590", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}
+- function: "sceImeUpdate"
+  returns: "int32_t"
+  doc: "Gets the waiting events of the IME and calls the handler for each. The function also does the work of sceImeKeyboardUpdate for the same handler. Call it regularly, for example once for each frame. The handler runs on the calling thread."
+  params:
+  - {"name": "handler", "type": "void *", "doc": "Handler of the open IME, or of an open keyboard: the same address as in the parameters of sceImeOpen or sceImeKeyboardOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0xfc4", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0xfc4", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0xfc4", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0xfb0", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure. When a keyboard is open with this handler, the result is the one of sceImeKeyboardUpdate."
+  errors:
+  - {"code": "0x80bc0002", "text": "No IME and no keyboard is open with this handler. A program made with an SDK version before 1.50 gets 0 when the IME is open with another handler."}
+  - {"code": "0x80bc00ff", "text": "The lock of the mutex of the library failed, or the update of the IME failed. Then the function does not update the keyboards."}
+  - {"code": "0x80bc0004", "text": "There is no connection to the server for the keyboard."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0xfc4", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0xfc4", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0xfc4", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0xfce", "insn": "mov ebx, 0x80bc00ff", "model": "claude-opus-5-6"}
+- function: "sceImeCheckFilterText"
+  returns: "int32_t"
+  doc: "Checks that a text has a terminating zero in its first 0x98 characters."
+  params:
+  - {"name": "text", "type": "uint16_t *", "doc": "Buffer of at least 0x99 characters of 16 bits. The function checks the first 0x98 characters. The correction writes a zero to the character after them.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x4247", "insn": "call wcsnlen_s", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x4247", "insn": "call wcsnlen_s", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x4247", "insn": "call wcsnlen_s", "model": "claude-opus-5-6"}]}
+  - {"name": "correct", "type": "uint8_t", "doc": "1 to end a text without a terminating zero, 0 to only check it.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x4247", "insn": "call wcsnlen_s", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x4247", "insn": "call wcsnlen_s", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x4247", "insn": "call wcsnlen_s", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x4230", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 when the text is good, or after the correction. -2 when there is no terminating zero and correct is 0. -3 when text is NULL."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x4247", "insn": "call wcsnlen_s", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x4247", "insn": "call wcsnlen_s", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x4247", "insn": "call wcsnlen_s", "model": "claude-opus-5-6"}
+- function: "sceImeKeyboardOpen"
+  returns: "int32_t"
+  doc: "Opens the keyboards of a user, so that a handler gets their events. Call sceImeKeyboardUpdate or sceImeUpdate to receive the events, and sceImeKeyboardClose at the end."
+  params:
+  - {"name": "user_id", "type": "int32_t", "doc": "User who owns the keyboard.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x501d", "insn": "call get_sdk_version", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x501d", "insn": "call get_sdk_version", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x501d", "insn": "call get_sdk_version", "model": "claude-opus-5-6"}]}
+  - {"name": "param", "type": "const void *", "doc": "Structure of 0x20 bytes: the option bits at +0, the argument for the handler at +8, and the address of the handler at +0x10. The other bytes must be 0. The library calls the handler with this argument and the address of the event.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x501d", "insn": "call get_sdk_version", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x501d", "insn": "call get_sdk_version", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x501d", "insn": "call get_sdk_version", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x4fd0", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure."
+  errors:
+  - {"code": "0x80bc0001", "text": "A keyboard is already open."}
+  - {"code": "0x80bc0004", "text": "The connection to the server failed."}
+  - {"code": "0x80bc0008", "text": "The server cannot accept the request at this time, or it does not run. When it does not run, this error comes only with option bit 0x10 or in a program made with an SDK version before 2.50. Otherwise the function returns 0 and the keyboard has no connection yet."}
+  - {"code": "0x80bc0010", "text": "The user is not a registered user."}
+  - {"code": "0x80bc0015", "text": "An option bit is not known for the SDK version of the program."}
+  - {"code": "0x80bc0022", "text": "The address of the handler is NULL."}
+  - {"code": "0x80bc0031", "text": "param is NULL."}
+  - {"code": "0x80bc0032", "text": "A reserved byte of param is not 0."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x501d", "insn": "call get_sdk_version", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x501d", "insn": "call get_sdk_version", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x501d", "insn": "call get_sdk_version", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x5246", "insn": "mov ebx, 0x80bc0032", "model": "claude-opus-5-6"}
+- function: "sceImeCheckUpdateTextInfo"
+  returns: "int32_t"
+  doc: "Checks that the caret and the text areas of an edited text are inside the text. The library uses it for the data of its events."
+  params:
+  - {"name": "text_info", "type": "void *", "doc": "Structure of 0x40 bytes to check: the address of the text at +0, the position of the caret at +8, the number of text areas at +0xc, and from +0x10 up to 4 areas of 12 bytes, each with a mode, an index and a length. The function does not check an area with the mode 1.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x3fc9", "insn": "call wcsnlen_s", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x3fc9", "insn": "call wcsnlen_s", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x3fc9", "insn": "call wcsnlen_s", "model": "claude-opus-5-6"}]}
+  - {"name": "correct", "type": "uint8_t", "doc": "1 to correct bad values in the structure, 0 to only check them.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x3fc9", "insn": "call wcsnlen_s", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x3fc9", "insn": "call wcsnlen_s", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x3fc9", "insn": "call wcsnlen_s", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x3f70", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 when the values are good, or after the correction. -3 when a value is bad and correct is 0."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x3fc9", "insn": "call wcsnlen_s", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x3fc9", "insn": "call wcsnlen_s", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x3fc9", "insn": "call wcsnlen_s", "model": "claude-opus-5-6"}
+- function: "sceImeCheckRemoteEventParam"
+  returns: "int32_t"
+  doc: "Checks the information about the edited text in an event with the number 1, like sceImeCheckUpdateTextInfo. The function does not check other events."
+  params:
+  - {"name": "event", "type": "void *", "doc": "Event to check: its number at +0, and the information about the edited text from +8.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x4310", "insn": "cmp dword ptr [rdi], 1", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x4310", "insn": "cmp dword ptr [rdi], 1", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x4310", "insn": "cmp dword ptr [rdi], 1", "model": "claude-opus-5-6"}]}
+  - {"name": "correct", "type": "uint8_t", "doc": "1 to correct bad values in the structure, 0 to only check them.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x4310", "insn": "cmp dword ptr [rdi], 1", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x4310", "insn": "cmp dword ptr [rdi], 1", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x4310", "insn": "cmp dword ptr [rdi], 1", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x4310", "insn": "cmp dword ptr [rdi], 1", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 when the values are good, after the correction, or for another event. -3 when a value is bad and correct is 0."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x4310", "insn": "cmp dword ptr [rdi], 1", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x4310", "insn": "cmp dword ptr [rdi], 1", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x4310", "insn": "cmp dword ptr [rdi], 1", "model": "claude-opus-5-6"}
+- function: "sceImeKeyboardClose"
+  returns: "int32_t"
+  doc: "Closes the keyboards that sceImeKeyboardOpen opened for a user, and ends the connection to the server."
+  params:
+  - {"name": "user_id", "type": "int32_t", "doc": "User who owns the keyboard.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x5b91", "insn": "call finish_event_request", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x5b91", "insn": "call finish_event_request", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x5b91", "insn": "call finish_event_request", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x5b40", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure."
+  errors:
+  - {"code": "0x80bc0002", "text": "No keyboard is open."}
+  - {"code": "0x80bc0010", "text": "No keyboard is open for this user."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x5b91", "insn": "call finish_event_request", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x5b91", "insn": "call finish_event_request", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x5b91", "insn": "call finish_event_request", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x5c60", "insn": "mov eax, 0x80bc0010", "model": "claude-opus-5-6"}
+- function: "sceImeKeyboardUpdate"
+  returns: "int32_t"
+  doc: "Gets the waiting events of the keyboards that are open with this handler, and calls the handler for each. After the loss of the connection to the server, the function tries to connect again. With option bit 0x10 of sceImeKeyboardOpen, or in a program made with an SDK version before 2.50, it does not: the handler gets the event 0x106, and the next call returns 0x80bc0004."
+  params:
+  - {"name": "handler", "type": "void *", "doc": "Handler from the parameters of sceImeKeyboardOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x61ae", "insn": "call get_sdk_version", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x61ae", "insn": "call get_sdk_version", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x61ae", "insn": "call get_sdk_version", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x6100", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure."
+  errors:
+  - {"code": "0x80bc0002", "text": "No keyboard is open with this handler."}
+  - {"code": "0x80bc0004", "text": "There is no connection to the server."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x61ae", "insn": "call get_sdk_version", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x61ae", "insn": "call get_sdk_version", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x61ae", "insn": "call get_sdk_version", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x6761", "insn": "mov ecx, 0x80bc0004", "model": "claude-opus-5-6"}
+- function: "sceImeKeyboardGetInfo"
+  returns: "int32_t"
+  doc: "Gets information about one keyboard."
+  params:
+  - {"name": "resource_id", "type": "uint32_t", "doc": "Resource ID of the keyboard, from sceImeKeyboardGetResourceId.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x60bc", "insn": "call qword ptr [r10+0x58]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x60bc", "insn": "call qword ptr [r10+0x58]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x60bc", "insn": "call qword ptr [r10+0x58]", "model": "claude-opus-5-6"}]}
+  - {"name": "info", "type": "void *", "doc": "Structure of 0x24 bytes that receives the information. The code of the library does not show its fields.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x60bc", "insn": "call qword ptr [r10+0x58]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x60bc", "insn": "call qword ptr [r10+0x58]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x60bc", "insn": "call qword ptr [r10+0x58]", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x5ff0", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure. An error of the server comes back unchanged."
+  errors:
+  - {"code": "0x80bc0002", "text": "No keyboard is open."}
+  - {"code": "0x80bc0004", "text": "There is no connection to the server."}
+  - {"code": "0x80bc0009", "text": "The IME server is suspended."}
+  - {"code": "0x80bc0031", "text": "info is NULL."}
+  - {"code": "0x80bc00ff", "text": "The request to the server failed."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x60bc", "insn": "call qword ptr [r10+0x58]", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x60bc", "insn": "call qword ptr [r10+0x58]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x60bc", "insn": "call qword ptr [r10+0x58]", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x60c2", "insn": "mov eax, 0x80bc00ff", "model": "claude-opus-5-6"}
+- function: "sceImeKeyboardGetResourceId"
+  returns: "int32_t"
+  doc: "Gets the resource IDs of the keyboards of a user. sceImeKeyboardGetInfo needs such an ID."
+  params:
+  - {"name": "user_id", "type": "int32_t", "doc": "User who owns the keyboard.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x5f28", "insn": "call qword ptr [r10+0x58]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x5f28", "insn": "call qword ptr [r10+0x58]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x5f28", "insn": "call qword ptr [r10+0x58]", "model": "claude-opus-5-6"}]}
+  - {"name": "resource_ids", "type": "void *", "doc": "Structure of 0x18 bytes that receives the resource IDs from the server. The code of the library does not show its fields.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x5f28", "insn": "call qword ptr [r10+0x58]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x5f28", "insn": "call qword ptr [r10+0x58]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x5f28", "insn": "call qword ptr [r10+0x58]", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x5e40", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure. An error of the server comes back unchanged."
+  errors:
+  - {"code": "0x80bc0002", "text": "No keyboard is open."}
+  - {"code": "0x80bc0004", "text": "There is no connection to the server."}
+  - {"code": "0x80bc0009", "text": "The IME server is suspended."}
+  - {"code": "0x80bc0010", "text": "No keyboard is open for this user."}
+  - {"code": "0x80bc0031", "text": "resource_ids is NULL."}
+  - {"code": "0x80bc00ff", "text": "The request to the server failed."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x5f28", "insn": "call qword ptr [r10+0x58]", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x5f28", "insn": "call qword ptr [r10+0x58]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x5f28", "insn": "call qword ptr [r10+0x58]", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x5fdb", "insn": "mov eax, 0x80bc00ff", "model": "claude-opus-5-6"}
+- function: "sceImeKeyboardSetMode"
+  returns: "int32_t"
+  doc: "Sets the mode of the keyboards of a user."
+  params:
+  - {"name": "user_id", "type": "int32_t", "doc": "User who owns the keyboard.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x67f0", "insn": "call get_sdk_version", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x67f0", "insn": "call get_sdk_version", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x67f0", "insn": "call get_sdk_version", "model": "claude-opus-5-6"}]}
+  - {"name": "mode", "type": "uint32_t", "doc": "Mode bits. The bits 0x1f are allowed. The bits 0x60 are also allowed when the program was made with SDK version 2.00 or later.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x67f0", "insn": "call get_sdk_version", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x67f0", "insn": "call get_sdk_version", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x67f0", "insn": "call get_sdk_version", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x67c0", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure. An error of the server comes back unchanged."
+  errors:
+  - {"code": "0x80bc0002", "text": "No keyboard is open."}
+  - {"code": "0x80bc0004", "text": "There is no connection to the server."}
+  - {"code": "0x80bc0009", "text": "The IME server is suspended."}
+  - {"code": "0x80bc0010", "text": "No keyboard is open for this user."}
+  - {"code": "0x80bc0024", "text": "mode has a bit that is not allowed."}
+  - {"code": "0x80bc00ff", "text": "The request to the server failed."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x67f0", "insn": "call get_sdk_version", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x67f0", "insn": "call get_sdk_version", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x67f0", "insn": "call get_sdk_version", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x68aa", "insn": "mov eax, 0x80bc00ff", "model": "claude-opus-5-6"}
+- function: "sceImeSetTextGeometry"
+  returns: "int32_t"
+  doc: "Tells the open IME where a part of the text is on the screen."
+  params:
+  - {"name": "mode", "type": "int32_t", "doc": "Which text the rectangle is for: 2 for the text of a conversion that is in progress, 3 for the selected text.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x176b", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x176b", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x176b", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}]}
+  - {"name": "geometry", "type": "const void *", "doc": "Structure of 16 bytes with the rectangle: x and y as float at +0 and +4, then two 32-bit values that the function does not check. x must be from 0 to less than 1920, and y from 0 to less than 1080.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x176b", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x176b", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x176b", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1740", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure. An error of the server comes back unchanged."
+  errors:
+  - {"code": "0x80bc0002", "text": "The IME is not open."}
+  - {"code": "0x80bc0030", "text": "mode is not 2 or 3, or a position is outside the allowed range."}
+  - {"code": "0x80bc0031", "text": "geometry is NULL."}
+  - {"code": "0x80bc00ff", "text": "The lock of the mutex of the library failed."}
+  - {"code": "0x80bc0009", "text": "The IME server is suspended."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x176b", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x176b", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x176b", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1777", "insn": "mov ebx, 0x80bc00ff", "model": "claude-opus-5-6"}
+- function: "sceImeSetText"
+  returns: "int32_t"
+  doc: "Replaces the text in the open IME. The function copies the text, also to the text buffer from sceImeOpen, puts the caret at its end and removes a conversion that is in progress."
+  params:
+  - {"name": "text", "type": "const uint16_t *", "doc": "New text, in 16-bit characters. The function stops at a zero character. A surrogate character is refused. A line break (10 or 13) is refused, unless the IME was opened with option bit 0 and the program was made with SDK version 1.56 or later.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x10ab", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x10ab", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x10ab", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}]}
+  - {"name": "length", "type": "uint32_t", "doc": "Largest number of characters to read from text.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x10ab", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x10ab", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x10ab", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1090", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure. An error of the server comes back unchanged. The text can be replaced also when the function returns such an error or 0x80bc0009."
+  errors:
+  - {"code": "0x80bc0002", "text": "The IME is not open."}
+  - {"code": "0x80bc0006", "text": "The text has a surrogate character or a line break that is not allowed."}
+  - {"code": "0x80bc0030", "text": "length is 0, in a program made with an SDK version before 1.56."}
+  - {"code": "0x80bc0031", "text": "text is NULL."}
+  - {"code": "0x80bc00ff", "text": "The lock of the mutex of the library failed."}
+  - {"code": "0x80bc0009", "text": "The IME server is suspended or gone."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x10ab", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x10ab", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x10ab", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x10b7", "insn": "mov r12d, 0x80bc00ff", "model": "claude-opus-5-6"}
+- function: "sceImeGetPanelPositionAndForm"
+  returns: "int32_t"
+  doc: "Gets the position and the form of the panel of the open IME."
+  params:
+  - {"name": "position_and_form", "type": "void *", "doc": "Structure of 0x1c bytes that receives the information. The form of the panel is a 32-bit value at +0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1b6e", "insn": "call sceImeVshGetPanelPositionAndForm", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1b6e", "insn": "call sceImeVshGetPanelPositionAndForm", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1b6e", "insn": "call sceImeVshGetPanelPositionAndForm", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1b30", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure. An error of the server comes back unchanged."
+  errors:
+  - {"code": "0x80bc0002", "text": "The IME is not open."}
+  - {"code": "0x80bc0009", "text": "The IME server is suspended."}
+  - {"code": "0x80bc0031", "text": "position_and_form is NULL."}
+  - {"code": "0x80bc00ff", "text": "The lock of the mutex of the library failed."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1b6e", "insn": "call sceImeVshGetPanelPositionAndForm", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1b6e", "insn": "call sceImeVshGetPanelPositionAndForm", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1b6e", "insn": "call sceImeVshGetPanelPositionAndForm", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1b4d", "insn": "mov ebx, 0x80bc00ff", "model": "claude-opus-5-6"}
+- function: "sceImeSetCandidateIndex"
+  returns: "int32_t"
+  doc: "Selects one candidate in the candidate list of the open IME. The list of candidates comes from the conversion of the text."
+  params:
+  - {"name": "index", "type": "int32_t", "doc": "Position of the candidate in the list, from 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1c61", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1c61", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1c61", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1c50", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 when the request reached the server. A negative error code on failure. An error of the request comes back unchanged. The function does not report the result that the server gives."
+  errors:
+  - {"code": "0x80bc0002", "text": "The IME is not open."}
+  - {"code": "0x80bc0030", "text": "index is not in the list, or the list is empty."}
+  - {"code": "0x80bc0033", "text": "There is no candidate list at this time."}
+  - {"code": "0x80bc00ff", "text": "The lock of the mutex of the library failed."}
+  - {"code": "0x80bc0009", "text": "The IME server is suspended."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1c61", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1c61", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1c61", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1c6d", "insn": "mov ebx, 0x80bc00ff", "model": "claude-opus-5-6"}
+- function: "sceImeSetCaret"
+  returns: "int32_t"
+  doc: "Sets the caret of the open IME: its place on the screen and its position in the text. When the position in the text changes, the function can call the handler from sceImeOpen before it returns."
+  params:
+  - {"name": "caret", "type": "const void *", "doc": "Structure of 16 bytes with the caret: the x and y position on the screen as float at +0 and +4, the height as 32-bit integer at +8, and the position in the text, in characters, as 32-bit integer at +0xc.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x139f", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x139f", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x139f", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1370", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure."
+  errors:
+  - {"code": "0x80bc0002", "text": "The IME is not open."}
+  - {"code": "0x80bc0009", "text": "The IME server is suspended."}
+  - {"code": "0x80bc0030", "text": "The position in the text is after the end of the text, or caret is NULL in a program made with an SDK version before 1.50."}
+  - {"code": "0x80bc0031", "text": "caret is NULL."}
+  - {"code": "0x80bc00ff", "text": "The lock of the mutex of the library failed."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x139f", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x139f", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x139f", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x13ab", "insn": "mov r14d, 0x80bc00ff", "model": "claude-opus-5-6"}
+- function: "sceImeConfirmCandidate"
+  returns: "int32_t"
+  doc: "Confirms one candidate in the candidate list of the open IME. The list of candidates comes from the conversion of the text."
+  params:
+  - {"name": "index", "type": "int32_t", "doc": "Position of the candidate in the list, from 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1cf1", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1cf1", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1cf1", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1ce0", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 when the request reached the server. A negative error code on failure. An error of the request comes back unchanged. The function does not report the result that the server gives."
+  errors:
+  - {"code": "0x80bc0002", "text": "The IME is not open."}
+  - {"code": "0x80bc0030", "text": "index is not in the list, or the list is empty."}
+  - {"code": "0x80bc0033", "text": "There is no candidate list at this time."}
+  - {"code": "0x80bc00ff", "text": "The lock of the mutex of the library failed."}
+  - {"code": "0x80bc0009", "text": "The IME server is suspended."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1cf1", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1cf1", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1cf1", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1cfd", "insn": "mov ebx, 0x80bc00ff", "model": "claude-opus-5-6"}
+- function: "sceImeDisableController"
+  returns: "int32_t"
+  doc: "Asks the server to stop the use of the controller for the open IME."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1d70", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure."
+  errors:
+  - {"code": "0x80bc0002", "text": "The IME is not open."}
+  - {"code": "0x80bc0009", "text": "The IME server is suspended."}
+  - {"code": "0x80bc0033", "text": "Bit 1 of the value at +0x40 of the extended parameters of sceImeOpen is set, in a program made with SDK version 4.50 or later."}
+  - {"code": "0x80bc00ff", "text": "The lock of the mutex of the library failed, or the server gave an error."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1d7d", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1d7d", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1d7d", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1d89", "insn": "mov ebx, 0x80bc00ff", "model": "claude-opus-5-6"}
 
 structures:
 - structure: "SceImeParam"
