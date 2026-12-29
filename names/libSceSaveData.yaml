@@ -542,3 +542,21 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2c37b", "insn": "call write_memory_slot_request", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2c37b", "insn": "call write_memory_slot_request", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2c37b", "insn": "call write_memory_slot_request", "model": "claude-opus-5-6"}
+- function: "sceSaveDataSyncSaveDataMemory"
+  returns: "int32_t"
+  doc: "Writes the save data memory to the save data."
+  params:
+  - {"name": "sync_param", "type": "const void *", "doc": "Structure of 0x28 bytes: the user id at +0, the number of the slot (0 to 3) at +4, and options (0 or 1) at +8. The other bytes must be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2c6b0", "insn": "call send_request", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2c6b0", "insn": "call send_request", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2c6b0", "insn": "call send_request", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2c650", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure. The function converts the errors of the library and of the server."
+  errors:
+  - {"code": "0x809F0001", "text": "The library is not initialized."}
+  - {"code": "0x809F0000", "text": "An argument is not valid."}
+  - {"code": "0x809F0012", "text": "The save data memory of the user is not prepared. Use sceSaveDataSetupSaveDataMemory first."}
+  - {"code": "0x809F0003", "text": "The save data is mounted."}
+  - {"code": "0x809F000A", "text": "There is not enough free space."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2c6b0", "insn": "call send_request", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2c6b0", "insn": "call send_request", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2c6b0", "insn": "call send_request", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2c6b0", "insn": "call send_request", "model": "claude-opus-5-6"}
