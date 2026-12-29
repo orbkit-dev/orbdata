@@ -650,6 +650,20 @@ functions:
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x28fd", "insn": "mov rax, [r12]", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2881", "insn": "call libusb20_dev_close", "model": "claude-opus-5-6"}
+- function: "sceUsbdInit"
+  returns: "int32_t"
+  doc: "Prepares the library for use. A call when the library is ready already changes nothing and returns 0."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x340", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x8024000B", "text": "There is no memory for the context. Or the function cannot make a mutex or the condition variable."}
+  - {"code": "0x802400FF", "text": "The function cannot set the clock of the condition variable, or cannot make the pipe."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x346", "insn": "call libusb_init", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x346", "insn": "call libusb_init", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x346", "insn": "call libusb_init", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x346", "insn": "call libusb_init", "model": "claude-opus-5-6"}
 
 structures:
 - structure: "SceUsbdControlSetup"
