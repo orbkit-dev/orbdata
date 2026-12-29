@@ -1913,13 +1913,16 @@ functions:
   returns: "int32_t"
   doc: "Writes the application information of the process pid to the buffer info. The buffer must hold 0x48 bytes. The function reads the system control value 1.14.35.pid, which is below the process values of the kernel."
   params:
-  - {"name": "pid", "type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e0aa", "insn": "mov [rbp-0x24], edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e0aa", "insn": "mov [rbp-0x24], edi", "model": "claude-opus-5-6"}]}
-  - {"name": "info", "type": "void *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e072", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e072", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "pid", "type": "int32_t", "doc": "Process id. A process that does not exist gives 0x80020003.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e0aa", "insn": "mov [rbp-0x24], edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e0aa", "insn": "mov [rbp-0x24], edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e0aa", "insn": "mov [rbp-0x24], edi", "model": "claude-opus-5-6"}]}
+  - {"name": "info", "type": "void *", "doc": "Receives the information, 72 bytes. The fields come from console runs. +0x00: the id that the system gave to the application when it started it. +0x10: the title id, nine characters and a zero. The runs do not explain the other bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e072", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e072", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e072", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80020003", "text": "No process has the id pid."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e0d1", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e0b1", "insn": "call sysctl", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e0c1", "insn": "call sceKernelError", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e0c1", "insn": "call sceKernelError", "model": "claude-opus-5-6"}
 - function: "sceKernelSendNotificationRequest"
   returns: "int32_t"
   doc: "Writes size bytes from request to the notification device /dev/notificationN, where N is device. device can be 0 or 1. If blocking is 0, the function writes through a descriptor that was opened with O_NONBLOCK. It tries again when a signal interrupts the write. It does not report how many bytes it wrote."
