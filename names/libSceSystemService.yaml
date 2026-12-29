@@ -166,3 +166,17 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x1009", "insn": "jmp sceMbusAcquireControlWithStateFlag", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x1009", "insn": "jmp sceMbusAcquireControlWithStateFlag", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x1009", "insn": "jmp sceMbusAcquireControlWithStateFlag", "model": "claude-opus-5-6"}
+- function: "sceSystemServiceReceiveEvent"
+  returns: "int32_t"
+  doc: "Takes the next system event of the program. sceSystemServiceGetStatus gives the number of events that wait. The function first looks at the event bits of the program in a fixed order, and then reads a message with data. It clears the bit of the event that it gives."
+  params:
+  - {"name": "event", "type": "void *", "doc": "Receives the event, 0x2004 bytes: the 32-bit type at +0x0 and 0x2000 bytes of data from +0x4. An event from a bit has zeros there. The types of these events are 0x10000000, 0x10000001, 0x10000003, 0x10000005, 0x10000009, 0x1000000A, 0x1000000C, 0x1000000F, 0x10000012, 0x10000013, 0x20000000, 0x20000003, 0x20001000, 0x20002000, 0x20003000, 0x20005000 and 0x30000000; the code does not show what they mean.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0xaa9", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0xaa9", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0xaa9", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0xaa9", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure. An error of sceAppMessagingTryGetEventFlag comes back unchanged."
+  errors:
+  - {"code": "0x80A10004", "text": "No event waits, or the message could not be read or was ignored."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0xe1f", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0xace", "insn": "call sceAppMessagingTryGetEventFlag", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0xe1f", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0xbfa", "insn": "mov ebx, 0x80a10004", "model": "claude-opus-5-6"}
