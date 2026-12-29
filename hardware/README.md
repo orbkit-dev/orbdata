@@ -28,6 +28,7 @@ source; `docs/hardware-schema.md`, "Recording a run". The experiments themselves
 | `2026-09-24-orb91` | ORB-91 @ `5e9cebc` (**stamped**) | stem `g1smoke-ORBS00007-orb91` | the same probes on another build, repeating every extent and the 96-byte floor; its own stamp ties it to its build (ABI-27) |
 | `2026-09-24-orb93a` | ORB-93 @ `17d3958` (**stamped**) | `g1smoke-ORBS00007-orb93-1701-20260924.pkg` | adds `sceKernelGetSystemSwVersion`: it writes [8, 40) whether told 0x28 or 0x40, and does not write back the size field, which is an input; so no size (ABI-27) |
 | `2026-09-24-orb93b` | ORB-93 @ `17d3958` (**stamped**) | stem `g1smoke-ORBS00007-orb93` | the same build relaunched at 18:11; one stamp for both runs, told apart by line range and appId |
+| `2026-12-29-orb79-kernel` | orbsdk `ps4-kernel-structs` @ `55a8dfd` (**stamped**) | `kernel-structs-ORBS00040-2051-20261229.pkg` | what the kernel writes for `sceKernelVirtualQuery` (72 bytes, over ten kinds of address), `sceKernelGetAppInfo` (72) and `sceKernelGetModuleInfo` ([8, 352), only with the size 0x160). `vqdirgpu` is void: a letter of its name is the second fill. No pooled mapping was made. The calls that are wrong on purpose (a process or module that does not exist, an unmapped address, other sizes) are in the klog as context, not as targets |
 
 | run (directory) | harness (ps4-abi) | what it gives |
 |---|---|---|
