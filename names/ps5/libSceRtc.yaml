@@ -692,6 +692,21 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x1ab", "insn": "call sceKernelSettimeofday", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x1ab", "insn": "call sceKernelSettimeofday", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x15f", "insn": "mov eax, 0x80b50003", "model": "claude-opus-5-6"}
+- function: "sceRtcGetCurrentDebugNetworkTick"
+  returns: "int32_t"
+  doc: "Reads the debug network clock of the system as a tick. The function reads the clock 17 with clock_gettime. When that clock is not set, it reads the network clock 16 instead."
+  params:
+  - {"name": "tick", "type": "uint64_t *", "doc": "Receives the tick, a number of microseconds since 0001-01-01 00:00:00.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x7ad", "insn": "mov [rbx], rax", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x7ad", "insn": "mov [rbx], rax", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x7ad", "insn": "mov [rbx], rax", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x6f0", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0, or a negative error code: an SCE_RTC_ERROR code, or the error of clock_gettime as a kernel error code. On an error, tick does not change."
+  errors:
+  - {"code": "SCE_RTC_ERROR_INVALID_POINTER", "text": "tick is NULL."}
+  - {"code": "SCE_RTC_ERROR_NOT_INITIALIZED", "text": "The clock is not set: clock_gettime fails with EIO. The network clock 16 is not set either."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x734", "insn": "call sceKernelError", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x715", "insn": "mov edi, 0x11", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x734", "insn": "call sceKernelError", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x75f", "insn": "cmp dword ptr [rcx], 5", "model": "claude-opus-5-6"}
 
 structures:
 - structure: "SceRtcDateTime"
