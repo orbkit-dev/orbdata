@@ -430,6 +430,34 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11927", "insn": "call rax", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11954", "insn": "xor r13d, r13d", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11961", "insn": "mov r13d, 0x8029001b", "model": "claude-opus-5-6"}
+- function: "sceVideoOutCursorSetPosition"
+  returns: "int32_t"
+  doc: "Sets the position of a cursor of an open port."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of the port from sceVideoOutOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x194e6", "insn": "call get_cursor_port", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x194e6", "insn": "call get_cursor_port", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x194e6", "insn": "call get_cursor_port", "model": "claude-opus-5-6"}]}
+  - {"name": "index", "type": "uint32_t", "doc": "Index of the cursor, 0 or 1.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x194c6", "insn": "cmp esi, 1", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x194c6", "insn": "cmp esi, 1", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x194c6", "insn": "cmp esi, 1", "model": "claude-opus-5-6"}]}
+  - {"name": "position_0", "type": "int32_t", "doc": "First coordinate of the position. The function gives it to the driver and does not check it. The library does not show which axis it is for.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x1951d", "insn": "mov [rbp-0x74], r15d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x1951d", "insn": "mov [rbp-0x74], r15d", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x1951d", "insn": "mov [rbp-0x74], r15d", "model": "claude-opus-5-6"}]}
+  - {"name": "position_1", "type": "int32_t", "doc": "Second coordinate of the position. The function gives it to the driver and does not check it. The library does not show which axis it is for.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x19521", "insn": "mov [rbp-0x70], r14d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x19521", "insn": "mov [rbp-0x70], r14d", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x19521", "insn": "mov [rbp-0x70], r14d", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x194c6", "insn": "cmp esi, 1", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x8029000A", "text": "index is not 0 or 1."}
+  - {"code": "0x8029000B", "text": "handle is not the handle of an open port."}
+  - {"code": "0x8029001B", "text": "The kind of the port has no cursor."}
+  - {"code": "0x81230002", "text": "The driver request fails with EPERM."}
+  - {"code": "0x81230003", "text": "The driver request fails with ESRCH."}
+  - {"code": "0x80290013", "text": "The driver request fails with ENOMEM."}
+  - {"code": "0x80290002", "text": "The driver request fails with EFAULT."}
+  - {"code": "0x80290009", "text": "The driver request fails with EBUSY."}
+  - {"code": "0x80290001", "text": "The driver request fails with EINVAL."}
+  - {"code": "0x81230001", "text": "The driver request fails with ENOTTY."}
+  - {"code": "0x80290017", "text": "The driver request fails with EAGAIN."}
+  - {"code": "0x802900FF", "text": "The driver request fails for another reason."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x19645", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x1950f", "insn": "mov dword ptr [rbp-0x80], 2", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x1949b", "insn": "mov ebx, 0x8029000a", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x1968a", "insn": "mov ebx, 0x802900ff", "model": "claude-opus-5-6"}
 
 structures:
 - structure: "SceVideoOutBufferAttribute"
