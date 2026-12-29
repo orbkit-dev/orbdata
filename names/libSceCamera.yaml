@@ -455,3 +455,21 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x65d8", "insn": "test edi, edi", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6621", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x65d8", "insn": "test edi, edi", "model": "claude-opus-5-6"}
+- function: "sceCameraStart"
+  returns: "int32_t"
+  doc: "Starts the frames of the camera. The function also takes the control of the camera from sceMbus."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of the camera from sceCameraOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6978", "insn": "test edi, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6978", "insn": "test edi, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6978", "insn": "test edi, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "parameter", "type": "const void *", "doc": "The parameters, 0x18 bytes. The 32-bit value at +0x00 is this size. The 32-bit values at +0x04 and +0x08 are the format levels of the two channels, from 0 to 0xF each.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6981", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6981", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6981", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6981", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more on success. A negative SCE error code on failure. An error of the camera driver, of the mutex functions or of sceMbusAcquireControlWithStateFlag comes back unchanged."
+  errors:
+  - {"code": "0x802E0000", "text": "handle is not positive, parameter is NULL or its size is not 0x18."}
+  - {"code": "0x802E0004", "text": "The camera is not open."}
+  - {"code": "0x802E0007", "text": "A format level is above 0xF, or both are 0. The function checks this only for a program with SDK 2.50 or later."}
+  - {"code": "0x802E00FF", "text": "The driver was not ready in 200 tries, or the request to it failed."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x69e4", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6978", "insn": "test edi, edi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x69e4", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6978", "insn": "test edi, edi", "model": "claude-opus-5-6"}
