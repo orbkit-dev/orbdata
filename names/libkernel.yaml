@@ -3134,6 +3134,14 @@ functions:
   - {"for": ["variadic"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1616c", "insn": "test al, al", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x16219", "insn": "call fcntl", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x16229", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
+- function: "sceKernelJitCreateSharedMemory"
+  returns: "int32_t"
+  doc: "Creates shared memory for code that the process generates. The function passes its argument registers to system call 533 unchanged, and itself uses only the fourth. When the fourth argument is not NULL, the function stores the descriptor of the shared memory there, as 32 bits. On failure it does not write the descriptor."
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17d4e", "insn": "cmove eax, ecx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17d3b", "insn": "mov [rbx], ecx", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x17d46", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
 
 constants:
 - set: "clockid_t"
