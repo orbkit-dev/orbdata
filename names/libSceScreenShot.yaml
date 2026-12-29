@@ -129,3 +129,17 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xb1f", "insn": "call request_is_vsh_capture_disabled", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xb1f", "insn": "call request_is_vsh_capture_disabled", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xb30", "insn": "mov ebx, 0x80be0001", "model": "claude-opus-5-6"}
+- function: "sceScreenShotSetParam"
+  returns: "int32_t"
+  doc: "Gives three texts for screenshots to the screenshot service."
+  params:
+  - {"name": "param", "type": "const void *", "doc": "Structure of 0x28 bytes. At +0 is its size, 0x28, in 32 bits. At +8, +0x10 and +0x18 are the addresses of three texts. The first two have at most 255 characters and the third one at most 511 characters. An address can be NULL for an empty text. The 8 bytes at +0x20 must be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x368", "insn": "call request_set_param", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x368", "insn": "call request_set_param", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x368", "insn": "call request_set_param", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x260", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_SCREENSHOT_ERROR_INVALID_ARGUMENT", "text": "param is NULL, its size is not 0x28, the 8 bytes at +0x20 are not 0, or a text is too long."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x368", "insn": "call request_set_param", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x368", "insn": "call request_set_param", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x368", "insn": "call request_set_param", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x278", "insn": "mov ebx, 0x80be0001", "model": "claude-opus-5-6"}
