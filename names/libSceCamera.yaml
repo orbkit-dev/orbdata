@@ -693,3 +693,20 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x52c2", "insn": "mov esi, 0xc0088e08", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x5371", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x52e2", "insn": "mov ebx, 0x802e0010", "model": "claude-opus-5-6"}
+- function: "sceCameraGetDeviceID"
+  returns: "int32_t"
+  doc: "Gets one part of the identification of the camera device from its calibration data."
+  params:
+  - {"name": "kind", "type": "int32_t", "doc": "Which part to get. 1 gives 12 bytes, 2 gives 2 bytes and 3 to 7 give one byte each. With another number the function writes nothing and returns success.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x45f3", "insn": "lea eax, [r15-1]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x45f3", "insn": "lea eax, [r15-1]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x45f3", "insn": "lea eax, [r15-1]", "model": "claude-opus-5-6"}]}
+  - {"name": "value", "type": "void *", "doc": "Receives the part.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x4574", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x4574", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x4574", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x4574", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more on success. A negative SCE error code on failure. An error of the camera driver or of the mutex functions comes back unchanged."
+  errors:
+  - {"code": "0x802E0000", "text": "value is NULL."}
+  - {"code": "0x802E0002", "text": "The camera is not open."}
+  - {"code": "0x802E0010", "text": "The request to the camera driver failed, or the driver has no calibration data. The name of the code says that no camera is connected."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x4648", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x45a3", "insn": "mov esi, 0xc0088e08", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x4648", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x45c3", "insn": "mov ebx, 0x802e0010", "model": "claude-opus-5-6"}
