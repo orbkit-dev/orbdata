@@ -268,3 +268,18 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x2f63", "insn": "call sceShellCoreUtilLaunchByUri", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x2f7f", "insn": "pop rbx", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x2f6a", "insn": "mov eax, 0x80a10001", "model": "claude-opus-5-6"}
+- function: "sceSystemServiceGetPSButtonEvent"
+  returns: "int32_t"
+  doc: "Copies an event of the type 0x20000001 or 0x20000002 from sceSystemServiceReceiveEvent to a smaller structure. The function does not read an event from the system."
+  params:
+  - {"name": "event", "type": "const void *", "doc": "The event from sceSystemServiceReceiveEvent. The function reads the type at +0x0 and 12 bytes of data from +0x4.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x211f", "insn": "mov ecx, [rdi]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x211f", "insn": "mov ecx, [rdi]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x211f", "insn": "mov ecx, [rdi]", "model": "claude-opus-5-6"}]}
+  - {"name": "button_event", "type": "void *", "doc": "Receives 0x10 bytes: the type at +0x0, the 32-bit value from +0xC of event at +0x4, and the 64-bit value from +0x4 of event at +0x8.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x2133", "insn": "mov [rsi], ecx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x2133", "insn": "mov [rsi], ecx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x2133", "insn": "mov [rsi], ecx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x2133", "insn": "mov [rsi], ecx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure."
+  errors:
+  - {"code": "0x80A10003", "text": "event or button_event is NULL, or the type of event is not 0x20000001 or 0x20000002."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x213c", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x2127", "insn": "cmp edx, 1", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x213c", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x2113", "insn": "mov eax, 0x80a10003", "model": "claude-opus-5-6"}
