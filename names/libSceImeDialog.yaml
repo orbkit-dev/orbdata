@@ -117,6 +117,25 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x538e", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x538e", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x292f", "insn": "mov eax, 0x80bc0031", "model": "claude-opus-5-6"}
+- function: "sceImeDialogGetPanelSize"
+  returns: "int32_t"
+  doc: "Gives the size of the panel of a dialog with the given parameters, without a dialog. The width is 370 for the type 4 and 793 for the other types. The height depends on the type, option flag 1 and the SDK version of the program. With option flag 0x4000 the function multiplies the size by 2."
+  params:
+  - {"name": "param", "type": "const void *", "doc": "Parameters of the dialog, as for sceImeDialogInit. The function uses the type, the supported languages and the option flags.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x30e", "insn": "mov eax, 0x80bc0011", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x30e", "insn": "mov eax, 0x80bc0011", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x30e", "insn": "mov eax, 0x80bc0011", "model": "claude-opus-5-6"}]}
+  - {"name": "width", "type": "uint32_t *", "doc": "Receives the width in pixels.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x46f", "insn": "mov dword ptr [r15], 0x319", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x46f", "insn": "mov dword ptr [r15], 0x319", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x46f", "insn": "mov dword ptr [r15], 0x319", "model": "claude-opus-5-6"}]}
+  - {"name": "height", "type": "uint32_t *", "doc": "Receives the height in pixels.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x4c1", "insn": "mov [rbx], ecx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x4c1", "insn": "mov [rbx], ecx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x4c1", "insn": "mov [rbx], ecx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x2d0", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success, or an SCE_IME error code."
+  errors:
+  - {"code": "SCE_IME_ERROR_INVALID_ADDRESS", "text": "param, width or height is NULL."}
+  - {"code": "SCE_IME_ERROR_INVALID_TYPE", "text": "The type of the dialog is more than 4."}
+  - {"code": "SCE_IME_ERROR_INVALID_OPTION", "text": "The option flags contain a flag that is not allowed for the SDK version of the program."}
+  - {"code": "SCE_IME_ERROR_INVALID_SUPPORTED_LANGUAGES", "text": "The supported languages contain a language that is not allowed for the SDK version of the program."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x4c3", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x4c3", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x4c3", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x413", "insn": "mov eax, 0x80bc0012", "model": "claude-opus-5-6"}
 
 constants:
 - set: "SceImeDialogStatus"
