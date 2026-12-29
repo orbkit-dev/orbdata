@@ -1475,3 +1475,19 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x14137", "insn": "call wait_request_events", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x14137", "insn": "call wait_request_events", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x14030", "insn": "mov eax, 0x804311fe", "model": "claude-opus-5-6"}
+- function: "sceHttpAbortWaitRequest"
+  returns: "int32_t"
+  doc: "Ends the waiting of sceHttpWaitRequest on an epoll object in another thread."
+  params:
+  - {"name": "epoll", "type": "void *", "doc": "Epoll object from sceHttpCreateEpoll.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1426a", "insn": "call abort_wait_request", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1426a", "insn": "call abort_wait_request", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1426a", "insn": "call abort_wait_request", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x14150", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure, also an error of the thread functions."
+  errors:
+  - {"code": "0x80431001", "text": "The library is not started."}
+  - {"code": "0x80431076", "text": "The calling thread has less than 0x3FD0 bytes of stack left. Programs for an SDK older than 1.00 do not get this check."}
+  - {"code": "0x804311FE", "text": "epoll is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1426a", "insn": "call abort_wait_request", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1426a", "insn": "call abort_wait_request", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1426a", "insn": "call abort_wait_request", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x141ee", "insn": "mov eax, 0x804311fe", "model": "claude-opus-5-6"}
