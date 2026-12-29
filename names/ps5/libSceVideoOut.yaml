@@ -372,6 +372,25 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x1127e", "insn": "call rax", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11280", "insn": "mov r12d, eax", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x1127e", "insn": "call rax", "model": "claude-opus-5-6"}
+- function: "sceVideoOutSubmitChangeBufferAttribute"
+  returns: "int32_t"
+  doc: "Submits a change of the buffer attribute attribute_index of an open port to the values of attribute. The driver of the port does the work. When the driver succeeds, the library calls the callback that sceVideoOutRazorAddCallback set for the event 3, if there is one."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of the port from sceVideoOutOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x112f8", "insn": "call acquire_port", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x112f8", "insn": "call acquire_port", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x112f8", "insn": "call acquire_port", "model": "claude-opus-5-6"}]}
+  - {"name": "attribute_index", "type": "int32_t", "doc": "Number of the attribute. For the main driver, from 0 to 3.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11318", "insn": "mov esi, r15d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11318", "insn": "mov esi, r15d", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11318", "insn": "mov esi, r15d", "model": "claude-opus-5-6"}]}
+  - {"name": "attribute", "type": "const SceVideoOutBufferAttribute *", "doc": "The attribute. sceVideoOutSetBufferAttribute fills it.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x1131b", "insn": "mov rdx, r14", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x1131b", "insn": "mov rdx, r14", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x1131b", "insn": "mov rdx, r14", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11318", "insn": "mov esi, r15d", "model": "claude-opus-5-6"}]}
+  returns_doc: "The result of the driver: 0 or more on success. A negative SCE error code on failure. The driver can also give errors that the list below does not have."
+  errors:
+  - {"code": "SCE_VIDEO_OUT_ERROR_INVALID_ADDRESS", "text": "attribute is NULL."}
+  - {"code": "SCE_VIDEO_OUT_ERROR_INVALID_HANDLE", "text": "handle is not the handle of an open port."}
+  - {"code": "SCE_VIDEO_OUT_ERROR_PORT_UNSUPPORTED_FUNCTION", "text": "The driver of the port has no function for this."}
+  - {"code": "SCE_VIDEO_OUT_ERROR_INVALID_INDEX", "text": "The main driver gives this: attribute_index is not from 0 to 3."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11320", "insn": "mov r12d, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x1131e", "insn": "call rax", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11320", "insn": "mov r12d, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x1131e", "insn": "call rax", "model": "claude-opus-5-6"}
 
 structures:
 - structure: "SceVideoOutBufferAttribute"
