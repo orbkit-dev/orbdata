@@ -186,16 +186,17 @@ functions:
   returns: "int32_t"
   doc: "Replaces the text in the open IME. The function copies the text, also to the text buffer from sceImeOpen, puts the caret at its end and removes a conversion that is in progress."
   params:
-  - {"name": "text", "type": "const uint16_t *", "doc": "New text, in 16-bit characters. The function stops at a zero character. A surrogate character is refused. A line break (10 or 13) is refused, unless the IME was opened with option bit 0 and the program was made with SDK version 1.56 or later.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0xfe6", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0xfe6", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0xfe6", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}]}
+  - {"name": "text", "type": "const uint16_t *", "doc": "New text, in 16-bit characters. The function stops at a zero character. A surrogate character is refused. A line break (10 or 13) is refused, unless the IME was opened with option bit 0 and the program is a PS5 program or was made with SDK version 1.56 or later.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0xfe6", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0xfe6", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0xfe6", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}]}
   - {"name": "length", "type": "uint32_t", "doc": "Largest number of characters to read from text.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0xfe6", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0xfe6", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0xfe6", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}]}
   arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0xfd0", "insn": "push rbp", "model": "claude-opus-5-6"}]}
-  returns_doc: "0 on success. A negative error code on failure."
+  returns_doc: "0 on success. A negative error code on failure. An error of the server comes back unchanged. The text can be replaced also when the function returns such an error or 0x80bc0009."
   errors:
   - {"code": "0x80bc0002", "text": "The IME is not open."}
   - {"code": "0x80bc0006", "text": "The text has a surrogate character or a line break that is not allowed."}
-  - {"code": "0x80bc0030", "text": "length is 0, in a program made with an SDK version before 1.56."}
+  - {"code": "0x80bc0030", "text": "length is 0, in a PS4 program made with an SDK version before 1.56."}
   - {"code": "0x80bc0031", "text": "text is NULL."}
   - {"code": "0x80bc00ff", "text": "The lock of the mutex of the library failed."}
+  - {"code": "0x80bc0009", "text": "The IME server is suspended or gone."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0xfe6", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0xfe6", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
