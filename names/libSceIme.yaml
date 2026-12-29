@@ -44,6 +44,21 @@ functions:
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x590", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x590", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}
+- function: "sceImeUpdate"
+  returns: "int32_t"
+  doc: "Gets the waiting events of the IME and calls the handler for each. The function also does the work of sceImeKeyboardUpdate for the same handler. Call it regularly, for example once for each frame. The handler runs on the calling thread."
+  params:
+  - {"name": "handler", "type": "void *", "doc": "Handler of the open IME, or of an open keyboard: the same address as in the parameters of sceImeOpen or sceImeKeyboardOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0xfc4", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0xfc4", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0xfc4", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0xfb0", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure. When a keyboard is open with this handler, the result is the one of sceImeKeyboardUpdate."
+  errors:
+  - {"code": "0x80bc0002", "text": "The IME is not open."}
+  - {"code": "0x80bc00ff", "text": "The lock of the mutex of the library failed."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0xfc4", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0xfc4", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0xfc4", "insn": "call scePthreadMutexLock", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0xfce", "insn": "mov ebx, 0x80bc00ff", "model": "claude-opus-5-6"}
 
 structures:
 - structure: "SceImeParam"
