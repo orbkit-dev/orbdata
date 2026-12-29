@@ -77,3 +77,16 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceErrorDialog.sprx", "at": "0x591", "insn": "mov dword ptr [rbx+0x4010], 1", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceErrorDialog.sprx", "at": "0x591", "insn": "mov dword ptr [rbx+0x4010], 1", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceErrorDialog.sprx", "at": "0x586", "insn": "mov r14d, 0x80ed0002", "model": "claude-opus-5-6"}
+- function: "sceErrorDialogTerminate"
+  returns: "int32_t"
+  doc: "Stops the use of the library. The function also disconnects from the dialog service, if there is a connection."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceErrorDialog.sprx", "at": "0x450", "insn": "lea rdi, [0x8060]", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success, or SCE_ERROR_DIALOG_ERROR_NOT_INITIALIZED."
+  errors:
+  - {"code": "SCE_ERROR_DIALOG_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceErrorDialog.sprx", "at": "0x5bf", "insn": "cmp dword ptr [rbx+0x4010], 0", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceErrorDialog.sprx", "at": "0x5fb", "insn": "mov dword ptr [rbx+0x4010], 0", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceErrorDialog.sprx", "at": "0x5fb", "insn": "mov dword ptr [rbx+0x4010], 0", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceErrorDialog.sprx", "at": "0x607", "insn": "mov r14d, 0x80ed0001", "model": "claude-opus-5-6"}
