@@ -171,19 +171,19 @@ functions:
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0x25df", "insn": "mov r13d, 0x80551600", "model": "claude-opus-5-6"}
 - function: "sceNpTrophyAbortHandle"
   returns: "int32_t"
-  doc: "Aborts the request that uses a trophy handle. The function that waits for the request then fails with SCE_NP_TROPHY_ERROR_ABORT."
+  doc: "Aborts the request that uses a trophy handle. A function that waits for the storage lock with this handle fails with SCE_NP_TROPHY_ERROR_ABORT. When the handle has no request in progress, the next request with it fails with that error. For a request in progress, the trophy service decides which error the waiting function gets."
   params:
   - {"name": "handle", "type": "int32_t", "doc": "Handle from sceNpTrophyCreateHandle.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0xfd4", "insn": "mov esi, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0xfd4", "insn": "mov esi, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0xfd4", "insn": "mov esi, edi", "model": "claude-opus-5-6"}]}
   arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0xfd4", "insn": "mov esi, edi", "model": "claude-opus-5-6"}]}
   returns_doc: "0, or a negative error code. An error of the service client comes back unchanged."
   errors:
   - {"code": "SCE_NP_TROPHY_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
-  - {"code": "SCE_NP_TROPHY_ERROR_INVALID_HANDLE", "text": "handle is not a trophy handle, or it has no request to abort."}
+  - {"code": "SCE_NP_TROPHY_ERROR_INVALID_HANDLE", "text": "handle is not a trophy handle, or the service client does not know it."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0xfdf", "insn": "sar ecx, 0x1f", "model": "claude-opus-5-6"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0xfd8", "insn": "call abort_handle", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0xfdf", "insn": "sar ecx, 0x1f", "model": "claude-opus-5-6"}
-  - {"for": ["errors"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0xe163", "insn": "mov eax, 0x80551608", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0xe170", "insn": "mov dword ptr [rcx+0x34], 0x80551607", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceNpTrophy.sprx", "at": "0xe18d", "insn": "mov ecx, 0x80551608", "model": "claude-opus-5-6"}
 - function: "sceNpTrophyGetGameIcon"
   returns: "int32_t"
   doc: "Gets the icon of the game of a context. The function takes the lock of the trophy storage for the user, sends the request and waits for the trophy service."
