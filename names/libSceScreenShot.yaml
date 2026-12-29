@@ -45,3 +45,141 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x6a2", "insn": "call send_image_position", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x669", "insn": "mov r12d, eax", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x515", "insn": "mov r12d, 0x80be000e", "model": "claude-opus-5-6"}
+- function: "sceScreenShotDisable"
+  returns: "int32_t"
+  doc: "Disables screenshots for the application. The function also calls sceSysUtilSendTrcCheckNotificationRequest."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x6e0", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x73f", "insn": "call request_disable", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x73f", "insn": "call request_disable", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x733", "insn": "call sceSysUtilSendTrcCheckNotificationRequest", "model": "claude-opus-5-6"}
+- function: "sceScreenShotEnable"
+  returns: "int32_t"
+  doc: "Enables screenshots for the application again. The function also calls sceSysUtilSendTrcCheckNotificationRequest."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x770", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x7cf", "insn": "call request_enable", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x7cf", "insn": "call request_enable", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x7c3", "insn": "call sceSysUtilSendTrcCheckNotificationRequest", "model": "claude-opus-5-6"}
+- function: "sceScreenShotDisableNotification"
+  returns: "int32_t"
+  doc: "Disables the notification of the screenshot service."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xe10", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xe61", "insn": "call request_disable_notification", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xe61", "insn": "call request_disable_notification", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xe61", "insn": "call request_disable_notification", "model": "claude-opus-5-6"}
+- function: "sceScreenShotEnableNotification"
+  returns: "int32_t"
+  doc: "Enables the notification of the screenshot service."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xe90", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xee1", "insn": "call request_enable_notification", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xee1", "insn": "call request_enable_notification", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xee1", "insn": "call request_enable_notification", "model": "claude-opus-5-6"}
+- function: "sceScreenShotIsDisabled"
+  returns: "int32_t"
+  doc: "Checks if screenshots are disabled for an application."
+  params:
+  - {"name": "app_id", "type": "int32_t", "doc": "Number of the application. The value -1 is not allowed.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x9d1", "insn": "call request_is_disabled", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x9d1", "insn": "call request_is_disabled", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x9d1", "insn": "call request_is_disabled", "model": "claude-opus-5-6"}]}
+  - {"name": "disabled", "type": "int32_t *", "doc": "Receives the answer of the service. By the name of the function, it is not 0 when screenshots are disabled.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x9d1", "insn": "call request_is_disabled", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x9d1", "insn": "call request_is_disabled", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x9d1", "insn": "call request_is_disabled", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x960", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_SCREENSHOT_ERROR_INVALID_ARGUMENT", "text": "app_id is -1, or disabled is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x9d1", "insn": "call request_is_disabled", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x9d1", "insn": "call request_is_disabled", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x9d1", "insn": "call request_is_disabled", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x97b", "insn": "mov ebx, 0x80be0001", "model": "claude-opus-5-6"}
+- function: "sceScreenShotGetAppInfo"
+  returns: "int32_t"
+  doc: "Gets the information that the screenshot service has about an application."
+  params:
+  - {"name": "app_id", "type": "int32_t", "doc": "Number of the application. The value -1 is not allowed.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xa81", "insn": "call request_app_info", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xa81", "insn": "call request_app_info", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xa81", "insn": "call request_app_info", "model": "claude-opus-5-6"}]}
+  - {"name": "info", "type": "void *", "doc": "Receives the information, 0x850 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xa81", "insn": "call request_app_info", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xa81", "insn": "call request_app_info", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xa81", "insn": "call request_app_info", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xa10", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_SCREENSHOT_ERROR_INVALID_ARGUMENT", "text": "app_id is -1, or info is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xa81", "insn": "call request_app_info", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xa81", "insn": "call request_app_info", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xa81", "insn": "call request_app_info", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xa2b", "insn": "mov ebx, 0x80be0001", "model": "claude-opus-5-6"}
+- function: "sceScreenShotIsVshScreenCaptureDisabled"
+  returns: "int32_t"
+  doc: "Checks if the capture of the system screen is disabled."
+  params:
+  - {"name": "disabled", "type": "int32_t *", "doc": "Receives the answer of the service. By the name of the function, it is not 0 when the capture is disabled.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xb1f", "insn": "call request_is_vsh_capture_disabled", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xb1f", "insn": "call request_is_vsh_capture_disabled", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xb1f", "insn": "call request_is_vsh_capture_disabled", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xac0", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_SCREENSHOT_ERROR_INVALID_ARGUMENT", "text": "disabled is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xb1f", "insn": "call request_is_vsh_capture_disabled", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xb1f", "insn": "call request_is_vsh_capture_disabled", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xb1f", "insn": "call request_is_vsh_capture_disabled", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xb30", "insn": "mov ebx, 0x80be0001", "model": "claude-opus-5-6"}
+- function: "sceScreenShotSetParam"
+  returns: "int32_t"
+  doc: "Gives three texts for screenshots to the screenshot service."
+  params:
+  - {"name": "param", "type": "const void *", "doc": "Structure of 0x28 bytes. At +0 is its size, 0x28, in 32 bits. At +8, +0x10 and +0x18 are the addresses of three texts. The first two have at most 255 characters and the third one at most 511 characters. An address can be NULL for an empty text. The 8 bytes at +0x20 must be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x368", "insn": "call request_set_param", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x368", "insn": "call request_set_param", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x368", "insn": "call request_set_param", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x260", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_SCREENSHOT_ERROR_INVALID_ARGUMENT", "text": "param is NULL, its size is not 0x28, the 8 bytes at +0x20 are not 0, or a text is too long."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x368", "insn": "call request_set_param", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x368", "insn": "call request_set_param", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x368", "insn": "call request_set_param", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0x278", "insn": "mov ebx, 0x80be0001", "model": "claude-opus-5-6"}
+- function: "sceScreenShotCapture"
+  returns: "int32_t"
+  doc: "Captures the screen and waits for the end of the capture."
+  params:
+  - {"name": "kind", "type": "uint32_t", "doc": "Kind of the capture, 0 or 1. The library does not show the difference.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xf9f", "insn": "call start_capture", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xf9f", "insn": "call start_capture", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xf9f", "insn": "call start_capture", "model": "claude-opus-5-6"}]}
+  - {"name": "capture_result", "type": "void *", "doc": "Receives the result of the capture, 0x400 bytes. When the capture fails after its start, the bytes are 0. The function does not write them for a wrong argument or without a connection to the service.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xf9f", "insn": "call start_capture", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xf9f", "insn": "call start_capture", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xf9f", "insn": "call start_capture", "model": "claude-opus-5-6"}]}
+  - {"name": "cancel_check", "type": "int32_t (*)(void *)", "doc": "Function that the library calls about every 16 ms while the capture runs. When it returns a value other than 0, the library cancels the capture. It can be NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xf9f", "insn": "call start_capture", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xf9f", "insn": "call start_capture", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xf9f", "insn": "call start_capture", "model": "claude-opus-5-6"}]}
+  - {"name": "cancel_argument", "type": "void *", "doc": "Argument for cancel_check.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xf9f", "insn": "call start_capture", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xf9f", "insn": "call start_capture", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xf9f", "insn": "call start_capture", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xf10", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_SCREENSHOT_ERROR_INVALID_ARGUMENT", "text": "kind is more than 1, or capture_result is NULL."}
+  - {"code": "SCE_SCREENSHOT_ERROR_CAPTURE_CANCELED", "text": "cancel_check returned a value other than 0."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xf9f", "insn": "call start_capture", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xf9f", "insn": "call start_capture", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xf9f", "insn": "call start_capture", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xfef", "insn": "mov ebx, 0x80be000a", "model": "claude-opus-5-6"}
+- function: "sceScreenShotGetDrcParam"
+  returns: "int32_t"
+  doc: "Gets the DRC parameters of an application, two lists of 4-byte entries. The function gets the lists in parts of up to 0x4000 bytes."
+  params:
+  - {"name": "app_id", "type": "int32_t", "doc": "Number of the application. The value -1 is not allowed.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xc32", "insn": "call request_drc_counts", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xc32", "insn": "call request_drc_counts", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xc32", "insn": "call request_drc_counts", "model": "claude-opus-5-6"}]}
+  - {"name": "list1", "type": "void *", "doc": "Receives the first list, 4 bytes for each entry.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xc32", "insn": "call request_drc_counts", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xc32", "insn": "call request_drc_counts", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xc32", "insn": "call request_drc_counts", "model": "claude-opus-5-6"}]}
+  - {"name": "list1_size", "type": "uint64_t", "doc": "Size of list1 in bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xc32", "insn": "call request_drc_counts", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xc32", "insn": "call request_drc_counts", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xc32", "insn": "call request_drc_counts", "model": "claude-opus-5-6"}]}
+  - {"name": "count1", "type": "uint32_t *", "doc": "Receives the number of entries in list1.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xc32", "insn": "call request_drc_counts", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xc32", "insn": "call request_drc_counts", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xc32", "insn": "call request_drc_counts", "model": "claude-opus-5-6"}]}
+  - {"name": "list2", "type": "void *", "doc": "Receives the second list, 4 bytes for each entry.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xc32", "insn": "call request_drc_counts", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xc32", "insn": "call request_drc_counts", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xc32", "insn": "call request_drc_counts", "model": "claude-opus-5-6"}]}
+  - {"name": "list2_size", "type": "uint64_t", "doc": "Size of list2 in bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xc32", "insn": "call request_drc_counts", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xc32", "insn": "call request_drc_counts", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xc32", "insn": "call request_drc_counts", "model": "claude-opus-5-6"}]}
+  - {"name": "count2", "type": "uint32_t *", "doc": "Receives the number of entries in list2.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xc32", "insn": "call request_drc_counts", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xc32", "insn": "call request_drc_counts", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xc32", "insn": "call request_drc_counts", "model": "claude-opus-5-6"}]}
+  arity: {"value": 7, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xb60", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_SCREENSHOT_ERROR_INVALID_ARGUMENT", "text": "app_id is -1, or one of the four addresses is NULL."}
+  - {"code": "SCE_SCREENSHOT_ERROR_NO_MEMORY", "text": "list1_size or list2_size is too small."}
+  - {"code": "SCE_SCREENSHOT_ERROR_INTERNAL", "text": "The service gave a part without data."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xc32", "insn": "call request_drc_counts", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xc32", "insn": "call request_drc_counts", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xc32", "insn": "call request_drc_counts", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceScreenShot.sprx", "at": "0xdbb", "insn": "mov r15d, 0x80be0006", "model": "claude-opus-5-6"}

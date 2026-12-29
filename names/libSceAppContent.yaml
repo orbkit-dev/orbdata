@@ -1,0 +1,574 @@
+# Names and types for libSceAppContent. WRITTEN BY A PERSON. ⚠ It holds no measurements — those are
+# measured/'s, libSceAppContent/ of its platform, and `atlas-cli check` refuses this file the moment it contradicts one.
+schema: "orbatlas-names/1"
+library: "libSceAppContent"
+
+functions:
+- function: "sceAppContentInitialize"
+  returns: "int32_t"
+  doc: "Prepares the library for use. The function checks the two structures and tells the application content server the SDK version of the program."
+  params:
+  - {"name": "init_param", "type": "const void *", "doc": "Structure of 0x20 bytes. All bytes must be 0 for SDK 1.50 or newer.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1f14", "insn": "call ipmi_initialize", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1f14", "insn": "call ipmi_initialize", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1f14", "insn": "call ipmi_initialize", "model": "claude-opus-5-6"}]}
+  - {"name": "boot_param", "type": "void *", "doc": "Structure of 0x28 bytes that receives information about the start. For SDK 1.50 or newer, the bytes 0 to 3 and 8 to 0x27 must be 0 before the call.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1f14", "insn": "call ipmi_initialize", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1f14", "insn": "call ipmi_initialize", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1f14", "insn": "call ipmi_initialize", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1610", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_APP_CONTENT_ERROR_NOT_INITIALIZED", "text": "The start code of the library has not run, or the library is stopped."}
+  - {"code": "SCE_APP_CONTENT_ERROR_PARAMETER", "text": "init_param or boot_param is NULL or has a byte that must be 0 and is not. The function checks this only for SDK 1.50 or newer."}
+  - {"code": "SCE_APP_CONTENT_ERROR_BUSY", "text": "The library is initialized already; the function checks this only for SDK 1.50 or newer. Or the server or the request to it gave SCE_KERNEL_ERROR_EBUSY."}
+  - {"code": "SCE_APP_CONTENT_ERROR_INTERNAL", "text": "The server gave an error that the library does not pass on. For an SDK version below 1.50 the function gives the error of the server unchanged."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1f28", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1f14", "insn": "call ipmi_initialize", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1f28", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1f28", "insn": "call convert_error", "model": "claude-opus-5-6"}
+- function: "sceAppContentAppParamGetInt"
+  returns: "int32_t"
+  doc: "Gets an integer parameter of the application from the application content server."
+  params:
+  - {"name": "param_id", "type": "int32_t", "doc": "Number of the parameter.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x205f", "insn": "call ipmi_app_param_get_int", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x205f", "insn": "call ipmi_app_param_get_int", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x205f", "insn": "call ipmi_app_param_get_int", "model": "claude-opus-5-6"}]}
+  - {"name": "value", "type": "int32_t *", "doc": "Receives the value.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x205f", "insn": "call ipmi_app_param_get_int", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x205f", "insn": "call ipmi_app_param_get_int", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x205f", "insn": "call ipmi_app_param_get_int", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1630", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_APP_CONTENT_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_APP_CONTENT_ERROR_PARAMETER", "text": "value is NULL."}
+  - {"code": "SCE_APP_CONTENT_ERROR_INTERNAL", "text": "The server gave an error that the library does not pass on. For an SDK version below 1.50 the function gives the error of the server unchanged."}
+  - {"code": "SCE_APP_CONTENT_ERROR_BUSY", "text": "The server or the request to it gave SCE_KERNEL_ERROR_EBUSY."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2066", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x205f", "insn": "call ipmi_app_param_get_int", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2066", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2066", "insn": "call convert_error", "model": "claude-opus-5-6"}
+- function: "sceAppContentAppParamGetString"
+  returns: "int32_t"
+  doc: "Gets a string parameter of the application from the application content server."
+  params:
+  - {"name": "param_id", "type": "int32_t", "doc": "Number of the parameter.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2aa8", "insn": "call ipmi_app_param_get_string", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2aa8", "insn": "call ipmi_app_param_get_string", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2aa8", "insn": "call ipmi_app_param_get_string", "model": "claude-opus-5-6"}]}
+  - {"name": "buffer", "type": "char *", "doc": "Receives the string.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2aa8", "insn": "call ipmi_app_param_get_string", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2aa8", "insn": "call ipmi_app_param_get_string", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2aa8", "insn": "call ipmi_app_param_get_string", "model": "claude-opus-5-6"}]}
+  - {"name": "buffer_size", "type": "uint64_t", "doc": "Size of buffer in bytes. For the output size, the function uses the low 32 bits as a signed number.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2aa8", "insn": "call ipmi_app_param_get_string", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2aa8", "insn": "call ipmi_app_param_get_string", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2aa8", "insn": "call ipmi_app_param_get_string", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1810", "insn": "mov rcx, rdx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_APP_CONTENT_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_APP_CONTENT_ERROR_PARAMETER", "text": "buffer is NULL."}
+  - {"code": "SCE_APP_CONTENT_ERROR_INTERNAL", "text": "The server gave an error that the library does not pass on. For an SDK version below 1.50 the function gives the error of the server unchanged."}
+  - {"code": "SCE_APP_CONTENT_ERROR_BUSY", "text": "The server or the request to it gave SCE_KERNEL_ERROR_EBUSY."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2aaf", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2aa8", "insn": "call ipmi_app_param_get_string", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2aaf", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2aaf", "insn": "call convert_error", "model": "claude-opus-5-6"}
+- function: "sceAppContentGetAddcontInfoList"
+  returns: "int32_t"
+  doc: "Gets the list of the additional contents of the application."
+  params:
+  - {"name": "service_label", "type": "uint32_t", "doc": "Number of the service of the additional content.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x20e4", "insn": "call ipmi_get_addcont_info_list", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x20e4", "insn": "call ipmi_get_addcont_info_list", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x20e4", "insn": "call ipmi_get_addcont_info_list", "model": "claude-opus-5-6"}]}
+  - {"name": "list", "type": "void *", "doc": "Receives the entries, 0x18 bytes each. When it is NULL, the function gets only the number of additional contents.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x20e4", "insn": "call ipmi_get_addcont_info_list", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x20e4", "insn": "call ipmi_get_addcont_info_list", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x20e4", "insn": "call ipmi_get_addcont_info_list", "model": "claude-opus-5-6"}]}
+  - {"name": "list_count", "type": "uint32_t", "doc": "Number of entries that list has room for.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x20e4", "insn": "call ipmi_get_addcont_info_list", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x20e4", "insn": "call ipmi_get_addcont_info_list", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x20e4", "insn": "call ipmi_get_addcont_info_list", "model": "claude-opus-5-6"}]}
+  - {"name": "hit_count", "type": "uint32_t *", "doc": "Receives the number of additional contents.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x20e4", "insn": "call ipmi_get_addcont_info_list", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x20e4", "insn": "call ipmi_get_addcont_info_list", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x20e4", "insn": "call ipmi_get_addcont_info_list", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1650", "insn": "mov r8, rcx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_APP_CONTENT_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_APP_CONTENT_ERROR_PARAMETER", "text": "hit_count is NULL."}
+  - {"code": "SCE_APP_CONTENT_ERROR_INTERNAL", "text": "The server gave an error that the library does not pass on. For an SDK version below 1.50 the function gives the error of the server unchanged."}
+  - {"code": "SCE_APP_CONTENT_ERROR_BUSY", "text": "The server or the request to it gave SCE_KERNEL_ERROR_EBUSY."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x20fc", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x20e4", "insn": "call ipmi_get_addcont_info_list", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x20fc", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x20fc", "insn": "call convert_error", "model": "claude-opus-5-6"}
+- function: "sceAppContentGetAddcontInfo"
+  returns: "int32_t"
+  doc: "Gets the entry of one additional content."
+  params:
+  - {"name": "service_label", "type": "uint32_t", "doc": "Number of the service of the additional content.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x21d2", "insn": "call ipmi_get_addcont_info", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x21d2", "insn": "call ipmi_get_addcont_info", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x21d2", "insn": "call ipmi_get_addcont_info", "model": "claude-opus-5-6"}]}
+  - {"name": "entitlement_label", "type": "const void *", "doc": "Label of the additional content, 0x14 bytes: 16 characters and four bytes. For SDK 1.50 or newer, the function refuses the label when one of the bytes 17 to 19 is not 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x21d2", "insn": "call ipmi_get_addcont_info", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x21d2", "insn": "call ipmi_get_addcont_info", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x21d2", "insn": "call ipmi_get_addcont_info", "model": "claude-opus-5-6"}]}
+  - {"name": "info", "type": "void *", "doc": "Receives the entry of the additional content, 0x18 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x21d2", "insn": "call ipmi_get_addcont_info", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x21d2", "insn": "call ipmi_get_addcont_info", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x21d2", "insn": "call ipmi_get_addcont_info", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1670", "insn": "mov rcx, rdx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_APP_CONTENT_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_APP_CONTENT_ERROR_PARAMETER", "text": "entitlement_label or info is NULL, or entitlement_label is not allowed."}
+  - {"code": "SCE_APP_CONTENT_ERROR_INTERNAL", "text": "The server gave an error that the library does not pass on. For an SDK version below 1.50 the function gives the error of the server unchanged."}
+  - {"code": "SCE_APP_CONTENT_ERROR_BUSY", "text": "The server or the request to it gave SCE_KERNEL_ERROR_EBUSY."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x21d9", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x21d2", "insn": "call ipmi_get_addcont_info", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x21d9", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x21d9", "insn": "call convert_error", "model": "claude-opus-5-6"}
+- function: "sceAppContentAddcontMount"
+  returns: "int32_t"
+  doc: "Mounts an additional content."
+  params:
+  - {"name": "service_label", "type": "uint32_t", "doc": "Number of the service of the additional content.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x22d2", "insn": "call ipmi_addcont_mount", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x22d2", "insn": "call ipmi_addcont_mount", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x22d2", "insn": "call ipmi_addcont_mount", "model": "claude-opus-5-6"}]}
+  - {"name": "entitlement_label", "type": "const void *", "doc": "Label of the additional content, 0x14 bytes: 16 characters and four bytes. For SDK 1.50 or newer, the function refuses the label when one of the bytes 17 to 19 is not 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x22d2", "insn": "call ipmi_addcont_mount", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x22d2", "insn": "call ipmi_addcont_mount", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x22d2", "insn": "call ipmi_addcont_mount", "model": "claude-opus-5-6"}]}
+  - {"name": "mount_point", "type": "char *", "doc": "Receives the mount point, 16 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x22d2", "insn": "call ipmi_addcont_mount", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x22d2", "insn": "call ipmi_addcont_mount", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x22d2", "insn": "call ipmi_addcont_mount", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1690", "insn": "mov rcx, rdx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_APP_CONTENT_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_APP_CONTENT_ERROR_PARAMETER", "text": "entitlement_label or mount_point is NULL, or entitlement_label is not allowed."}
+  - {"code": "SCE_APP_CONTENT_ERROR_INTERNAL", "text": "The server gave an error that the library does not pass on. For an SDK version below 1.50 the function gives the error of the server unchanged."}
+  - {"code": "SCE_APP_CONTENT_ERROR_BUSY", "text": "The server or the request to it gave SCE_KERNEL_ERROR_EBUSY."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x22d9", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x22d2", "insn": "call ipmi_addcont_mount", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x22d9", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x22d9", "insn": "call convert_error", "model": "claude-opus-5-6"}
+- function: "sceAppContentAddcontUnmount"
+  returns: "int32_t"
+  doc: "Unmounts an additional content."
+  params:
+  - {"name": "mount_point", "type": "const char *", "doc": "Buffer of 16 bytes that holds the mount point, for example from sceAppContentAddcontMount. The function sends all 16 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2358", "insn": "call ipmi_addcont_unmount", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2358", "insn": "call ipmi_addcont_unmount", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2358", "insn": "call ipmi_addcont_unmount", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x16b0", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_APP_CONTENT_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_APP_CONTENT_ERROR_PARAMETER", "text": "mount_point is NULL."}
+  - {"code": "SCE_APP_CONTENT_ERROR_INTERNAL", "text": "The server gave an error that the library does not pass on. For an SDK version below 1.50 the function gives the error of the server unchanged."}
+  - {"code": "SCE_APP_CONTENT_ERROR_BUSY", "text": "The server or the request to it gave SCE_KERNEL_ERROR_EBUSY."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x235f", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2358", "insn": "call ipmi_addcont_unmount", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x235f", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x235f", "insn": "call convert_error", "model": "claude-opus-5-6"}
+- function: "sceAppContentAddcontEnqueueDownload"
+  returns: "int32_t"
+  doc: "Puts the download of an additional content in the download queue."
+  params:
+  - {"name": "service_label", "type": "uint32_t", "doc": "Number of the service of the additional content.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2434", "insn": "call ipmi_addcont_enqueue_download", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2434", "insn": "call ipmi_addcont_enqueue_download", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2434", "insn": "call ipmi_addcont_enqueue_download", "model": "claude-opus-5-6"}]}
+  - {"name": "entitlement_label", "type": "const void *", "doc": "Label of the additional content, 0x14 bytes: 16 characters and four bytes. For SDK 1.50 or newer, the function refuses the label when one of the bytes 17 to 19 is not 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2434", "insn": "call ipmi_addcont_enqueue_download", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2434", "insn": "call ipmi_addcont_enqueue_download", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2434", "insn": "call ipmi_addcont_enqueue_download", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x16c0", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_APP_CONTENT_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_APP_CONTENT_ERROR_PARAMETER", "text": "entitlement_label is NULL, or entitlement_label is not allowed."}
+  - {"code": "SCE_APP_CONTENT_ERROR_INTERNAL", "text": "The server gave an error that the library does not pass on. For an SDK version below 1.50 the function gives the error of the server unchanged."}
+  - {"code": "SCE_APP_CONTENT_ERROR_BUSY", "text": "The server or the request to it gave SCE_KERNEL_ERROR_EBUSY."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x243b", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2434", "insn": "call ipmi_addcont_enqueue_download", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x243b", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x243b", "insn": "call convert_error", "model": "claude-opus-5-6"}
+- function: "sceAppContentAddcontEnqueueDownloadSp"
+  returns: "int32_t"
+  doc: "Puts the download of an additional content in the download queue. The function sends a different message to the server than sceAppContentAddcontEnqueueDownload, and the library does not show the difference in the result."
+  params:
+  - {"name": "service_label", "type": "uint32_t", "doc": "Number of the service of the additional content.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2514", "insn": "call ipmi_addcont_enqueue_download_sp", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2514", "insn": "call ipmi_addcont_enqueue_download_sp", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2514", "insn": "call ipmi_addcont_enqueue_download_sp", "model": "claude-opus-5-6"}]}
+  - {"name": "entitlement_label", "type": "const void *", "doc": "Label of the additional content, 0x14 bytes: 16 characters and four bytes. For SDK 1.50 or newer, the function refuses the label when one of the bytes 17 to 19 is not 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2514", "insn": "call ipmi_addcont_enqueue_download_sp", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2514", "insn": "call ipmi_addcont_enqueue_download_sp", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2514", "insn": "call ipmi_addcont_enqueue_download_sp", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x16e0", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_APP_CONTENT_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_APP_CONTENT_ERROR_PARAMETER", "text": "entitlement_label is NULL, or entitlement_label is not allowed."}
+  - {"code": "SCE_APP_CONTENT_ERROR_INTERNAL", "text": "The server gave an error that the library does not pass on. For an SDK version below 1.50 the function gives the error of the server unchanged."}
+  - {"code": "SCE_APP_CONTENT_ERROR_BUSY", "text": "The server or the request to it gave SCE_KERNEL_ERROR_EBUSY."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x251b", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2514", "insn": "call ipmi_addcont_enqueue_download_sp", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x251b", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x251b", "insn": "call convert_error", "model": "claude-opus-5-6"}
+- function: "sceAppContentGetEntitlementKey"
+  returns: "int32_t"
+  doc: "Gets the key of an additional content."
+  params:
+  - {"name": "service_label", "type": "uint32_t", "doc": "Number of the service of the additional content.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2602", "insn": "call ipmi_get_entitlement_key", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2602", "insn": "call ipmi_get_entitlement_key", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2602", "insn": "call ipmi_get_entitlement_key", "model": "claude-opus-5-6"}]}
+  - {"name": "entitlement_label", "type": "const void *", "doc": "Label of the additional content, 0x14 bytes: 16 characters and four bytes. For SDK 1.50 or newer, the function refuses the label when one of the bytes 17 to 19 is not 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2602", "insn": "call ipmi_get_entitlement_key", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2602", "insn": "call ipmi_get_entitlement_key", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2602", "insn": "call ipmi_get_entitlement_key", "model": "claude-opus-5-6"}]}
+  - {"name": "key", "type": "void *", "doc": "Receives the key, 0x10 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2602", "insn": "call ipmi_get_entitlement_key", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2602", "insn": "call ipmi_get_entitlement_key", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2602", "insn": "call ipmi_get_entitlement_key", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1700", "insn": "mov rcx, rdx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_APP_CONTENT_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_APP_CONTENT_ERROR_PARAMETER", "text": "entitlement_label or key is NULL, or entitlement_label is not allowed."}
+  - {"code": "SCE_APP_CONTENT_ERROR_INTERNAL", "text": "The server gave an error that the library does not pass on. For an SDK version below 1.50 the function gives the error of the server unchanged."}
+  - {"code": "SCE_APP_CONTENT_ERROR_BUSY", "text": "The server or the request to it gave SCE_KERNEL_ERROR_EBUSY."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2609", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2602", "insn": "call ipmi_get_entitlement_key", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2609", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2609", "insn": "call convert_error", "model": "claude-opus-5-6"}
+- function: "sceAppContentTemporaryDataMount"
+  returns: "int32_t"
+  doc: "Mounts the temporary data of the application. The function does the same as sceAppContentTemporaryDataMount2 with the option 1."
+  params:
+  - {"name": "mount_point", "type": "char *", "doc": "Receives the mount point, 16 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x268f", "insn": "call ipmi_temporary_data_mount2", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x268f", "insn": "call ipmi_temporary_data_mount2", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x268f", "insn": "call ipmi_temporary_data_mount2", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1720", "insn": "mov rdx, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_APP_CONTENT_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_APP_CONTENT_ERROR_PARAMETER", "text": "mount_point is NULL."}
+  - {"code": "SCE_APP_CONTENT_ERROR_INTERNAL", "text": "The server gave an error that the library does not pass on. For an SDK version below 1.50 the function gives the error of the server unchanged."}
+  - {"code": "SCE_APP_CONTENT_ERROR_BUSY", "text": "The server or the request to it gave SCE_KERNEL_ERROR_EBUSY."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2696", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x268f", "insn": "call ipmi_temporary_data_mount2", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2696", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2696", "insn": "call convert_error", "model": "claude-opus-5-6"}
+- function: "sceAppContentTemporaryDataMount2"
+  returns: "int32_t"
+  doc: "Mounts the temporary data of the application."
+  params:
+  - {"name": "option", "type": "uint32_t", "doc": "Option for the mount, which the function gives to the server.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x268f", "insn": "call ipmi_temporary_data_mount2", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x268f", "insn": "call ipmi_temporary_data_mount2", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x268f", "insn": "call ipmi_temporary_data_mount2", "model": "claude-opus-5-6"}]}
+  - {"name": "mount_point", "type": "char *", "doc": "Receives the mount point, 16 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x268f", "insn": "call ipmi_temporary_data_mount2", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x268f", "insn": "call ipmi_temporary_data_mount2", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x268f", "insn": "call ipmi_temporary_data_mount2", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1740", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_APP_CONTENT_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_APP_CONTENT_ERROR_PARAMETER", "text": "mount_point is NULL."}
+  - {"code": "SCE_APP_CONTENT_ERROR_INTERNAL", "text": "The server gave an error that the library does not pass on. For an SDK version below 1.50 the function gives the error of the server unchanged."}
+  - {"code": "SCE_APP_CONTENT_ERROR_BUSY", "text": "The server or the request to it gave SCE_KERNEL_ERROR_EBUSY."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2696", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x268f", "insn": "call ipmi_temporary_data_mount2", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2696", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2696", "insn": "call convert_error", "model": "claude-opus-5-6"}
+- function: "sceAppContentTemporaryDataUnmount"
+  returns: "int32_t"
+  doc: "Unmounts the temporary data of the application."
+  params:
+  - {"name": "mount_point", "type": "const char *", "doc": "Buffer of 16 bytes that holds the mount point, for example from sceAppContentTemporaryDataMount2. The function sends all 16 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2768", "insn": "call ipmi_temporary_data_unmount", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2768", "insn": "call ipmi_temporary_data_unmount", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2768", "insn": "call ipmi_temporary_data_unmount", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1760", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_APP_CONTENT_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_APP_CONTENT_ERROR_PARAMETER", "text": "mount_point is NULL."}
+  - {"code": "SCE_APP_CONTENT_ERROR_INTERNAL", "text": "The server gave an error that the library does not pass on. For an SDK version below 1.50 the function gives the error of the server unchanged."}
+  - {"code": "SCE_APP_CONTENT_ERROR_BUSY", "text": "The server or the request to it gave SCE_KERNEL_ERROR_EBUSY."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x276f", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2768", "insn": "call ipmi_temporary_data_unmount", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x276f", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x276f", "insn": "call convert_error", "model": "claude-opus-5-6"}
+- function: "sceAppContentTemporaryDataFormat"
+  returns: "int32_t"
+  doc: "Formats the temporary data of the application."
+  params:
+  - {"name": "mount_point", "type": "const char *", "doc": "Buffer of 16 bytes that holds the mount point, for example from sceAppContentTemporaryDataMount2. The function sends all 16 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x26f8", "insn": "call ipmi_temporary_data_format", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x26f8", "insn": "call ipmi_temporary_data_format", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x26f8", "insn": "call ipmi_temporary_data_format", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1770", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_APP_CONTENT_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_APP_CONTENT_ERROR_PARAMETER", "text": "mount_point is NULL."}
+  - {"code": "SCE_APP_CONTENT_ERROR_INTERNAL", "text": "The server gave an error that the library does not pass on. For an SDK version below 1.50 the function gives the error of the server unchanged."}
+  - {"code": "SCE_APP_CONTENT_ERROR_BUSY", "text": "The server or the request to it gave SCE_KERNEL_ERROR_EBUSY."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x26ff", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x26f8", "insn": "call ipmi_temporary_data_format", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x26ff", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x26ff", "insn": "call convert_error", "model": "claude-opus-5-6"}
+- function: "sceAppContentDownloadDataFormat"
+  returns: "int32_t"
+  doc: "Formats the download data of the application."
+  params:
+  - {"name": "mount_point", "type": "const char *", "doc": "Buffer of 16 bytes that holds the mount point of the download data. The function sends all 16 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x27d8", "insn": "call ipmi_download_data_format", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x27d8", "insn": "call ipmi_download_data_format", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x27d8", "insn": "call ipmi_download_data_format", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1780", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_APP_CONTENT_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_APP_CONTENT_ERROR_PARAMETER", "text": "mount_point is NULL."}
+  - {"code": "SCE_APP_CONTENT_ERROR_INTERNAL", "text": "The server gave an error that the library does not pass on. For an SDK version below 1.50 the function gives the error of the server unchanged."}
+  - {"code": "SCE_APP_CONTENT_ERROR_BUSY", "text": "The server or the request to it gave SCE_KERNEL_ERROR_EBUSY."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x27df", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x27d8", "insn": "call ipmi_download_data_format", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x27df", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x27df", "insn": "call convert_error", "model": "claude-opus-5-6"}
+- function: "sceAppContentTemporaryDataGetAvailableSpaceKb"
+  returns: "int32_t"
+  doc: "Gets the free space of the temporary data."
+  params:
+  - {"name": "mount_point", "type": "const char *", "doc": "Buffer of 16 bytes that holds the mount point, for example from sceAppContentTemporaryDataMount2. The function sends all 16 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2862", "insn": "call ipmi_get_available_space", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2862", "insn": "call ipmi_get_available_space", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2862", "insn": "call ipmi_get_available_space", "model": "claude-opus-5-6"}]}
+  - {"name": "available_space_kb", "type": "uint64_t *", "doc": "Receives the free space. By the name of the function, the unit is KB.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2862", "insn": "call ipmi_get_available_space", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2862", "insn": "call ipmi_get_available_space", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2862", "insn": "call ipmi_get_available_space", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1790", "insn": "mov rdx, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_APP_CONTENT_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_APP_CONTENT_ERROR_PARAMETER", "text": "mount_point or available_space_kb is NULL."}
+  - {"code": "SCE_APP_CONTENT_ERROR_INTERNAL", "text": "The server gave an error that the library does not pass on. For an SDK version below 1.50 the function gives the error of the server unchanged."}
+  - {"code": "SCE_APP_CONTENT_ERROR_BUSY", "text": "The server or the request to it gave SCE_KERNEL_ERROR_EBUSY."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2869", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2862", "insn": "call ipmi_get_available_space", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2869", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2869", "insn": "call convert_error", "model": "claude-opus-5-6"}
+- function: "sceAppContentDownloadDataGetAvailableSpaceKb"
+  returns: "int32_t"
+  doc: "Gets the free space of the download data."
+  params:
+  - {"name": "mount_point", "type": "const char *", "doc": "Buffer of 16 bytes that holds the mount point of the download data. The function sends all 16 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2862", "insn": "call ipmi_get_available_space", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2862", "insn": "call ipmi_get_available_space", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2862", "insn": "call ipmi_get_available_space", "model": "claude-opus-5-6"}]}
+  - {"name": "available_space_kb", "type": "uint64_t *", "doc": "Receives the free space. By the name of the function, the unit is KB.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2862", "insn": "call ipmi_get_available_space", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2862", "insn": "call ipmi_get_available_space", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2862", "insn": "call ipmi_get_available_space", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x17b0", "insn": "mov rdx, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_APP_CONTENT_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_APP_CONTENT_ERROR_PARAMETER", "text": "mount_point or available_space_kb is NULL."}
+  - {"code": "SCE_APP_CONTENT_ERROR_INTERNAL", "text": "The server gave an error that the library does not pass on. For an SDK version below 1.50 the function gives the error of the server unchanged."}
+  - {"code": "SCE_APP_CONTENT_ERROR_BUSY", "text": "The server or the request to it gave SCE_KERNEL_ERROR_EBUSY."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2869", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2862", "insn": "call ipmi_get_available_space", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2869", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2869", "insn": "call convert_error", "model": "claude-opus-5-6"}
+- function: "sceAppContentAddcontDelete"
+  returns: "int32_t"
+  doc: "Deletes an additional content."
+  params:
+  - {"name": "service_label", "type": "uint32_t", "doc": "Number of the service of the additional content.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2934", "insn": "call ipmi_addcont_delete", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2934", "insn": "call ipmi_addcont_delete", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2934", "insn": "call ipmi_addcont_delete", "model": "claude-opus-5-6"}]}
+  - {"name": "entitlement_label", "type": "const void *", "doc": "Label of the additional content, 0x14 bytes: 16 characters and four bytes. For SDK 3.50 or newer, the function refuses the label when one of the bytes 17 to 19 is not 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2934", "insn": "call ipmi_addcont_delete", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2934", "insn": "call ipmi_addcont_delete", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2934", "insn": "call ipmi_addcont_delete", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x17d0", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_APP_CONTENT_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_APP_CONTENT_ERROR_PARAMETER", "text": "entitlement_label is NULL, or entitlement_label is not allowed."}
+  - {"code": "SCE_APP_CONTENT_ERROR_INTERNAL", "text": "The server gave an error that the library does not pass on. For an SDK version below 1.50 the function gives the error of the server unchanged."}
+  - {"code": "SCE_APP_CONTENT_ERROR_BUSY", "text": "The server or the request to it gave SCE_KERNEL_ERROR_EBUSY."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x293b", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2934", "insn": "call ipmi_addcont_delete", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x293b", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x293b", "insn": "call convert_error", "model": "claude-opus-5-6"}
+- function: "sceAppContentGetRegion"
+  returns: "int32_t"
+  doc: "Gets the region from the application content server."
+  params:
+  - {"name": "region", "type": "uint32_t *", "doc": "Receives the number of the region.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x29a8", "insn": "call ipmi_get_region", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x29a8", "insn": "call ipmi_get_region", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x29a8", "insn": "call ipmi_get_region", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x17f0", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_APP_CONTENT_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_APP_CONTENT_ERROR_PARAMETER", "text": "region is NULL."}
+  - {"code": "SCE_APP_CONTENT_ERROR_INTERNAL", "text": "The server gave an error that the library does not pass on. For an SDK version below 1.50 the function gives the error of the server unchanged."}
+  - {"code": "SCE_APP_CONTENT_ERROR_BUSY", "text": "The server or the request to it gave SCE_KERNEL_ERROR_EBUSY."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x29af", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x29a8", "insn": "call ipmi_get_region", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x29af", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x29af", "insn": "call convert_error", "model": "claude-opus-5-6"}
+- function: "sceAppContentRequestPatchInstall"
+  returns: "int32_t"
+  doc: "Asks the application content server to install a patch."
+  params:
+  - {"name": "text", "type": "const char *", "doc": "String for the server, at most 255 characters. The library does not show its meaning.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2a3d", "insn": "call ipmi_request_patch_install", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2a3d", "insn": "call ipmi_request_patch_install", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2a3d", "insn": "call ipmi_request_patch_install", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1800", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_APP_CONTENT_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_APP_CONTENT_ERROR_PARAMETER", "text": "text is NULL, or text has more than 255 characters."}
+  - {"code": "SCE_APP_CONTENT_ERROR_INTERNAL", "text": "The server gave an error that the library does not pass on. For an SDK version below 1.50 the function gives the error of the server unchanged."}
+  - {"code": "SCE_APP_CONTENT_ERROR_BUSY", "text": "The server or the request to it gave SCE_KERNEL_ERROR_EBUSY."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2a44", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2a3d", "insn": "call ipmi_request_patch_install", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2a44", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2a44", "insn": "call convert_error", "model": "claude-opus-5-6"}
+- function: "sceAppContentSmallSharedDataMount"
+  returns: "int32_t"
+  doc: "Mounts the small shared data."
+  params:
+  - {"name": "option", "type": "uint32_t", "doc": "Option for the mount, which the function gives to the server.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2b39", "insn": "call ipmi_small_shared_data_mount", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2b39", "insn": "call ipmi_small_shared_data_mount", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2b39", "insn": "call ipmi_small_shared_data_mount", "model": "claude-opus-5-6"}]}
+  - {"name": "data", "type": "const void *", "doc": "Data of 0x20 bytes for the server. The library does not show its meaning.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2b39", "insn": "call ipmi_small_shared_data_mount", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2b39", "insn": "call ipmi_small_shared_data_mount", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2b39", "insn": "call ipmi_small_shared_data_mount", "model": "claude-opus-5-6"}]}
+  - {"name": "value", "type": "uint64_t", "doc": "Number that the function sends together with option. The library does not show its meaning.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2b39", "insn": "call ipmi_small_shared_data_mount", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2b39", "insn": "call ipmi_small_shared_data_mount", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2b39", "insn": "call ipmi_small_shared_data_mount", "model": "claude-opus-5-6"}]}
+  - {"name": "mount_point", "type": "char *", "doc": "Receives the mount point, 16 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2b39", "insn": "call ipmi_small_shared_data_mount", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2b39", "insn": "call ipmi_small_shared_data_mount", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2b39", "insn": "call ipmi_small_shared_data_mount", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1830", "insn": "mov r8, rcx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_APP_CONTENT_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_APP_CONTENT_ERROR_PARAMETER", "text": "data or mount_point is NULL."}
+  - {"code": "SCE_APP_CONTENT_ERROR_INTERNAL", "text": "The server gave an error that the library does not pass on. For an SDK version below 1.50 the function gives the error of the server unchanged."}
+  - {"code": "SCE_APP_CONTENT_ERROR_BUSY", "text": "The server or the request to it gave SCE_KERNEL_ERROR_EBUSY."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2b40", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2b39", "insn": "call ipmi_small_shared_data_mount", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2b40", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2b40", "insn": "call convert_error", "model": "claude-opus-5-6"}
+- function: "sceAppContentSmallSharedDataUnmount"
+  returns: "int32_t"
+  doc: "Unmounts the small shared data."
+  params:
+  - {"name": "mount_point", "type": "const char *", "doc": "Buffer of 16 bytes that holds the mount point, for example from sceAppContentSmallSharedDataMount. The function sends all 16 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2ba8", "insn": "call ipmi_small_shared_data_unmount", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2ba8", "insn": "call ipmi_small_shared_data_unmount", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2ba8", "insn": "call ipmi_small_shared_data_unmount", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1850", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_APP_CONTENT_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_APP_CONTENT_ERROR_PARAMETER", "text": "mount_point is NULL."}
+  - {"code": "SCE_APP_CONTENT_ERROR_INTERNAL", "text": "The server gave an error that the library does not pass on. For an SDK version below 1.50 the function gives the error of the server unchanged."}
+  - {"code": "SCE_APP_CONTENT_ERROR_BUSY", "text": "The server or the request to it gave SCE_KERNEL_ERROR_EBUSY."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2baf", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2ba8", "insn": "call ipmi_small_shared_data_unmount", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2baf", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2baf", "insn": "call convert_error", "model": "claude-opus-5-6"}
+- function: "sceAppContentSmallSharedDataFormat"
+  returns: "int32_t"
+  doc: "Formats the small shared data."
+  params:
+  - {"name": "mount_point", "type": "const char *", "doc": "Buffer of 16 bytes that holds the mount point, for example from sceAppContentSmallSharedDataMount. The function sends all 16 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2c18", "insn": "call ipmi_small_shared_data_format", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2c18", "insn": "call ipmi_small_shared_data_format", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2c18", "insn": "call ipmi_small_shared_data_format", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1860", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_APP_CONTENT_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_APP_CONTENT_ERROR_PARAMETER", "text": "mount_point is NULL."}
+  - {"code": "SCE_APP_CONTENT_ERROR_INTERNAL", "text": "The server gave an error that the library does not pass on. For an SDK version below 1.50 the function gives the error of the server unchanged."}
+  - {"code": "SCE_APP_CONTENT_ERROR_BUSY", "text": "The server or the request to it gave SCE_KERNEL_ERROR_EBUSY."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2c1f", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2c18", "insn": "call ipmi_small_shared_data_format", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2c1f", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2c1f", "insn": "call convert_error", "model": "claude-opus-5-6"}
+- function: "sceAppContentSmallSharedDataGetAvailableSpaceKb"
+  returns: "int32_t"
+  doc: "Gets the free space of the small shared data."
+  params:
+  - {"name": "mount_point", "type": "const char *", "doc": "Buffer of 16 bytes that holds the mount point, for example from sceAppContentSmallSharedDataMount. The function sends all 16 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2862", "insn": "call ipmi_get_available_space", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2862", "insn": "call ipmi_get_available_space", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2862", "insn": "call ipmi_get_available_space", "model": "claude-opus-5-6"}]}
+  - {"name": "available_space_kb", "type": "uint64_t *", "doc": "Receives the free space. By the name of the function, the unit is KB.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2862", "insn": "call ipmi_get_available_space", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2862", "insn": "call ipmi_get_available_space", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2862", "insn": "call ipmi_get_available_space", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1870", "insn": "mov rdx, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_APP_CONTENT_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_APP_CONTENT_ERROR_PARAMETER", "text": "mount_point or available_space_kb is NULL."}
+  - {"code": "SCE_APP_CONTENT_ERROR_INTERNAL", "text": "The server gave an error that the library does not pass on. For an SDK version below 1.50 the function gives the error of the server unchanged."}
+  - {"code": "SCE_APP_CONTENT_ERROR_BUSY", "text": "The server or the request to it gave SCE_KERNEL_ERROR_EBUSY."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2869", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2862", "insn": "call ipmi_get_available_space", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2869", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x2869", "insn": "call convert_error", "model": "claude-opus-5-6"}
+- function: "sceAppContentAddcontShrink"
+  returns: "int32_t"
+  doc: "Shrinks an additional content."
+  params:
+  - {"name": "service_label", "type": "uint32_t", "doc": "Number of the service of the additional content.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x30b4", "insn": "call ipmi_addcont_shrink", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x30b4", "insn": "call ipmi_addcont_shrink", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x30b4", "insn": "call ipmi_addcont_shrink", "model": "claude-opus-5-6"}]}
+  - {"name": "entitlement_label", "type": "const void *", "doc": "Label of the additional content, 0x14 bytes: 16 characters and four bytes. For SDK 3.50 or newer, the function refuses the label when one of the bytes 17 to 19 is not 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x30b4", "insn": "call ipmi_addcont_shrink", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x30b4", "insn": "call ipmi_addcont_shrink", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x30b4", "insn": "call ipmi_addcont_shrink", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1910", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_APP_CONTENT_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_APP_CONTENT_ERROR_PARAMETER", "text": "entitlement_label is NULL, or entitlement_label is not allowed."}
+  - {"code": "SCE_APP_CONTENT_ERROR_INTERNAL", "text": "The server gave an error that the library does not pass on. For an SDK version below 1.50 the function gives the error of the server unchanged."}
+  - {"code": "SCE_APP_CONTENT_ERROR_BUSY", "text": "The server or the request to it gave SCE_KERNEL_ERROR_EBUSY."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x30bb", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x30b4", "insn": "call ipmi_addcont_shrink", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x30bb", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x30bb", "insn": "call convert_error", "model": "claude-opus-5-6"}
+- function: "sceAppContentGetAddcontDownloadProgress"
+  returns: "int32_t"
+  doc: "Gets the progress of the download of an additional content."
+  params:
+  - {"name": "service_label", "type": "uint32_t", "doc": "Number of the service of the additional content.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x31a2", "insn": "call ipmi_get_addcont_download_progress", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x31a2", "insn": "call ipmi_get_addcont_download_progress", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x31a2", "insn": "call ipmi_get_addcont_download_progress", "model": "claude-opus-5-6"}]}
+  - {"name": "entitlement_label", "type": "const void *", "doc": "Label of the additional content, 0x14 bytes: 16 characters and four bytes. For SDK 3.50 or newer, the function refuses the label when one of the bytes 17 to 19 is not 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x31a2", "insn": "call ipmi_get_addcont_download_progress", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x31a2", "insn": "call ipmi_get_addcont_download_progress", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x31a2", "insn": "call ipmi_get_addcont_download_progress", "model": "claude-opus-5-6"}]}
+  - {"name": "progress", "type": "void *", "doc": "Receives the progress, 0x10 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x31a2", "insn": "call ipmi_get_addcont_download_progress", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x31a2", "insn": "call ipmi_get_addcont_download_progress", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x31a2", "insn": "call ipmi_get_addcont_download_progress", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1930", "insn": "mov rcx, rdx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_APP_CONTENT_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_APP_CONTENT_ERROR_PARAMETER", "text": "entitlement_label or progress is NULL, or entitlement_label is not allowed."}
+  - {"code": "SCE_APP_CONTENT_ERROR_INTERNAL", "text": "The server gave an error that the library does not pass on. For an SDK version below 1.50 the function gives the error of the server unchanged."}
+  - {"code": "SCE_APP_CONTENT_ERROR_BUSY", "text": "The server or the request to it gave SCE_KERNEL_ERROR_EBUSY."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x31a9", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x31a2", "insn": "call ipmi_get_addcont_download_progress", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x31a9", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x31a9", "insn": "call convert_error", "model": "claude-opus-5-6"}
+- function: "sceAppContentGetPlayableStatus"
+  returns: "int32_t"
+  doc: "Gets the status that tells if an additional content can be used."
+  params:
+  - {"name": "service_label", "type": "uint32_t", "doc": "Number of the service of the additional content.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x3572", "insn": "call ipmi_get_playable_status", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x3572", "insn": "call ipmi_get_playable_status", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x3572", "insn": "call ipmi_get_playable_status", "model": "claude-opus-5-6"}]}
+  - {"name": "entitlement_label", "type": "const void *", "doc": "Label of the additional content, 0x14 bytes: 16 characters and four bytes. For SDK 3.50 or newer, the function refuses the label when one of the bytes 17 to 19 is not 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x3572", "insn": "call ipmi_get_playable_status", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x3572", "insn": "call ipmi_get_playable_status", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x3572", "insn": "call ipmi_get_playable_status", "model": "claude-opus-5-6"}]}
+  - {"name": "status", "type": "uint32_t *", "doc": "Receives the status.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x3572", "insn": "call ipmi_get_playable_status", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x3572", "insn": "call ipmi_get_playable_status", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x3572", "insn": "call ipmi_get_playable_status", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x19c0", "insn": "mov rcx, rdx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_APP_CONTENT_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_APP_CONTENT_ERROR_PARAMETER", "text": "entitlement_label or status is NULL, or entitlement_label is not allowed."}
+  - {"code": "SCE_APP_CONTENT_ERROR_INTERNAL", "text": "The server gave an error that the library does not pass on. For an SDK version below 1.50 the function gives the error of the server unchanged."}
+  - {"code": "SCE_APP_CONTENT_ERROR_BUSY", "text": "The server or the request to it gave SCE_KERNEL_ERROR_EBUSY."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x3579", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x3572", "insn": "call ipmi_get_playable_status", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x3579", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x3579", "insn": "call convert_error", "model": "claude-opus-5-6"}
+- function: "sceAppContentGetGameTrialsFlag"
+  returns: "int32_t"
+  doc: "Gets the game trials flag from the application content server."
+  params:
+  - {"name": "flag", "type": "uint32_t *", "doc": "Receives the flag.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x35f8", "insn": "call ipmi_get_game_trials_flag", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x35f8", "insn": "call ipmi_get_game_trials_flag", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x35f8", "insn": "call ipmi_get_game_trials_flag", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x19e0", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_APP_CONTENT_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_APP_CONTENT_ERROR_PARAMETER", "text": "flag is NULL."}
+  - {"code": "SCE_APP_CONTENT_ERROR_INTERNAL", "text": "The server gave an error that the library does not pass on. For an SDK version below 1.50 the function gives the error of the server unchanged."}
+  - {"code": "SCE_APP_CONTENT_ERROR_BUSY", "text": "The server or the request to it gave SCE_KERNEL_ERROR_EBUSY."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x35ff", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x35f8", "insn": "call ipmi_get_game_trials_flag", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x35ff", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x35ff", "insn": "call convert_error", "model": "claude-opus-5-6"}
+- function: "sceAppContentDownload0Shrink"
+  returns: "int32_t"
+  doc: "Shrinks the download data 0."
+  params:
+  - {"name": "size", "type": "uint64_t", "doc": "The size that the function gives to the server. The library does not show its unit.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x32fe", "insn": "call ipmi_download0_shrink", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x32fe", "insn": "call ipmi_download0_shrink", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x32fe", "insn": "call ipmi_download0_shrink", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1970", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_APP_CONTENT_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_APP_CONTENT_ERROR_INTERNAL", "text": "The server gave an error that the library does not pass on. For an SDK version below 1.50 the function gives the error of the server unchanged."}
+  - {"code": "SCE_APP_CONTENT_ERROR_BUSY", "text": "The server or the request to it gave SCE_KERNEL_ERROR_EBUSY."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x3305", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x32fe", "insn": "call ipmi_download0_shrink", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x3305", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x3305", "insn": "call convert_error", "model": "claude-opus-5-6"}
+- function: "sceAppContentDownload0Expand"
+  returns: "int32_t"
+  doc: "Expands the download data 0."
+  params:
+  - {"name": "size", "type": "uint64_t", "doc": "The size that the function gives to the server. The library does not show its unit.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x335e", "insn": "call ipmi_download0_expand", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x335e", "insn": "call ipmi_download0_expand", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x335e", "insn": "call ipmi_download0_expand", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1980", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_APP_CONTENT_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_APP_CONTENT_ERROR_INTERNAL", "text": "The server gave an error that the library does not pass on. For an SDK version below 1.50 the function gives the error of the server unchanged."}
+  - {"code": "SCE_APP_CONTENT_ERROR_BUSY", "text": "The server or the request to it gave SCE_KERNEL_ERROR_EBUSY."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x3365", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x335e", "insn": "call ipmi_download0_expand", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x3365", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x3365", "insn": "call convert_error", "model": "claude-opus-5-6"}
+- function: "sceAppContentDownload1Shrink"
+  returns: "int32_t"
+  doc: "Shrinks the download data 1."
+  params:
+  - {"name": "size", "type": "uint64_t", "doc": "The size that the function gives to the server. The library does not show its unit.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x33be", "insn": "call ipmi_download1_shrink", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x33be", "insn": "call ipmi_download1_shrink", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x33be", "insn": "call ipmi_download1_shrink", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x1990", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_APP_CONTENT_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_APP_CONTENT_ERROR_INTERNAL", "text": "The server gave an error that the library does not pass on. For an SDK version below 1.50 the function gives the error of the server unchanged."}
+  - {"code": "SCE_APP_CONTENT_ERROR_BUSY", "text": "The server or the request to it gave SCE_KERNEL_ERROR_EBUSY."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x33c5", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x33be", "insn": "call ipmi_download1_shrink", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x33c5", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x33c5", "insn": "call convert_error", "model": "claude-opus-5-6"}
+- function: "sceAppContentDownload1Expand"
+  returns: "int32_t"
+  doc: "Expands the download data 1."
+  params:
+  - {"name": "size", "type": "uint64_t", "doc": "The size that the function gives to the server. The library does not show its unit.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x341e", "insn": "call ipmi_download1_expand", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x341e", "insn": "call ipmi_download1_expand", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x341e", "insn": "call ipmi_download1_expand", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x19a0", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "SCE_APP_CONTENT_ERROR_NOT_INITIALIZED", "text": "The library is not initialized."}
+  - {"code": "SCE_APP_CONTENT_ERROR_INTERNAL", "text": "The server gave an error that the library does not pass on. For an SDK version below 1.50 the function gives the error of the server unchanged."}
+  - {"code": "SCE_APP_CONTENT_ERROR_BUSY", "text": "The server or the request to it gave SCE_KERNEL_ERROR_EBUSY."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x3425", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x341e", "insn": "call ipmi_download1_expand", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x3425", "insn": "call convert_error", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAppContent.sprx", "at": "0x3425", "insn": "call convert_error", "model": "claude-opus-5-6"}
