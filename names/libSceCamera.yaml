@@ -506,3 +506,19 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x68f8", "insn": "test edi, edi", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x695f", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x68f8", "insn": "test edi, edi", "model": "claude-opus-5-6"}
+- function: "sceCameraGetDeviceConfig"
+  returns: "int32_t"
+  doc: "Gets the configuration of the camera device from the memory that the library shares with the camera driver."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of the camera from sceCameraOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x8198", "insn": "test edi, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x8198", "insn": "test edi, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x8198", "insn": "test edi, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "config", "type": "void *", "doc": "Receives the configuration, 0x68 bytes. The 32-bit value at +0x00 is this size; the caller sets it.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x81a1", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x81a1", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x81a1", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x81a1", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x802E0000", "text": "handle is not positive, config is NULL or its size is not 0x68."}
+  - {"code": "0x802E0004", "text": "The camera is not open."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x81ff", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x8198", "insn": "test edi, edi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x81ff", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x8198", "insn": "test edi, edi", "model": "claude-opus-5-6"}
