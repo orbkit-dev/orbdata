@@ -734,3 +734,22 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0xc20", "insn": "call get_interface_scope_id", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0xc20", "insn": "call get_interface_scope_id", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0xc46", "insn": "mov ebx, 0x804101c8", "model": "claude-opus-5-6"}
+- function: "sceNetControl"
+  returns: "int32_t"
+  doc: "Sends a control command for a network interface to the kernel."
+  params:
+  - {"name": "interface", "type": "int32_t", "doc": "Number of the interface, as for sceNetGetIfName, or -1 to use scope_id.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0xdc1", "insn": "call net_control", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0xdc1", "insn": "call net_control", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0xdc1", "insn": "call net_control", "model": "claude-opus-5-6"}]}
+  - {"name": "scope_id", "type": "int32_t", "doc": "Scope id of the interface, 0 or more, when interface is -1. It must be 0 for another value of interface.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0xdc1", "insn": "call net_control", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0xdc1", "insn": "call net_control", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0xdc1", "insn": "call net_control", "model": "claude-opus-5-6"}]}
+  - {"name": "command", "type": "uint32_t", "doc": "Number of the command.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0xdc1", "insn": "call net_control", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0xdc1", "insn": "call net_control", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0xdc1", "insn": "call net_control", "model": "claude-opus-5-6"}]}
+  - {"name": "data", "type": "void *", "doc": "Data of the command. Its form depends on the command.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0xdc1", "insn": "call net_control", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0xdc1", "insn": "call net_control", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0xdc1", "insn": "call net_control", "model": "claude-opus-5-6"}]}
+  - {"name": "data_size", "type": "uint32_t", "doc": "Size of data in bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0xdc1", "insn": "call net_control", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0xdc1", "insn": "call net_control", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0xdc1", "insn": "call net_control", "model": "claude-opus-5-6"}]}
+  arity: {"value": 5, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0xd70", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more on success. A negative error code on failure. The function also stores the error number for sceNetErrnoLoc."
+  errors:
+  - {"code": "0x804101C8", "text": "The library is not initialized."}
+  - {"code": "0x80410116", "text": "scope_id is negative while interface is -1, or not 0 for another interface. The kernel can also give this error."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0xdc1", "insn": "call net_control", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0xdc1", "insn": "call net_control", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0xdc1", "insn": "call net_control", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0xd93", "insn": "mov r13d, 0x80410116", "model": "claude-opus-5-6"}
