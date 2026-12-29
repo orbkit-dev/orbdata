@@ -482,6 +482,23 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbb00", "insn": "call qword ptr [rax+0x88]", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbb0d", "insn": "mov r14d, eax", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbb68", "insn": "mov eax, 0x8029001b", "model": "claude-opus-5-6"}
+- function: "sceVideoOutGetBufferLabelAddress"
+  returns: "int32_t"
+  doc: "Gets the address of the labels of the display buffers of an open port."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle of the port from sceVideoOutOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbb8f", "insn": "call acquire_port", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbb8f", "insn": "call acquire_port", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbb8f", "insn": "call acquire_port", "model": "claude-opus-5-6"}]}
+  - {"name": "labels", "type": "void **", "doc": "Receives the address of the labels.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbbab", "insn": "mov [r14], rax", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbbab", "insn": "mov [r14], rax", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbbab", "insn": "mov [r14], rax", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbb87", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "16 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80290002", "text": "labels is NULL."}
+  - {"code": "0x8029000B", "text": "handle is not the handle of an open port."}
+  - {"code": "0x802900FF", "text": "The port has no memory for the labels."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbbd4", "insn": "mov eax, 0x10", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbba5", "insn": "add rax, 0xa0", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbbd4", "insn": "mov eax, 0x10", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0xbc0f", "insn": "mov eax, 0x802900ff", "model": "claude-opus-5-6"}
 
 structures:
 - structure: "SceVideoOutBufferAttribute"
