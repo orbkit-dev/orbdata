@@ -431,15 +431,15 @@ functions:
   - {"name": "index", "type": "int32_t", "doc": "Index of the camera. It must be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x64c0", "insn": "mov eax, edx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x64c0", "insn": "mov eax, edx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x64c0", "insn": "mov eax, edx", "model": "claude-opus-5-6"}]}
   - {"name": "option", "type": "void *", "doc": "The function gives this value to the camera driver and does not read it.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x64dc", "insn": "call printf", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x64dc", "insn": "call printf", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x64dc", "insn": "call printf", "model": "claude-opus-5-6"}]}
   arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x64dc", "insn": "call printf", "model": "claude-opus-5-6"}]}
-  returns_doc: "Handle of the camera on success. A negative SCE error code on failure. An error of the camera driver, of the mutex functions or of sceMbusAddHandleByUserId comes back unchanged."
+  returns_doc: "Handle of the camera on success. A negative SCE error code on failure. An error of the camera driver, of the mutex functions, of scePthreadOnce, of sceKernelSetVirtualRangeName or of sceMbusAddHandleByUserId comes back unchanged. On the first open, the result is -1 when the first request to the driver fails."
   errors:
   - {"code": "0x802E0000", "text": "user_id is not 0xFF, or type or index is not 0."}
-  - {"code": "0x802E00FF", "text": "The memory of the frames could not be mapped, or the request to the camera driver failed."}
+  - {"code": "0x802E00FF", "text": "The memory of the frames could not be mapped, or the request that opens the camera failed."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6537", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x64b6", "insn": "cmp edi, 0xff", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6537", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
-  - {"for": ["errors"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x64b6", "insn": "cmp edi, 0xff", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0xc5e", "insn": "mov r14d, 0x802e00ff", "model": "claude-opus-5-6"}
 - function: "sceCameraClose"
   returns: "int32_t"
   doc: "Closes the camera. The last close unmaps the memory of the frames."
