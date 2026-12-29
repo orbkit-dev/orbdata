@@ -301,6 +301,22 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2057", "insn": "test dil, 3", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x205b", "insn": "sete al", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x205f", "insn": "mov eax, 0x80b50008", "model": "claude-opus-5-6"}
+- function: "sceRtcGetDaysInMonth"
+  returns: "int32_t"
+  doc: "Returns the number of days in a month. The function uses the Gregorian calendar, so February has 29 days in a leap year."
+  params:
+  - {"name": "year", "type": "int32_t", "doc": "The year, 1 or more.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2070", "insn": "test edi, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2070", "insn": "test edi, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2070", "insn": "test edi, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "month", "type": "int32_t", "doc": "The month, 1 to 12.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2074", "insn": "lea ecx, [rsi-0xd]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2074", "insn": "lea ecx, [rsi-0xd]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2074", "insn": "lea ecx, [rsi-0xd]", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2070", "insn": "test edi, edi", "model": "claude-opus-5-6"}]}
+  returns_doc: "The number of days, 28 to 31, or an SCE_RTC_ERROR code."
+  errors:
+  - {"code": "SCE_RTC_ERROR_INVALID_YEAR", "text": "year is 0 or negative."}
+  - {"code": "SCE_RTC_ERROR_INVALID_MONTH", "text": "month is not 1 to 12."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x20d0", "insn": "movsx eax, byte ptr [rax]", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x20d0", "insn": "movsx eax, byte ptr [rax]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x20d0", "insn": "movsx eax, byte ptr [rax]", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceRtc.sprx", "at": "0x2077", "insn": "mov eax, 0x80b50009", "model": "claude-opus-5-6"}
 
 structures:
 - structure: "SceRtcDateTime"
