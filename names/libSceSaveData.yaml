@@ -391,3 +391,18 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x29518", "insn": "call clear_event_callback", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x29518", "insn": "call clear_event_callback", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x29518", "insn": "call clear_event_callback", "model": "claude-opus-5-6"}
+- function: "sceSaveDataIsMounted"
+  returns: "int32_t"
+  doc: "Tells whether save data of a user is mounted. The function blocks the suspend of the application during the work. When the block fails with 0x80940025 (SCE_LNC_UTIL_ERROR_AGAIN), it tries up to 10 times and waits 1 second after each try."
+  params:
+  - {"name": "user_id", "type": "int32_t", "doc": "User id.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2a862", "insn": "call send_request", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2a862", "insn": "call send_request", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2a862", "insn": "call send_request", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2a800", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "1 when the server reports mounted save data, 0 when it does not. It is 0 also when all 10 tries to block the suspend fail. A negative SCE error code on another failure."
+  errors:
+  - {"code": "0x809F0001", "text": "The library is not initialized."}
+  - {"code": "0x809F000B", "text": "An internal error without a conversion."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2a862", "insn": "call send_request", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2a862", "insn": "call send_request", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2a862", "insn": "call send_request", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2a862", "insn": "call send_request", "model": "claude-opus-5-6"}
