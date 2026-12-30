@@ -694,21 +694,21 @@ functions:
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0xecdd1", "insn": "call remove_ca_certificates", "model": "claude-opus-5-6"}
 - function: "sceSslGetCaCerts"
   returns: "int32_t"
-  doc: "Gets the data of all CA certificates of the system. Use sceSslFreeCaCerts to free them."
+  doc: "Gets the data of the CA certificates of the system that are for the SDK version of the program. Use sceSslFreeCaCerts to free them."
   params:
   - {"name": "context_id", "type": "int32_t", "doc": "Context id from sceSslInit.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x226e", "insn": "test edi, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x226e", "insn": "test edi, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x226e", "insn": "test edi, edi", "model": "claude-opus-5-6"}]}
   - {"name": "ca_certs", "type": "void *", "doc": "Receives 24 bytes: the address of an array at +0x0, the number of entries at +0x8 and the address of the memory with the data at +0x10. An entry has the address of the data at +0x0 and its size at +0x8.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2280", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2280", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2280", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}]}
   arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2280", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}]}
-  returns_doc: "0 on success. Programs for an SDK older than 1.60 get the number of certificates. A negative error code on failure, also an error of the mutex functions."
+  returns_doc: "0 on success. Programs for an SDK older than 1.60 get the number of certificates. A negative error code on failure, also an error of the mutex functions. An error of the kernel functions also comes back."
   errors:
-  - {"code": "SCE_SSL_ERROR_INVALID_VALUE", "text": "ca_certs is NULL."}
+  - {"code": "SCE_SSL_ERROR_INVALID_VALUE", "text": "ca_certs is NULL, or the certificate data of the system is not correct."}
   - {"code": "SCE_SSL_ERROR_INVALID_ID", "text": "context_id is not the id of a context."}
   - {"code": "SCE_SSL_ERROR_OUT_OF_MEMORY", "text": "The context has no memory left."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x23fc", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x226e", "insn": "test edi, edi", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x23fc", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
-  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x240e", "insn": "mov r15d, 0x809517d5", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x226e", "insn": "test edi, edi", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2357", "insn": "test eax, eax", "model": "claude-opus-5-6"}
 - function: "sceSslSetServerName"
   returns: "int32_t"
   doc: "Changes the server name of a connection before its first use. A connection to one of the system servers in playstation.net has the option bit 0x100. With this bit, the function changes the name only from an IP address to a name that is not an IP address."
