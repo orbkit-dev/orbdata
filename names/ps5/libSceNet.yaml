@@ -807,7 +807,7 @@ functions:
   doc: "Gets the use of a memory pool."
   params:
   - {"name": "pool_id", "type": "int32_t", "doc": "Pool id from sceNetPoolCreate.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x193b", "insn": "call get_pool_stats", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x193b", "insn": "call get_pool_stats", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x193b", "insn": "call get_pool_stats", "model": "claude-opus-5-6"}]}
-  - {"name": "stats", "type": "void *", "doc": "Receives three values of 64 bits: the size of the pool, the largest number of bytes in use up to now, and the number of bytes in use now. The bytes in use include the management data of the pool.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x193b", "insn": "call get_pool_stats", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x193b", "insn": "call get_pool_stats", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x193b", "insn": "call get_pool_stats", "model": "claude-opus-5-6"}]}
+  - {"name": "stats", "type": "SceNetMemoryPoolStats *", "doc": "Receives three values of 64 bits: the size of the pool, the largest number of bytes in use up to now, and the number of bytes in use now. The bytes in use include the management data of the pool.", "sources": [{"for": ["name"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x193b", "insn": "call get_pool_stats", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x193b", "insn": "call get_pool_stats", "model": "claude-opus-5-6"}, {"for": ["type"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x193b", "insn": "call get_pool_stats", "model": "claude-opus-5-6"}]}
   arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x18f0", "insn": "push rbp", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative error code on failure. The function also stores the error number for sceNetErrnoLoc."
   errors:
@@ -1415,6 +1415,14 @@ structures:
   - {"offset": 4, "name": "secondary_dns", "type": "uint32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x4cbc", "insn": "mov [rbx+4], ecx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x4cbc", "insn": "mov [rbx+4], ecx", "model": "claude-opus-5-6"}]}
   sources:
   - {"for": ["structure"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x4cb7", "insn": "mov [rbx], eax", "model": "claude-opus-5-6"}
+- structure: "SceNetMemoryPoolStats"
+  id: "str_aecc0d4ad1a36b5c4bfabbde1aed5d6d68ebda5302c9c8a13021059b87d95965"
+  measured: "libSceNet:rMyh97BU5pY:arg1"
+  fields:
+  - {"offset": 0, "name": "pool_size", "type": "uint64_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0xa25b", "insn": "mov [rsi], rax", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0xa25b", "insn": "mov [rsi], rax", "model": "claude-opus-5-6"}]}
+  - {"offset": 8, "name": "unmeasured8", "type": "uint8_t[16]", "sources": [{"for": ["name", "type"], "kind": "measurement", "fact": "bytes 8..23 split off where an access begins or ends; no type measured for them"}]}
+  sources:
+  - {"for": ["structure"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0xa25b", "insn": "mov [rsi], rax", "model": "claude-opus-5-6"}
 
 constants:
 - set: "SceNetResolverStartNtoaFlags"

@@ -107,7 +107,7 @@ functions:
   returns: "int32_t"
   doc: "Gets the result of a finished dialog. When the program was built with SDK 3.00 or newer, the function changes a cancel into a choice of button 1 or 2 for some dialog types."
   params:
-  - {"name": "result", "type": "void *", "doc": "Receives the result, 0x2c bytes: the mode of the dialog at +0, the result at +4 (0 when the user made a choice, 1 when the user cancelled) and the button at +8. When the result of the dialog is not 0, the function writes only +4. The 0x20 bytes from +0xc must be 0 before the call.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xc4f", "insn": "vmovups [rbx], ymm0", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xc4f", "insn": "vmovups [rbx], ymm0", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xc4f", "insn": "vmovups [rbx], ymm0", "model": "claude-opus-5-6"}]}
+  - {"name": "result", "type": "SceMsgDialogResult *", "doc": "Receives the result, 0x2c bytes. +0 is a 32-bit value that the library only copies; the library does not show its meaning. +4 is the result: 0 when the user made a choice, 1 when the user cancelled, or a negative error code when the dialog gave no result. With an error code the function writes only +4. +8 is the number of the button. The 0x20 bytes from +0xc must be 0 before the call.", "sources": [{"for": ["name"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xc4f", "insn": "vmovups [rbx], ymm0", "model": "claude-opus-5-6"}, {"for": ["type"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xc4f", "insn": "vmovups [rbx], ymm0", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xc4f", "insn": "vmovups [rbx], ymm0", "model": "claude-opus-5-6"}]}
   arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xa97", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}]}
   returns_doc: "The value at +4 of the result: 0 or 1. A negative error code on failure."
   errors:
@@ -126,7 +126,7 @@ functions:
   returns: "int32_t"
   doc: "Opens a message dialog. The function checks and copies the parameters, and then asks the system to show the dialog. A system message of type 1, 2, 5 or 6 needs a user who is logged in."
   params:
-  - {"name": "parameters", "type": "const void *", "doc": "Parameters of the dialog, 0x88 bytes. +0x30 holds the size 0x88 and +0x38 the mode: 1 for a message of the program, 2 for a progress bar, 3 for a message of the system. The mode selects one pointer to more parameters: +0x40 for mode 1, +0x48 for mode 2 and +0x50 for mode 3. The other two must be NULL. +0x58 is the user ID, which the function uses only for a system message of type 1, 2, 5 or 6. The 0x28 bytes from +0x5c must be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0x696", "insn": "cmp qword ptr [rbx+0x30], 0x88", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0x696", "insn": "cmp qword ptr [rbx+0x30], 0x88", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0x696", "insn": "cmp qword ptr [rbx+0x30], 0x88", "model": "claude-opus-5-6"}]}
+  - {"name": "parameters", "type": "const SceMsgDialogParam *", "doc": "Parameters of the dialog, 0x88 bytes. +0x30 holds the size 0x88 and +0x38 the mode: 1 for a message of the program, 2 for a progress bar, 3 for a message of the system. The mode selects one pointer to more parameters: +0x40 for mode 1, +0x48 for mode 2 and +0x50 for mode 3. The other two must be NULL. +0x58 is the user ID, which the function uses only for a system message of type 1, 2, 5 or 6. The 0x28 bytes from +0x5c must be 0.", "sources": [{"for": ["name"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0x696", "insn": "cmp qword ptr [rbx+0x30], 0x88", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0x696", "insn": "cmp qword ptr [rbx+0x30], 0x88", "model": "claude-opus-5-6"}, {"for": ["type"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0x696", "insn": "cmp qword ptr [rbx+0x30], 0x88", "model": "claude-opus-5-6"}]}
   arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0x668", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative error code on failure. The result of the request to the system comes back unchanged."
   errors:
@@ -156,6 +156,33 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xeea", "insn": "call send_progress_value", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xe99", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xeea", "insn": "call send_progress_value", "model": "claude-opus-5-6"}
+
+structures:
+- structure: "SceMsgDialogResult"
+  id: "str_e1392251b99de02bb5a0cf95bbff908f9a48c941b0bce2b7529a6a9aaa105939"
+  measured: "libSceMsgDialog:Lr8ovHH9l6A:arg0"
+  fields:
+  - {"offset": 0, "name": "unmeasured0", "type": "uint8_t[4]", "sources": [{"for": ["name", "type"], "kind": "measurement", "fact": "the measured extent, 44 bytes"}]}
+  - {"offset": 4, "name": "result", "type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xc4f", "insn": "vmovups [rbx], ymm0", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xc4f", "insn": "vmovups [rbx], ymm0", "model": "claude-opus-5-6"}]}
+  - {"offset": 8, "name": "button_id", "type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xcfc", "insn": "mov [rsi+8], ecx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xcfc", "insn": "mov [rsi+8], ecx", "model": "claude-opus-5-6"}]}
+  - {"offset": 12, "name": "reserved", "type": "uint8_t[32]", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xaaf", "insn": "cmp byte ptr [rbx+0xc], 0", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xaaf", "insn": "cmp byte ptr [rbx+0xc], 0", "model": "claude-opus-5-6"}]}
+  sources:
+  - {"for": ["structure"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xc4f", "insn": "vmovups [rbx], ymm0", "model": "claude-opus-5-6"}
+- structure: "SceMsgDialogParam"
+  id: "str_9e3ad39ca368aa51f1cbda48caf80d83c07dbbdb42fdb74cffc46b43170917ca"
+  measured: "libSceMsgDialog:b06Hh0DPEaE:arg0"
+  fields:
+  - {"offset": 0, "name": "unmeasured0", "type": "uint8_t[48]", "sources": [{"for": ["name", "type"], "kind": "measurement", "fact": "the measured extent, 136 bytes"}]}
+  - {"offset": 48, "name": "size", "type": "uint64_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0x696", "insn": "cmp qword ptr [rbx+0x30], 0x88", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0x696", "insn": "cmp qword ptr [rbx+0x30], 0x88", "model": "claude-opus-5-6"}]}
+  - {"offset": 56, "name": "mode", "type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0x6a0", "insn": "mov eax, [rbx+0x38]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0x6a0", "insn": "mov eax, [rbx+0x38]", "model": "claude-opus-5-6"}]}
+  - {"offset": 60, "name": "unmeasured60", "type": "uint8_t[4]", "sources": [{"for": ["name", "type"], "kind": "measurement", "fact": "bytes 60..135 split off where an access begins or ends; no type measured for them"}]}
+  - {"offset": 64, "name": "user_message", "type": "void *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0x6c4", "insn": "mov rdi, [rbx+0x40]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0x6c4", "insn": "mov rdi, [rbx+0x40]", "model": "claude-opus-5-6"}]}
+  - {"offset": 72, "name": "progress_bar", "type": "void *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0x6bd", "insn": "cmp qword ptr [rbx+0x48], 0", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0x6bd", "insn": "cmp qword ptr [rbx+0x48], 0", "model": "claude-opus-5-6"}]}
+  - {"offset": 80, "name": "system_message", "type": "void *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0x6b6", "insn": "cmp qword ptr [rbx+0x50], 0", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0x6b6", "insn": "cmp qword ptr [rbx+0x50], 0", "model": "claude-opus-5-6"}]}
+  - {"offset": 88, "name": "user_id", "type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0x734", "insn": "mov edi, [rbx+0x58]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0x734", "insn": "mov edi, [rbx+0x58]", "model": "claude-opus-5-6"}]}
+  - {"offset": 92, "name": "unmeasured92", "type": "uint8_t[44]", "sources": [{"for": ["name", "type"], "kind": "measurement", "fact": "bytes 92..135 split off where an access begins or ends; no type measured for them"}]}
+  sources:
+  - {"for": ["structure"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0x696", "insn": "cmp qword ptr [rbx+0x30], 0x88", "model": "claude-opus-5-6"}
 
 constants:
 - set: "SceMsgDialogStatus"

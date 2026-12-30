@@ -697,7 +697,7 @@ functions:
   doc: "Gets the data of the CA certificates of the system that are for the SDK version of the program. Use sceSslFreeCaCerts to free them."
   params:
   - {"name": "context_id", "type": "int32_t", "doc": "Context id from sceSslInit.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x226e", "insn": "test edi, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x226e", "insn": "test edi, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x226e", "insn": "test edi, edi", "model": "claude-opus-5-6"}]}
-  - {"name": "ca_certs", "type": "void *", "doc": "Receives 24 bytes: the address of an array at +0x0, the number of entries at +0x8 and the address of the memory with the data at +0x10. An entry has the address of the data at +0x0 and its size at +0x8.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2280", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2280", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2280", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "ca_certs", "type": "SceSslCaCerts *", "doc": "Receives 24 bytes: the address of an array at +0x0, the number of entries at +0x8 and the address of the memory with the data at +0x10. An entry has the address of the data at +0x0 and its size at +0x8.", "sources": [{"for": ["name"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2280", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2280", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}, {"for": ["type"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2280", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}]}
   arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2280", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. Programs for an SDK older than 1.60 get the number of certificates. A negative error code on failure, also an error of the mutex functions. An error of the kernel functions also comes back."
   errors:
@@ -750,3 +750,14 @@ functions:
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0xec3e6", "insn": "mov eax, r13d", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0xec101", "insn": "mov r12d, edi", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0xec34c", "insn": "call read_ca_certificate", "model": "claude-opus-5-6"}
+
+structures:
+- structure: "SceSslCaCerts"
+  id: "str_1bdd88c4126f88b4fc95db1795a7005e3f8cc642f44106755518ed4e2e7ea3f8"
+  measured: "libSceSsl:TDfQqO-gMbY:arg1"
+  fields:
+  - {"offset": 0, "name": "certs", "type": "void *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x23cb", "insn": "mov [r14], rax", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x23cb", "insn": "mov [r14], rax", "model": "claude-opus-5-6"}]}
+  - {"offset": 8, "name": "count", "type": "uint64_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x23c7", "insn": "mov [r14+8], r15", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x23c7", "insn": "mov [r14+8], r15", "model": "claude-opus-5-6"}]}
+  - {"offset": 16, "name": "data", "type": "void *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x23c3", "insn": "mov [r14+0x10], rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x23c3", "insn": "mov [r14+0x10], rcx", "model": "claude-opus-5-6"}]}
+  sources:
+  - {"for": ["structure"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x23cb", "insn": "mov [r14], rax", "model": "claude-opus-5-6"}

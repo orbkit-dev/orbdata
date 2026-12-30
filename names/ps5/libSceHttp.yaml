@@ -975,7 +975,7 @@ functions:
   doc: "Gets values about the cookies of a context."
   params:
   - {"name": "context_id", "type": "int32_t", "doc": "Context id from sceHttpInit.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15a82", "insn": "call check_context_id", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15a82", "insn": "call check_context_id", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15a82", "insn": "call check_context_id", "model": "claude-opus-5-6"}]}
-  - {"name": "stats", "type": "void *", "doc": "Receives 0x20 bytes: the size of all cookies in bytes at +0 (64 bits), their number at +0x8 (32 bits), the largest size up to now at +0x10 (64 bits), the largest number up to now at +0x18 (32 bits), and the number of cookies that the library removed at +0x1C (32 bits).", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15a82", "insn": "call check_context_id", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15a82", "insn": "call check_context_id", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15a82", "insn": "call check_context_id", "model": "claude-opus-5-6"}]}
+  - {"name": "stats", "type": "SceHttpCookieStats *", "doc": "Receives 0x20 bytes: the size of all cookies in bytes at +0 (64 bits), their number at +0x8 (32 bits), the largest size up to now at +0x10 (64 bits), the largest number up to now at +0x18 (32 bits), and the number of cookies that the library removed at +0x1C (32 bits).", "sources": [{"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15a82", "insn": "call check_context_id", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15a82", "insn": "call check_context_id", "model": "claude-opus-5-6"}, {"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15a82", "insn": "call check_context_id", "model": "claude-opus-5-6"}]}
   arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x15970", "insn": "push rbp", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative error code on failure, also an error of the thread functions."
   errors:
@@ -1772,7 +1772,7 @@ functions:
   doc: "Gets the state of a connection. The function waits while a request uses the connection."
   params:
   - {"name": "connection_id", "type": "int32_t", "doc": "Connection id from sceHttpCreateConnection or sceHttpCreateConnectionWithURL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1866c", "insn": "call acquire_connection", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1866c", "insn": "call acquire_connection", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1866c", "insn": "call acquire_connection", "model": "claude-opus-5-6"}]}
-  - {"name": "stat", "type": "void *", "doc": "Receives four values of 32 bits: 1 when the connection to the server is open, else 0; 1 when the library aborted the socket, else 0; the socket; and the id of the resolver.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1866c", "insn": "call acquire_connection", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1866c", "insn": "call acquire_connection", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1866c", "insn": "call acquire_connection", "model": "claude-opus-5-6"}]}
+  - {"name": "stat", "type": "SceHttpConnectionStat *", "doc": "Receives four values of 32 bits: 1 when the connection to the server is open, else 0; 1 when the library aborted the socket, else 0; the socket, or -1 when there is none; and the id of the resolver, or -1 when there is none.", "sources": [{"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1866c", "insn": "call acquire_connection", "model": "claude-opus-5-6"}, {"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x1866c", "insn": "call acquire_connection", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x18699", "insn": "mov [rcx+0xc], eax", "model": "claude-opus-5-6"}]}
   arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x18540", "insn": "push rbp", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative error code on failure, also an error of the thread functions."
   errors:
@@ -2013,6 +2013,30 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x230b6", "insn": "call sceHttpUriParse", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x230b6", "insn": "call sceHttpUriParse", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x230b6", "insn": "call sceHttpUriParse", "model": "claude-opus-5-6"}
+
+structures:
+- structure: "SceHttpConnectionStat"
+  id: "str_75e2425e0b86f85b6053c5e904e7a714a6b28322ff1ed9ab29bab6cbab86eefe"
+  measured: "libSceHttp:L-DwVoHXLtU:arg1"
+  fields:
+  - {"offset": 0, "name": "connected", "type": "uint32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x186c0", "insn": "mov [rcx], edx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x186c0", "insn": "mov [rcx], edx", "model": "claude-opus-5-6"}]}
+  - {"offset": 4, "name": "aborted", "type": "uint32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x186a2", "insn": "mov [rcx+4], eax", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x186a2", "insn": "mov [rcx+4], eax", "model": "claude-opus-5-6"}]}
+  - {"offset": 8, "name": "socket_id", "type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x18693", "insn": "mov [rcx+8], eax", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x18693", "insn": "mov [rcx+8], eax", "model": "claude-opus-5-6"}]}
+  - {"offset": 12, "name": "resolver_id", "type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x18699", "insn": "mov [rcx+0xc], eax", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x18699", "insn": "mov [rcx+0xc], eax", "model": "claude-opus-5-6"}]}
+  sources:
+  - {"for": ["structure"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0x186c0", "insn": "mov [rcx], edx", "model": "claude-opus-5-6"}
+- structure: "SceHttpCookieStats"
+  id: "str_9fb63ad4d67a14b14b4fbc67a2734828fa8ab6a208aa35641e6ff2d6aa10200c"
+  measured: "libSceHttp:xkymWiGdMiI:arg1"
+  fields:
+  - {"offset": 0, "name": "total_size", "type": "uint64_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0xa0b1", "insn": "mov [rbx], rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0xa0b1", "insn": "mov [rbx], rcx", "model": "claude-opus-5-6"}]}
+  - {"offset": 8, "name": "count", "type": "uint32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0xa0aa", "insn": "mov [rbx+8], ecx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0xa0aa", "insn": "mov [rbx+8], ecx", "model": "claude-opus-5-6"}]}
+  - {"offset": 12, "name": "unmeasured12", "type": "uint8_t[4]", "sources": [{"for": ["name", "type"], "kind": "measurement", "fact": "bytes 12..31 split off where an access begins or ends; no type measured for them"}]}
+  - {"offset": 16, "name": "peak_total_size", "type": "uint64_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0xa0b8", "insn": "mov [rbx+0x10], rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0xa0b8", "insn": "mov [rbx+0x10], rcx", "model": "claude-opus-5-6"}]}
+  - {"offset": 24, "name": "peak_count", "type": "uint32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0xa0c2", "insn": "mov [rbx+0x18], ecx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0xa0c2", "insn": "mov [rbx+0x18], ecx", "model": "claude-opus-5-6"}]}
+  - {"offset": 28, "name": "removed_count", "type": "uint32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0xa0d2", "insn": "mov [rbx+0x1c], ecx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0xa0d2", "insn": "mov [rbx+0x1c], ecx", "model": "claude-opus-5-6"}]}
+  sources:
+  - {"for": ["structure"], "kind": "model-reading", "image": "libSceHttp.sprx", "at": "0xa0b1", "insn": "mov [rbx], rcx", "model": "claude-opus-5-6"}
 
 constants:
 - set: "SceHttpVersion"
