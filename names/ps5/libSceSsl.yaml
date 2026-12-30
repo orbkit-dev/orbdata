@@ -278,11 +278,11 @@ functions:
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x278a", "insn": "mov eax, 0x8095f006", "model": "claude-opus-5-6"}
 - function: "sceSslGetSslError"
   returns: "int32_t"
-  doc: "Gets the last SSL error of a connection."
+  doc: "Gets the result of the last check of the server certificate for a connection."
   params:
   - {"name": "connection_id", "type": "int32_t", "doc": "Connection id from sceSslCreateSslConnection or sceSslCreateConnection.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x21ae", "insn": "test edi, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x21ae", "insn": "test edi, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x21ae", "insn": "test edi, edi", "model": "claude-opus-5-6"}]}
-  - {"name": "ssl_error", "type": "int32_t *", "doc": "Receives the error code, or 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2190", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2190", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2190", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
-  - {"name": "detail", "type": "uint32_t *", "doc": "Receives more information about the error, for example the bits for the check of the certificate.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2196", "insn": "test rdx, rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2196", "insn": "test rdx, rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2196", "insn": "test rdx, rdx", "model": "claude-opus-5-6"}]}
+  - {"name": "ssl_error", "type": "int32_t *", "doc": "Receives 0 or the error 0x8095F00A.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2190", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2190", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2190", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "detail", "type": "uint32_t *", "doc": "Receives the bits of the problems that the check of the certificate found.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2196", "insn": "test rdx, rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2196", "insn": "test rdx, rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2196", "insn": "test rdx, rdx", "model": "claude-opus-5-6"}]}
   arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x21ae", "insn": "test edi, edi", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative error code on failure, also an error of the mutex functions."
   errors:
@@ -290,9 +290,9 @@ functions:
   - {"code": "SCE_SSL_ERROR_INVALID_ID", "text": "connection_id is not the id of a connection."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2227", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x21ae", "insn": "test edi, edi", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2227", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x21a9", "insn": "mov eax, 0x8095f006", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x21ae", "insn": "test edi, edi", "model": "claude-opus-5-6"}
 - function: "sceSslGetMemoryPoolStats"
   returns: "int32_t"
   doc: "Gets how much memory a context uses."
