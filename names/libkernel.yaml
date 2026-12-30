@@ -4158,6 +4158,20 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15323", "insn": "add eax, 0x80020000", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15323", "insn": "add eax, 0x80020000", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x152bc", "insn": "call convert_localtime_to_utc_syscall", "model": "claude-opus-5-6"}
+- function: "sceKernelRemoveExceptionHandler"
+  returns: "int32_t"
+  doc: "Removes the handler of sceKernelInstallExceptionHandler for a signal and sets the default action again."
+  params:
+  - {"name": "signal", "type": "int32_t", "doc": "Number of the signal.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x21302", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x21302", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x21302", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x21302", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  errors:
+  - {"code": "0x80020016", "text": "The signal has no handler, or it is not one of the numbers that sceKernelInstallExceptionHandler allows."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x21313", "insn": "mov eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x21302", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x21313", "insn": "mov eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x21329", "insn": "mov edi, 0x16", "model": "claude-opus-5-6"}
 
 constants:
 - set: "clockid_t"
