@@ -521,3 +521,25 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2d79", "insn": "test edi, edi", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2e01", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x6126c", "insn": "mov eax, 0x8095f005", "model": "claude-opus-5-6"}
+- function: "sceSslGetFingerprint"
+  returns: "int32_t"
+  doc: "Calculates a digest of a certificate."
+  params:
+  - {"name": "context_id", "type": "int32_t", "doc": "Context id from sceSslInit.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2f88", "insn": "mov r13d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2f88", "insn": "mov r13d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2f88", "insn": "mov r13d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "certificate", "type": "const void *", "doc": "Certificate. Certificate of the library, for example from sceSslGetPeerCert.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2f95", "insn": "mov r15, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2f95", "insn": "mov r15, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2f95", "insn": "mov r15, rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "digest_type", "type": "uint32_t", "doc": "Kind of digest: 0 is MD5 with 16 bytes, 1 is SHA-1 with 20, 2 is SHA-224 with 28, 3 is SHA-256 with 32, 4 is SHA-384 with 48 and 5 is SHA-512 with 64 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2f92", "insn": "mov r12d, edx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2f92", "insn": "mov r12d, edx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2f92", "insn": "mov r12d, edx", "model": "claude-opus-5-6"}]}
+  - {"name": "digest", "type": "void *", "doc": "Receives the digest. The function does not check the size of the buffer.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2f8f", "insn": "mov rbx, rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2f8f", "insn": "mov rbx, rcx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2f8f", "insn": "mov rbx, rcx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2f95", "insn": "mov r15, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure, also an error of the mutex functions."
+  errors:
+  - {"code": "SCE_SSL_ERROR_INSUFFICIENT_STACKSIZE", "text": "The calling thread has less than 0x3FD0 bytes of stack left."}
+  - {"code": "SCE_SSL_ERROR_INVALID_ID", "text": "context_id is not the id of a context."}
+  - {"code": "SCE_SSL_ERROR_INVALID_VALUE", "text": "certificate or digest is NULL."}
+  - {"code": "SCE_SSL_ERROR_INVALID_ARG", "text": "digest_type is more than 5."}
+  - {"code": "SCE_SSL_ERROR_INVALID_FORMAT", "text": "The library has no complete data of the certificate."}
+  - {"code": "SCE_SSL_ERROR_OUT_OF_MEMORY", "text": "The digest cannot be calculated."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x3121", "insn": "mov eax, 0x8095177a", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2f88", "insn": "mov r13d, edi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x3121", "insn": "mov eax, 0x8095177a", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x3117", "insn": "mov eax, 0x809517d5", "model": "claude-opus-5-6"}
