@@ -4559,6 +4559,24 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19d9f", "insn": "mov r13, rdi", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19e67", "insn": "mov eax, [rax]", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19dc7", "insn": "mov ebx, 0x80020016", "model": "claude-opus-5-6"}
+- function: "sceKernelAioWaitRequests"
+  returns: "int32_t"
+  doc: "Waits for asynchronous file requests. When a signal interrupts the wait, the function makes system call 663 again and keeps the states 3 and 4 that it already received. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "ids", "type": "int32_t *", "doc": "Requests.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15ba2", "insn": "mov [rbp-0x258], rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15ba2", "insn": "mov [rbp-0x258], rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15ba2", "insn": "mov [rbp-0x258], rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "count", "type": "int32_t", "doc": "Number of entries in ids, 1 to 128.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15bb7", "insn": "mov rax, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15bb7", "insn": "mov rax, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15bb7", "insn": "mov rax, rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "states", "type": "int32_t *", "doc": "Receives the state of each request. It can be NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15be0", "insn": "mov rbx, rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15be0", "insn": "mov rbx, rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15be0", "insn": "mov rbx, rdx", "model": "claude-opus-5-6"}]}
+  - {"name": "mode", "type": "int32_t", "doc": "1 or 2.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15bcd", "insn": "lea eax, [rcx-1]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15bcd", "insn": "lea eax, [rcx-1]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15bcd", "insn": "lea eax, [rcx-1]", "model": "claude-opus-5-6"}]}
+  - {"type": "void *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15b9b", "insn": "mov [rbp-0x260], r8", "model": "claude-opus-5-6"}]}
+  arity: {"value": 5, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15be0", "insn": "mov rbx, rdx", "model": "claude-opus-5-6"}]}
+  returns_doc: "The result of the system call, which is not negative, on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  errors:
+  - {"code": "0x80020016", "text": "count is not 1 to 128, or mode is not 1 or 2."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15de7", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15ba2", "insn": "mov [rbp-0x258], rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15de7", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15ba9", "insn": "mov r15d, 0x80020016", "model": "claude-opus-5-6"}
 
 constants:
 - set: "clockid_t"
