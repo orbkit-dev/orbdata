@@ -4704,3 +4704,18 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1560b", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x155e4", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1560b", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+- function: "sceKernelGetProcessName"
+  returns: "int32_t"
+  doc: "Reads the name of a process. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "process_id", "type": "int32_t", "doc": "Id of the process, less than 100000. sceKernelGetThreadName reads the name for the numbers from 100000.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15865", "insn": "cmp edi, 0x1869f", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15865", "insn": "cmp edi, 0x1869f", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15865", "insn": "cmp edi, 0x1869f", "model": "claude-opus-5-6"}]}
+  - {"name": "name", "type": "char *", "doc": "Receives the name.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15874", "insn": "call thr_get_name_syscall", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15874", "insn": "call thr_get_name_syscall", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15874", "insn": "call thr_get_name_syscall", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15874", "insn": "call thr_get_name_syscall", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  errors:
+  - {"code": "0x80020003", "text": "process_id is 100000 or more."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15891", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15865", "insn": "cmp edi, 0x1869f", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15891", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15860", "insn": "mov eax, 0x80020003", "model": "claude-opus-5-6"}
