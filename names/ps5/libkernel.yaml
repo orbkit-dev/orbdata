@@ -4524,3 +4524,21 @@ functions:
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x29ab0", "insn": "add eax, 0x80020000", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x349d", "insn": "mov eax, 0x3c", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x29a14", "insn": "call umtx_wait_uint8", "model": "claude-opus-5-6"}
+- function: "sceKernelSyncOnAddressWait16"
+  returns: "int32_t"
+  doc: "Waits on the 16-bit value at address until sceKernelSyncOnAddressWake wakes the thread, or until the time is over. The function makes system call 454, which FreeBSD calls _umtx_op, with the operation 2, which is UMTX_OP_WAIT in FreeBSD. In FreeBSD, this operation waits only while the value at address is equal to value."
+  params:
+  - {"name": "address", "type": "const uint16_t *", "doc": "Address of the 16-bit value. The four highest bits must be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x29b54", "insn": "call umtx_wait_uint16", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x29b54", "insn": "call umtx_wait_uint16", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x29b54", "insn": "call umtx_wait_uint16", "model": "claude-opus-5-6"}]}
+  - {"name": "value", "type": "uint16_t", "doc": "Value that the thread expects at address.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x29b46", "insn": "movzx esi, r14w", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x29b46", "insn": "movzx esi, r14w", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x29b46", "insn": "movzx esi, r14w", "model": "claude-opus-5-6"}]}
+  - {"name": "timeout", "type": "uint32_t *", "doc": "Longest time to wait, in microseconds. NULL waits without a limit. When the function returns 0 after a wait that was woken, it subtracts the time that clock 15 measured during the wait, and stores 0 if less than that was left. When the time is over, it stores 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x29b0c", "insn": "mov eax, [rdx]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x29b0c", "insn": "mov eax, [rdx]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x29b0c", "insn": "mov eax, [rdx]", "model": "claude-opus-5-6"}]}
+  - {"type": "void *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x29b54", "insn": "call umtx_wait_uint16", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x29b54", "insn": "call umtx_wait_uint16", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success, and also when a signal interrupts the wait. A negative SCE error code on failure: 0x80020000 plus an error number."
+  errors:
+  - {"code": "0x8002000E", "text": "One of the four highest bits of address is set."}
+  - {"code": "0x8002003C", "text": "The time is over, or *timeout is 0."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x29bf0", "insn": "add eax, 0x80020000", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x29bf0", "insn": "add eax, 0x80020000", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x34ed", "insn": "mov eax, 0x3c", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x29b54", "insn": "call umtx_wait_uint16", "model": "claude-opus-5-6"}
