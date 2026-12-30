@@ -70,8 +70,8 @@ functions:
   - {"code": "SCE_AUDIODEC_ERROR_INVALID_PCM_SIZE", "text": "The size of the output data is 0 or 0xffffffff, or the output is too small."}
   - {"code": "SCE_AUDIODEC_ERROR_INVALID_AU_INFO_SIZE", "text": "The size in the input structure is not 24."}
   - {"code": "SCE_AUDIODEC_ERROR_INVALID_PCM_ITEM_SIZE", "text": "The size in the output structure is not 24."}
-  - {"code": "SCE_AUDIODEC_ERROR_API_FAIL", "text": "A job of the audio job manager failed. For the types 4 and 6 also when the function cannot calculate the time stamp from the format in the result of the job."}
-  - {"code": "SCE_AUDIODEC_ERROR_ACP_CRASHED", "text": "The coprocessor for audio crashed: a function of the audio job manager gave SCE_AJM_ERROR_INTERNAL_ACP_CRASHED or the error code before it."}
+  - {"code": "SCE_AUDIODEC_ERROR_API_FAIL", "text": "A function or a job of the audio job manager failed. For the types 4 and 6 also when a calculation from the format in the result of the job fails."}
+  - {"code": "SCE_AUDIODEC_ERROR_ACP_CRASHED", "text": "The coprocessor for audio crashed: a function of the audio job manager gave SCE_AJM_ERROR_INTERNAL_ACP_CRASHED or SCE_AJM_ERROR_INTERNAL_ACP_RESTART."}
   - {"code": "SCE_AUDIODEC_ERROR_INVALID_PARAM_SIZE", "text": "The size in the parameters is wrong for the type. The types 2 and 3 do not get this check."}
   - {"code": "SCE_AUDIODEC_ERROR_INVALID_BSI_INFO_SIZE", "text": "The size in the information is wrong for the type."}
   - {"code": "SCE_AUDIODEC_ERROR_INVALID_WORD_LENGTH", "text": "The type is 10, and the word length in the parameters is more than 2."}
@@ -82,7 +82,7 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceAudiodec.native.sprx", "at": "0x880", "insn": "mov eax, 0x807f000f", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceAudiodec.native.sprx", "at": "0xa53", "insn": "mov esi, edi", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAudiodec.native.sprx", "at": "0x880", "insn": "mov eax, 0x807f000f", "model": "claude-opus-5-6"}
-  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAudiodec.native.sprx", "at": "0x8b6", "insn": "call decode_type_10", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAudiodec.native.sprx", "at": "0xa64", "insn": "jmp fn_6d0", "model": "claude-opus-5-6"}
 - function: "sceAudiodecTermLibrary"
   returns: "int32_t"
   doc: "Ends the use of the library for one audio type. The function removes the codec for the type from the audio job manager of the system. For the types 11 and 12, the codec stays until the program ends the use of both. When the coprocessor for audio restarts, the function tries again after 1 millisecond."
