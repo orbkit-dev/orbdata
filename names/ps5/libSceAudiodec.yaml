@@ -116,11 +116,11 @@ functions:
   - {"code": "SCE_AUDIODEC_ERROR_INVALID_WORD_LENGTH", "text": "The word length in the parameters is not 1 or 2. For the type 10 also 0 is allowed. For the type 12 with more than 2 channels only 1 is allowed."}
   - {"code": "SCE_AUDIODEC_ERROR_AT9_INVALID_CONFIG_DATA", "text": "The type is 1, and the four bytes of configuration data in the parameters are not valid."}
   - {"code": "SCE_AUDIODEC_ERROR_API_FAIL", "text": "A function of the audio job manager failed, or the type is 2 and the function could not read the SDK version of the program."}
-  - {"code": "SCE_AUDIODEC_ERROR_ACP_CRASHED", "text": "The coprocessor for audio crashed: a function of the audio job manager gave SCE_AJM_ERROR_INTERNAL_ACP_CRASHED or the error code before it."}
+  - {"code": "SCE_AUDIODEC_ERROR_ACP_CRASHED", "text": "The coprocessor for audio crashed: a function of the audio job manager gave SCE_AJM_ERROR_INTERNAL_ACP_CRASHED or SCE_AJM_ERROR_INTERNAL_ACP_RESTART."}
   - {"code": "SCE_AUDIODEC_ERROR_M4AAC_INVALID_CONFIG_NUMBER", "text": "The type is 3, and the configuration number at +0x8 of the parameters is not 1 or 2."}
   - {"code": "SCE_AUDIODEC_ERROR_M4AAC_INVALID_SAMPLING_FREQ", "text": "The type is 3, and the number for the sampling rate at +0xc of the parameters is more than 11. With the configuration number 1 the function does not check it."}
   - {"code": "SCE_AUDIODEC_ERROR_M4AAC_INVALID_ENABLE_HEAAC", "text": "The type is 3, and the setting for HE-AAC at +0x14 of the parameters is not 0 or 1, or the audio job manager does not support the settings when it is 1."}
-  - {"code": "SCE_AUDIODEC_ERROR_M4AAC_INVALID_MAX_CHANNELS", "text": "The type is 3, and the largest number of channels at +0x10 of the parameters is not 1 to 8."}
+  - {"code": "SCE_AUDIODEC_ERROR_M4AAC_INVALID_MAX_CHANNELS", "text": "The type is 3, and the largest number of channels at +0x10 of the parameters is not 1 to 8, or the audio job manager does not support the settings when the setting for HE-AAC is 0."}
   - {"code": "SCE_AUDIODEC_ERROR_M4AAC_INVALID_ENABLE_NONDELAY_OUTPUT", "text": "The type is 3, and the setting for output without a delay at +0x18 of the parameters is not 0 or 1."}
   - {"code": "SCE_AUDIODEC_ERROR_M4AAC_INVALID_SURROUND_CHANNEL_INTERLEAVE_ORDER", "text": "The type is 3, and the order of the surround channels at +0x1c of the parameters is not 0, 1 or 2."}
   - {"code": "SCE_AUDIODEC_ERROR_AC3_INVALID_KARAOKE_CAPABLE_REPRODUCTION_MODE", "text": "The type is 4, and the value at +0x8 of the parameters is more than 3."}
@@ -133,13 +133,13 @@ functions:
   - {"code": "SCE_AUDIODEC_ERROR_AC3_INVALID_DUAL_MONO_REPRODUCTION_MODE", "text": "The type is 4, and the value at +0x24 of the parameters is more than 3."}
   - {"code": "SCE_AUDIODEC_ERROR_AC3_INVALID_HIGH_FREQUENCY_DYNAMIC_CUT_SCALE_FACTOR", "text": "The type is 4, and the value at +0x28 of the parameters is more than 0x7fffff."}
   - {"code": "SCE_AUDIODEC_ERROR_AC3_INVALID_LOW_FREQUENCY_DYNAMIC_BOOST_SCALE_FACTOR", "text": "The type is 4, and the value at +0x2c of the parameters is more than 0x7fffff."}
-  - {"code": "SCE_AUDIODEC_ERROR_AC3_INVALID_OUTPUT_CHANNEL_ROUTING", "text": "The type is 4, and the list of output channels in the parameters is wrong."}
+  - {"code": "SCE_AUDIODEC_ERROR_AC3_INVALID_OUTPUT_CHANNEL_ROUTING", "text": "The type is 4, and one of the six values from +0x30 to +0x44 of the parameters is not -1 to 5."}
   - {"code": "SCE_AUDIODEC_ERROR_M2BC_INVALID_DOWNMIX", "text": "The type is 6, and the downmix setting at +0x8 of the parameters is more than 1."}
   - {"code": "SCE_AUDIODEC_ERROR_M2BC_INVALID_SURROUND_CHANNEL_INTERLEAVE_ORDER", "text": "The type is 6, and the order of the surround channels at +0x14 of the parameters is not 0, 1 or 2."}
   - {"code": "0x807f1400", "text": "The type is 10, and a field of the parameters has a value that is not allowed."}
   - {"code": "0x807f1401", "text": "The type is 10, the parameters have 72 bytes, and the value at +0x8 is more than 1."}
   - {"code": "0x807f1402", "text": "The type is 10, the parameters have 72 bytes with the value 1 at +0x8, and one of the values from +0x14 to +0x20 is too large."}
-  - {"code": "SCE_AUDIODEC_ERROR_OPUS_INVALID_NUM_OF_CHANNELS", "text": "The type is 11, and the number of channels at +0x8 of the parameters is wrong; or the type is 12, and the number of channels at +0xc is not 1 to 8, or 1 to 12 when the parameters have 0x30 bytes. The function also returns this error when the audio job manager does not support the settings."}
+  - {"code": "SCE_AUDIODEC_ERROR_OPUS_INVALID_NUM_OF_CHANNELS", "text": "The type is 11, and the number of channels at +0x8 of the parameters is not 1 to 10, or 1 to 12 with the channel mapping 1; or the type is 12, and the number of channels at +0xc is not 1 to 8, or 1 to 12 when the parameters have 0x30 bytes. The function also returns this error when the audio job manager does not support the settings."}
   - {"code": "SCE_AUDIODEC_ERROR_OPUS_INVALID_SAMPLE_RATE", "text": "The type is 11 or 12, and the sampling rate in the parameters is not 8000, 12000, 16000, 24000 or 48000. It is at +0xc for the type 11 and at +0x10 for the type 12."}
   - {"code": "SCE_AUDIODEC_ERROR_OPUS_INVALID_MAPPING_FAMILY", "text": "The type is 11 or 12, and the number for the channel mapping is not 0, 1 or 0xFF, or it is 1 with 9, 10 or 11 channels. It is at +0x10 for the type 11 and at +0x14 for the type 12."}
   - {"code": "SCE_AUDIODEC_ERROR_OPUS_INVALID_CHANNEL_INTERLEAVE_ORDER", "text": "The type is 11 or 12, the number for the channel mapping is 1, and the channel order after it is not 0, 1 or 2."}
@@ -151,4 +151,4 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceAudiodec.native.sprx", "at": "0x5fe", "insn": "mov eax, [rdi+4]", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceAudiodec.native.sprx", "at": "0x9e2", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAudiodec.native.sprx", "at": "0x5fe", "insn": "mov eax, [rdi+4]", "model": "claude-opus-5-6"}
-  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAudiodec.native.sprx", "at": "0x5f9", "insn": "jmp fn_3410", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAudiodec.native.sprx", "at": "0x9ec", "insn": "jmp sceAudiodecCreateDecoderEx", "model": "claude-opus-5-6"}
