@@ -83,3 +83,18 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceAudiodec.native.sprx", "at": "0xa53", "insn": "mov esi, edi", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAudiodec.native.sprx", "at": "0x880", "insn": "mov eax, 0x807f000f", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceAudiodec.native.sprx", "at": "0x8b6", "insn": "call decode_type_10", "model": "claude-opus-5-6"}
+- function: "sceAudiodecTermLibrary"
+  returns: "int32_t"
+  doc: "Ends the use of the library for one audio type. The function removes the codec for the type from the audio job manager of the system. For the types 11 and 12, the codec stays until the program ends the use of both. When the coprocessor for audio restarts, the function tries again after 1 millisecond."
+  params:
+  - {"name": "type", "type": "uint32_t", "doc": "The audio type that the program gave to sceAudiodecInitLibrary.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAudiodec.native.sprx", "at": "0x9d0", "insn": "mov esi, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAudiodec.native.sprx", "at": "0x9d0", "insn": "mov esi, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAudiodec.native.sprx", "at": "0x9d0", "insn": "mov esi, edi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAudiodec.native.sprx", "at": "0x9d0", "insn": "mov esi, edi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success, or a negative error code. An error of the audio job manager comes back unchanged."
+  errors:
+  - {"code": "SCE_AUDIODEC_ERROR_INVALID_TYPE", "text": "type is not 1, 2, 3, 4, 6, 10, 11 or 12."}
+  - {"code": "SCE_AJM_ERROR_CODEC_NOT_REGISTERED", "text": "The type is 11 or 12, and the library is not prepared for it."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAudiodec.native.sprx", "at": "0x558", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAudiodec.native.sprx", "at": "0x9d0", "insn": "mov esi, edi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAudiodec.native.sprx", "at": "0x558", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAudiodec.native.sprx", "at": "0x549", "insn": "mov eax, 0x8093000a", "model": "claude-opus-5-6"}
