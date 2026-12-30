@@ -4465,6 +4465,17 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x227a8", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2273b", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x227a8", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
+- function: "sceKernelGetSocPowerConsumption"
+  returns: "int32_t"
+  doc: "Reads the power that the main chip uses. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "power", "type": "void *", "doc": "Receives 24 bytes: three 32-bit values for each of two supply lines. The first value is the power in mW, the second the voltage in mV and the third the current in mA. The units come from the formula of the function: the voltage is 1550 mV minus 6.25 mV for each step.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x227e4", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x227e4", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x227e4", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x227e4", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2290e", "insn": "imul rax, rdx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x227e4", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2290e", "insn": "imul rax, rdx", "model": "claude-opus-5-6"}
 
 constants:
 - set: "clockid_t"
