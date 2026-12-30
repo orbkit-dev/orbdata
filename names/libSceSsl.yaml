@@ -104,14 +104,14 @@ functions:
   errors:
   - {"code": "SCE_SSL_ERROR_INVALID_VALUE", "text": "data is NULL."}
   - {"code": "SCE_SSL_ERROR_INVALID_ID", "text": "connection_id has no valid context, or the context has no such connection."}
-  - {"code": "SCE_SSL_ERROR_EAGAIN", "text": "The socket cannot continue now. Call the function again later."}
+  - {"code": "SCE_SSL_ERROR_EAGAIN", "text": "The socket cannot continue now. Call the function again later with the same data, because the library can already hold it."}
   - {"code": "SCE_SSL_ERROR_BUSY", "text": "Another function works with the connection."}
   - {"code": "SCE_SSL_ERROR_FATAL_ALERT", "text": "A fatal SSL alert ended the connection."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x64be", "insn": "mov eax, r13d", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x301f", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x64be", "insn": "mov eax, r13d", "model": "claude-opus-5-6"}
-  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x643b", "insn": "call send_without_waiting", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x304c", "insn": "jmp fn_6360", "model": "claude-opus-5-6"}
 - function: "sceSslClose"
   returns: "int32_t"
   doc: "Ends an SSL connection. The function tells the server with an alert. It sends no alert when the option bit 0x1000 is set, when the last sceSslSend failed, or when sceSslConnect or sceSslRecv failed, also with SCE_SSL_ERROR_EAGAIN, and no sceSslSend was successful after that. The connection object stays; sceSslReuseConnection gives it another socket. The function does nothing and returns 0 when sceSslConnect did not start the connection."
