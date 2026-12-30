@@ -544,7 +544,7 @@ functions:
   doc: "Gets a number of the camera device from its calibration data."
   params:
   - {"name": "reserved", "type": "int32_t", "doc": "Must be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6e54", "insn": "test edi, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6e54", "insn": "test edi, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6e54", "insn": "test edi, edi", "model": "claude-opus-5-6"}]}
-  - {"name": "information", "type": "void *", "doc": "Receives the information, 0x10 bytes. The caller sets the 32-bit value at +0x00 to this size and the 32-bit value at +0x04, the revision, to 1. The function writes one byte of the calibration data as a 32-bit value to +0x08.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6e69", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6e69", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6e69", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "information", "type": "SceCameraDeviceInfo *", "doc": "Receives the information, 0x10 bytes. The caller sets the 32-bit value at +0x00 to this size and the 32-bit value at +0x04, the revision, to 1. The function writes one byte of the calibration data as a 32-bit value to +0x08.", "sources": [{"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6e69", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6e69", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6e69", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
   arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6e69", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
   returns_doc: "0 or more on success. A negative SCE error code on failure. An error of the camera driver or of the mutex functions comes back unchanged."
   errors:
@@ -834,3 +834,14 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x1d4f", "insn": "mov esi, 0xc0388e1d", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x2995", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x1e57", "insn": "mov eax, 0x802e0010", "model": "claude-opus-5-6"}
+
+structures:
+- structure: "SceCameraDeviceInfo"
+  id: "str_4107489651c078fc63bb335030cb6945ef042748f4b8b03475f680b6397bbffb"
+  measured: "libSceCamera:WZpxnSAM-ds:arg1"
+  fields:
+  - {"offset": 0, "name": "size", "type": "uint32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6e71", "insn": "mov esi, [rbx]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6e71", "insn": "mov esi, [rbx]", "model": "claude-opus-5-6"}]}
+  - {"offset": 4, "name": "revision", "type": "uint32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6e78", "insn": "mov edx, [rbx+4]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6e78", "insn": "mov edx, [rbx+4]", "model": "claude-opus-5-6"}]}
+  - {"offset": 8, "name": "unmeasured8", "type": "uint8_t[4]", "sources": [{"for": ["name", "type"], "kind": "measurement", "fact": "bytes 8..11 split off where an access begins or ends; no type measured for them"}]}
+  sources:
+  - {"for": ["structure"], "kind": "model-reading", "image": "libSceCamera.sprx", "at": "0x6e71", "insn": "mov esi, [rbx]", "model": "claude-opus-5-6"}
