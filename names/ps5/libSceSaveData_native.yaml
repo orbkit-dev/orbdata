@@ -469,3 +469,26 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28d13", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28f62", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28f4f", "insn": "call convert_memory_error", "model": "claude-opus-5-6"}
+- function: "sceSaveDataGetEventResult"
+  returns: "int32_t"
+  doc: "Gets an event of the library from the save data server."
+  params:
+  - {"name": "event_param", "type": "const void *", "doc": "Must be NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x29355", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x29355", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x29355", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "event", "type": "void *", "doc": "Receives the event, 0x68 bytes: the type at +0x0, the error code at +0x4, the user id at +0x8, a text of at most 9 characters at +0x10 and the directory name at +0x20.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x29358", "insn": "mov rcx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x29358", "insn": "mov rcx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x29358", "insn": "mov rcx, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x29358", "insn": "mov rcx, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x809F0001", "text": "The library is not initialized."}
+  - {"code": "0x809F0000", "text": "event_param is not NULL, or event is NULL."}
+  - {"code": "0x809F0008", "text": "There is no event."}
+  - {"code": "0x809F0018", "text": "The internal error 0x809F8705. The library does not show its meaning."}
+  - {"code": "0x809F0002", "text": "There is not enough memory."}
+  - {"code": "0x809F0005", "text": "The caller has no permission for the call."}
+  - {"code": "0x809F000F", "text": "The save data is broken."}
+  - {"code": "0x809F000B", "text": "An error of the library or of the server has no conversion."}
+  - {"code": "0x80960002", "text": "The user service is not initialized."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x293b6", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x29355", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x293b6", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x29383", "insn": "call get_event", "model": "claude-opus-5-6"}
