@@ -204,12 +204,12 @@ functions:
   errors:
   - {"code": "SCE_SSL_ERROR_INVALID_VALUE", "text": "is_pending is NULL."}
   - {"code": "SCE_SSL_ERROR_INVALID_ID", "text": "connection_id is not the id of a connection."}
-  - {"code": "SCE_SSL_ERROR_INTERNAL_ERROR", "text": "A function of the SSL engine failed with a value that is not an SCE error code."}
+  - {"code": "SCE_SSL_ERROR_INTERNAL_ERROR", "text": "The function changes a result that is not an SCE error code to this error, but no function that it calls gives such a result."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x12f5", "insn": "cmovns eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x1284", "insn": "test edi, edi", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x12f5", "insn": "cmovns eax, ebx", "model": "claude-opus-5-6"}
-  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x12eb", "insn": "mov eax, 0x8095177f", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x12e5", "insn": "test ebx, 0x70000000", "model": "claude-opus-5-6"}
 - function: "sceSslReuseConnection"
   returns: "int32_t"
   doc: "Gives a connection object another socket and clears the state of the old SSL connection. Call sceSslConnect again after it."
