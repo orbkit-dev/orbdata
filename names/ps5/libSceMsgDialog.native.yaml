@@ -89,3 +89,18 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0xdcc", "insn": "cmp ebx, 0x64", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0xddf", "insn": "mov r15d, eax", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0xdb6", "insn": "mov r15d, 0x80b8000a", "model": "claude-opus-5-6"}
+- function: "sceMsgDialogInitialize"
+  returns: "int32_t"
+  doc: "Prepares the library for use. Only one common dialog of a process can be in use at a time."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0x38d", "insn": "mov r15, [__stack_chk_guard]", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure. When the client of the dialog has an error, the function returns the error of the client."
+  errors:
+  - {"code": "0x80B80004", "text": "The library is already prepared."}
+  - {"code": "0x80B80008", "text": "Another common dialog of the process is in use."}
+  - {"code": "0x80B8000E", "text": "The library cannot start the dialog service, or it cannot read the SDK version of the program."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0x463", "insn": "cmovb eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0x38d", "insn": "mov r15, [__stack_chk_guard]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0x463", "insn": "cmovb eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0x411", "insn": "mov r14d, 0x80b8000e", "model": "claude-opus-5-6"}
