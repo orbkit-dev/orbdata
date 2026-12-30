@@ -612,16 +612,16 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2785", "insn": "jne .L2760", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2714", "insn": "test r14, r14", "model": "claude-opus-5-6"}
 - function: "sceUsbdGetDeviceSpeed"
-  returns: "int32_t"
+  returns: "SceUsbdSpeed"
   doc: "Returns the speed of a device."
   params:
   - {"name": "device", "type": "void *", "doc": "Device from sceUsbdGetDeviceList.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x440", "insn": "jmp fn_2350", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x440", "insn": "jmp fn_2350", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x440", "insn": "jmp fn_2350", "model": "claude-opus-5-6"}]}
   arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x440", "insn": "jmp fn_2350", "model": "claude-opus-5-6"}]}
   returns_doc: "1 for low speed, 2 for full speed, 3 for high speed, 4 for super speed. 0 when the speed is not known or device is NULL."
   sources:
-  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2377", "insn": "mov ebx, [rcx+rax*4]", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2377", "insn": "mov ebx, [rcx+rax*4]", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2377", "insn": "mov ebx, [rcx+rax*4]", "model": "claude-opus-5-6"}
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2377", "insn": "mov ebx, [rcx+rax*4]", "model": "claude-opus-5-6"}
 - function: "sceUsbdFreeDeviceList"
   returns: "void"
   doc: "Frees a list of devices."
@@ -875,3 +875,14 @@ structures:
   - {"offset": 6, "name": "length", "type": "uint16_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5cf4", "insn": "mov [rdi+6], r9w", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5cf4", "insn": "mov [rdi+6], r9w", "model": "claude-opus-5-6"}]}
   sources:
   - {"for": ["structure"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x5ce5", "insn": "mov [rdi], sil", "model": "claude-opus-5-6"}
+
+constants:
+- set: "SceUsbdSpeed"
+  kind: "enum"
+  values:
+  - {"value": 0, "name": "SCE_USBD_SPEED_UNKNOWN", "sources": [{"for": ["value"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2377", "insn": "mov ebx, [rcx+rax*4]", "model": "claude-opus-5-6"}]}
+  - {"value": 1, "name": "SCE_USBD_SPEED_LOW", "sources": [{"for": ["value"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2377", "insn": "mov ebx, [rcx+rax*4]", "model": "claude-opus-5-6"}]}
+  - {"value": 2, "name": "SCE_USBD_SPEED_FULL", "sources": [{"for": ["value"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2377", "insn": "mov ebx, [rcx+rax*4]", "model": "claude-opus-5-6"}]}
+  - {"value": 3, "name": "SCE_USBD_SPEED_HIGH", "sources": [{"for": ["value"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2377", "insn": "mov ebx, [rcx+rax*4]", "model": "claude-opus-5-6"}]}
+  - {"value": 4, "name": "SCE_USBD_SPEED_SUPER", "sources": [{"for": ["value"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2377", "insn": "mov ebx, [rcx+rax*4]", "model": "claude-opus-5-6"}]}
+  base: "int32_t"
