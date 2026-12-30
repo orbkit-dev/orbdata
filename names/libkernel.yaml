@@ -4369,6 +4369,18 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d3dc", "insn": "imul rax, 0xf4240", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d399", "insn": "lea rbx, [0x61410]", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d3dc", "insn": "imul rax, 0xf4240", "model": "claude-opus-5-6"}
+- function: "sceKernelGetCompiledSdkVersionByPid"
+  returns: "int32_t"
+  doc: "Reads the SDK version that a process was built with. The function reads it with sysctl (kern.proc, item 0x24, the process id)."
+  params:
+  - {"name": "process_id", "type": "int32_t", "doc": "Id of the process.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1aa7a", "insn": "mov [rbp-0x24], edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1aa7a", "insn": "mov [rbp-0x24], edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1aa7a", "insn": "mov [rbp-0x24], edi", "model": "claude-opus-5-6"}]}
+  - {"name": "sdk_version", "type": "void *", "doc": "Receives the version. The function lets sysctl store at most 8 bytes here.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1aa42", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1aa42", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1aa42", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1aa7a", "insn": "mov [rbp-0x24], edi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1aaa1", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1aa7a", "insn": "mov [rbp-0x24], edi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1aaa1", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
 
 constants:
 - set: "clockid_t"
