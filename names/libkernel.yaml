@@ -4765,6 +4765,23 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14efb", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14ed4", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14efb", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+- function: "sceKernelBacktraceSelf"
+  returns: "int32_t"
+  doc: "Gets the frames of the stack of the calling thread. Each frame has 16 bytes: the stack pointer at +0x0 and the return address at +0x8."
+  params:
+  - {"name": "frames", "type": "void *", "doc": "Receives the frames, or NULL when size is 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x237b4", "insn": "mov r12, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x237b4", "insn": "mov r12, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x237b4", "insn": "mov r12, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "size", "type": "size_t", "doc": "Size of frames in bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x237b1", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x237b1", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x237b1", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "count", "type": "int32_t *", "doc": "Receives the number of frames that the function stored. It can be NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x237ce", "insn": "jmp .L23952", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x237ce", "insn": "jmp .L23952", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x237ce", "insn": "jmp .L23952", "model": "claude-opus-5-6"}]}
+  - {"name": "flags", "type": "uint32_t", "doc": "With the bit 2 the function stops when frames is full. If not, it counts all frames.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x237a4", "insn": "mov [rbp-0x948], ecx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x237a4", "insn": "mov [rbp-0x948], ecx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x237a4", "insn": "mov [rbp-0x948], ecx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x237ce", "insn": "jmp .L23952", "model": "claude-opus-5-6"}]}
+  returns_doc: "The number of frames on the stack, also those that do not fit in frames. 0 when flags has the bit 2. 0x80020016 when an argument is not valid."
+  errors:
+  - {"code": "0x80020016", "text": "frames is NULL and size is not 0, or frames is not NULL and size is less than 16."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2394e", "insn": "cmove eax, r15d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x237b4", "insn": "mov r12, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2394e", "insn": "cmove eax, r15d", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x237c1", "insn": "mov eax, 0x80020016", "model": "claude-opus-5-6"}
 
 constants:
 - set: "clockid_t"
