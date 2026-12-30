@@ -3751,6 +3751,17 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14a26", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14a14", "insn": "call mlockall", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14a26", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
+- function: "sceKernelFdatasync"
+  returns: "int32_t"
+  doc: "Writes the changed data of a file from memory to the storage device. The function calls fdatasync with its argument unchanged. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "fd", "type": "int32_t", "doc": "File descriptor.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15a94", "insn": "call fdatasync", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15a94", "insn": "call fdatasync", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15a94", "insn": "call fdatasync", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15a94", "insn": "call fdatasync", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15aa6", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15a94", "insn": "call fdatasync", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15aa6", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
 
 constants:
 - set: "clockid_t"
