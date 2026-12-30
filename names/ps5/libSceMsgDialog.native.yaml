@@ -34,15 +34,15 @@ functions:
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0xc7b", "insn": "mov ebx, eax", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0xc7f", "insn": "mov ebx, 0x80b80003", "model": "claude-opus-5-6"}
 - function: "sceMsgDialogGetStatus"
-  returns: "int32_t"
+  returns: "SceMsgDialogStatus"
   doc: "Gets the status of the dialog that the library knows. It does not ask the system for a new status; sceMsgDialogUpdateStatus does that."
   params: []
   arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0x926", "insn": "lea rdi, [0xc018]", "model": "claude-opus-5-6"}]}
   returns_doc: "0 when the library is not prepared, 1 when it is prepared and no dialog was opened, 2 when the dialog is running, 3 when the dialog is finished."
   sources:
-  - {"for": ["returns"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0x96e", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0x953", "insn": "call _ZNK3sce16CommonDialogUtil6Client8isFinishEv", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0x96e", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0x96e", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
 - function: "sceMsgDialogUpdateStatus"
   returns: "int32_t"
   doc: "Asks the system for the status of the dialog and returns it. Call it in a loop, for example one time for each frame, until it returns 3."
@@ -155,3 +155,13 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0x49b", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0x883", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0x7c1", "insn": "mov ebx, 0x80b80003", "model": "claude-opus-5-6"}
+
+constants:
+- set: "SceMsgDialogStatus"
+  kind: "enum"
+  values:
+  - {"value": 0, "name": "SCE_MSG_DIALOG_STATUS_NONE", "sources": [{"for": ["value"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0x96e", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}]}
+  - {"value": 1, "name": "SCE_MSG_DIALOG_STATUS_INITIALIZED", "sources": [{"for": ["value"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0x96e", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}]}
+  - {"value": 2, "name": "SCE_MSG_DIALOG_STATUS_RUNNING", "sources": [{"for": ["value"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0x96e", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}]}
+  - {"value": 3, "name": "SCE_MSG_DIALOG_STATUS_FINISHED", "sources": [{"for": ["value"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0x96e", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}]}
+  base: "int32_t"
