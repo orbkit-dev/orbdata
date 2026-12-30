@@ -65,12 +65,13 @@ functions:
   - {"code": "SCE_SSL_ERROR_BUSY", "text": "Another function works with the connection."}
   - {"code": "SCE_SSL_ERROR_FATAL_ALERT", "text": "A fatal SSL alert ended the connection."}
   - {"code": "SCE_SSL_ERROR_OUT_OF_MEMORY", "text": "The context has no memory left."}
-  - {"code": "SCE_SSL_ERROR_INVALID_VALUE", "text": "The number from sceSslSetSslVersion or sceSslSetMinSslVersion is not one that the library knows."}
+  - {"code": "SCE_SSL_ERROR_INVALID_VALUE", "text": "The number from sceSslSetSslVersion or sceSslSetMinSslVersion is not one that the library knows. Only the first call for a connection tests this."}
+  - {"code": "SCE_SSL_ERROR_NOT_FOUND", "text": "The context has a client certificate from sceSslLoadCert but no private key."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x625d", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2feb", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x625d", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
-  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x61fc", "insn": "call set_highest_version", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x61e2", "insn": "mov dword ptr [r9+0x30], 1", "model": "claude-opus-5-6"}
 - function: "sceSslRecv"
   returns: "int32_t"
   doc: "Receives data from an SSL connection."
