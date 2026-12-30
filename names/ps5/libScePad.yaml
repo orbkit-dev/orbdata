@@ -2118,10 +2118,10 @@ functions:
   - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x41e9", "insn": "mov eax, 0x80920003", "model": "claude-opus-5-6"}
 - function: "scePadGetControllerInformation"
   returns: "int32_t"
-  doc: "Reads the information about the controller of a pad: the touch pad, the sticks, the connection count, the connection state and the device class."
+  doc: "Reads the information about the controller of a pad, with the connection count, the connection state and the device class."
   params:
   - {"name": "handle", "type": "int32_t", "doc": "Handle of the pad.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x6653", "insn": "mov r13d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x6653", "insn": "mov r13d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x6653", "insn": "mov r13d, edi", "model": "claude-opus-5-6"}]}
-  - {"name": "information", "type": "void *", "doc": "Receives 0x1c bytes of information.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x664b", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x664b", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x664b", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "information", "type": "ScePadControllerInformation *", "doc": "Receives the information, 0x1c bytes. +0xb is the connection count as a byte. +0xc is 1 when a device is connected, else 0. +0x10 is the device class as a 32-bit number, 0 to 9, or -1 for another class. For some devices the function writes it only for a process with SDK 2.00 or newer; else it is 0. The code does not show the meaning of the bytes +0 to +0xa.", "sources": [{"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x664b", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x664b", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x664b", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
   arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x664b", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative error code on failure."
   errors:
@@ -2130,9 +2130,9 @@ functions:
   - {"code": "0x80920001", "text": "information is NULL."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x6af7", "insn": "cmovs eax, edx", "model": "claude-opus-5-6"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x673d", "insn": "call ioctl", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x6af7", "insn": "cmovs eax, edx", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x66c9", "insn": "mov eax, 0x80920001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x6620", "insn": "push rbp", "model": "claude-opus-5-6"}
 - function: "scePadGetExtControllerInformation"
   returns: "int32_t"
   doc: "Reads the information about the controller of a pad that was opened with scePadOpenExt or scePadOpenExt2, with the vendor id, the product id and the capability of the device class. When no controller is connected, it returns 0 and the added bytes stay 0."
@@ -2405,3 +2405,17 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x61c9", "insn": "cmp word ptr [rax+0x4a], 0x5c4", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x61cf", "insn": "mov bl, 1", "model": "claude-opus-5-6"}
   - {"for": ["returns"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x61e5", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+
+structures:
+- structure: "ScePadControllerInformation"
+  id: "str_b4c0bbd608482864c6efdba01d4ee58fb4ced239b7673275c961a7a140678f9f"
+  measured: "libScePad:gjP9-KQzoUk:arg1"
+  fields:
+  - {"offset": 0, "name": "unmeasured0", "type": "uint8_t[11]", "sources": [{"for": ["name", "type"], "kind": "measurement", "fact": "the measured extent, 28 bytes"}]}
+  - {"offset": 11, "name": "connection_count", "type": "uint8_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x6adc", "insn": "mov [rbx+0xb], al", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x6adc", "insn": "mov [rbx+0xb], al", "model": "claude-opus-5-6"}]}
+  - {"offset": 12, "name": "connected", "type": "uint8_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x6adf", "insn": "mov byte ptr [rbx+0xc], 1", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x6adf", "insn": "mov byte ptr [rbx+0xc], 1", "model": "claude-opus-5-6"}]}
+  - {"offset": 13, "name": "unmeasured13", "type": "uint8_t[3]", "sources": [{"for": ["name", "type"], "kind": "measurement", "fact": "bytes 13..27 split off where an access begins or ends; no type measured for them"}]}
+  - {"offset": 16, "name": "device_class", "type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x69b8", "insn": "mov [rbx+0x10], edx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x69b8", "insn": "mov [rbx+0x10], edx", "model": "claude-opus-5-6"}]}
+  - {"offset": 20, "name": "unmeasured20", "type": "uint8_t[8]", "sources": [{"for": ["name", "type"], "kind": "measurement", "fact": "bytes 20..27 split off where an access begins or ends; no type measured for them"}]}
+  sources:
+  - {"for": ["structure"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x6adc", "insn": "mov [rbx+0xb], al", "model": "claude-opus-5-6"}

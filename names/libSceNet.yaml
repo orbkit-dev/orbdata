@@ -470,7 +470,7 @@ functions:
   returns: "int32_t"
   doc: "Gets the addresses of the DNS servers that the console uses."
   params:
-  - {"name": "info", "type": "void *", "doc": "Receives the IPv4 addresses of the first and the second DNS server, 4 bytes each. An address is 0 when the server is not set.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0xe5b", "insn": "call get_dns_info", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0xe5b", "insn": "call get_dns_info", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0xe5b", "insn": "call get_dns_info", "model": "claude-opus-5-6"}]}
+  - {"name": "info", "type": "SceNetDnsInfo *", "doc": "Receives the IPv4 addresses of the first and the second DNS server, 4 bytes each. An address is 0 when the server is not set.", "sources": [{"for": ["name"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0xe5b", "insn": "call get_dns_info", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0xe5b", "insn": "call get_dns_info", "model": "claude-opus-5-6"}, {"for": ["type"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0xe5b", "insn": "call get_dns_info", "model": "claude-opus-5-6"}]}
   - {"name": "flags", "type": "int32_t", "doc": "It must be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0xe5b", "insn": "call get_dns_info", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0xe5b", "insn": "call get_dns_info", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0xe5b", "insn": "call get_dns_info", "model": "claude-opus-5-6"}]}
   arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0xe5b", "insn": "call get_dns_info", "model": "claude-opus-5-6"}]}
   returns_doc: "The number of servers, 0 to 2, on success. It is 0 when the first address is 0, also when the second one is set. A negative error code on failure, also an error of the kernel. The function also stores the error number for sceNetErrnoLoc."
@@ -1425,6 +1425,16 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x43bb", "insn": "call resolver_get_error", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x43bb", "insn": "call resolver_get_error", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x43bb", "insn": "call resolver_get_error", "model": "claude-opus-5-6"}
+
+structures:
+- structure: "SceNetDnsInfo"
+  id: "str_b152330697002e4045c9e00ae4a2c56fae30811d420db3c3c06eb89928f584a5"
+  measured: "libSceNet:nCL0NyZsd5A:arg0"
+  fields:
+  - {"offset": 0, "name": "primary_dns", "type": "uint32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x4b71", "insn": "mov [rbx], eax", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x4b71", "insn": "mov [rbx], eax", "model": "claude-opus-5-6"}]}
+  - {"offset": 4, "name": "secondary_dns", "type": "uint32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x4b76", "insn": "mov [rbx+4], ecx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x4b76", "insn": "mov [rbx+4], ecx", "model": "claude-opus-5-6"}]}
+  sources:
+  - {"for": ["structure"], "kind": "model-reading", "image": "libSceNet.sprx", "at": "0x4b71", "insn": "mov [rbx], eax", "model": "claude-opus-5-6"}
 
 constants:
 - set: "SceNetResolverStartNtoaFlags"
