@@ -4284,3 +4284,14 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x150a6", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15094", "insn": "call munlock", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x150a6", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
+- function: "sceKernelMlockall"
+  returns: "int32_t"
+  doc: "Locks the pages of the process in memory. The function calls mlockall with its argument unchanged. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "flags", "type": "int32_t", "doc": "Flags for mlockall. In FreeBSD, 1 is MCL_CURRENT and 2 is MCL_FUTURE.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x150f4", "insn": "call mlockall", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x150f4", "insn": "call mlockall", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x150f4", "insn": "call mlockall", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x150f4", "insn": "call mlockall", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15106", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x150f4", "insn": "call mlockall", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15106", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
