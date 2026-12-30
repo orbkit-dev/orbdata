@@ -370,3 +370,19 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x1f3e", "insn": "mov rax, rbx", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x1ed7", "insn": "test edi, edi", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x1f3e", "insn": "mov rax, rbx", "model": "claude-opus-5-6"}
+- function: "sceSslGetPeerCert"
+  returns: "int32_t"
+  doc: "Gets the certificate of the server."
+  params:
+  - {"name": "connection_id", "type": "int32_t", "doc": "Connection id from sceSslCreateSslConnection or sceSslCreateConnection.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2aba", "insn": "test edi, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2aba", "insn": "test edi, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2aba", "insn": "test edi, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "certificate", "type": "void **", "doc": "Receives the certificate, or NULL when there is none. It belongs to the connection.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2ab0", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2ab0", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2ab0", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2aba", "insn": "test edi, edi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure, also an error of the mutex functions."
+  errors:
+  - {"code": "SCE_SSL_ERROR_INVALID_VALUE", "text": "certificate is NULL."}
+  - {"code": "SCE_SSL_ERROR_INVALID_ID", "text": "connection_id is not the id of a connection."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2b2e", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2aba", "insn": "test edi, edi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2b2e", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2ab5", "insn": "mov eax, 0x8095f006", "model": "claude-opus-5-6"}
