@@ -5071,3 +5071,20 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d49e", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d47a", "insn": "call kevent", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d49e", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+- function: "sceKernelAddAmprSystemEvent"
+  returns: "int32_t"
+  doc: "Adds a system event for command buffers to an event queue. The event has the filter -30 and the flags 0x21, which are EV_ADD and EV_CLEAR in FreeBSD. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "eq", "type": "int32_t", "doc": "Event queue. The function passes it to kevent as the descriptor of the kqueue.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d503", "insn": "call kevent", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d503", "insn": "call kevent", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d503", "insn": "call kevent", "model": "claude-opus-5-6"}]}
+  - {"name": "id", "type": "int32_t", "doc": "Number of the event.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d4d3", "insn": "movsxd rax, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d4d3", "insn": "movsxd rax, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d4d3", "insn": "movsxd rax, esi", "model": "claude-opus-5-6"}]}
+  - {"name": "type", "type": "uint32_t", "doc": "0 or 1. The library does not show what they mean.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d4ce", "insn": "cmp edx, 1", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d4ce", "insn": "cmp edx, 1", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d4ce", "insn": "cmp edx, 1", "model": "claude-opus-5-6"}]}
+  - {"name": "udata", "type": "void *", "doc": "Value that the event returns to the program.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d4fd", "insn": "mov [rbp-0x20], rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d4fd", "insn": "mov [rbp-0x20], rcx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d4fd", "insn": "mov [rbp-0x20], rcx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d503", "insn": "call kevent", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  errors:
+  - {"code": "0x80020016", "text": "type is more than 1."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d527", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d503", "insn": "call kevent", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d527", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d4c2", "insn": "mov ebx, 0x80020016", "model": "claude-opus-5-6"}
