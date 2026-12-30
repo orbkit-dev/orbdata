@@ -5222,3 +5222,16 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x20f06", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x20e39", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x20f06", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
+- function: "sceKernelEnableDmemAliasing2"
+  returns: "int32_t"
+  doc: "Lets the program map the same direct memory more than one time. The function makes system call 643 with the value 1 and does not look at the result. The function works only in a PS4 program."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a254", "insn": "call sceKernelIsPs4Process", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. 0x80020001 when the program is not a PS4 program."
+  errors:
+  - {"code": "0x80020001", "text": "The program is not a PS4 program."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a26b", "insn": "mov eax, 0x80020001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a254", "insn": "call sceKernelIsPs4Process", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a26b", "insn": "mov eax, 0x80020001", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a26b", "insn": "mov eax, 0x80020001", "model": "claude-opus-5-6"}
