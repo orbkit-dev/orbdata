@@ -4434,15 +4434,15 @@ functions:
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1bd5b", "insn": "cmovne eax, ecx", "model": "claude-opus-5-6"}
 - function: "sceKernelGetProductStr"
   returns: "int32_t"
-  doc: "Makes a text for the type of the console: TestKit, DevKit, RetailUnit or Unknown. When the kernel setting machdep.rcmgr_intdev is not 0, the function adds the hardware step: EVT1, DVT1, EVT2, DVT2, DVT3 or Unknown."
+  doc: "Makes a text for the product code of the console: DevKit for 0x181, TestKit for 0x182, RetailUnit for the retail codes and Unknown for the other codes. When the kernel setting machdep.rcmgr_intdev is not 0, the function adds the hardware step: EVT1, DVT1, EVT2, DVT2, DVT3 or Unknown."
   params:
   - {"name": "text", "type": "char *", "doc": "Receives the text. The function writes 31 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c194", "insn": "mov r15, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c194", "insn": "mov r15, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c194", "insn": "mov r15, rdi", "model": "claude-opus-5-6"}]}
   arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c194", "insn": "mov r15, rdi", "model": "claude-opus-5-6"}]}
-  returns_doc: "0 on success. A negative value when the setting cannot be read: the result of sysctlbyname, which is not an SCE error code."
+  returns_doc: "0 on success. A negative value when machdep.idps or machdep.rcmgr_intdev cannot be read: the result of sysctlbyname, which is not an SCE error code. A negative value of machdep.rcmgr_intdev also comes back unchanged."
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c334", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c194", "insn": "mov r15, rdi", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c334", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c194", "insn": "mov r15, rdi", "model": "claude-opus-5-6"}
 - function: "sceKernelGetCpuTemperature"
   returns: "int32_t"
   doc: "Reads the temperature of the CPU from the device /dev/sbi. The function converts an error number to an SCE error code."
