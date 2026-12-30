@@ -222,7 +222,7 @@ functions:
   doc: "Loads the icon of mounted save data."
   params:
   - {"name": "mount_point", "type": "const char *", "doc": "Mount point: \"/savedata\" and a number from 0 to 15, with a 0 byte in the first 16 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x285a4", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x285a4", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x285a4", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
-  - {"name": "icon", "type": "void *", "doc": "Structure of 0x38 bytes for the icon: the address of the data at +0x0, the size of its buffer at +0x8 and the size of the data at +0x10. The function writes the data and its size. The bytes from +0x18 to +0x37 must be 0 before the call.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x285a7", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x285a7", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x285a7", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "icon", "type": "void *", "doc": "Structure of 0x38 bytes for the icon: the address of the data at +0x0, the size of its buffer at +0x8 and the size of the data at +0x10. The address of the data and the size of its buffer must not be 0. The function writes the data and its size. The bytes from +0x18 to +0x37 must be 0 before the call.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x285a7", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x285a7", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x285a7", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
   arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x285a7", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative SCE error code on failure."
   errors:
@@ -231,7 +231,7 @@ functions:
   - {"code": "0x809F0002", "text": "There is not enough memory."}
   - {"code": "0x809F0004", "text": "No save data is mounted at mount_point."}
   - {"code": "0x809F0005", "text": "The caller has no permission for the call."}
-  - {"code": "0x809F000B", "text": "An error of the library or of the server has no conversion."}
+  - {"code": "0x809F000B", "text": "The buffer is too small for the icon, or an error of the library or of the server has no conversion."}
   - {"code": "0x809F000E", "text": "The icon file does not exist."}
   - {"code": "0x809F000F", "text": "The save data is broken."}
   - {"code": "0x80960002", "text": "The user service is not initialized."}
