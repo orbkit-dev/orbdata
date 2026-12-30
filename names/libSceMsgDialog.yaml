@@ -43,15 +43,15 @@ functions:
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xa7e", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xa7e", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
 - function: "sceMsgDialogUpdateStatus"
-  returns: "int32_t"
+  returns: "SceMsgDialogStatus"
   doc: "Asks the system for the status of the dialog and returns it. Call it in a loop, for example one time for each frame, until it returns 3."
   params: []
   arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0x9b6", "insn": "lea rdi, [0x8060]", "model": "claude-opus-5-6"}]}
   returns_doc: "0 when the library is not prepared, 1 when it is prepared and no dialog was opened, 2 when the dialog is running, 3 when the dialog is finished."
   sources:
-  - {"for": ["returns"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xa1f", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0x9f8", "insn": "call _ZN3sce16CommonDialogUtil6Client11updateStateEv", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xa1f", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceMsgDialog.sprx", "at": "0xa1f", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
 - function: "sceMsgDialogInitialize"
   returns: "int32_t"
   doc: "Prepares the library for use. Only one common dialog of a process can be in use at a time."
