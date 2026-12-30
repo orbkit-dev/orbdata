@@ -222,7 +222,7 @@ functions:
   doc: "Loads the icon of mounted save data."
   params:
   - {"name": "mount_point", "type": "const char *", "doc": "Mount point: \"/savedata\" and a number from 0 to 15, with a 0 byte in the first 16 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x285a4", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x285a4", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x285a4", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
-  - {"name": "icon", "type": "void *", "doc": "Structure of 0x38 bytes for the icon: the address of the data at +0x0, the size of its buffer at +0x8 and the size of the data at +0x10. The address of the data and the size of its buffer must not be 0. The function writes the data and its size. The bytes from +0x18 to +0x37 must be 0 before the call.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x285a7", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x285a7", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x285a7", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "icon", "type": "SceSaveDataLoadIconParam *", "doc": "Structure of 0x38 bytes for the icon: the address of the data at +0x0, the size of its buffer at +0x8 and the size of the data at +0x10. The address of the data and the size of its buffer must not be 0. The function writes the data and its size. The bytes from +0x18 to +0x37 must be 0 before the call.", "sources": [{"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x285a7", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x285a7", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x285a7", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
   arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x285a7", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative SCE error code on failure."
   errors:
@@ -516,3 +516,12 @@ structures:
   - {"offset": 24, "name": "unmeasured24", "type": "uint8_t[32]", "sources": [{"for": ["name", "type"], "kind": "measurement", "fact": "bytes 24..55 split off where an access begins or ends; no type measured for them"}]}
   sources:
   - {"for": ["structure"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28c80", "insn": "mov [rbx], eax", "model": "claude-opus-5-6"}
+- structure: "SceSaveDataLoadIconParam"
+  id: "str_b9c46d8f825187927a90a0b6405f5ef38b263146a36257be39e5da5e587ea227"
+  measured: "libSceSaveData_native:cGjO3wM3V28:arg1"
+  fields:
+  - {"offset": 0, "name": "unmeasured0", "type": "uint8_t[16]", "sources": [{"for": ["name", "type"], "kind": "measurement", "fact": "the measured extent, 56 bytes"}]}
+  - {"offset": 16, "name": "data_size", "type": "uint64_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28680", "insn": "mov [rbx+0x10], rax", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28680", "insn": "mov [rbx+0x10], rax", "model": "claude-opus-5-6"}]}
+  - {"offset": 24, "name": "unmeasured24", "type": "uint8_t[32]", "sources": [{"for": ["name", "type"], "kind": "measurement", "fact": "bytes 24..55 split off where an access begins or ends; no type measured for them"}]}
+  sources:
+  - {"for": ["structure"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28680", "insn": "mov [rbx+0x10], rax", "model": "claude-opus-5-6"}
