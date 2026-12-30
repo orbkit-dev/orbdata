@@ -4577,6 +4577,24 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15ba2", "insn": "mov [rbp-0x258], rdi", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15de7", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15ba9", "insn": "mov r15d, 0x80020016", "model": "claude-opus-5-6"}
+- function: "sceKernelMapNamedSystemFlexibleMemory"
+  returns: "int32_t"
+  doc: "Maps flexible memory of the system and gives the range a name. When only the naming fails, the function returns an error, but the memory stays mapped and *addr is set."
+  params:
+  - {"name": "addr", "type": "void **", "doc": "Address where the memory should be, or NULL in *addr for any address. Receives the address of the mapping.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18450", "insn": "mov r15, [rdi]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18450", "insn": "mov r15, [rdi]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18450", "insn": "mov r15, [rdi]", "model": "claude-opus-5-6"}]}
+  - {"name": "len", "type": "size_t", "doc": "Size in bytes. It must be a multiple of 0x4000 and not 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18411", "insn": "cmp rsi, 0x4000", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18411", "insn": "cmp rsi, 0x4000", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18411", "insn": "cmp rsi, 0x4000", "model": "claude-opus-5-6"}]}
+  - {"name": "prot", "type": "int32_t", "doc": "Access permissions. Only the bits of 0x37 are allowed.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18438", "insn": "mov eax, edx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18438", "insn": "mov eax, edx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18438", "insn": "mov eax, edx", "model": "claude-opus-5-6"}]}
+  - {"name": "flags", "type": "int32_t", "doc": "Flags. Only the bits of 0x400090 are allowed. 0x10 is MAP_FIXED.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1843a", "insn": "mov ebx, ecx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1843a", "insn": "mov ebx, ecx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1843a", "insn": "mov ebx, ecx", "model": "claude-opus-5-6"}]}
+  - {"name": "name", "type": "const char *", "doc": "Name of the range.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18456", "insn": "mov [rbp-0x38], r8", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18456", "insn": "mov [rbp-0x38], r8", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18456", "insn": "mov [rbp-0x38], r8", "model": "claude-opus-5-6"}]}
+  arity: {"value": 5, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18456", "insn": "mov [rbp-0x38], r8", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  errors:
+  - {"code": "0x80020016", "text": "len is 0 or not a multiple of 0x4000, prot or flags has a bit that is not allowed, or flags has 0x10, *addr is NULL and the SDK version of the program is 0x1700000 or later."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18521", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18450", "insn": "mov r15, [rdi]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18521", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18418", "insn": "mov r14d, 0x80020016", "model": "claude-opus-5-6"}
 
 constants:
 - set: "clockid_t"
