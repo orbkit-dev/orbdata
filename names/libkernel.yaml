@@ -4598,7 +4598,7 @@ functions:
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18418", "insn": "mov r14d, 0x80020016", "model": "claude-opus-5-6"}
 - function: "sceKernelNormalizePath"
   returns: "int32_t"
-  doc: "Makes a path simpler: removes double slashes and the parts . and .., without a look at the file system."
+  doc: "Makes a path simpler: removes double slashes and the parts ., and removes each .. with the part before it. A slash at the end stays. The function does not look at the file system."
   params:
   - {"name": "path", "type": "const char *", "doc": "Path that starts with a slash.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22441", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22441", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22441", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
   - {"name": "path_size", "type": "size_t", "doc": "Size of path in bytes. The function needs the zero at the end of the text inside this size.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2244d", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2244d", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2244d", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
@@ -4608,11 +4608,11 @@ functions:
   returns_doc: "0 on success. A negative SCE error code on failure."
   errors:
   - {"code": "0x80020016", "text": "A pointer is NULL, path does not start with a slash or has no zero at the end, the buffers overlap, or result is too small."}
-  - {"code": "0x8002003F", "text": "The new path is longer than 0x3FF characters."}
+  - {"code": "0x8002003F", "text": "The new path becomes longer than 0x3FF characters while the function builds it, also when a later .. would make it shorter."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2268c", "insn": "mov rax, [rbp-0x448]", "model": "claude-opus-5-6"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22441", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2268c", "insn": "mov rax, [rbp-0x448]", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22441", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x226a7", "insn": "mov r13d, 0x8002003f", "model": "claude-opus-5-6"}
 - function: "sceKernelEnableDmemAliasing2"
   returns: "int32_t"
