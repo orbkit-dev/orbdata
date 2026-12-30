@@ -707,3 +707,23 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x226e", "insn": "test edi, edi", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x23fc", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x240e", "insn": "mov r15d, 0x809517d5", "model": "claude-opus-5-6"}
+- function: "sceSslSetServerName"
+  returns: "int32_t"
+  doc: "Changes the server name of a connection before its first use. A connection to one of the system servers in playstation.net has the option bit 0x100. With this bit, the function changes the name only from an IP address to a name that is not an IP address."
+  params:
+  - {"name": "connection_id", "type": "int32_t", "doc": "Connection id from sceSslCreateSslConnection or sceSslCreateConnection.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2b58", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2b58", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2b58", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "server_name", "type": "const char *", "doc": "Host name or IP address of the server. The function makes a copy.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2b5f", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2b5f", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2b5f", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2b5f", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure, also an error of the mutex functions."
+  errors:
+  - {"code": "SCE_SSL_ERROR_INSUFFICIENT_STACKSIZE", "text": "The calling thread has less than 0x3FD0 bytes of stack left."}
+  - {"code": "SCE_SSL_ERROR_INVALID_VALUE", "text": "server_name is NULL."}
+  - {"code": "SCE_SSL_ERROR_INVALID_ID", "text": "connection_id is not the id of a connection."}
+  - {"code": "SCE_SSL_ERROR_ALREADY_INITED", "text": "The connection was already started."}
+  - {"code": "SCE_SSL_ERROR_PROHIBITED", "text": "The connection has the option bit 0x100, and the old name is not an IP address or the new name is one."}
+  - {"code": "SCE_SSL_ERROR_OUT_OF_MEMORY", "text": "The context has no memory left."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2c35", "insn": "mov eax, 0x8095f007", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2b58", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2c35", "insn": "mov eax, 0x8095f007", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2c95", "insn": "mov ecx, 0x809517d5", "model": "claude-opus-5-6"}
