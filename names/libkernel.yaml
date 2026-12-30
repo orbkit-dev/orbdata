@@ -4531,6 +4531,16 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e362", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e3db", "insn": "mov eax, 0x80020001", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e3db", "insn": "mov eax, 0x80020001", "model": "claude-opus-5-6"}
+- function: "sceKernelGetMainSocId"
+  returns: "uint32_t"
+  doc: "Returns the signature of the CPU: the result of the instruction CPUID with number 1 in EAX, without its low 4 bits."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1ceb1", "insn": "mov eax, [0x616d0]", "model": "claude-opus-5-6"}]}
+  returns_doc: "The signature with the low 4 bits set to 0."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cec4", "insn": "and eax, 0xfffffff0", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1ceb1", "insn": "mov eax, [0x616d0]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cec4", "insn": "and eax, 0xfffffff0", "model": "claude-opus-5-6"}
 
 constants:
 - set: "clockid_t"
