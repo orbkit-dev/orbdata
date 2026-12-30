@@ -1257,7 +1257,7 @@ functions:
   doc: "Sets the priority protocol of a mutex attributes object. This also sets the priority ceiling of the object to a fixed value from a table of the library. In FreeBSD, this is the highest priority of the SCHED_RR policy. The function calls pthread_mutexattr_setprotocol with its arguments unchanged. The function converts an error number to an SCE error code."
   params:
   - {"name": "attr", "type": "pthread_mutexattr_t *", "doc": "Mutex attributes object.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14304", "insn": "call pthread_mutexattr_setprotocol", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14304", "insn": "call pthread_mutexattr_setprotocol", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14304", "insn": "call pthread_mutexattr_setprotocol", "model": "claude-opus-5-6"}]}
-  - {"name": "protocol", "type": "int32_t", "doc": "New protocol. In FreeBSD, 0 is PTHREAD_PRIO_NONE, 1 is PTHREAD_PRIO_INHERIT and 2 is PTHREAD_PRIO_PROTECT.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14304", "insn": "call pthread_mutexattr_setprotocol", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14304", "insn": "call pthread_mutexattr_setprotocol", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14304", "insn": "call pthread_mutexattr_setprotocol", "model": "claude-opus-5-6"}]}
+  - {"name": "protocol", "type": "ScePthreadMutexProtocol", "doc": "New protocol. In FreeBSD, 0 is PTHREAD_PRIO_NONE, 1 is PTHREAD_PRIO_INHERIT and 2 is PTHREAD_PRIO_PROTECT.", "sources": [{"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14304", "insn": "call pthread_mutexattr_setprotocol", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14304", "insn": "call pthread_mutexattr_setprotocol", "model": "claude-opus-5-6"}, {"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14304", "insn": "call pthread_mutexattr_setprotocol", "model": "claude-opus-5-6"}]}
   arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14304", "insn": "call pthread_mutexattr_setprotocol", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
   errors:
@@ -4816,6 +4816,10 @@ constants:
   kind: "enum"
   from: {"tree": "11", "header": "sys/sys/sched.h", "prefix": "SCHED_"}
   base: "int32_t"
+- set: "ScePthreadMutexProtocol"
+  kind: "enum"
+  from: {"tree": "11", "header": "include/pthread.h", "prefix": "PTHREAD_PRIO_"}
+  base: "int32_t"
 
 bindings:
 - {"set": "clockid_t", "type": "clockid_t", "sources": [{"for": ["binding"], "kind": "freebsd", "commit": "5ed7eb0d97ba4436218e810f61bd059acba984c2", "at": "sys/sys/time.h:384"}]}
@@ -4824,3 +4828,4 @@ bindings:
 - {"set": "SceKernelFlockOperation", "function": "sceKernelFlock", "param": 1, "sources": [{"for": ["binding"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x16314", "insn": "call flock", "model": "claude-opus-5-6"}]}
 - {"set": "SceKernelSeekWhence", "function": "sceKernelLseek", "param": 2, "sources": [{"for": ["binding"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x165b4", "insn": "call lseek", "model": "claude-opus-5-6"}]}
 - {"set": "ScePthreadSchedPolicy", "function": "scePthreadSetschedparam", "param": 1, "sources": [{"for": ["binding"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14424", "insn": "call pthread_setschedparam", "model": "claude-opus-5-6"}]}
+- {"set": "ScePthreadMutexProtocol", "function": "scePthreadMutexattrSetprotocol", "param": 1, "sources": [{"for": ["binding"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14304", "insn": "call pthread_mutexattr_setprotocol", "model": "claude-opus-5-6"}]}
