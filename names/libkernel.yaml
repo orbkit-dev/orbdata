@@ -372,6 +372,8 @@ functions:
 - function: "sceKernelGetTscFrequency"
   returns: "uint64_t"
   doc: "Returns the frequency of the time-stamp counter. The first call reads the kernel value machdep.tsc_freq with sysctlbyname and stores it. Later calls return the stored value while it is not 0."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a620", "insn": "push rbp", "model": "claude-opus-5-6"}]}
   returns_doc: "The frequency of the time-stamp counter in Hz. The function does not check the result of sysctlbyname, so it returns 0 when the kernel gives no value."
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a667", "insn": "mov rax, [0x615c0]", "model": "claude-opus-5-6"}
@@ -606,6 +608,8 @@ functions:
 - function: "sceKernelGetFsSandboxRandomWord"
   returns: "const char *"
   doc: "Returns the random word that names the sandbox directory of the calling process. Each call reads the word from the kernel with __sys_randomized_path into one static buffer of the library, so every call that gets a word returns the same address."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a7e0", "insn": "push rbp", "model": "claude-opus-5-6"}]}
   returns_doc: "The address of the static buffer with the word, or NULL when the system call fails. When the system call reports length 0, the result is the address of constant data in the library instead of the buffer."
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a829", "insn": "cmovne rax, rbx", "model": "claude-opus-5-6"}
@@ -815,6 +819,8 @@ functions:
 - function: "sceKernelReadTsc"
   returns: "uint64_t"
   doc: "Reads the processor's time-stamp counter with rdtsc and returns it as one 64-bit value, the high half from edx and the low half from eax."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a690", "insn": "rdtsc", "model": "claude-opus-5-6"}]}
   returns_doc: "The current value of the time-stamp counter."
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a698", "insn": "or rax, rdx", "model": "claude-opus-5-6"}
@@ -2283,6 +2289,8 @@ functions:
 - function: "sceKernelIsNeoMode"
   returns: "int32_t"
   doc: "Returns the kernel value kern.neomode. The function first calls sceKernelHasNeoMode, and reads the value with sysctlbyname only when that function does not return 0. It does not check the result of sysctlbyname."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1ddc0", "insn": "push rbp", "model": "claude-opus-5-6"}]}
   returns_doc: "The 32-bit value of kern.neomode, unchanged. 0 when sceKernelHasNeoMode returns 0, or when sysctlbyname writes no value."
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1de08", "insn": "mov eax, [rbp-0x14]", "model": "claude-opus-5-6"}
