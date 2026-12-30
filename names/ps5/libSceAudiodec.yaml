@@ -49,3 +49,37 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceAudiodec.native.sprx", "at": "0xa90", "insn": "mov esi, edi", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAudiodec.native.sprx", "at": "0x98c", "insn": "mov eax, 0x807f000f", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceAudiodec.native.sprx", "at": "0x934", "insn": "call clear_type_2", "model": "claude-opus-5-6"}
+- function: "sceAudiodecDecode"
+  returns: "int32_t"
+  doc: "Decodes one unit of compressed audio to PCM samples. The function waits for the audio job manager to finish."
+  params:
+  - {"name": "handle", "type": "int32_t", "doc": "Handle from sceAudiodecCreateDecoder.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAudiodec.native.sprx", "at": "0xa53", "insn": "mov esi, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAudiodec.native.sprx", "at": "0xa53", "insn": "mov esi, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAudiodec.native.sprx", "at": "0xa53", "insn": "mov esi, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "control", "type": "void *", "doc": "The control structure, 32 bytes with four addresses: the parameters of the type at +0x0, the information that the decoder writes at +0x8, the input at +0x10 and the output at +0x18. The structures for the input and the output have 24 bytes each: their size, 24, at +0x0, 32 bits, the address of the data at +0x8 and the size of the data in bytes at +0x10, 32 bits. The function changes both sizes of the data to the number of bytes that it used and wrote.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAudiodec.native.sprx", "at": "0xa50", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAudiodec.native.sprx", "at": "0xa50", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAudiodec.native.sprx", "at": "0xa50", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAudiodec.native.sprx", "at": "0xa53", "insn": "mov esi, edi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success, or a negative SCE_AUDIODEC_ERROR code. When the audio job manager fails, the function also writes its error code to the information structure."
+  errors:
+  - {"code": "SCE_AUDIODEC_ERROR_INVALID_HANDLE", "text": "handle is not the handle of a decoder."}
+  - {"code": "SCE_AUDIODEC_ERROR_INVALID_CTRL_POINTER", "text": "control is NULL."}
+  - {"code": "SCE_AUDIODEC_ERROR_INVALID_PARAM_POINTER", "text": "The address of the parameters is NULL."}
+  - {"code": "SCE_AUDIODEC_ERROR_INVALID_BSI_INFO_POINTER", "text": "The address of the information is NULL."}
+  - {"code": "SCE_AUDIODEC_ERROR_INVALID_AU_INFO_POINTER", "text": "The address of the input structure is NULL."}
+  - {"code": "SCE_AUDIODEC_ERROR_INVALID_AU_POINTER", "text": "The address of the input data is NULL."}
+  - {"code": "SCE_AUDIODEC_ERROR_INVALID_PCM_ITEM_POINTER", "text": "The address of the output structure is NULL."}
+  - {"code": "SCE_AUDIODEC_ERROR_INVALID_PCM_POINTER", "text": "The address of the output data is NULL."}
+  - {"code": "SCE_AUDIODEC_ERROR_INVALID_AU_SIZE", "text": "The size of the input data is 0 or 0xffffffff, or the input is too short for a unit. For the types 3, 11 and 12, an input that is too short gives SCE_AUDIODEC_ERROR_API_FAIL."}
+  - {"code": "SCE_AUDIODEC_ERROR_INVALID_PCM_SIZE", "text": "The size of the output data is 0 or 0xffffffff, or the output is too small."}
+  - {"code": "SCE_AUDIODEC_ERROR_INVALID_AU_INFO_SIZE", "text": "The size in the input structure is not 24."}
+  - {"code": "SCE_AUDIODEC_ERROR_INVALID_PCM_ITEM_SIZE", "text": "The size in the output structure is not 24."}
+  - {"code": "SCE_AUDIODEC_ERROR_API_FAIL", "text": "A job of the audio job manager failed. For the types 4 and 6 also when the function cannot calculate the time stamp from the format in the result of the job."}
+  - {"code": "SCE_AUDIODEC_ERROR_ACP_CRASHED", "text": "The coprocessor for audio crashed: a function of the audio job manager gave SCE_AJM_ERROR_INTERNAL_ACP_CRASHED or the error code before it."}
+  - {"code": "SCE_AUDIODEC_ERROR_INVALID_PARAM_SIZE", "text": "The size in the parameters is wrong for the type. The types 2 and 3 do not get this check."}
+  - {"code": "SCE_AUDIODEC_ERROR_INVALID_BSI_INFO_SIZE", "text": "The size in the information is wrong for the type."}
+  - {"code": "SCE_AUDIODEC_ERROR_INVALID_WORD_LENGTH", "text": "The type is 10, and the word length in the parameters is more than 2."}
+  - {"code": "0x807f1400", "text": "The type is 10, and a field of the parameters has a value that is not allowed."}
+  - {"code": "0x807f1401", "text": "The type is 10, the parameters have 72 bytes, and the value at +0x8 is more than 1."}
+  - {"code": "0x807f1402", "text": "The type is 10, the parameters have 72 bytes with the value 1 at +0x8, and one of the values from +0x14 to +0x20 is too large."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceAudiodec.native.sprx", "at": "0x880", "insn": "mov eax, 0x807f000f", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceAudiodec.native.sprx", "at": "0xa53", "insn": "mov esi, edi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAudiodec.native.sprx", "at": "0x880", "insn": "mov eax, 0x807f000f", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceAudiodec.native.sprx", "at": "0x8b6", "insn": "call decode_type_10", "model": "claude-opus-5-6"}
