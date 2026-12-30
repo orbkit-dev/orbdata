@@ -212,7 +212,7 @@ functions:
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x12e5", "insn": "test ebx, 0x70000000", "model": "claude-opus-5-6"}
 - function: "sceSslReuseConnection"
   returns: "int32_t"
-  doc: "Gives a connection object another socket and clears the state of the old SSL connection. Call sceSslConnect again after it."
+  doc: "Gives a connection object another socket and clears the state of the old SSL connection, but keeps its SSL session. Call sceSslConnect again after it."
   params:
   - {"name": "connection_id", "type": "int32_t", "doc": "Connection id from sceSslCreateSslConnection or sceSslCreateConnection.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x14a1", "insn": "test edi, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x14a1", "insn": "test edi, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x14a1", "insn": "test edi, edi", "model": "claude-opus-5-6"}]}
   - {"name": "socket", "type": "int32_t", "doc": "New socket that is connected to the server.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x14b3", "insn": "mov r12d, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x14b3", "insn": "mov r12d, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x14b3", "insn": "mov r12d, esi", "model": "claude-opus-5-6"}]}
@@ -221,12 +221,12 @@ functions:
   errors:
   - {"code": "SCE_SSL_ERROR_INVALID_ID", "text": "connection_id is not the id of a connection."}
   - {"code": "SCE_SSL_ERROR_BUSY", "text": "Another function works with the connection."}
-  - {"code": "SCE_SSL_ERROR_INTERNAL_ERROR", "text": "A function of the SSL engine failed with a value that is not an SCE error code."}
+  - {"code": "SCE_SSL_ERROR_INTERNAL_ERROR", "text": "The function changes a result that is not an SCE error code to this error, but no function that it calls gives such a result."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x155e", "insn": "cmovns eax, r15d", "model": "claude-opus-5-6"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x14a1", "insn": "test edi, edi", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x155e", "insn": "cmovns eax, r15d", "model": "claude-opus-5-6"}
-  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x1552", "insn": "mov eax, 0x8095177f", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x14a1", "insn": "test edi, edi", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x154b", "insn": "test r15d, 0x70000000", "model": "claude-opus-5-6"}
 - function: "sceSslEnableOption"
   returns: "int32_t"
   doc: "Turns on verify options of a connection. The function sets the bits of flags in the options."
