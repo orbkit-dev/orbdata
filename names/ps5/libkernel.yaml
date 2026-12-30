@@ -5100,3 +5100,21 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d5ae", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d58a", "insn": "call kevent", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d5ae", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+- function: "sceKernelTitleWorkaroundIsEnabled2"
+  returns: "int32_t"
+  doc: "Tells if one of the special settings for a program is on, like sceKernelTitleWorkdaroundIsEnabled, but with the size of the settings."
+  params:
+  - {"name": "settings", "type": "const void *", "doc": "Settings of the program. Each setting is one bit in the 64-bit words from +0x8.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22140", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22140", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22140", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "size", "type": "size_t", "doc": "Size of settings in bytes, at most 0x28.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2215d", "insn": "cmp rsi, 0x29", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2215d", "insn": "cmp rsi, 0x29", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2215d", "insn": "cmp rsi, 0x29", "model": "claude-opus-5-6"}]}
+  - {"name": "index", "type": "uint32_t", "doc": "Number of the setting, 0 to 0x7F.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22157", "insn": "cmp edx, 0x7f", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22157", "insn": "cmp edx, 0x7f", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22157", "insn": "cmp edx, 0x7f", "model": "claude-opus-5-6"}]}
+  - {"name": "is_enabled", "type": "int32_t *", "doc": "Receives 1 when the setting is on, or 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22146", "insn": "test rcx, rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22146", "insn": "test rcx, rcx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22146", "insn": "test rcx, rcx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2215d", "insn": "cmp rsi, 0x29", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x8002000E", "text": "settings or is_enabled is NULL."}
+  - {"code": "0x80020016", "text": "size or index is too large."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22180", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22140", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22180", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22168", "insn": "mov eax, 0x80020016", "model": "claude-opus-5-6"}
