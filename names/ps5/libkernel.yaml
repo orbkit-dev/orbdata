@@ -4351,3 +4351,13 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1544b", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15439", "insn": "call gettimeofday", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1544b", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
+- function: "sceKernelHasTrinityMode"
+  returns: "bool"
+  doc: "Tells if the main chip of the console has the identifier 0x840FC0, without its low 5 bits. The function reads the identifier from the kernel setting hw.sce_main_socid with sysctlbyname. sceKernelIsTrinityMode reads a setting that exists for this chip."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x205fa", "insn": "call sysctlbyname", "model": "claude-opus-5-6"}]}
+  returns_doc: "true when the chip has this identifier. false when it has another one or the setting cannot be read."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x20614", "insn": "sete cl", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x205fa", "insn": "call sysctlbyname", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x20614", "insn": "sete cl", "model": "claude-opus-5-6"}
