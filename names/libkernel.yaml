@@ -3396,7 +3396,7 @@ functions:
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x33052", "insn": "call fn_30ec0", "model": "claude-opus-5-6"}
 - function: "scePthreadMutexSetspinloops"
   returns: "int32_t"
-  doc: "Sets the number of spin loops of a mutex. The function calls pthread_mutex_setspinloops_np with its arguments unchanged. The function converts an error number to an SCE error code."
+  doc: "Sets the number of spin loops of a mutex. If *mutex is NULL or 1, the function first creates the mutex. The function calls pthread_mutex_setspinloops_np with its arguments unchanged. The function converts an error number to an SCE error code."
   params:
   - {"name": "mutex", "type": "pthread_mutex_t *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14834", "insn": "call pthread_mutex_setspinloops_np", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14834", "insn": "call pthread_mutex_setspinloops_np", "model": "claude-opus-5-6"}]}
   - {"name": "count", "type": "int32_t", "doc": "Number of loops.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14834", "insn": "call pthread_mutex_setspinloops_np", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14834", "insn": "call pthread_mutex_setspinloops_np", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14834", "insn": "call pthread_mutex_setspinloops_np", "model": "claude-opus-5-6"}]}
@@ -3404,11 +3404,12 @@ functions:
   returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 plus an error number."
   errors:
   - {"code": "0x80020016", "text": "The mutex is destroyed."}
+  - {"code": "0x8002000C", "text": "The function must create the mutex, and there is not enough memory."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14839", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14834", "insn": "call pthread_mutex_setspinloops_np", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14839", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
-  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x30650", "insn": "mov eax, 0x16", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14834", "insn": "call pthread_mutex_setspinloops_np", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x305a0", "insn": "call fn_30ec0", "model": "claude-opus-5-6"}
 - function: "scePthreadMutexGetyieldloops"
   returns: "int32_t"
   doc: "Reads the number of yield loops of a mutex. If *mutex is NULL or 1, the function first creates the mutex. The function calls pthread_mutex_getyieldloops_np with its arguments unchanged. The function converts an error number to an SCE error code."
