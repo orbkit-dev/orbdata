@@ -3817,6 +3817,22 @@ functions:
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14009", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x103e8", "insn": "mov dword ptr [rax], 0x16", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x13ff9", "insn": "call sem_destroy_for_sce", "model": "claude-opus-5-6"}
+- function: "scePthreadSemTimedwait"
+  returns: "int32_t"
+  doc: "Waits for a limited time until the value of a semaphore is more than 0, and subtracts 1 from it."
+  params:
+  - {"name": "sem", "type": "sem_t *", "doc": "Semaphore.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14024", "insn": "call sem_reltimedwait_for_sce", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14024", "insn": "call sem_reltimedwait_for_sce", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14024", "insn": "call sem_reltimedwait_for_sce", "model": "claude-opus-5-6"}]}
+  - {"name": "usec", "type": "uint32_t", "doc": "Longest time to wait, in microseconds from now.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14024", "insn": "call sem_reltimedwait_for_sce", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14024", "insn": "call sem_reltimedwait_for_sce", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14024", "insn": "call sem_reltimedwait_for_sce", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14024", "insn": "call sem_reltimedwait_for_sce", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  errors:
+  - {"code": "0x8002003C", "text": "The time is over."}
+  - {"code": "0x80020016", "text": "sem is not a semaphore."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14034", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14034", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1098d", "insn": "mov dword ptr [rax], 0x16", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14024", "insn": "call sem_reltimedwait_for_sce", "model": "claude-opus-5-6"}
 
 constants:
 - set: "clockid_t"
