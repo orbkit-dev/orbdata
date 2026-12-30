@@ -3963,6 +3963,16 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1917e", "insn": "lea ebx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19164", "insn": "call sysctlbyname", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1917e", "insn": "lea ebx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
+- function: "sceKernelGetProcParam"
+  returns: "void *"
+  doc: "Finds the process parameters of the running program, the structure in which the program file gives its settings to the system libraries. The function makes system call 598."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a7af", "insn": "call dynlib_get_proc_param_syscall", "model": "claude-opus-5-6"}]}
+  returns_doc: "The address of the process parameters. NULL when the system call fails."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a7b8", "insn": "mov rax, [rbp-0x18]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a7b8", "insn": "mov rax, [rbp-0x18]", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a7af", "insn": "call dynlib_get_proc_param_syscall", "model": "claude-opus-5-6"}
 
 constants:
 - set: "clockid_t"
