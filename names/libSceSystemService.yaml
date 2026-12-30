@@ -229,7 +229,7 @@ functions:
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x1131", "insn": "mov ebx, 0x80a10008", "model": "claude-opus-5-6"}
 - function: "sceSystemServiceGetDisplaySafeAreaInfo"
   returns: "int32_t"
-  doc: "Gets the ratio of the display safe area. The function divides an integer of the registry by 1920. The value 0 gives the ratio 0.9."
+  doc: "Gets the ratio of the display safe area. The function divides an integer of the registry by 1920 and limits the result to 0.9 to 1.0. The value 0 also gives 0.9."
   params:
   - {"name": "ratio", "type": "float *", "doc": "Receives the ratio of the safe area, from 0.9 to 1.0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x1fde", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x1fde", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x1fde", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}]}
   arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x1fde", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}]}
@@ -239,9 +239,9 @@ functions:
   - {"code": "0x80A10001", "text": "The registry read failed."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x202c", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x1ff1", "insn": "call sceRegMgrNonSysGetInt", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x202c", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x1ff8", "insn": "mov eax, 0x80a10001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSystemService.sprx", "at": "0x1ff1", "insn": "call sceRegMgrNonSysGetInt", "model": "claude-opus-5-6"}
 - function: "sceSystemServiceShowDisplaySafeAreaSettings"
   returns: "int32_t"
   doc: "Opens the page of the system settings for the display safe area. The function calls sceShellCoreUtilLaunchByUri with the address of the page and the id of this program."
