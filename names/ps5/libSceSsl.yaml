@@ -259,3 +259,20 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x25c3", "insn": "test edi, edi", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2630", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x25be", "insn": "mov eax, 0x8095f006", "model": "claude-opus-5-6"}
+- function: "sceSslDisableOption"
+  returns: "int32_t"
+  doc: "Turns off verify options of a connection. The function clears the bits of flags in the options. For a connection to one of the system servers in playstation.net, the function clears only the bits of 0x201A."
+  params:
+  - {"name": "connection_id", "type": "int32_t", "doc": "Connection id from sceSslCreateSslConnection or sceSslCreateConnection.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x272a", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x272a", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x272a", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "flags", "type": "uint32_t", "doc": "Bit set of options. Only the bits of 0x20BF are allowed.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2703", "insn": "test esi, 0xffffdf40", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2703", "insn": "test esi, 0xffffdf40", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2703", "insn": "test esi, 0xffffdf40", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x272a", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure, also an error of the mutex functions."
+  errors:
+  - {"code": "SCE_SSL_ERROR_INVALID_VALUE", "text": "flags has a bit that is not in 0x20BF."}
+  - {"code": "SCE_SSL_ERROR_PROHIBITED", "text": "flags has a bit of 0x25, and the process must not turn these options off: it has the authority bit 62, or it has the bit 60 or 61 and the call comes from a system module. The system setting that allows it is 0 or cannot be read."}
+  - {"code": "SCE_SSL_ERROR_INVALID_ID", "text": "connection_id is not the id of a connection."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2816", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x272a", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2816", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x278a", "insn": "mov eax, 0x8095f006", "model": "claude-opus-5-6"}
