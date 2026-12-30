@@ -4344,7 +4344,7 @@ functions:
   returns: "int32_t"
   doc: "Reads the time zone of the system with gettimeofday. The function converts an error number to an SCE error code."
   params:
-  - {"name": "time_zone", "type": "void *", "doc": "Receives 8 bytes: the 32-bit offset of the time zone in minutes at +0x0 and the 32-bit offset for summer time in minutes at +0x4.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15434", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15434", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15434", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "time_zone", "type": "void *", "doc": "Receives 8 bytes: the 32-bit offset in minutes at +0x0 and a 32-bit value for summer time at +0x4 (in FreeBSD: the type of the correction).", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15434", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15434", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15434", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}]}
   arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15434", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
   sources:
@@ -4596,3 +4596,995 @@ functions:
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x29e70", "insn": "add eax, 0x80020000", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x29dd8", "insn": "call umtx_wait_uint64", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x3577", "insn": "mov eax, 0xe", "model": "claude-opus-5-6"}
+- function: "sceKernelRaiseException"
+  returns: "int32_t"
+  doc: "Sends signal 30 to a thread with pthread_kill. A handler of sceKernelInstallExceptionHandler for this signal then runs in the thread."
+  params:
+  - {"name": "thread", "type": "void *", "doc": "Thread that gets the signal.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x27d80", "insn": "mov rax, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x27d80", "insn": "mov rax, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x27d80", "insn": "mov rax, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "signal", "type": "int32_t", "doc": "Number of the signal. Only 30 is allowed, which is SIGUSR1 in FreeBSD.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x27d88", "insn": "cmp esi, 0x1e", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x27d88", "insn": "cmp esi, 0x1e", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x27d88", "insn": "cmp esi, 0x1e", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x27d88", "insn": "cmp esi, 0x1e", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  errors:
+  - {"code": "0x80020016", "text": "signal is not 30, or thread is NULL."}
+  - {"code": "0x80020003", "text": "The library does not find thread."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x27d80", "insn": "mov rax, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x27d80", "insn": "mov rax, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x27d80", "insn": "mov rax, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x27da2", "insn": "mov edi, eax", "model": "claude-opus-5-6"}
+- function: "sceKernelInstallExceptionHandler"
+  returns: "int32_t"
+  doc: "Sets a function that the library calls when the process gets a signal. The function sets its own signal handler with sigaction, and this handler calls handler."
+  params:
+  - {"name": "signal", "type": "int32_t", "doc": "Number of the signal: 1, 4, 8, 10, 11 or 30. In FreeBSD these are SIGHUP, SIGILL, SIGFPE, SIGBUS, SIGSEGV and SIGUSR1.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x27b00", "insn": "jmp fn_27b10", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x27b00", "insn": "jmp fn_27b10", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x27b00", "insn": "jmp fn_27b10", "model": "claude-opus-5-6"}]}
+  - {"name": "handler", "type": "void *", "doc": "Function to call. It gets the number of the signal and the address of the context (ucontext_t), which holds the saved registers. This address is the third argument that the kernel gives to a signal handler.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x27b00", "insn": "jmp fn_27b10", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x27b00", "insn": "jmp fn_27b10", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x27b00", "insn": "jmp fn_27b10", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x27b00", "insn": "jmp fn_27b10", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  errors:
+  - {"code": "0x80020016", "text": "signal is not one of the numbers that the function allows."}
+  - {"code": "0x80020023", "text": "The signal already has a handler. sceKernelRemoveExceptionHandler removes it."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x27bac", "insn": "mov rax, [r14]", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x27b00", "insn": "jmp fn_27b10", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x27bac", "insn": "mov rax, [r14]", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x27bb5", "insn": "mov edi, 0x23", "model": "claude-opus-5-6"}
+- function: "sceKernelAddCpumodeEvent"
+  returns: "int32_t"
+  doc: "Adds a CPU mode event to an event queue. The event has the filter -23 and the flags 0x11, which are EV_ADD and EV_ONESHOT in FreeBSD: the queue removes the event after its first report. The function works only in a PS4 program. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "eq", "type": "int32_t", "doc": "Event queue. The function passes it to kevent as the descriptor of the kqueue.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1decc", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1decc", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1decc", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "id", "type": "int32_t", "doc": "Number of the event.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1dec9", "insn": "mov r15d, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1dec9", "insn": "mov r15d, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1dec9", "insn": "mov r15d, esi", "model": "claude-opus-5-6"}]}
+  - {"name": "udata", "type": "void *", "doc": "Value that the event returns to the program.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1dec6", "insn": "mov rbx, rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1dec6", "insn": "mov rbx, rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1dec6", "insn": "mov rbx, rdx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1decc", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  errors:
+  - {"code": "0x80020001", "text": "The program is not a PS4 program."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1df3d", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1decc", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1df3d", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1df2e", "insn": "mov ebx, 0x80020001", "model": "claude-opus-5-6"}
+- function: "sceKernelDeleteCpumodeEvent"
+  returns: "int32_t"
+  doc: "Removes a CPU mode event from an event queue. The function works only in a PS4 program. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "eq", "type": "int32_t", "doc": "Event queue. The function passes it to kevent as the descriptor of the kqueue.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1df76", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1df76", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1df76", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "id", "type": "int32_t", "doc": "Number of the event.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1df74", "insn": "mov ebx, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1df74", "insn": "mov ebx, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1df74", "insn": "mov ebx, esi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1df76", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  errors:
+  - {"code": "0x80020001", "text": "The program is not a PS4 program."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1dfe8", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1df76", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1dfe8", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1dfda", "insn": "mov ebx, 0x80020001", "model": "claude-opus-5-6"}
+- function: "sceKernelOpenSema"
+  returns: "int32_t"
+  doc: "Opens a semaphore that has a name. sceKernelCloseSema closes it. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "sem", "type": "void **", "doc": "Receives the semaphore.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2b006", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2b006", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2b006", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "name", "type": "const char *", "doc": "Name of the semaphore.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2b009", "insn": "mov rdi, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2b009", "insn": "mov rdi, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2b009", "insn": "mov rdi, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2b009", "insn": "mov rdi, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2b02e", "insn": "cmove eax, ecx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2b006", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2b02e", "insn": "cmove eax, ecx", "model": "claude-opus-5-6"}
+- function: "sceKernelCloseSema"
+  returns: "int32_t"
+  doc: "Closes a semaphore of sceKernelOpenSema. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "sem", "type": "void *", "doc": "Semaphore.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2b044", "insn": "call __sys_osem_close", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2b044", "insn": "call __sys_osem_close", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2b044", "insn": "call __sys_osem_close", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2b044", "insn": "call __sys_osem_close", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2b063", "insn": "cmove eax, ecx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2b044", "insn": "call __sys_osem_close", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2b063", "insn": "cmove eax, ecx", "model": "claude-opus-5-6"}
+- function: "sceKernelSettimeofday"
+  returns: "int32_t"
+  doc: "Sets the time and the time zone of the system with settimeofday. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "tv", "type": "const struct timeval *", "doc": "New time.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x154d4", "insn": "call settimeofday", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x154d4", "insn": "call settimeofday", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x154d4", "insn": "call settimeofday", "model": "claude-opus-5-6"}]}
+  - {"name": "time_zone", "type": "const void *", "doc": "New time zone: the 32-bit offset in minutes at +0x0 and a 32-bit value for summer time at +0x4 (in FreeBSD: the type of the correction).", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x154d4", "insn": "call settimeofday", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x154d4", "insn": "call settimeofday", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x154d4", "insn": "call settimeofday", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x154d4", "insn": "call settimeofday", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x154ee", "insn": "cmove eax, ecx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x154d4", "insn": "call settimeofday", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x154ee", "insn": "cmove eax, ecx", "model": "claude-opus-5-6"}
+- function: "sceKernelSetProcessName"
+  returns: "int32_t"
+  doc: "Sets the name of the process. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "name", "type": "const char *", "doc": "New name.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x155e4", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x155e4", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x155e4", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x155e4", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1560b", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x155e4", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1560b", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+- function: "sceKernelGetProcessName"
+  returns: "int32_t"
+  doc: "Reads the name of a process. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "process_id", "type": "int32_t", "doc": "Id of the process, less than 100000. sceKernelGetThreadName reads the name for the numbers from 100000.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15865", "insn": "cmp edi, 0x1869f", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15865", "insn": "cmp edi, 0x1869f", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15865", "insn": "cmp edi, 0x1869f", "model": "claude-opus-5-6"}]}
+  - {"name": "name", "type": "char *", "doc": "Receives the name.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15874", "insn": "call thr_get_name_syscall", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15874", "insn": "call thr_get_name_syscall", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15874", "insn": "call thr_get_name_syscall", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15874", "insn": "call thr_get_name_syscall", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  errors:
+  - {"code": "0x80020003", "text": "process_id is 100000 or more."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15891", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15865", "insn": "cmp edi, 0x1869f", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15891", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15860", "insn": "mov eax, 0x80020003", "model": "claude-opus-5-6"}
+- function: "sceKernelGetCpuUsageThread"
+  returns: "int32_t"
+  doc: "Reads how much a thread uses the CPU. The library does not show what the values mean. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "thread", "type": "void *", "doc": "Thread.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1575e", "insn": "mov edi, [rdi]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1575e", "insn": "mov edi, [rdi]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1575e", "insn": "mov edi, [rdi]", "model": "claude-opus-5-6"}]}
+  - {"name": "usage", "type": "void *", "doc": "Receives 40 bytes: five 64-bit values.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15759", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15759", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15759", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1575e", "insn": "mov edi, [rdi]", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  errors:
+  - {"code": "0x8002000E", "text": "usage is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15793", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1575e", "insn": "mov edi, [rdi]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15793", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15784", "insn": "mov eax, 0x8002000e", "model": "claude-opus-5-6"}
+- function: "sceKernelEnableDmemAliasing"
+  returns: "int32_t"
+  doc: "Lets the program map the same direct memory more than one time. The function makes system call 643 with the value 2 and does not look at the result. The library does not show how the values 1, 2 and 4 of the three functions differ. The function works only in a PS4 program."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a224", "insn": "call sceKernelIsPs4Process", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. 0x80020001 when the program is not a PS4 program."
+  errors:
+  - {"code": "0x80020001", "text": "The program is not a PS4 program."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a23b", "insn": "mov eax, 0x80020001", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a23b", "insn": "mov eax, 0x80020001", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a23b", "insn": "mov eax, 0x80020001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a224", "insn": "call sceKernelIsPs4Process", "model": "claude-opus-5-6"}
+- function: "sceKernelEnablePthreadObjectCheck"
+  returns: "int32_t"
+  doc: "Turns on the check for destroyed synchronization objects, for example mutexes. The function does nothing when the address sanitizer is on."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x3d784", "insn": "call sceKernelIsAddressSanitizerEnabled", "model": "claude-opus-5-6"}]}
+  returns_doc: "Always 0."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x3d797", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x3d797", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x3d784", "insn": "call sceKernelIsAddressSanitizerEnabled", "model": "claude-opus-5-6"}
+- function: "sceKernelIsAddressSanitizerEnabled"
+  returns: "int32_t"
+  doc: "Tells if the address sanitizer is on for the program."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x33240", "insn": "mov eax, 0x101", "model": "claude-opus-5-6"}]}
+  returns_doc: "1 when it is on, or 0."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x33240", "insn": "mov eax, 0x101", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x33240", "insn": "mov eax, 0x101", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x33240", "insn": "mov eax, 0x101", "model": "claude-opus-5-6"}
+- function: "sceKernelGetSanitizerMallocReplace"
+  returns: "void *"
+  doc: "Gets the address of the symbol __asan_malloc_replace from the module of the address sanitizer."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x33108", "insn": "mov rax, [0x84268]", "model": "claude-opus-5-6"}]}
+  returns_doc: "The address of the symbol. NULL when the module is not loaded or has no such symbol."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x33139", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x33108", "insn": "mov rax, [0x84268]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x33139", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+- function: "sceKernelGetSanitizerNewReplace"
+  returns: "void *"
+  doc: "Gets the address of the symbol __asan_new_replace from the module of the address sanitizer."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x33158", "insn": "mov rax, [0x84268]", "model": "claude-opus-5-6"}]}
+  returns_doc: "The address of the symbol. NULL when the module is not loaded or has no such symbol."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x33189", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x33158", "insn": "mov rax, [0x84268]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x33189", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+- function: "sceKernelGetExecutableModuleHandle"
+  returns: "int32_t"
+  doc: "Returns the handle of the module of the program itself."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x3668b", "insn": "call sceKernelIsPs4Process", "model": "claude-opus-5-6"}]}
+  returns_doc: "The handle of the first module in the list of the library."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x366f2", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x3668b", "insn": "call sceKernelIsPs4Process", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x366f2", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+- function: "sceKernelGetSanitizerMallocReplaceExternal"
+  returns: "void *"
+  doc: "Gets the address of the symbol __asan_malloc_replace_external from the module of the address sanitizer."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x331a8", "insn": "mov rax, [0x84268]", "model": "claude-opus-5-6"}]}
+  returns_doc: "The address of the symbol. NULL when the module is not loaded or has no such symbol."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x331d9", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x331a8", "insn": "mov rax, [0x84268]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x331d9", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+- function: "sceKernelGetSanitizerNewReplaceExternal"
+  returns: "void *"
+  doc: "Gets the address of the symbol __asan_new_replace_external from the module of the address sanitizer."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x331f8", "insn": "mov rax, [0x84268]", "model": "claude-opus-5-6"}]}
+  returns_doc: "The address of the symbol. NULL when the module is not loaded or has no such symbol."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x33229", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x331f8", "insn": "mov rax, [0x84268]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x33229", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+- function: "sceKernelTitleWorkdaroundIsEnabled"
+  returns: "int32_t"
+  doc: "Tells if one of the special settings for a program is on. Each setting is one bit in the 64-bit words from +0x8 of settings."
+  params:
+  - {"name": "settings", "type": "const void *", "doc": "Settings of the program.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x220c0", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x220c0", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x220c0", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "index", "type": "int32_t", "doc": "Number of the setting, 0 to 0x7F.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x220da", "insn": "cmp esi, 0x7f", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x220da", "insn": "cmp esi, 0x7f", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x220da", "insn": "cmp esi, 0x7f", "model": "claude-opus-5-6"}]}
+  - {"name": "is_enabled", "type": "int32_t *", "doc": "Receives 1 when the setting is on, or 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x220c6", "insn": "test rdx, rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x220c6", "insn": "test rdx, rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x220c6", "insn": "test rdx, rdx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x220da", "insn": "cmp esi, 0x7f", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x8002000E", "text": "settings or is_enabled is NULL."}
+  - {"code": "0x80020016", "text": "index is negative or more than 0x7F."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x220f0", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x220c0", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x220f0", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x220d5", "insn": "mov eax, 0x80020016", "model": "claude-opus-5-6"}
+- function: "sceKernelGetCompiledSdkVersionByPath"
+  returns: "int32_t"
+  doc: "Reads the SDK version that a program file was built with. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "path", "type": "const char *", "doc": "Path of the file.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cd4e", "insn": "call get_sdk_compiled_version", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cd4e", "insn": "call get_sdk_compiled_version", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cd4e", "insn": "call get_sdk_compiled_version", "model": "claude-opus-5-6"}]}
+  - {"name": "sdk_version", "type": "uint32_t *", "doc": "Receives the version.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cd46", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cd46", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cd46", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cd4e", "insn": "call get_sdk_compiled_version", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  errors:
+  - {"code": "0x80020016", "text": "sdk_version is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cd5d", "insn": "mov eax, 0x80020016", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cd4e", "insn": "call get_sdk_compiled_version", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cd5d", "insn": "mov eax, 0x80020016", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1cd5d", "insn": "mov eax, 0x80020016", "model": "claude-opus-5-6"}
+- function: "sceKernelGetCompiledSdkVersionByPid"
+  returns: "int32_t"
+  doc: "Reads the SDK version that a process was built with. The function reads it with sysctl (kern.proc, item 0x24, the process id)."
+  params:
+  - {"name": "process_id", "type": "int32_t", "doc": "Id of the process.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c97a", "insn": "mov [rbp-0x24], edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c97a", "insn": "mov [rbp-0x24], edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c97a", "insn": "mov [rbp-0x24], edi", "model": "claude-opus-5-6"}]}
+  - {"name": "sdk_version", "type": "void *", "doc": "Receives the version. The function lets sysctl store at most 8 bytes here.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c942", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c942", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c942", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c97a", "insn": "mov [rbp-0x24], edi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c9a1", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c97a", "insn": "mov [rbp-0x24], edi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c9a1", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+- function: "sceKernelGetCpuFrequency"
+  returns: "uint64_t"
+  doc: "Reads the clock of the CPU. The function asks the device /dev/mp1."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2069f", "insn": "lea r12, [0x751d0]", "model": "claude-opus-5-6"}]}
+  returns_doc: "The clock in Hz. 0 when it cannot be read."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2070d", "insn": "mov rax, rbx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2069f", "insn": "lea r12, [0x751d0]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2070d", "insn": "mov rax, rbx", "model": "claude-opus-5-6"}
+- function: "sceKernelGetProductCode"
+  returns: "int32_t"
+  doc: "Returns the product code of the console. The function reads the number from the kernel setting machdep.idps with sysctlbyname."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e919", "insn": "lea rbx, [0x751d0]", "model": "claude-opus-5-6"}]}
+  returns_doc: "The product code. A negative value when the setting cannot be read: the result of sysctlbyname, which is not an SCE error code."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e955", "insn": "cmovne eax, ecx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e919", "insn": "lea rbx, [0x751d0]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e955", "insn": "cmovne eax, ecx", "model": "claude-opus-5-6"}
+- function: "sceKernelIsGenuineCEX"
+  returns: "int32_t"
+  doc: "Tells if the console is a retail console: its product code is 0x283 to 0x293, or 0x2A1. The function reads the number from the kernel setting machdep.idps with sysctlbyname."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e3d9", "insn": "lea rbx, [0x751d0]", "model": "claude-opus-5-6"}]}
+  returns_doc: "1 or 0. A negative value when the setting cannot be read: the result of sysctlbyname, which is not an SCE error code."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e429", "insn": "mov eax, 1", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e3d9", "insn": "lea rbx, [0x751d0]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e429", "insn": "mov eax, 1", "model": "claude-opus-5-6"}
+- function: "sceKernelIsGenuineDevKit"
+  returns: "int32_t"
+  doc: "Tells if the console is a development kit: its product code is 0x281 or 0x2A2. The function reads the number from the kernel setting machdep.idps with sysctlbyname."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e1d9", "insn": "lea rbx, [0x751d0]", "model": "claude-opus-5-6"}]}
+  returns_doc: "1 or 0. A negative value when the setting cannot be read: the result of sysctlbyname, which is not an SCE error code."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e220", "insn": "movzx eax, al", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e1d9", "insn": "lea rbx, [0x751d0]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e220", "insn": "movzx eax, al", "model": "claude-opus-5-6"}
+- function: "sceKernelIsGenuineTestKit"
+  returns: "int32_t"
+  doc: "Tells if the console is a test kit: its product code is 0x282 or 0x2A3. The function reads the number from the kernel setting machdep.idps with sysctlbyname."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e2b9", "insn": "lea rbx, [0x751d0]", "model": "claude-opus-5-6"}]}
+  returns_doc: "1 or 0. A negative value when the setting cannot be read: the result of sysctlbyname, which is not an SCE error code."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e300", "insn": "movzx eax, al", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e2b9", "insn": "lea rbx, [0x751d0]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e300", "insn": "movzx eax, al", "model": "claude-opus-5-6"}
+- function: "sceKernelIsGenuineKratosCex"
+  returns: "int32_t"
+  doc: "Tells if the console is a retail console of the type Kratos, which is a PS4 type."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e450", "insn": "xor eax, eax", "model": "claude-opus-5-6"}]}
+  returns_doc: "Always 0 on PS5."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e450", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e450", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e450", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+- function: "sceKernelIsGenuineCronosCex"
+  returns: "int32_t"
+  doc: "Tells if the console is a retail console of the type Cronos: its product code is 0x2A8. The function reads the number from the kernel setting machdep.idps with sysctlbyname."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e469", "insn": "lea rbx, [0x751d0]", "model": "claude-opus-5-6"}]}
+  returns_doc: "1 or 0. A negative value when the setting cannot be read: the result of sysctlbyname, which is not an SCE error code."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e4a7", "insn": "cmovne eax, ecx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e469", "insn": "lea rbx, [0x751d0]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e4a7", "insn": "cmovne eax, ecx", "model": "claude-opus-5-6"}
+- function: "sceKernelGetProductStr"
+  returns: "int32_t"
+  doc: "Makes a text for the product code of the console: DevKit for 0x181, TestKit for 0x182, RetailUnit for 0x283 to 0x290, and Unknown for the other codes. The product codes of the PS5 development kit and test kit (0x281, 0x282, 0x2A2 and 0x2A3) also give Unknown. When the kernel setting machdep.rcmgr_intdev is not 0, the function adds the hardware step: EVT1, DVT1, EVT2, DVT2, DVT3 or Unknown."
+  params:
+  - {"name": "text", "type": "char *", "doc": "Receives the text. The function writes 31 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1eb14", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1eb14", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1eb14", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1eb14", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative value when machdep.idps or machdep.rcmgr_intdev cannot be read: the result of sysctlbyname, which is not an SCE error code. The function then does not write text."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1ec8b", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1ec8b", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1eb82", "insn": "cmp ecx, 0x8201", "model": "claude-opus-5-6"}
+- function: "sceKernelGetSubsysId"
+  returns: "int32_t"
+  doc: "Reads the identifier of the subsystem chip from the kernel setting hw.sce_subsys_subid. The function keeps only the bits of 0x00FF0000. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "subsys_id", "type": "uint32_t *", "doc": "Receives the identifier.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1f922", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1f922", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1f922", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1f922", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1f969", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1f969", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1f922", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}
+- function: "sceKernelHwHasWlanBt"
+  returns: "int32_t"
+  doc: "Tells if the console has the chip for Wi-Fi and Bluetooth. The function reads the byte with offset 0x18 of /dev/iccnvs1: the chip is there when bit 1 is not set."
+  params:
+  - {"name": "has_wlan_bt", "type": "int32_t *", "doc": "Receives 1 or 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x265fe", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x265fe", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x265fe", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x265fe", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80020016", "text": "has_wlan_bt is NULL."}
+  - {"code": "0x80020002", "text": "The device cannot be opened."}
+  - {"code": "0x80020005", "text": "The device cannot be read."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2666f", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x265fe", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2666f", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x26635", "insn": "mov r15d, 0x80020005", "model": "claude-opus-5-6"}
+- function: "sceKernelProtectDirectMemory"
+  returns: "int32_t"
+  doc: "Changes the protection of a range of direct memory. The function passes its arguments to the direct memory device with ioctl command 0xc018800f. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "offset", "type": "int64_t", "doc": "Start of the range in direct memory.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19639", "insn": "mov r15, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19639", "insn": "mov r15, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19639", "insn": "mov r15, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "length", "type": "size_t", "doc": "Size of the range in bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19636", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19636", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19636", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "protection", "type": "int32_t", "doc": "New protection. The library does not show the values.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1964a", "insn": "mov ebx, edx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1964a", "insn": "mov ebx, edx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1964a", "insn": "mov ebx, edx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1964a", "insn": "mov ebx, edx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x196a4", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x19639", "insn": "mov r15, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x196a4", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+- function: "sceKernelGetRenderingMode"
+  returns: "int32_t"
+  doc: "Reads the rendering mode of the program from its application information."
+  params:
+  - {"name": "mode", "type": "int32_t *", "doc": "Receives the mode. The library does not show what the numbers mean.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x221dc", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x221dc", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x221dc", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x221dc", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  errors:
+  - {"code": "0x80020016", "text": "mode is NULL."}
+  - {"code": "0x80020001", "text": "The value is negative."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2225a", "insn": "mov eax, 0x80020001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x221dc", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2225a", "insn": "mov eax, 0x80020001", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2225a", "insn": "mov eax, 0x80020001", "model": "claude-opus-5-6"}
+- function: "sceKernelAprResolveFilepathsToIds"
+  returns: "int32_t"
+  doc: "Gets the ids of files for the functions that read files with command buffers. The function makes system call 701."
+  params:
+  - {"name": "paths", "type": "const char * const *", "doc": "Array of paths.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41e98", "insn": "mov rax, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41e98", "insn": "mov rax, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41e98", "insn": "mov rax, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "count", "type": "uint32_t", "doc": "Number of paths.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41ea1", "insn": "mov edx, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41ea1", "insn": "mov edx, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41ea1", "insn": "mov edx, esi", "model": "claude-opus-5-6"}]}
+  - {"name": "ids", "type": "uint32_t *", "doc": "Receives the id of each file.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41e9e", "insn": "mov rcx, rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41e9e", "insn": "mov rcx, rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41e9e", "insn": "mov rcx, rdx", "model": "claude-opus-5-6"}]}
+  - {"type": "void *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41e9b", "insn": "mov r9, rcx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41ea1", "insn": "mov edx, esi", "model": "claude-opus-5-6"}]}
+  returns_doc: "The result of the system call. -1 on failure, with the error number in errno; the function does not convert it to an SCE error code."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41e98", "insn": "mov rax, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41e98", "insn": "mov rax, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41e98", "insn": "mov rax, rdi", "model": "claude-opus-5-6"}
+- function: "sceKernelAprGetFileSize"
+  returns: "int32_t"
+  doc: "Gets the size of a file from its id. The function makes system call 702."
+  params:
+  - {"name": "file_id", "type": "uint32_t", "doc": "Id from sceKernelAprResolveFilepathsToIds.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x4212b", "insn": "mov [rbp-0x1c], edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x4212b", "insn": "mov [rbp-0x1c], edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x4212b", "insn": "mov [rbp-0x1c], edi", "model": "claude-opus-5-6"}]}
+  - {"name": "size", "type": "uint64_t *", "doc": "Receives the size in bytes. The function does not write it on failure.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42115", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42115", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42115", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x4212b", "insn": "mov [rbp-0x1c], edi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. -1 on failure, with the error number in errno."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42124", "insn": "mov rax, [r14]", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x4212b", "insn": "mov [rbp-0x1c], edi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42124", "insn": "mov rax, [r14]", "model": "claude-opus-5-6"}
+- function: "sceKernelAprSubmitCommandBuffer"
+  returns: "int32_t"
+  doc: "Starts the commands of a command buffer that reads files. The function makes system call 700."
+  params:
+  - {"name": "command_buffer", "type": "const void *", "doc": "Command buffer: the 32-bit size of the commands in bytes at +0x4 and their address at +0x10.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x421b4", "insn": "mov rax, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x421b4", "insn": "mov rax, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x421b4", "insn": "mov rax, rdi", "model": "claude-opus-5-6"}]}
+  - {"type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x421c0", "insn": "mov edx, esi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x421c0", "insn": "mov edx, esi", "model": "claude-opus-5-6"}]}
+  returns_doc: "The result of the system call. -1 on failure, with the error number in errno: 1 when the address of the commands is NULL, 0x16 when their size is 0."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac0", "insn": "mov rax, 0x2bc", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x421b4", "insn": "mov rax, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac0", "insn": "mov rax, 0x2bc", "model": "claude-opus-5-6"}
+- function: "sceKernelAprWaitCommandBuffer"
+  returns: "int32_t"
+  doc: "Waits until the commands of a command buffer are done. When a signal interrupts the wait, the function makes system call 703 again."
+  params:
+  - {"name": "submit_id", "type": "uint32_t", "doc": "Id from sceKernelAprSubmitCommandBufferAndGetId or sceKernelAprSubmitCommandBufferAndGetResult.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x4235f", "insn": "mov [rbp-0x24], edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x4235f", "insn": "mov [rbp-0x24], edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x4235f", "insn": "mov [rbp-0x24], edi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x4235f", "insn": "mov [rbp-0x24], edi", "model": "claude-opus-5-6"}]}
+  returns_doc: "The result of the system call. -1 on failure, with the error number in errno."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42397", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x4235f", "insn": "mov [rbp-0x24], edi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42397", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+- function: "sceKernelAddAmprEvent"
+  returns: "int32_t"
+  doc: "Adds an event for command buffers to an event queue. The event has the filter -25 and the flags 0x21, which are EV_ADD and EV_CLEAR in FreeBSD. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "eq", "type": "int64_t", "doc": "Event queue. The function passes it to kevent as the descriptor of the kqueue and also puts it in the data field of the event.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d3e6", "insn": "mov [rbp-0x28], rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d3e6", "insn": "mov [rbp-0x28], rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d3e6", "insn": "mov [rbp-0x28], rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "id", "type": "int32_t", "doc": "Number of the event.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d3d3", "insn": "movsxd rax, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d3d3", "insn": "movsxd rax, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d3d3", "insn": "movsxd rax, esi", "model": "claude-opus-5-6"}]}
+  - {"name": "udata", "type": "void *", "doc": "Value that the event returns to the program.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d3ea", "insn": "mov [rbp-0x20], rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d3ea", "insn": "mov [rbp-0x20], rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d3ea", "insn": "mov [rbp-0x20], rdx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d3ea", "insn": "mov [rbp-0x20], rdx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d417", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d3e6", "insn": "mov [rbp-0x28], rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d417", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+- function: "sceKernelDeleteAmprEvent"
+  returns: "int32_t"
+  doc: "Removes an event of sceKernelAddAmprEvent from an event queue. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "eq", "type": "int32_t", "doc": "Event queue. The function passes it to kevent as the descriptor of the kqueue.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d47a", "insn": "call kevent", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d47a", "insn": "call kevent", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d47a", "insn": "call kevent", "model": "claude-opus-5-6"}]}
+  - {"name": "id", "type": "int32_t", "doc": "Number of the event.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d45c", "insn": "movsxd rax, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d45c", "insn": "movsxd rax, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d45c", "insn": "movsxd rax, esi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d47a", "insn": "call kevent", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d49e", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d47a", "insn": "call kevent", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d49e", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+- function: "sceKernelAddAmprSystemEvent"
+  returns: "int32_t"
+  doc: "Adds a system event for command buffers to an event queue. The event has the filter -30 and the flags 0x21, which are EV_ADD and EV_CLEAR in FreeBSD. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "eq", "type": "int32_t", "doc": "Event queue. The function passes it to kevent as the descriptor of the kqueue.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d503", "insn": "call kevent", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d503", "insn": "call kevent", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d503", "insn": "call kevent", "model": "claude-opus-5-6"}]}
+  - {"name": "id", "type": "int32_t", "doc": "Number of the event.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d4d3", "insn": "movsxd rax, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d4d3", "insn": "movsxd rax, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d4d3", "insn": "movsxd rax, esi", "model": "claude-opus-5-6"}]}
+  - {"name": "type", "type": "uint32_t", "doc": "0 or 1. The library does not show what they mean.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d4ce", "insn": "cmp edx, 1", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d4ce", "insn": "cmp edx, 1", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d4ce", "insn": "cmp edx, 1", "model": "claude-opus-5-6"}]}
+  - {"name": "udata", "type": "void *", "doc": "Value that the event returns to the program.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d4fd", "insn": "mov [rbp-0x20], rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d4fd", "insn": "mov [rbp-0x20], rcx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d4fd", "insn": "mov [rbp-0x20], rcx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d503", "insn": "call kevent", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  errors:
+  - {"code": "0x80020016", "text": "type is more than 1."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d527", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d503", "insn": "call kevent", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d527", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d4c2", "insn": "mov ebx, 0x80020016", "model": "claude-opus-5-6"}
+- function: "sceKernelDeleteAmprSystemEvent"
+  returns: "int32_t"
+  doc: "Removes an event of sceKernelAddAmprSystemEvent from an event queue. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "eq", "type": "int32_t", "doc": "Event queue. The function passes it to kevent as the descriptor of the kqueue.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d58a", "insn": "call kevent", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d58a", "insn": "call kevent", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d58a", "insn": "call kevent", "model": "claude-opus-5-6"}]}
+  - {"name": "id", "type": "int32_t", "doc": "Number of the event.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d56c", "insn": "movsxd rax, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d56c", "insn": "movsxd rax, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d56c", "insn": "movsxd rax, esi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d58a", "insn": "call kevent", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d5ae", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d58a", "insn": "call kevent", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1d5ae", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+- function: "sceKernelTitleWorkaroundIsEnabled2"
+  returns: "int32_t"
+  doc: "Tells if one of the special settings for a program is on, like sceKernelTitleWorkdaroundIsEnabled, but with the size of the settings."
+  params:
+  - {"name": "settings", "type": "const void *", "doc": "Settings of the program. Each setting is one bit in the 64-bit words from +0x8.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22140", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22140", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22140", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "size", "type": "size_t", "doc": "Size of settings in bytes, at most 0x28.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2215d", "insn": "cmp rsi, 0x29", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2215d", "insn": "cmp rsi, 0x29", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2215d", "insn": "cmp rsi, 0x29", "model": "claude-opus-5-6"}]}
+  - {"name": "index", "type": "uint32_t", "doc": "Number of the setting, 0 to 0x7F.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22157", "insn": "cmp edx, 0x7f", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22157", "insn": "cmp edx, 0x7f", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22157", "insn": "cmp edx, 0x7f", "model": "claude-opus-5-6"}]}
+  - {"name": "is_enabled", "type": "int32_t *", "doc": "Receives 1 when the setting is on, or 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22146", "insn": "test rcx, rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22146", "insn": "test rcx, rcx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22146", "insn": "test rcx, rcx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2215d", "insn": "cmp rsi, 0x29", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x8002000E", "text": "settings or is_enabled is NULL."}
+  - {"code": "0x80020016", "text": "size or index is too large."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22180", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22140", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22180", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22168", "insn": "mov eax, 0x80020016", "model": "claude-opus-5-6"}
+- function: "sceKernelClearVirtualRangeName"
+  returns: "int32_t"
+  doc: "Removes the name of an address range: gives it an empty name. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "addr", "type": "void *", "doc": "Start of the range.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18e7b", "insn": "call set_virtual_range_name_syscall", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18e7b", "insn": "call set_virtual_range_name_syscall", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18e7b", "insn": "call set_virtual_range_name_syscall", "model": "claude-opus-5-6"}]}
+  - {"name": "length", "type": "size_t", "doc": "Size of the range in bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18e7b", "insn": "call set_virtual_range_name_syscall", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18e7b", "insn": "call set_virtual_range_name_syscall", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18e7b", "insn": "call set_virtual_range_name_syscall", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18e7b", "insn": "call set_virtual_range_name_syscall", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18e9a", "insn": "cmove eax, ecx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18e7b", "insn": "call set_virtual_range_name_syscall", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18e9a", "insn": "cmove eax, ecx", "model": "claude-opus-5-6"}
+- function: "sceKernelGetBuildNumber"
+  returns: "int32_t"
+  doc: "Reads the build number of the kernel from the kernel setting kern.buildnum."
+  params:
+  - {"name": "build_number", "type": "uint32_t *", "doc": "Receives the number.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1fc4f", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1fc4f", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1fc4f", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1fc4f", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. 0x80020016 when build_number is NULL. A negative value when the setting cannot be read: the result of sysctlbyname, which is not an SCE error code."
+  errors:
+  - {"code": "0x80020016", "text": "build_number is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1fc6e", "insn": "mov eax, 0x80020016", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1fc4f", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1fc6e", "insn": "mov eax, 0x80020016", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1fc6e", "insn": "mov eax, 0x80020016", "model": "claude-opus-5-6"}
+- function: "sceKernelGetMainSocSubId"
+  returns: "uint32_t"
+  doc: "Returns the full identifier of the main chip from the kernel setting hw.sce_main_socid. sceKernelGetMainSocId returns the same value without the low 4 bits."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1fa0b", "insn": "lea r14, [0x751d0]", "model": "claude-opus-5-6"}]}
+  returns_doc: "The identifier. 0 when the setting cannot be read."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1fa53", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1fa0b", "insn": "lea r14, [0x751d0]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1fa53", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+- function: "sceKernelGetSubsysSubId"
+  returns: "int32_t"
+  doc: "Reads the full identifier of the subsystem chip from the kernel setting hw.sce_subsys_subid. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "subsys_sub_id", "type": "uint32_t *", "doc": "Receives the identifier.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1f8b2", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1f8b2", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1f8b2", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1f8b2", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1f8f6", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1f8f6", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1f8b2", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}
+- function: "sceKernelGetContentVersion"
+  returns: "int32_t"
+  doc: "Reads the version text of the content that a process belongs to. The function reads it with sysctl (kern.proc, item 0x52, the process id)."
+  params:
+  - {"name": "process_id", "type": "int32_t", "doc": "Id of the process.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x227bf", "insn": "mov [rbp-0x24], edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x227bf", "insn": "mov [rbp-0x24], edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x227bf", "insn": "mov [rbp-0x24], edi", "model": "claude-opus-5-6"}]}
+  - {"name": "version", "type": "char *", "doc": "Receives at most 11 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22789", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22789", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x22789", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x227bf", "insn": "mov [rbp-0x24], edi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  errors:
+  - {"code": "0x8002000E", "text": "version is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x227ed", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x227bf", "insn": "mov [rbp-0x24], edi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x227ed", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x227df", "insn": "mov ebx, 0x8002000e", "model": "claude-opus-5-6"}
+- function: "sceKernelWaitCommandBufferCompletion"
+  returns: "int32_t"
+  doc: "Waits until the commands of a command buffer for memory mapping are done. The function passes the id to a device with ioctl command 0xc004ac0d. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "submit_id", "type": "uint32_t", "doc": "Id of the submitted command buffer.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x30559", "insn": "mov [rbp-0x1c], edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x30559", "insn": "mov [rbp-0x1c], edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x30559", "insn": "mov [rbp-0x1c], edi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x30559", "insn": "mov [rbp-0x1c], edi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  errors:
+  - {"code": "0x80020006", "text": "The device cannot be opened."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x305bc", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x30559", "insn": "mov [rbp-0x1c], edi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x305bc", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x305ae", "insn": "mov ebx, 0x80020006", "model": "claude-opus-5-6"}
+- function: "sceKernelAllocateDirectMemory2"
+  returns: "int32_t"
+  doc: "Allocates direct memory like sceKernelAllocateDirectMemory, with one more argument. The function passes the arguments to the direct memory device with ioctl command 0xc0308020. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "search_start", "type": "int64_t", "doc": "First place in direct memory to search.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18079", "insn": "mov [rbp-0x48], rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18079", "insn": "mov [rbp-0x48], rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18079", "insn": "mov [rbp-0x48], rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "search_end", "type": "int64_t", "doc": "End of the range to search.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1807d", "insn": "mov [rbp-0x40], rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1807d", "insn": "mov [rbp-0x40], rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1807d", "insn": "mov [rbp-0x40], rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "length", "type": "size_t", "doc": "Size in bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1808f", "insn": "mov [rbp-0x38], rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1808f", "insn": "mov [rbp-0x38], rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1808f", "insn": "mov [rbp-0x38], rdx", "model": "claude-opus-5-6"}]}
+  - {"name": "alignment", "type": "size_t", "doc": "Alignment of the area.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18093", "insn": "mov [rbp-0x30], rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18093", "insn": "mov [rbp-0x30], rcx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18093", "insn": "mov [rbp-0x30], rcx", "model": "claude-opus-5-6"}]}
+  - {"name": "memory_type", "type": "int32_t", "doc": "Type of the memory.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18097", "insn": "mov [rbp-0x28], r8d", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18097", "insn": "mov [rbp-0x28], r8d", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18097", "insn": "mov [rbp-0x28], r8d", "model": "claude-opus-5-6"}]}
+  - {"type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x180a2", "insn": "mov [rbp-0x20], r9d", "model": "claude-opus-5-6"}]}
+  - {"name": "offset", "type": "int64_t *", "doc": "Receives the place of the memory in direct memory.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x180cf", "insn": "mov rax, [rbp+0x10]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x180cf", "insn": "mov rax, [rbp+0x10]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x180cf", "insn": "mov rax, [rbp+0x10]", "model": "claude-opus-5-6"}]}
+  arity: {"value": 7, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x180cf", "insn": "mov rax, [rbp+0x10]", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x180f3", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18079", "insn": "mov [rbp-0x48], rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x180f3", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+- function: "sceKernelGetSocClock"
+  returns: "int32_t"
+  doc: "Reads clocks of the main chip from the device /dev/mp1. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "clocks", "type": "void *", "doc": "Receives 104 bytes. The library does not show what they mean.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x20e39", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x20e39", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x20e39", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x20e39", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x20f06", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x20e39", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x20f06", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
+- function: "sceKernelEnableDmemAliasing2"
+  returns: "int32_t"
+  doc: "Lets the program map the same direct memory more than one time. The function makes system call 643 with the value 1 and does not look at the result. The library does not show how the values 1, 2 and 4 of the three functions differ. The function works only in a PS4 program."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a254", "insn": "call sceKernelIsPs4Process", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. 0x80020001 when the program is not a PS4 program."
+  errors:
+  - {"code": "0x80020001", "text": "The program is not a PS4 program."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a26b", "insn": "mov eax, 0x80020001", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a26b", "insn": "mov eax, 0x80020001", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a26b", "insn": "mov eax, 0x80020001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a254", "insn": "call sceKernelIsPs4Process", "model": "claude-opus-5-6"}
+- function: "sceKernelGetCpuUsageProc"
+  returns: "int32_t"
+  doc: "Reads how much a process uses the CPU. The library does not show what the values mean. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "process_id", "type": "int32_t", "doc": "Id of the process.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15675", "insn": "call get_cpu_usage_by_id_syscall", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15675", "insn": "call get_cpu_usage_by_id_syscall", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15675", "insn": "call get_cpu_usage_by_id_syscall", "model": "claude-opus-5-6"}]}
+  - {"name": "usage", "type": "void *", "doc": "Receives 40 bytes: five 64-bit values. sceKernelGetCpuUsageThread stores the same values for a thread.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15669", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15669", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15669", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15675", "insn": "call get_cpu_usage_by_id_syscall", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  errors:
+  - {"code": "0x8002000E", "text": "usage is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x156a1", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15675", "insn": "call get_cpu_usage_by_id_syscall", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x156a1", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15692", "insn": "mov eax, 0x8002000e", "model": "claude-opus-5-6"}
+- function: "sceKernelEnableDmemAliasing3"
+  returns: "int32_t"
+  doc: "Lets the program map the same direct memory more than one time. The function makes system call 643 with the value 4 and does not look at the result. The library does not show how the values 1, 2 and 4 of the three functions differ. The function works only in a PS4 program."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a284", "insn": "call sceKernelIsPs4Process", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. 0x80020001 when the program is not a PS4 program."
+  errors:
+  - {"code": "0x80020001", "text": "The program is not a PS4 program."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a29b", "insn": "mov eax, 0x80020001", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a29b", "insn": "mov eax, 0x80020001", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a29b", "insn": "mov eax, 0x80020001", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a284", "insn": "call sceKernelIsPs4Process", "model": "claude-opus-5-6"}
+- function: "sceKernelGetCpuTemperature"
+  returns: "int32_t"
+  doc: "Reads the temperature of the CPU from the device /dev/sbi. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "temperature", "type": "void *", "doc": "Receives 4 bytes. The library does not show the unit.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x29247", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x29247", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x29247", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x29247", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x29290", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x29247", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x29290", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+- function: "sceKernelGetSocSensorTemperature"
+  returns: "int32_t"
+  doc: "Reads the temperature of one sensor of the main chip from the device /dev/sbi. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "sensor", "type": "int32_t", "doc": "Number of the sensor.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x292bb", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x292bb", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x292bb", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "temperature", "type": "int32_t *", "doc": "Receives the temperature. The library does not show the unit.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x292b8", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x292b8", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x292b8", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x292bb", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2934d", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x292bb", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2934d", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+- function: "sceKernelAprResolveFilepathsToIdsAndFileSizes"
+  returns: "int32_t"
+  doc: "Gets the ids and the sizes of files for the functions that read files with command buffers. The function makes system call 701."
+  params:
+  - {"name": "paths", "type": "const char * const *", "doc": "Array of paths.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41ec8", "insn": "mov rax, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41ec8", "insn": "mov rax, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41ec8", "insn": "mov rax, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "count", "type": "uint32_t", "doc": "Number of paths.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41ed4", "insn": "mov edx, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41ed4", "insn": "mov edx, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41ed4", "insn": "mov edx, esi", "model": "claude-opus-5-6"}]}
+  - {"name": "ids", "type": "uint32_t *", "doc": "Receives the id of each file.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41ed1", "insn": "mov rcx, rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41ed1", "insn": "mov rcx, rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41ed1", "insn": "mov rcx, rdx", "model": "claude-opus-5-6"}]}
+  - {"name": "sizes", "type": "uint64_t *", "doc": "Receives the size of each file.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41ece", "insn": "mov r8, rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41ece", "insn": "mov r8, rcx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41ece", "insn": "mov r8, rcx", "model": "claude-opus-5-6"}]}
+  - {"type": "void *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41ecb", "insn": "mov r9, r8", "model": "claude-opus-5-6"}]}
+  arity: {"value": 5, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41ed4", "insn": "mov edx, esi", "model": "claude-opus-5-6"}]}
+  returns_doc: "The result of the system call. -1 on failure, with the error number in errno; the function does not convert it to an SCE error code."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41ec8", "insn": "mov rax, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41ec8", "insn": "mov rax, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41ec8", "insn": "mov rax, rdi", "model": "claude-opus-5-6"}
+- function: "sceKernelAprResolveFilepathsToIdsForEach"
+  returns: "int32_t"
+  doc: "Gets the ids of files for the functions that read files with command buffers. The function makes system call 701."
+  params:
+  - {"name": "paths", "type": "const char * const *", "doc": "Array of paths.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f56", "insn": "mov r8, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f56", "insn": "mov r8, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f56", "insn": "mov r8, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "count", "type": "uint32_t", "doc": "Number of paths.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f69", "insn": "mov edx, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f69", "insn": "mov edx, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f69", "insn": "mov edx, esi", "model": "claude-opus-5-6"}]}
+  - {"name": "ids", "type": "uint32_t *", "doc": "Receives the id of each file.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f53", "insn": "mov rcx, rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f53", "insn": "mov rcx, rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f53", "insn": "mov rcx, rdx", "model": "claude-opus-5-6"}]}
+  - {"type": "void *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f50", "insn": "mov rax, rcx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f69", "insn": "mov edx, esi", "model": "claude-opus-5-6"}]}
+  returns_doc: "The value that the system call stored, on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f95", "insn": "cmove eax, ecx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f56", "insn": "mov r8, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f95", "insn": "cmove eax, ecx", "model": "claude-opus-5-6"}
+- function: "sceKernelAprResolveFilepathsWithPrefixToIds"
+  returns: "int32_t"
+  doc: "Gets the ids of files for the functions that read files with command buffers. The function makes system call 701."
+  params:
+  - {"name": "prefix", "type": "const char *", "doc": "Text that the kernel puts before each path.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f09", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f09", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f09", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}]}
+  - {"name": "paths", "type": "const char * const *", "doc": "Array of paths.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f09", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f09", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f09", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}]}
+  - {"name": "count", "type": "uint32_t", "doc": "Number of paths.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41efb", "insn": "mov edx, edx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41efb", "insn": "mov edx, edx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41efb", "insn": "mov edx, edx", "model": "claude-opus-5-6"}]}
+  - {"name": "ids", "type": "uint32_t *", "doc": "Receives the id of each file.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f09", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f09", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f09", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}]}
+  - {"type": "void *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41ef8", "insn": "mov r9, r8", "model": "claude-opus-5-6"}]}
+  arity: {"value": 5, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f09", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}]}
+  returns_doc: "The result of the system call. -1 on failure, with the error number in errno; the function does not convert it to an SCE error code."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f13", "insn": "ret", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f09", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f13", "insn": "ret", "model": "claude-opus-5-6"}
+- function: "sceKernelAprResolveFilepathsToIdsAndFileSizesForEach"
+  returns: "int32_t"
+  doc: "Gets the ids and the sizes of files for the functions that read files with command buffers. The function makes system call 701."
+  params:
+  - {"name": "paths", "type": "const char * const *", "doc": "Array of paths.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41fc9", "insn": "mov r9, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41fc9", "insn": "mov r9, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41fc9", "insn": "mov r9, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "count", "type": "uint32_t", "doc": "Number of paths.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41fd9", "insn": "mov edx, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41fd9", "insn": "mov edx, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41fd9", "insn": "mov edx, esi", "model": "claude-opus-5-6"}]}
+  - {"name": "ids", "type": "uint32_t *", "doc": "Receives the id of each file.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41fc6", "insn": "mov rcx, rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41fc6", "insn": "mov rcx, rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41fc6", "insn": "mov rcx, rdx", "model": "claude-opus-5-6"}]}
+  - {"name": "sizes", "type": "uint64_t *", "doc": "Receives the size of each file.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41fc3", "insn": "mov r8, rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41fc3", "insn": "mov r8, rcx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41fc3", "insn": "mov r8, rcx", "model": "claude-opus-5-6"}]}
+  - {"type": "void *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41fc0", "insn": "mov rax, r8", "model": "claude-opus-5-6"}]}
+  arity: {"value": 5, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41fd9", "insn": "mov edx, esi", "model": "claude-opus-5-6"}]}
+  returns_doc: "The value that the system call stored, on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42005", "insn": "cmove eax, ecx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41fc9", "insn": "mov r9, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42005", "insn": "cmove eax, ecx", "model": "claude-opus-5-6"}
+- function: "sceKernelAprResolveFilepathsWithPrefixToIdsForEach"
+  returns: "int32_t"
+  doc: "Gets the ids of files for the functions that read files with command buffers. The function makes system call 701."
+  params:
+  - {"name": "prefix", "type": "const char *", "doc": "Text that the kernel puts before each path.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42049", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42049", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42049", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}]}
+  - {"name": "paths", "type": "const char * const *", "doc": "Array of paths.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42049", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42049", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42049", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}]}
+  - {"name": "count", "type": "uint32_t", "doc": "Number of paths.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42037", "insn": "mov edx, edx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42037", "insn": "mov edx, edx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42037", "insn": "mov edx, edx", "model": "claude-opus-5-6"}]}
+  - {"name": "ids", "type": "uint32_t *", "doc": "Receives the id of each file.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42049", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42049", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42049", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}]}
+  - {"type": "void *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42030", "insn": "mov rax, r8", "model": "claude-opus-5-6"}]}
+  arity: {"value": 5, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42049", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}]}
+  returns_doc: "The value that the system call stored, on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x4206a", "insn": "cmove eax, ecx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42049", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x4206a", "insn": "cmove eax, ecx", "model": "claude-opus-5-6"}
+- function: "sceKernelAprResolveFilepathsWithPrefixToIdsAndFileSizes"
+  returns: "int32_t"
+  doc: "Gets the ids and the sizes of files for the functions that read files with command buffers. The function makes system call 701."
+  params:
+  - {"name": "prefix", "type": "const char *", "doc": "Text that the kernel puts before each path.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f33", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f33", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f33", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}]}
+  - {"name": "paths", "type": "const char * const *", "doc": "Array of paths.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f33", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f33", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f33", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}]}
+  - {"name": "count", "type": "uint32_t", "doc": "Number of paths.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f28", "insn": "mov edx, edx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f28", "insn": "mov edx, edx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f28", "insn": "mov edx, edx", "model": "claude-opus-5-6"}]}
+  - {"name": "ids", "type": "uint32_t *", "doc": "Receives the id of each file.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f33", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f33", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f33", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}]}
+  - {"name": "sizes", "type": "uint64_t *", "doc": "Receives the size of each file.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f33", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f33", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f33", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}]}
+  - {"type": "void *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f33", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}]}
+  arity: {"value": 6, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f33", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}]}
+  returns_doc: "The result of the system call. -1 on failure, with the error number in errno; the function does not convert it to an SCE error code."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f3d", "insn": "ret", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f33", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x41f3d", "insn": "ret", "model": "claude-opus-5-6"}
+- function: "sceKernelAprResolveFilepathsWithPrefixToIdsAndFileSizesForEach"
+  returns: "int32_t"
+  doc: "Gets the ids and the sizes of files for the functions that read files with command buffers. The function makes system call 701."
+  params:
+  - {"name": "prefix", "type": "const char *", "doc": "Text that the kernel puts before each path.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x420b6", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x420b6", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x420b6", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}]}
+  - {"name": "paths", "type": "const char * const *", "doc": "Array of paths.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x420b6", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x420b6", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x420b6", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}]}
+  - {"name": "count", "type": "uint32_t", "doc": "Number of paths.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x420a7", "insn": "mov edx, edx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x420a7", "insn": "mov edx, edx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x420a7", "insn": "mov edx, edx", "model": "claude-opus-5-6"}]}
+  - {"name": "ids", "type": "uint32_t *", "doc": "Receives the id of each file.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x420b6", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x420b6", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x420b6", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}]}
+  - {"name": "sizes", "type": "uint64_t *", "doc": "Receives the size of each file.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x420b6", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x420b6", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x420b6", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}]}
+  - {"type": "void *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x420a0", "insn": "mov rax, r9", "model": "claude-opus-5-6"}]}
+  arity: {"value": 6, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x420b6", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}]}
+  returns_doc: "The value that the system call stored, on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x420d7", "insn": "cmove eax, ecx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x420b6", "insn": "call apr_resolve_syscall", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x420d7", "insn": "cmove eax, ecx", "model": "claude-opus-5-6"}
+- function: "sceKernelAprSubmitCommandBufferAndGetId"
+  returns: "int32_t"
+  doc: "Starts the commands of a command buffer that reads files and gives an id for sceKernelAprWaitCommandBuffer. The function makes system call 700."
+  params:
+  - {"name": "command_buffer", "type": "const void *", "doc": "Command buffer: the 32-bit size of the commands in bytes at +0x4 and their address at +0x10.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x422f4", "insn": "mov rax, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x422f4", "insn": "mov rax, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x422f4", "insn": "mov rax, rdi", "model": "claude-opus-5-6"}]}
+  - {"type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42303", "insn": "mov edx, esi", "model": "claude-opus-5-6"}]}
+  - {"name": "submit_id", "type": "uint32_t *", "doc": "Receives the id.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42300", "insn": "mov r9, rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42300", "insn": "mov r9, rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42300", "insn": "mov r9, rdx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42303", "insn": "mov edx, esi", "model": "claude-opus-5-6"}]}
+  returns_doc: "The result of the system call. -1 on failure, with the error number in errno: 1 when the address of the commands is NULL, 0x16 when their size is 0."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac0", "insn": "mov rax, 0x2bc", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x422f4", "insn": "mov rax, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac0", "insn": "mov rax, 0x2bc", "model": "claude-opus-5-6"}
+- function: "sceKernelAprSubmitCommandBufferAndGetResult"
+  returns: "int32_t"
+  doc: "Starts the commands of a command buffer that reads files. The function makes system call 700 and passes the kernel the addresses where it stores the result and the id."
+  params:
+  - {"name": "command_buffer", "type": "const void *", "doc": "Command buffer: the 32-bit size of the commands in bytes at +0x4 and their address at +0x10.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42254", "insn": "mov rax, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42254", "insn": "mov rax, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42254", "insn": "mov rax, rdi", "model": "claude-opus-5-6"}]}
+  - {"type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42263", "insn": "mov edx, esi", "model": "claude-opus-5-6"}]}
+  - {"name": "result", "type": "void *", "doc": "Address for the result.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42260", "insn": "mov r8, rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42260", "insn": "mov r8, rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42260", "insn": "mov r8, rdx", "model": "claude-opus-5-6"}]}
+  - {"name": "submit_id", "type": "uint32_t *", "doc": "Receives the id.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x4226d", "insn": "mov r9, rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x4226d", "insn": "mov r9, rcx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x4226d", "insn": "mov r9, rcx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x4226d", "insn": "mov r9, rcx", "model": "claude-opus-5-6"}]}
+  returns_doc: "The result of the system call. -1 on failure, with the error number in errno: 1 when the address of the commands is NULL, 0x16 when their size is 0."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac0", "insn": "mov rax, 0x2bc", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2ac0", "insn": "mov rax, 0x2bc", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42254", "insn": "mov rax, rdi", "model": "claude-opus-5-6"}
+- function: "sceKernelIsCronos"
+  returns: "int32_t"
+  doc: "Tells if the console is of the type Cronos: the kernel setting kern.kern_type is 5 or 6, or it is 4 and kern.cronos.mode is 1."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e619", "insn": "lea rbx, [0x751d0]", "model": "claude-opus-5-6"}]}
+  returns_doc: "1 or 0."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e694", "insn": "sete al", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e619", "insn": "lea rbx, [0x751d0]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1e694", "insn": "sete al", "model": "claude-opus-5-6"}
+- function: "sceKernelGetCpuUsageProc2"
+  returns: "int32_t"
+  doc: "Reads two more values about how much a process uses the CPU. The library does not show what the values mean. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "process_id", "type": "int32_t", "doc": "Id of the process.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x156f5", "insn": "call get_cpu_usage_by_id_syscall", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x156f5", "insn": "call get_cpu_usage_by_id_syscall", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x156f5", "insn": "call get_cpu_usage_by_id_syscall", "model": "claude-opus-5-6"}]}
+  - {"name": "usage", "type": "void *", "doc": "Receives 16 bytes: the two 64-bit values that the kernel gives after the five of sceKernelGetCpuUsageProc.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x156e9", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x156e9", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x156e9", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x156f5", "insn": "call get_cpu_usage_by_id_syscall", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  errors:
+  - {"code": "0x8002000E", "text": "usage is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1571e", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x156f5", "insn": "call get_cpu_usage_by_id_syscall", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1571e", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x15712", "insn": "mov eax, 0x8002000e", "model": "claude-opus-5-6"}
+- function: "sceKernelGetAslrStatus"
+  returns: "int32_t"
+  doc: "Reads three settings of a process for random load addresses (ASLR) with sysctl: kern.proc, items 0x26, 0x27 and 0x28. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "process_id", "type": "int32_t", "doc": "Id of the process.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x36725", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x36725", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x36725", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "status", "type": "void *", "doc": "Receives 12 bytes: three 32-bit values, one for each item. The library does not show what each one means.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x3670f", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x3670f", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x3670f", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x36725", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  errors:
+  - {"code": "0x8002000E", "text": "status is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x367f6", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x36725", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x367f6", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x367f0", "insn": "mov r15d, 0x8002000e", "model": "claude-opus-5-6"}
+- function: "sceKernelRemoveExceptionHandler"
+  returns: "int32_t"
+  doc: "Removes the handler of sceKernelInstallExceptionHandler for a signal and sets the default action again."
+  params:
+  - {"name": "signal", "type": "int32_t", "doc": "Number of the signal.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x27c50", "insn": "jmp fn_27c60", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x27c50", "insn": "jmp fn_27c60", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x27c50", "insn": "jmp fn_27c60", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x27c50", "insn": "jmp fn_27c60", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  errors:
+  - {"code": "0x80020016", "text": "The signal has no handler, or it is not one of the numbers that sceKernelInstallExceptionHandler allows."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x27c9a", "insn": "mov rax, [r14]", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x27c50", "insn": "jmp fn_27c60", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x27c9a", "insn": "mov rax, [r14]", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x27ca3", "insn": "mov edi, 0x16", "model": "claude-opus-5-6"}
+- function: "sceKernelGetSocPowerConsumption"
+  returns: "int32_t"
+  doc: "Reads the power that the main chip uses. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "power", "type": "void *", "doc": "Receives 112 bytes that come from the device /dev/mp1. The library does not show what they mean.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x29388", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x29388", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x29388", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x29388", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x29466", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x29388", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x29466", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+- function: "sceKernelBacktraceSelf"
+  returns: "int32_t"
+  doc: "Gets the frames of the stack of the calling thread. Each frame has 16 bytes: the stack pointer at +0x0 and the return address at +0x8."
+  params:
+  - {"name": "frames", "type": "void *", "doc": "Receives the frames, or NULL when size is 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2b237", "insn": "mov r15, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2b237", "insn": "mov r15, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2b237", "insn": "mov r15, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "size", "type": "size_t", "doc": "Size of frames in bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2b234", "insn": "mov r12, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2b234", "insn": "mov r12, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2b234", "insn": "mov r12, rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "count", "type": "int32_t *", "doc": "Receives the number of frames that the function stored. It can be NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2b231", "insn": "mov rbx, rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2b231", "insn": "mov rbx, rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2b231", "insn": "mov rbx, rdx", "model": "claude-opus-5-6"}]}
+  - {"name": "flags", "type": "uint32_t", "doc": "With the bit 2 the function stops when frames is full. If not, it counts all frames.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2b22b", "insn": "mov [rbp-0x944], ecx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2b22b", "insn": "mov [rbp-0x944], ecx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2b22b", "insn": "mov [rbp-0x944], ecx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2b237", "insn": "mov r15, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "The number of frames on the stack, also those that do not fit in frames. 0 when flags has the bit 2. 0x80020016 when an argument is not valid."
+  errors:
+  - {"code": "0x80020016", "text": "frames is NULL and size is not 0, or frames is not NULL and size is less than 16."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2b3d7", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2b237", "insn": "mov r15, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2b3d7", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2b242", "insn": "mov eax, 0x80020016", "model": "claude-opus-5-6"}
+- function: "sceKernelAprGetFileStat"
+  returns: "int32_t"
+  doc: "Gets the status of a file from its id. The function makes system call 702."
+  params:
+  - {"name": "file_id", "type": "uint32_t", "doc": "Id from sceKernelAprResolveFilepathsToIds.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x4217f", "insn": "mov [rbp-0x14], edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x4217f", "insn": "mov [rbp-0x14], edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x4217f", "insn": "mov [rbp-0x14], edi", "model": "claude-opus-5-6"}]}
+  - {"name": "sb", "type": "struct stat *", "doc": "Receives the status.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42170", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42170", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42170", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x4217f", "insn": "mov [rbp-0x14], edi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. -1 on failure, with the error number in errno."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42178", "insn": "mov rax, [rbx]", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x4217f", "insn": "mov [rbp-0x14], edi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x42178", "insn": "mov rax, [rbx]", "model": "claude-opus-5-6"}
+- function: "sceKernelAioWaitRequests"
+  returns: "int32_t"
+  doc: "Waits for asynchronous file requests. When a signal interrupts the wait, the function makes system call 663 again and keeps the states 3 and 4 that it already received. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "ids", "type": "int32_t *", "doc": "Requests.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x16374", "insn": "mov [rsp+0x30], rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x16374", "insn": "mov [rsp+0x30], rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x16374", "insn": "mov [rsp+0x30], rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "count", "type": "int32_t", "doc": "Number of entries in ids, 1 to 128.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1637c", "insn": "mov r14d, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1637c", "insn": "mov r14d, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1637c", "insn": "mov r14d, esi", "model": "claude-opus-5-6"}]}
+  - {"name": "states", "type": "int32_t *", "doc": "Receives the state of each request. It can be NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x163ce", "insn": "mov rbx, rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x163ce", "insn": "mov rbx, rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x163ce", "insn": "mov rbx, rdx", "model": "claude-opus-5-6"}]}
+  - {"name": "mode", "type": "int32_t", "doc": "1 or 2.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x16379", "insn": "mov r12d, ecx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x16379", "insn": "mov r12d, ecx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x16379", "insn": "mov r12d, ecx", "model": "claude-opus-5-6"}]}
+  - {"type": "void *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1636f", "insn": "mov [rsp+0x38], r8", "model": "claude-opus-5-6"}]}
+  arity: {"value": 5, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x163ce", "insn": "mov rbx, rdx", "model": "claude-opus-5-6"}]}
+  returns_doc: "The result of the system call, which is not negative, on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  errors:
+  - {"code": "0x80020016", "text": "count is not 1 to 128, or mode is not 1 or 2."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x166d4", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x16374", "insn": "mov [rsp+0x30], rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x166d4", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1637f", "insn": "mov r15d, 0x80020016", "model": "claude-opus-5-6"}
+- function: "sceKernelCreateUuidV4"
+  returns: "int32_t"
+  doc: "Makes a UUID of version 4 from 16 random bytes."
+  params:
+  - {"name": "uuid_bytes", "type": "void *", "doc": "Receives the 16 bytes of the UUID.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x27959", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x27959", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x27959", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x27959", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80020016", "text": "uuid_bytes is NULL."}
+  - {"code": "0x8002000E", "text": "The function cannot get random bytes."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2799f", "insn": "mov eax, 0x8002000e", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x27959", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2799f", "insn": "mov eax, 0x8002000e", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2799f", "insn": "mov eax, 0x8002000e", "model": "claude-opus-5-6"}
+- function: "sceKernelCreateUuidV1"
+  returns: "int32_t"
+  doc: "Makes a UUID of version 1 with the FreeBSD function uuidgen. The function stores the first three fields with the high byte first."
+  params:
+  - {"name": "uuid_bytes", "type": "void *", "doc": "Receives the 16 bytes of the UUID.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x278b9", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x278b9", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x278b9", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x278b9", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80020016", "text": "uuid_bytes is NULL."}
+  - {"code": "0x8002000E", "text": "uuidgen failed."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2791c", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x278b9", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2791c", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x278d8", "insn": "mov eax, 0x8002000e", "model": "claude-opus-5-6"}
+- function: "sceKernelCreateUuidV7"
+  returns: "int32_t"
+  doc: "Makes a UUID of version 7: the time in milliseconds in the first 6 bytes, then 10 random bytes."
+  params:
+  - {"name": "uuid_bytes", "type": "void *", "doc": "Receives the 16 bytes of the UUID.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x279d9", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x279d9", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x279d9", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x279d9", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80020016", "text": "uuid_bytes is NULL."}
+  - {"code": "0x8002000E", "text": "The function cannot get random bytes or the time."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x27aa2", "insn": "mov eax, 0x80020016", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x279d9", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x27aa2", "insn": "mov eax, 0x80020016", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x279f5", "insn": "mov eax, 0x8002000e", "model": "claude-opus-5-6"}
+- function: "sceKernelGetCpuCoreClock"
+  returns: "int32_t"
+  doc: "Reads the clock of each CPU core from the device /dev/mp1. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "clocks", "type": "uint32_t *", "doc": "Receives eight values in MHz, one for each core. The unit comes from sceKernelGetCpuFrequency, which multiplies the value of core 7 by 1000000 to get Hz.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x20744", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x20744", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x20744", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x20744", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2092d", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x20744", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2092d", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
