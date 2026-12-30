@@ -1,0 +1,496 @@
+# Names and types for libSceSaveData_native. WRITTEN BY A PERSON. ⚠ It holds no measurements — those are
+# measured/'s, libSceSaveData_native/ of its platform, and `atlas-cli check` refuses this file the moment it contradicts one.
+schema: "orbatlas-names/1"
+library: "libSceSaveData_native"
+
+functions:
+- function: "sceSaveDataMount3"
+  returns: "int32_t"
+  doc: "Mounts save data. When there is not enough free space, the library keeps the number of missing blocks, but does not give it to the caller: the function sets the number in mount_result to 0."
+  params:
+  - {"name": "mount_param", "type": "const void *", "doc": "Structure of 0x50 bytes: the user id at +0x0, the address of the directory name (32 bytes) at +0x8, the number of blocks as a 64-bit number at +0x10, the number of system blocks as a 64-bit number at +0x18 and the mount mode at +0x20. When the mount mode has a bit of 0x24 set, the number of blocks must be 0x30 or more. The directory name must not be empty. The mount mode uses the bits 1, 4, 0x10 and 0x20, and for SDK 9.00 or later also 0x40. It must not be 0. The bits 4 and 0x20 must not be set together. The bits 0x10 and 0x40 need bit 4 or 0x20. When the mount mode has a bit of 0x24 set, the number of system blocks must be 0 for an SDK before 5.00, 0 or 0xffffffffffffffff for SDK 5.00 to before 12.00, and 0xffffffffffffffff or 0xfffffffffffffffe for SDK 12.00 or later. The 0x20 bytes at +0x2c must be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x278b4", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x278b4", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x278b4", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "mount_result", "type": "void *", "doc": "Receives the result, 0x40 bytes: the mount point at +0x0 and a 32-bit status at +0x1c. The 32-bit value at +0x18 and the bytes from +0x20 to +0x3b must be 0 before the call.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x278b7", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x278b7", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x278b7", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x278b7", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x809F0001", "text": "The library is not initialized."}
+  - {"code": "0x809F0000", "text": "mount_param or mount_result is NULL, or a value in one of them is not valid."}
+  - {"code": "0x809F0002", "text": "There is not enough memory."}
+  - {"code": "0x809F0003", "text": "The save data is mounted already, or the system uses it at the moment."}
+  - {"code": "0x809F0005", "text": "The caller has no permission for the call."}
+  - {"code": "0x809F0006", "text": "The fingerprint does not match."}
+  - {"code": "0x809F0007", "text": "The save data directory exists already."}
+  - {"code": "0x809F0008", "text": "The save data directory does not exist."}
+  - {"code": "0x809F000A", "text": "There is not enough free space."}
+  - {"code": "0x809F000B", "text": "An error of the library or of the server has no conversion."}
+  - {"code": "0x809F000C", "text": "Too much save data is mounted."}
+  - {"code": "0x809F000F", "text": "The save data is broken."}
+  - {"code": "0x809F0011", "text": "The user is not logged in."}
+  - {"code": "0x809F0013", "text": "A backup is in progress."}
+  - {"code": "0x809F0019", "text": "The save data does not have the title id for the transfer."}
+  - {"code": "0x809F001B", "text": "The resource for transactions is busy."}
+  - {"code": "0x809F001C", "text": "The resource for transactions is not valid."}
+  - {"code": "0x809F001D", "text": "There is no free copy-on-write block."}
+  - {"code": "0x809F001F", "text": "The limit for the number of save data is reached."}
+  - {"code": "0x80960002", "text": "The user service is not initialized."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x27a3e", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x27a3e", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x27a05", "insn": "call convert_request_error", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x27a05", "insn": "call convert_request_error", "model": "claude-opus-5-6"}
+- function: "sceSaveDataInitialize3"
+  returns: "int32_t"
+  doc: "Initializes the library: makes the client that sends the requests to the save data server. When the library is initialized already, the function changes nothing and returns 0."
+  params:
+  - {"name": "init_param", "type": "const void *", "doc": "Must be NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x273ef", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x273ef", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x273ef", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x273ef", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x809F0000", "text": "init_param is not NULL."}
+  - {"code": "0x809F000B", "text": "The function cannot read the SDK version of the program, or an error has no conversion."}
+  - {"code": "0x809F0002", "text": "There is not enough memory."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x274ab", "insn": "mov eax, 0x809f000b", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x273ef", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x274ab", "insn": "mov eax, 0x809f000b", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x274a1", "insn": "call convert_error", "model": "claude-opus-5-6"}
+- function: "sceSaveDataUmount2"
+  returns: "int32_t"
+  doc: "Unmounts save data. When the server says so in its answer, the function allows the suspend of the program again."
+  params:
+  - {"name": "mode", "type": "uint32_t", "doc": "Mode of the unmount: 0, 1 or 2. The bit 0x10000 is also allowed. The library does not show what the numbers mean.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x27ca7", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x27ca7", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x27ca7", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "mount_point", "type": "const char *", "doc": "Mount point: \"/savedata\" and a number from 0 to 15, with a 0 byte in the first 16 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x27c94", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x27c94", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x27c94", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x27ca7", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x809F0001", "text": "The library is not initialized."}
+  - {"code": "0x809F0000", "text": "mount_point is not a valid mount point, or mode is not valid."}
+  - {"code": "0x809F0002", "text": "There is not enough memory."}
+  - {"code": "0x809F0003", "text": "The save data is still in use."}
+  - {"code": "0x809F0004", "text": "No save data is mounted at mount_point."}
+  - {"code": "0x809F0005", "text": "The caller has no permission for the call."}
+  - {"code": "0x809F000B", "text": "An error of the library or of the server has no conversion."}
+  - {"code": "0x809F000D", "text": "The save data is mounted read-only."}
+  - {"code": "0x809F000F", "text": "The save data is broken."}
+  - {"code": "0x809F0013", "text": "A backup is in progress."}
+  - {"code": "0x809F001B", "text": "The resource for transactions is busy."}
+  - {"code": "0x809F001C", "text": "The resource for transactions is not valid."}
+  - {"code": "0x80960002", "text": "The user service is not initialized."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x27d7d", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x27ca7", "insn": "mov r15d, edi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x27d7d", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x27d60", "insn": "call convert_request_error", "model": "claude-opus-5-6"}
+- function: "sceSaveDataGetMountInfo"
+  returns: "int32_t"
+  doc: "Gets information about mounted save data."
+  params:
+  - {"name": "mount_point", "type": "const char *", "doc": "Mount point: \"/savedata\" and a number from 0 to 15, with a 0 byte in the first 16 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28444", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28444", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28444", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "info", "type": "void *", "doc": "Receives 0x10 bytes of information. The bytes from +0x10 to +0x2f must be 0 before the call.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28447", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28447", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28447", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28447", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x809F0001", "text": "The library is not initialized."}
+  - {"code": "0x809F0000", "text": "mount_point is NULL or not a valid mount point, info is NULL, or a byte from +0x10 to +0x2f of info is not 0."}
+  - {"code": "0x809F0002", "text": "There is not enough memory."}
+  - {"code": "0x809F0004", "text": "No save data is mounted at mount_point."}
+  - {"code": "0x809F0005", "text": "The caller has no permission for the call."}
+  - {"code": "0x809F000B", "text": "An error of the library or of the server has no conversion."}
+  - {"code": "0x809F000F", "text": "The save data is broken."}
+  - {"code": "0x80960002", "text": "The user service is not initialized."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x2854f", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28444", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x2854f", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28531", "insn": "call convert_request_error", "model": "claude-opus-5-6"}
+- function: "sceSaveDataDirNameSearch"
+  returns: "int32_t"
+  doc: "Searches the save data directories."
+  params:
+  - {"name": "condition", "type": "const void *", "doc": "Structure of 0x40 bytes: the user id at +0x0, the address of a title id (0x10 bytes) or NULL at +0x8, the address of a directory name (32 bytes) or NULL at +0x10, a number from 0 to 5 at +0x18 and a number 0 or 1 at +0x1c. The bytes from +0x20 to +0x3f must be 0. When a title id is given, its bytes from +0xa to +0xf must be 0. In a program for SDK 12.00 or later the number at +0x18 must not be 4.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28b44", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28b44", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28b44", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "result", "type": "void *", "doc": "Structure of 0x38 bytes. The function writes the number of found directories at +0x0 and the number of written entries at +0x14. +0x8 is the address of the array for directory names, 32 bytes each, and must not be NULL. +0x10 is the number of entries in the arrays, 1 to 0x400. +0x18 is the address of an array for parameters, 0x530 bytes each, or NULL. +0x20 is the address of an array of 0x30-byte entries, or NULL. The bytes from +0x28 to +0x33 must be 0. The function skips names that start with \"sce_\".", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28b47", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28b47", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28b47", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28b47", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x809F0001", "text": "The library is not initialized."}
+  - {"code": "0x809F0000", "text": "An argument is NULL, or a value in one of the structures is not valid."}
+  - {"code": "0x809F0002", "text": "There is not enough memory."}
+  - {"code": "0x809F0003", "text": "The internal error 0x809F8041. The library does not show its meaning."}
+  - {"code": "0x809F0005", "text": "The caller has no permission for the call."}
+  - {"code": "0x809F000B", "text": "An error of the library or of the server has no conversion."}
+  - {"code": "0x809F000F", "text": "The save data is broken."}
+  - {"code": "0x809F0011", "text": "The user is not logged in."}
+  - {"code": "0x80960002", "text": "The user service is not initialized."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28cbd", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28b44", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28cbd", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28c9f", "insn": "call convert_request_error", "model": "claude-opus-5-6"}
+- function: "sceSaveDataTerminate"
+  returns: "int32_t"
+  doc: "Ends the use of the library and deletes the client. The function first asks the server about mounted save data and refuses when some is mounted."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x274ce", "insn": "mov r14, [__stack_chk_guard]", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x809F0001", "text": "The library is not initialized."}
+  - {"code": "0x809F0003", "text": "The number at +0x8 of the answer about mounted save data is not 0."}
+  - {"code": "0x809F000B", "text": "The function cannot read the SDK version of the program, or an error has no conversion."}
+  - {"code": "0x809F0002", "text": "There is not enough memory."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x27631", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x274ce", "insn": "mov r14, [__stack_chk_guard]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x27631", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x275ce", "insn": "call convert_request_error", "model": "claude-opus-5-6"}
+- function: "sceSaveDataGetParam"
+  returns: "int32_t"
+  doc: "Gets a parameter of mounted save data."
+  params:
+  - {"name": "mount_point", "type": "const char *", "doc": "Mount point: \"/savedata\" and a number from 0 to 15, with a 0 byte in the first 16 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28855", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28855", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28855", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "param_type", "type": "uint32_t", "doc": "Number of the parameter, 0 to 5.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x2888e", "insn": "mov r13d, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x2888e", "insn": "mov r13d, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x2888e", "insn": "mov r13d, esi", "model": "claude-opus-5-6"}]}
+  - {"name": "buffer", "type": "void *", "doc": "Receives the parameter. For param_type 0, the bytes from +0x510 to +0x52f must be 0 before the call.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28864", "insn": "test rdx, rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28864", "insn": "test rdx, rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28864", "insn": "test rdx, rdx", "model": "claude-opus-5-6"}]}
+  - {"name": "buffer_size", "type": "uint64_t", "doc": "Size of buffer in bytes. It must be at least 0x530 for param_type 0, 0x80 for 1 and 2, 0x400 for 3, 4 for 4 and 8 for 5.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28891", "insn": "mov [rbp-0x170], rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28891", "insn": "mov [rbp-0x170], rcx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28891", "insn": "mov [rbp-0x170], rcx", "model": "claude-opus-5-6"}]}
+  - {"name": "read_size", "type": "uint64_t *", "doc": "Receives the number of bytes that the function writes to buffer.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28858", "insn": "mov rbx, r8", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28858", "insn": "mov rbx, r8", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28858", "insn": "mov rbx, r8", "model": "claude-opus-5-6"}]}
+  arity: {"value": 5, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28891", "insn": "mov [rbp-0x170], rcx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x809F0001", "text": "The library is not initialized."}
+  - {"code": "0x809F0000", "text": "mount_point is not a valid mount point, or another argument is not valid."}
+  - {"code": "0x809F0002", "text": "There is not enough memory."}
+  - {"code": "0x809F0004", "text": "No save data is mounted at mount_point."}
+  - {"code": "0x809F0005", "text": "The caller has no permission for the call."}
+  - {"code": "0x809F000B", "text": "An error of the library or of the server has no conversion."}
+  - {"code": "0x809F000F", "text": "The save data is broken."}
+  - {"code": "0x80960002", "text": "The user service is not initialized."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28993", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28855", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28993", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x2896f", "insn": "call convert_request_error", "model": "claude-opus-5-6"}
+- function: "sceSaveDataSaveIcon"
+  returns: "int32_t"
+  doc: "Saves the icon of mounted save data."
+  params:
+  - {"name": "mount_point", "type": "const char *", "doc": "Mount point: \"/savedata\" and a number from 0 to 15, with a 0 byte in the first 16 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28703", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28703", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28703", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "icon", "type": "const void *", "doc": "Structure of 0x38 bytes for the icon: the address of the data at +0x0, the size of its buffer at +0x8 and the size of the data at +0x10. The size of the data must be 1 to 0x14a680 and not larger than the size of the buffer. The bytes from +0x18 to +0x37 must be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x2870f", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x2870f", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x2870f", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x2870f", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x809F0001", "text": "The library is not initialized."}
+  - {"code": "0x809F0000", "text": "mount_point is not a valid mount point, or another argument is not valid."}
+  - {"code": "0x809F0002", "text": "There is not enough memory."}
+  - {"code": "0x809F0004", "text": "No save data is mounted at mount_point."}
+  - {"code": "0x809F0005", "text": "The caller has no permission for the call."}
+  - {"code": "0x809F0009", "text": "The internal error 0x809F8804. The library does not show its meaning."}
+  - {"code": "0x809F000B", "text": "An error of the library or of the server has no conversion."}
+  - {"code": "0x809F000D", "text": "The save data is mounted read-only."}
+  - {"code": "0x809F000F", "text": "The save data is broken."}
+  - {"code": "0x809F001D", "text": "There is no free copy-on-write block."}
+  - {"code": "0x80960002", "text": "The user service is not initialized."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x287fe", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28703", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x287fe", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x287d9", "insn": "call convert_request_error", "model": "claude-opus-5-6"}
+- function: "sceSaveDataSetParam"
+  returns: "int32_t"
+  doc: "Sets a parameter of mounted save data."
+  params:
+  - {"name": "mount_point", "type": "const char *", "doc": "Mount point: \"/savedata\" and a number from 0 to 15, with a 0 byte in the first 16 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x289e5", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x289e5", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x289e5", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "param_type", "type": "uint32_t", "doc": "Number of the parameter, 0 to 4.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28a12", "insn": "mov r12d, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28a12", "insn": "mov r12d, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28a12", "insn": "mov r12d, esi", "model": "claude-opus-5-6"}]}
+  - {"name": "buffer", "type": "const void *", "doc": "The new value, not NULL. For param_type 0, a structure of 0x530 bytes: texts at +0x0 (0x80 bytes), +0x80 (0x80 bytes) and +0x100 (0x400 bytes), and the bytes from +0x510 to +0x52f must be 0. For 1 and 2, a text with a 0 byte in the first 0x80 bytes. For 3, a text with a 0 byte in the first 0x400 bytes. For 4, a 32-bit number. The texts of 0x80 bytes must not have a line break.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x289f1", "insn": "test rdx, rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x289f1", "insn": "test rdx, rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x289f1", "insn": "test rdx, rdx", "model": "claude-opus-5-6"}]}
+  - {"name": "buffer_size", "type": "uint64_t", "doc": "Size of the value in bytes, 1 to 0x1c800. For param_type 4 it must be 4. For param_type 0 the function reads 0x530 bytes and does not check that the size is large enough.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28a15", "insn": "mov r13, rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28a15", "insn": "mov r13, rcx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28a15", "insn": "mov r13, rcx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28a15", "insn": "mov r13, rcx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x809F0001", "text": "The library is not initialized."}
+  - {"code": "0x809F0000", "text": "mount_point is not a valid mount point, or another argument is not valid."}
+  - {"code": "0x809F0002", "text": "There is not enough memory."}
+  - {"code": "0x809F0004", "text": "No save data is mounted at mount_point."}
+  - {"code": "0x809F0005", "text": "The caller has no permission for the call."}
+  - {"code": "0x809F000B", "text": "An error of the library or of the server has no conversion."}
+  - {"code": "0x809F000D", "text": "The save data is mounted read-only."}
+  - {"code": "0x809F000F", "text": "The save data is broken."}
+  - {"code": "0x80960002", "text": "The user service is not initialized."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28aef", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x289e5", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28aef", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28ac3", "insn": "call convert_request_error", "model": "claude-opus-5-6"}
+- function: "sceSaveDataLoadIcon"
+  returns: "int32_t"
+  doc: "Loads the icon of mounted save data."
+  params:
+  - {"name": "mount_point", "type": "const char *", "doc": "Mount point: \"/savedata\" and a number from 0 to 15, with a 0 byte in the first 16 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x285a4", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x285a4", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x285a4", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "icon", "type": "void *", "doc": "Structure of 0x38 bytes for the icon: the address of the data at +0x0, the size of its buffer at +0x8 and the size of the data at +0x10. The address of the data and the size of its buffer must not be 0. The function writes the data and its size. The bytes from +0x18 to +0x37 must be 0 before the call.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x285a7", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x285a7", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x285a7", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x285a7", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x809F0001", "text": "The library is not initialized."}
+  - {"code": "0x809F0000", "text": "mount_point is not a valid mount point, or another argument is not valid."}
+  - {"code": "0x809F0002", "text": "There is not enough memory."}
+  - {"code": "0x809F0004", "text": "No save data is mounted at mount_point."}
+  - {"code": "0x809F0005", "text": "The caller has no permission for the call."}
+  - {"code": "0x809F000B", "text": "The buffer is too small for the icon, or an error of the library or of the server has no conversion."}
+  - {"code": "0x809F000E", "text": "The icon file does not exist."}
+  - {"code": "0x809F000F", "text": "The save data is broken."}
+  - {"code": "0x80960002", "text": "The user service is not initialized."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x286b6", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x285a4", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x286b6", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28698", "insn": "call convert_request_error", "model": "claude-opus-5-6"}
+- function: "sceSaveDataDelete"
+  returns: "int32_t"
+  doc: "Deletes save data."
+  params:
+  - {"name": "delete_param", "type": "const void *", "doc": "Structure of 0x40 bytes: the user id at +0x0 and the address of the directory name (32 bytes) at +0x10. The address at +0x8, the 32-bit value at +0x18 and the 0x20 bytes at +0x1c must be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x282c1", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x282c1", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x282c1", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x282c1", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x809F0001", "text": "The library is not initialized."}
+  - {"code": "0x809F0000", "text": "delete_param is NULL, or a value in it is not valid."}
+  - {"code": "0x809F0002", "text": "There is not enough memory."}
+  - {"code": "0x809F0003", "text": "The save data is mounted, or the system uses it at the moment."}
+  - {"code": "0x809F0005", "text": "The caller has no permission for the call."}
+  - {"code": "0x809F000B", "text": "An error of the library or of the server has no conversion."}
+  - {"code": "0x809F000F", "text": "The save data is broken."}
+  - {"code": "0x809F0011", "text": "The user is not logged in."}
+  - {"code": "0x809F0013", "text": "A backup is in progress."}
+  - {"code": "0x80960002", "text": "The user service is not initialized."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x283f6", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x282c1", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x283f6", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x283c9", "insn": "call convert_request_error", "model": "claude-opus-5-6"}
+- function: "sceSaveDataBackup"
+  returns: "int32_t"
+  doc: "Asks for a backup of save data."
+  params:
+  - {"name": "param", "type": "const void *", "doc": "Structure of 0x40 bytes: the user id at +0x0 and the address of the directory name (32 bytes) at +0x10. The addresses at +0x8 and +0x18 and the 0x20 bytes at +0x20 must be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x29541", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x29541", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x29541", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x29541", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x809F0001", "text": "The library is not initialized."}
+  - {"code": "0x809F0000", "text": "param is NULL, or a value in it is not valid."}
+  - {"code": "0x809F0002", "text": "There is not enough memory."}
+  - {"code": "0x809F0003", "text": "The save data is mounted, or the system uses it at the moment."}
+  - {"code": "0x809F0005", "text": "The caller has no permission for the call."}
+  - {"code": "0x809F0006", "text": "The fingerprint does not match."}
+  - {"code": "0x809F0008", "text": "The save data does not exist."}
+  - {"code": "0x809F000B", "text": "An error of the library or of the server has no conversion."}
+  - {"code": "0x809F000F", "text": "The save data is broken."}
+  - {"code": "0x809F0011", "text": "The user is not logged in."}
+  - {"code": "0x809F0013", "text": "A backup is in progress."}
+  - {"code": "0x80960002", "text": "The user service is not initialized."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x296a4", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x29541", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x296a4", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x29677", "insn": "call convert_request_error", "model": "claude-opus-5-6"}
+- function: "sceSaveDataSyncSaveDataMemory"
+  returns: "int32_t"
+  doc: "Writes the save data memory to the save data."
+  params:
+  - {"name": "sync_param", "type": "const void *", "doc": "Structure of 0x28 bytes: the user id at +0x0, the number of the memory, 0 to 3, at +0x4 and an option, 0 or 1, at +0x8. The bytes from +0xc to +0x27 must be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x29244", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x29244", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x29244", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x29244", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x809F0001", "text": "The library is not initialized."}
+  - {"code": "0x809F0000", "text": "sync_param is NULL, or a value in it is not valid."}
+  - {"code": "0x809F0002", "text": "There is not enough memory."}
+  - {"code": "0x809F0003", "text": "The save data is mounted, or the system uses it at the moment."}
+  - {"code": "0x809F0005", "text": "The caller has no permission for the call."}
+  - {"code": "0x809F000B", "text": "An error of the library or of the server has no conversion."}
+  - {"code": "0x809F000F", "text": "The save data is broken."}
+  - {"code": "0x809F0011", "text": "The user is not logged in."}
+  - {"code": "0x809F0012", "text": "The save data memory of the user is not prepared. Use sceSaveDataSetupSaveDataMemory2 first."}
+  - {"code": "0x809F0016", "text": "The internal error 0x809F8602 of the save data memory. The library does not show its meaning."}
+  - {"code": "0x80960002", "text": "The user service is not initialized."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x2931f", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x29244", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x2931f", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x292f1", "insn": "call convert_request_error", "model": "claude-opus-5-6"}
+- function: "sceSaveDataCreateTransactionResource"
+  returns: "int32_t"
+  doc: "Makes a resource for transactions on save data. sceSaveDataDeleteTransactionResource deletes it."
+  params:
+  - {"name": "request_value", "type": "uint32_t", "doc": "A number that the function checks and sends to the server. The library does not show its meaning.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x276a8", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x276a8", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x276a8", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x276a8", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}]}
+  returns_doc: "The number of the resource on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x809F0001", "text": "The library is not initialized."}
+  - {"code": "0x809F0002", "text": "There is not enough memory."}
+  - {"code": "0x809F0005", "text": "The caller has no permission for the call."}
+  - {"code": "0x809F000B", "text": "An error of the library or of the server has no conversion."}
+  - {"code": "0x809F000F", "text": "The save data is broken."}
+  - {"code": "0x809F001A", "text": "The internal error 0x809F8800 of the resources for transactions. The library does not show its meaning."}
+  - {"code": "0x80960002", "text": "The user service is not initialized."}
+  - {"code": "0x809F0000", "text": "The library does not accept the number."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x27760", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x276a8", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x27760", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x27744", "insn": "call convert_request_error", "model": "claude-opus-5-6"}
+- function: "sceSaveDataDeleteTransactionResource"
+  returns: "int32_t"
+  doc: "Deletes a resource of sceSaveDataCreateTransactionResource."
+  params:
+  - {"name": "resource", "type": "uint32_t", "doc": "Number of the resource.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x277b8", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x277b8", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x277b8", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x277b8", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x809F0001", "text": "The library is not initialized."}
+  - {"code": "0x809F0002", "text": "There is not enough memory."}
+  - {"code": "0x809F0005", "text": "The caller has no permission for the call."}
+  - {"code": "0x809F000B", "text": "An error of the library or of the server has no conversion."}
+  - {"code": "0x809F000F", "text": "The save data is broken."}
+  - {"code": "0x809F001B", "text": "The resource for transactions is busy."}
+  - {"code": "0x809F001C", "text": "The resource for transactions is not valid."}
+  - {"code": "0x80960002", "text": "The user service is not initialized."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x27863", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x277b8", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x27863", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x2783e", "insn": "call convert_request_error", "model": "claude-opus-5-6"}
+- function: "sceSaveDataCommit"
+  returns: "int32_t"
+  doc: "Makes the changes of prepared save data final. On success the function allows the suspend of the program again, which sceSaveDataPrepare blocked."
+  params:
+  - {"name": "commit_param", "type": "const void *", "doc": "Structure of 0x28 bytes: a 32-bit number at +0x0, which the library only sends to the server, and a 32-bit number at +0x4 that must be 0 or 1. The 0x20 bytes at +0x8 must be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28081", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28081", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28081", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28081", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x809F0001", "text": "The library is not initialized."}
+  - {"code": "0x809F0000", "text": "commit_param is NULL, or a value in it is not valid."}
+  - {"code": "0x809F0002", "text": "There is not enough memory."}
+  - {"code": "0x809F0003", "text": "The internal error 0x809F802C. The library does not show its meaning."}
+  - {"code": "0x809F0005", "text": "The caller has no permission for the call."}
+  - {"code": "0x809F000B", "text": "An error of the library or of the server has no conversion."}
+  - {"code": "0x809F000F", "text": "The save data is broken."}
+  - {"code": "0x809F001C", "text": "The resource for transactions is not valid."}
+  - {"code": "0x80960002", "text": "The user service is not initialized."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x2815f", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28081", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x2815f", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28142", "insn": "call convert_request_error", "model": "claude-opus-5-6"}
+- function: "sceSaveDataPrepare"
+  returns: "int32_t"
+  doc: "Prepares mounted save data for sceSaveDataCommit. The function blocks the suspend of the program. The block stays on after a success, and sceSaveDataCommit ends it. When the system cannot block it at the moment (SCE_LNC_UTIL_ERROR_AGAIN), the function tries up to 10 times and waits 1 second after each try."
+  params:
+  - {"name": "mount_point", "type": "const char *", "doc": "Mount point: \"/savedata\" and a number from 0 to 15, with a 0 byte in the first 16 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x27dd4", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x27dd4", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x27dd4", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "prepare_param", "type": "const void *", "doc": "Structure of 0x28 bytes: a 32-bit number at +0x0, which the library only sends to the server, and the mode at +0x4. The mode can be 0 or 1. For SDK 6.00 or later it can also be 2, 3, 6 or 7. The 0x20 bytes at +0x8 must be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x27de0", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x27de0", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x27de0", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x27de0", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x809F0001", "text": "The library is not initialized."}
+  - {"code": "0x809F0000", "text": "mount_point is not a valid mount point, prepare_param is NULL, or a value in it is not valid."}
+  - {"code": "0x809F0002", "text": "There is not enough memory."}
+  - {"code": "0x809F0003", "text": "The internal error 0x809F880A. The library does not show its meaning."}
+  - {"code": "0x809F0004", "text": "No save data is mounted at mount_point."}
+  - {"code": "0x809F0005", "text": "The caller has no permission for the call."}
+  - {"code": "0x809F000B", "text": "All 10 tries to block the suspend failed, the block failed with another error, or an error of the library or of the server has no conversion."}
+  - {"code": "0x809F000D", "text": "The save data is mounted read-only."}
+  - {"code": "0x809F000F", "text": "The save data is broken."}
+  - {"code": "0x809F0013", "text": "A backup is in progress."}
+  - {"code": "0x809F001B", "text": "The resource for transactions is busy."}
+  - {"code": "0x809F001C", "text": "The resource for transactions is not valid."}
+  - {"code": "0x80960002", "text": "The user service is not initialized."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28030", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x27dd4", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28030", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28012", "insn": "call convert_request_error", "model": "claude-opus-5-6"}
+- function: "sceSaveDataGetSaveDataMemory2"
+  returns: "int32_t"
+  doc: "Reads from the save data memory. The function blocks the suspend of the program during the work. When the system cannot block it at the moment (SCE_LNC_UTIL_ERROR_AGAIN), the function tries again after 5 milliseconds, up to 2000 times. When another call uses the memory, the function waits 5 milliseconds and tries again, without a limit."
+  params:
+  - {"name": "get_param", "type": "void *", "doc": "Structure of 0x40 bytes: the user id at +0x0 and the address of a structure for the data at +0x8. The number of the memory, 0 to 3, is at +0x20. The address at +0x18 and the bytes from +0x24 to +0x3f must be 0. The code does not show the meaning of the address at +0x10.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28fc1", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28fc1", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28fc1", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28fc1", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x809F0001", "text": "The library is not initialized."}
+  - {"code": "0x809F0000", "text": "get_param is NULL, or a value in it is not valid."}
+  - {"code": "0x809F0002", "text": "There is not enough memory."}
+  - {"code": "0x809F000B", "text": "The function could not block the suspend, or an error has no conversion."}
+  - {"code": "0x809F000F", "text": "The save data is broken."}
+  - {"code": "0x809F0011", "text": "The user is not logged in."}
+  - {"code": "0x809F0012", "text": "The save data memory of the user is not prepared. Use sceSaveDataSetupSaveDataMemory2 first."}
+  - {"code": "0x80960002", "text": "The user service is not initialized."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x290a1", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x290a1", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x2908e", "insn": "call convert_memory_error", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x2908e", "insn": "call convert_memory_error", "model": "claude-opus-5-6"}
+- function: "sceSaveDataSetSaveDataMemory2"
+  returns: "int32_t"
+  doc: "Writes to the save data memory. The function blocks the suspend of the program during the work. When the system cannot block it at the moment (SCE_LNC_UTIL_ERROR_AGAIN), the function tries again after 5 milliseconds, up to 2000 times. When another call uses the memory, the function waits 5 milliseconds and tries again, without a limit."
+  params:
+  - {"name": "set_param", "type": "const void *", "doc": "Structure of 0x40 bytes: the user id at +0x0 and the address of a structure for the data at +0x8. The number of data structures is at +0x20; with 0 the function uses one, and the address at +0x8 can be NULL. +0x10 is the address of new parameters (0x530 bytes). A data structure has 0x40 bytes: the address of the buffer at +0x0, which must not be NULL, and a signed 64-bit number at +0x10, which must not be negative. The bytes from +0x18 to +0x3f must be 0. The function makes these checks of the data structure only when the number at +0x20 is 0. The number of the memory, 0 to 3, is at +0x24. The address at +0x18 and the bytes from +0x28 to +0x3f must be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x29101", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x29101", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x29101", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x29101", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x809F0001", "text": "The library is not initialized."}
+  - {"code": "0x809F0000", "text": "set_param is NULL, or a value in it is not valid."}
+  - {"code": "0x809F0002", "text": "There is not enough memory."}
+  - {"code": "0x809F000B", "text": "The function could not block the suspend, or an error has no conversion."}
+  - {"code": "0x809F000F", "text": "The save data is broken."}
+  - {"code": "0x809F0011", "text": "The user is not logged in."}
+  - {"code": "0x809F0012", "text": "The save data memory of the user is not prepared. Use sceSaveDataSetupSaveDataMemory2 first."}
+  - {"code": "0x80960002", "text": "The user service is not initialized."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x291e1", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x291e1", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x291ce", "insn": "call convert_memory_error", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x291ce", "insn": "call convert_memory_error", "model": "claude-opus-5-6"}
+- function: "sceSaveDataSetupSaveDataMemory2"
+  returns: "int32_t"
+  doc: "Prepares the save data memory. The function blocks the suspend of the program during the work. When the system cannot block it at the moment (SCE_LNC_UTIL_ERROR_AGAIN), the function tries up to 10 times and waits 1 second after each try."
+  params:
+  - {"name": "setup_param", "type": "const void *", "doc": "Structure of 0x40 bytes: the options at +0x0, the user id at +0x4, the size of the memory at +0x8, the address of the first parameters (0x530 bytes) or NULL at +0x18, and the number of the memory, 0 to 3, at +0x28. The size must be 1 to 0x2000000, or at most 0x1000000 with the option bit 2. The options can be 0 to 7, or 0 to 0xf for SDK 5.00 or later. The parameters need the option bit 1. The values at +0x10 and +0x20 and the bytes from +0x2c to +0x3f must be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28d13", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28d13", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28d13", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "setup_result", "type": "void *", "doc": "Structure of 0x18 bytes, or NULL. The function writes a 64-bit number at +0x0: 0 for a new memory. The 0x10 bytes at +0x8 must be 0 before the call.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28d1f", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28d1f", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28d1f", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28d1f", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x809F0001", "text": "The library is not initialized."}
+  - {"code": "0x809F0000", "text": "setup_param is NULL, or a value in one of the structures is not valid."}
+  - {"code": "0x809F0002", "text": "There is not enough memory."}
+  - {"code": "0x809F0003", "text": "The save data memory with this number is prepared already for the user, or the save data stayed busy during all tries."}
+  - {"code": "0x809F000B", "text": "All 10 tries to block the suspend failed, or an error has no conversion."}
+  - {"code": "0x809F000F", "text": "The save data is broken."}
+  - {"code": "0x809F0011", "text": "The user is not logged in."}
+  - {"code": "0x809F0012", "text": "The function could not find the new save data memory when it wrote the first parameters."}
+  - {"code": "0x809F0017", "text": "The save data memories of the program are too large together: the limit is 0x2000000 bytes, and a memory with the option bit 2 counts two times. The function also returns this error when the program has 4 save data memories already."}
+  - {"code": "0x80960002", "text": "The user service is not initialized."}
+  - {"code": "0x809F0016", "text": "The save data stayed busy because of saving during all tries."}
+  - {"code": "0x809F0005", "text": "The caller has no permission for the call."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28f62", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28d13", "insn": "mov r14, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28f62", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28f4f", "insn": "call convert_memory_error", "model": "claude-opus-5-6"}
+- function: "sceSaveDataGetEventResult"
+  returns: "int32_t"
+  doc: "Gets an event of the library from the save data server."
+  params:
+  - {"name": "event_param", "type": "const void *", "doc": "Must be NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x29355", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x29355", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x29355", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "event", "type": "void *", "doc": "Receives the event, 0x68 bytes: the type at +0x0, the error code at +0x4, the user id at +0x8, a text of at most 9 characters at +0x10 and the directory name at +0x20.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x29358", "insn": "mov rcx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x29358", "insn": "mov rcx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x29358", "insn": "mov rcx, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x29358", "insn": "mov rcx, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x809F0001", "text": "The library is not initialized."}
+  - {"code": "0x809F0000", "text": "event_param is not NULL, or event is NULL."}
+  - {"code": "0x809F0008", "text": "There is no event."}
+  - {"code": "0x809F0018", "text": "The internal error 0x809F8705. The library does not show its meaning."}
+  - {"code": "0x809F0002", "text": "There is not enough memory."}
+  - {"code": "0x809F0005", "text": "The caller has no permission for the call."}
+  - {"code": "0x809F000F", "text": "The save data is broken."}
+  - {"code": "0x809F000B", "text": "An error of the library or of the server has no conversion."}
+  - {"code": "0x80960002", "text": "The user service is not initialized."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x293b6", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x29355", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x293b6", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x29383", "insn": "call get_event", "model": "claude-opus-5-6"}
