@@ -191,3 +191,28 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28703", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x287fe", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x287d9", "insn": "call convert_request_error", "model": "claude-opus-5-6"}
+- function: "sceSaveDataSetParam"
+  returns: "int32_t"
+  doc: "Sets a parameter of mounted save data."
+  params:
+  - {"name": "mount_point", "type": "const char *", "doc": "Mount point: \"/savedata\" and a number from 0 to 15, with a 0 byte in the first 16 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x289e5", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x289e5", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x289e5", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "param_type", "type": "uint32_t", "doc": "Number of the parameter, 0 to 4.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28a12", "insn": "mov r12d, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28a12", "insn": "mov r12d, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28a12", "insn": "mov r12d, esi", "model": "claude-opus-5-6"}]}
+  - {"name": "buffer", "type": "const void *", "doc": "The new value.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x289f1", "insn": "test rdx, rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x289f1", "insn": "test rdx, rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x289f1", "insn": "test rdx, rdx", "model": "claude-opus-5-6"}]}
+  - {"name": "buffer_size", "type": "uint64_t", "doc": "Size of the value in bytes, at most 0x1c800.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28a15", "insn": "mov r13, rcx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28a15", "insn": "mov r13, rcx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28a15", "insn": "mov r13, rcx", "model": "claude-opus-5-6"}]}
+  arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28a15", "insn": "mov r13, rcx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x809F0001", "text": "The library is not initialized."}
+  - {"code": "0x809F0000", "text": "mount_point is not a valid mount point, or another argument is not valid."}
+  - {"code": "0x809F0002", "text": "There is not enough memory."}
+  - {"code": "0x809F0004", "text": "No save data is mounted at mount_point."}
+  - {"code": "0x809F0005", "text": "The caller has no permission for the call."}
+  - {"code": "0x809F000B", "text": "An error of the library or of the server has no conversion."}
+  - {"code": "0x809F000D", "text": "The save data is mounted read-only."}
+  - {"code": "0x809F000F", "text": "The save data is broken."}
+  - {"code": "0x80960002", "text": "The user service is not initialized."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28aef", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x289e5", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28aef", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x28ac3", "insn": "call convert_request_error", "model": "claude-opus-5-6"}
