@@ -106,7 +106,7 @@ functions:
   - {"name": "size", "type": "uint64_t", "doc": "Size of the data in bytes. The function uses at most 0x7FFFFFFF.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0xe42", "insn": "mov r15, rdx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0xe42", "insn": "mov r15, rdx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0xe42", "insn": "mov r15, rdx", "model": "claude-opus-5-6"}]}
   - {"name": "flags", "type": "int32_t", "doc": "Must be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0xe3f", "insn": "mov r12d, ecx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0xe3f", "insn": "mov r12d, ecx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0xe3f", "insn": "mov r12d, ecx", "model": "claude-opus-5-6"}]}
   arity: {"value": 4, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0xe45", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
-  returns_doc: "The number of bytes on success. A negative error code on failure, also an error of the mutex functions or of the SSL engine."
+  returns_doc: "The number of bytes on success. A negative error code on failure, also an error of the mutex functions, of the thread functions that check the stack or of the SSL engine. When the check of the certificate fails, one of the errors 0x8095F00A to 0x8095F00E or 0x8095F0FD comes back. A negative result of the function from sceSslSetVerifyCallback also comes back."
   errors:
   - {"code": "SCE_SSL_ERROR_INSUFFICIENT_STACKSIZE", "text": "The calling thread has less than 0x3FD0 bytes of stack left."}
   - {"code": "SCE_SSL_ERROR_INVALID_VALUE", "text": "flags is not 0."}
@@ -114,13 +114,13 @@ functions:
   - {"code": "SCE_SSL_ERROR_BUSY", "text": "Another function works with the connection."}
   - {"code": "SCE_SSL_ERROR_WANT_POLLIN", "text": "The operation must wait until the socket has data to read. Only connections of sceSslCreateConnection give this error."}
   - {"code": "SCE_SSL_ERROR_WANT_POLLOUT", "text": "The operation must wait until the socket can send. Only connections of sceSslCreateConnection give this error."}
-  - {"code": "SCE_SSL_ERROR_EAGAIN", "text": "The socket cannot continue now. Connections of sceSslCreateSslConnection give this error."}
+  - {"code": "SCE_SSL_ERROR_EAGAIN", "text": "The socket cannot continue now. Connections of sceSslCreateSslConnection give this error. Another connection gives it only when the library cannot tell for what the operation waits."}
   - {"code": "SCE_SSL_ERROR_INTERNAL_ERROR", "text": "A function of the SSL engine failed with a value that is not an SCE error code."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0xef7", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0xe38", "insn": "mov r13d, edi", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0xef7", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
-  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0xe20", "insn": "push rbp", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0xede", "insn": "call send_data", "model": "claude-opus-5-6"}
 - function: "sceSslCreateConnection"
   returns: "int32_t"
   doc: "Makes a connection object for a socket. sceSslConnect then starts the SSL connection. The function differs from sceSslCreateSslConnection in two points. An operation that cannot continue gives SCE_SSL_ERROR_WANT_POLLIN or SCE_SSL_ERROR_WANT_POLLOUT, and one call to send or receive continues until the buffer is done. The server name is also the name for the check of the certificate. For the names of the system servers in playstation.net, the function turns on two more verify options."
