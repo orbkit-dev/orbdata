@@ -1,0 +1,91 @@
+# Names and types for libSceMsgDialog.native. WRITTEN BY A PERSON. ⚠ It holds no measurements — those are
+# measured/'s, libSceMsgDialog.native/ of its platform, and `atlas-cli check` refuses this file the moment it contradicts one.
+schema: "orbatlas-names/1"
+library: "libSceMsgDialog.native"
+
+functions:
+- function: "sceMsgDialogTerminate"
+  returns: "int32_t"
+  doc: "Ends the use of the library and frees the client of the dialog."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0xcb6", "insn": "lea rdi, [0xc018]", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure."
+  errors:
+  - {"code": "0x80b80003", "text": "sceMsgDialogInitialize was not called."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0xd16", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0xce7", "insn": "call qword ptr [rax+8]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0xd16", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0xd05", "insn": "mov ebx, 0x80b80003", "model": "claude-opus-5-6"}
+- function: "sceMsgDialogClose"
+  returns: "int32_t"
+  doc: "Asks the system to close a running dialog. The dialog is closed when sceMsgDialogUpdateStatus returns 3."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0xc06", "insn": "lea rdi, [0xc018]", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure."
+  errors:
+  - {"code": "0x80b8000b", "text": "The dialog is not running."}
+  - {"code": "0x80b80003", "text": "The library is not initialized: sceMsgDialogInitialize did not succeed, or sceMsgDialogTerminate was called after it."}
+  - {"code": "0x80B8000C", "text": "The program already asked to close this dialog."}
+  - {"code": "0x80B8000E", "text": "The client of the dialog has no shared data."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0xc7b", "insn": "mov ebx, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0xc78", "insn": "call qword ptr [rax+0x18]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0xc7b", "insn": "mov ebx, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0xc7f", "insn": "mov ebx, 0x80b80003", "model": "claude-opus-5-6"}
+- function: "sceMsgDialogGetStatus"
+  returns: "int32_t"
+  doc: "Gets the status of the dialog that the library knows. It does not ask the system for a new status; sceMsgDialogUpdateStatus does that."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0x926", "insn": "lea rdi, [0xc018]", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 when the library is not prepared, 1 when it is prepared and no dialog was opened, 2 when the dialog is running, 3 when the dialog is finished."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0x96e", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0x953", "insn": "call _ZNK3sce16CommonDialogUtil6Client8isFinishEv", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0x96e", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+- function: "sceMsgDialogUpdateStatus"
+  returns: "int32_t"
+  doc: "Asks the system for the status of the dialog and returns it. Call it in a loop, for example one time for each frame, until it returns 3."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0x8a6", "insn": "lea rdi, [0xc018]", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 when the library is not prepared, 1 when it is prepared and no dialog was opened, 2 when the dialog is running, 3 when the dialog is finished."
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0x90f", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0x8e8", "insn": "call _ZN3sce16CommonDialogUtil6Client11updateStateEv", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0x90f", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+- function: "sceMsgDialogProgressBarSetValue"
+  returns: "int32_t"
+  doc: "Sets the value of the progress bar in a running dialog."
+  params:
+  - {"name": "bar", "type": "int32_t", "doc": "Progress bar to change. Only 0 is valid.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0xe01", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0xe01", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0xe01", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "percent", "type": "uint32_t", "doc": "New value of the progress bar. The function sends only the low 8 bits to the dialog. sceMsgDialogProgressBarInc limits the value to 100, but this function does not check it.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0xe04", "insn": "mov ebx, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0xe04", "insn": "mov ebx, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0xe04", "insn": "mov ebx, esi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0xe04", "insn": "mov ebx, esi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure."
+  errors:
+  - {"code": "0x80b8000b", "text": "The dialog is not running."}
+  - {"code": "0x80b8000f", "text": "The dialog has no progress bar."}
+  - {"code": "0x80b8000a", "text": "bar is not 0."}
+  - {"code": "0x80B8000E", "text": "The client of the dialog has no shared data."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0xe59", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0xe9b", "insn": "call fn_220", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0xea0", "insn": "mov r15d, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0xe86", "insn": "mov r15d, 0x80b8000a", "model": "claude-opus-5-6"}
+- function: "sceMsgDialogProgressBarInc"
+  returns: "int32_t"
+  doc: "Adds a value to the progress bar in a running dialog. The result is at most 100."
+  params:
+  - {"name": "bar", "type": "int32_t", "doc": "Progress bar to change. Only 0 is valid.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0xd31", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0xd31", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0xd31", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "percent", "type": "uint32_t", "doc": "Value to add to the progress bar.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0xd34", "insn": "mov ebx, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0xd34", "insn": "mov ebx, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0xd34", "insn": "mov ebx, esi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0xd34", "insn": "mov ebx, esi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure."
+  errors:
+  - {"code": "0x80b8000b", "text": "The dialog is not running."}
+  - {"code": "0x80b8000f", "text": "The dialog has no progress bar."}
+  - {"code": "0x80b8000a", "text": "bar is not 0."}
+  - {"code": "0x80B8000E", "text": "The client of the dialog has no shared data."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0xd89", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0xdcc", "insn": "cmp ebx, 0x64", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0xddf", "insn": "mov r15d, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceMsgDialog.native.sprx", "at": "0xdb6", "insn": "mov r15d, 0x80b8000a", "model": "claude-opus-5-6"}
