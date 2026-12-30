@@ -181,7 +181,8 @@
       "input": {
         "offset": 0,
         "bytes": 8,
-        "why": "the size field, which the program sets before the call and leaves out of the fills"
+        "why": "the size field, which the program sets before the call and leaves out of the fills",
+        "value": "60 01 00 00 00 00 00 00"
       }
     },
     "mod1": {
@@ -195,7 +196,8 @@
       "input": {
         "offset": 0,
         "bytes": 8,
-        "why": "the size field, which the program sets before the call and leaves out of the fills"
+        "why": "the size field, which the program sets before the call and leaves out of the fills",
+        "value": "60 01 00 00 00 00 00 00"
       }
     },
     "mod2": {
@@ -209,7 +211,8 @@
       "input": {
         "offset": 0,
         "bytes": 8,
-        "why": "the size field, which the program sets before the call and leaves out of the fills"
+        "why": "the size field, which the program sets before the call and leaves out of the fills",
+        "value": "60 01 00 00 00 00 00 00"
       }
     },
     "mod3": {
@@ -223,7 +226,8 @@
       "input": {
         "offset": 0,
         "bytes": 8,
-        "why": "the size field, which the program sets before the call and leaves out of the fills"
+        "why": "the size field, which the program sets before the call and leaves out of the fills",
+        "value": "60 01 00 00 00 00 00 00"
       }
     },
     "mod4": {
@@ -237,7 +241,8 @@
       "input": {
         "offset": 0,
         "bytes": 8,
-        "why": "the size field, which the program sets before the call and leaves out of the fills"
+        "why": "the size field, which the program sets before the call and leaves out of the fills",
+        "value": "60 01 00 00 00 00 00 00"
       }
     }
   },
@@ -261,5 +266,453 @@
     "vqs20",
     "vqs47"
   ],
-  "corroboration": []
+  "corroboration": [
+    {
+      "tag": "mod0",
+      "offset": 264,
+      "bytes": "00 00 40 00 00 00 00 00",
+      "reads_as": "0x400000",
+      "matches": "where sceKernelVirtualQuery says the mapping of the program's own code begins",
+      "source": {
+        "dump": "vqtext",
+        "offset": 0
+      }
+    },
+    {
+      "tag": "mod0",
+      "offset": 272,
+      "bytes": "00 00 0c 00",
+      "reads_as": "0xc0000",
+      "matches": "how long that mapping is",
+      "source": {
+        "dump": "vqtext",
+        "offset": 8,
+        "minus": 0,
+        "width": 8
+      }
+    },
+    {
+      "tag": "mod0",
+      "offset": 276,
+      "bytes": "05 00 00 00",
+      "reads_as": "0x5",
+      "matches": "the protection of that mapping",
+      "source": {
+        "dump": "vqtext",
+        "offset": 24
+      }
+    },
+    {
+      "tag": "mod0",
+      "offset": 280,
+      "bytes": "00 00 4d 00 00 00 00 00",
+      "reads_as": "0x4d0000",
+      "matches": "where sceKernelVirtualQuery says the mapping of the program's own data begins",
+      "source": {
+        "dump": "vqdata",
+        "offset": 0
+      }
+    },
+    {
+      "tag": "mod0",
+      "offset": 288,
+      "bytes": "00 c0 07 00",
+      "reads_as": "0x7c000",
+      "matches": "how long that mapping is",
+      "source": {
+        "dump": "vqdata",
+        "offset": 8,
+        "minus": 0,
+        "width": 8
+      }
+    },
+    {
+      "tag": "mod0",
+      "offset": 292,
+      "bytes": "03 00 00 00",
+      "reads_as": "0x3",
+      "matches": "the protection of that mapping",
+      "source": {
+        "dump": "vqdata",
+        "offset": 24
+      }
+    },
+    {
+      "tag": "mod0",
+      "offset": 296,
+      "bytes": "00 00 4c 00 00 00 00 00",
+      "reads_as": "0x4c0000",
+      "matches": "where sceKernelVirtualQuery says the mapping of that address begins",
+      "source": {
+        "klog_line": 142,
+        "words": "its mapping is"
+      }
+    },
+    {
+      "tag": "mod0",
+      "offset": 304,
+      "bytes": "00 00 01 00",
+      "reads_as": "0x10000",
+      "matches": "how long that mapping is",
+      "source": {
+        "klog_line": 142,
+        "words": "to",
+        "minus": "its mapping is"
+      }
+    },
+    {
+      "tag": "mod0",
+      "offset": 308,
+      "bytes": "01 00 00 00",
+      "reads_as": "0x1",
+      "matches": "the protection of that mapping",
+      "source": {
+        "klog_line": 142,
+        "words": "of that answer is"
+      }
+    },
+    {
+      "tag": "mod1",
+      "offset": 8,
+      "bytes": "6c 69 62 6b 65 72 6e 65 6c 2e 73 70 72 78 00",
+      "reads_as": "\"libkernel.sprx\"",
+      "matches": "the name of the module's file",
+      "source": {
+        "image": "/system/common/lib/libkernel.sprx",
+        "sha256": "b3e13917da667d01a353ccf49025d6b1308a32cf86f3f351f96b3a13cd5c7c2f",
+        "reads": "file_name"
+      }
+    },
+    {
+      "tag": "mod1",
+      "offset": 272,
+      "bytes": "00 40 05 00",
+      "reads_as": "0x54000",
+      "matches": "the size in memory of that segment of the file, in whole pages",
+      "source": {
+        "image": "/system/common/lib/libkernel.sprx",
+        "sha256": "b3e13917da667d01a353ccf49025d6b1308a32cf86f3f351f96b3a13cd5c7c2f",
+        "reads": "segment_size[0]"
+      }
+    },
+    {
+      "tag": "mod1",
+      "offset": 288,
+      "bytes": "00 80 03 00",
+      "reads_as": "0x38000",
+      "matches": "the size in memory of that segment of the file, in whole pages",
+      "source": {
+        "image": "/system/common/lib/libkernel.sprx",
+        "sha256": "b3e13917da667d01a353ccf49025d6b1308a32cf86f3f351f96b3a13cd5c7c2f",
+        "reads": "segment_size[1]"
+      }
+    },
+    {
+      "tag": "mod1",
+      "offset": 304,
+      "bytes": "00 40 00 00",
+      "reads_as": "0x4000",
+      "matches": "the size in memory of that segment of the file, in whole pages",
+      "source": {
+        "image": "/system/common/lib/libkernel.sprx",
+        "sha256": "b3e13917da667d01a353ccf49025d6b1308a32cf86f3f351f96b3a13cd5c7c2f",
+        "reads": "segment_size[2]"
+      }
+    },
+    {
+      "tag": "mod1",
+      "offset": 328,
+      "bytes": "03 00 00 00",
+      "reads_as": "3",
+      "matches": "how many segments the file is loaded in",
+      "source": {
+        "image": "/system/common/lib/libkernel.sprx",
+        "sha256": "b3e13917da667d01a353ccf49025d6b1308a32cf86f3f351f96b3a13cd5c7c2f",
+        "reads": "segment_count"
+      }
+    },
+    {
+      "tag": "mod1",
+      "offset": 332,
+      "bytes": "8d 4d 0d 10 e7 20 01 ba 73 4a a2 f4 03 98 fa 5b 00 00 00 00",
+      "reads_as": "20 bytes",
+      "matches": "the first bytes of the file's dynamic data",
+      "source": {
+        "image": "/system/common/lib/libkernel.sprx",
+        "sha256": "b3e13917da667d01a353ccf49025d6b1308a32cf86f3f351f96b3a13cd5c7c2f",
+        "reads": "dynamic_data"
+      }
+    },
+    {
+      "tag": "mod2",
+      "offset": 8,
+      "bytes": "6c 69 62 53 63 65 4c 69 62 63 49 6e 74 65 72 6e 61 6c 2e 73 70 72 78 00",
+      "reads_as": "\"libSceLibcInternal.sprx\"",
+      "matches": "the name of the module's file",
+      "source": {
+        "image": "/system/common/lib/libSceLibcInternal.sprx",
+        "sha256": "f7e625743963dcc5c028014aa70d0975530e6904277143f9e7409a3889b558d1",
+        "reads": "file_name"
+      }
+    },
+    {
+      "tag": "mod2",
+      "offset": 272,
+      "bytes": "00 40 13 00",
+      "reads_as": "0x134000",
+      "matches": "the size in memory of that segment of the file, in whole pages",
+      "source": {
+        "image": "/system/common/lib/libSceLibcInternal.sprx",
+        "sha256": "f7e625743963dcc5c028014aa70d0975530e6904277143f9e7409a3889b558d1",
+        "reads": "segment_size[0]"
+      }
+    },
+    {
+      "tag": "mod2",
+      "offset": 288,
+      "bytes": "00 c0 01 00",
+      "reads_as": "0x1c000",
+      "matches": "the size in memory of that segment of the file, in whole pages",
+      "source": {
+        "image": "/system/common/lib/libSceLibcInternal.sprx",
+        "sha256": "f7e625743963dcc5c028014aa70d0975530e6904277143f9e7409a3889b558d1",
+        "reads": "segment_size[1]"
+      }
+    },
+    {
+      "tag": "mod2",
+      "offset": 304,
+      "bytes": "00 80 00 00",
+      "reads_as": "0x8000",
+      "matches": "the size in memory of that segment of the file, in whole pages",
+      "source": {
+        "image": "/system/common/lib/libSceLibcInternal.sprx",
+        "sha256": "f7e625743963dcc5c028014aa70d0975530e6904277143f9e7409a3889b558d1",
+        "reads": "segment_size[2]"
+      }
+    },
+    {
+      "tag": "mod2",
+      "offset": 328,
+      "bytes": "03 00 00 00",
+      "reads_as": "3",
+      "matches": "how many segments the file is loaded in",
+      "source": {
+        "image": "/system/common/lib/libSceLibcInternal.sprx",
+        "sha256": "f7e625743963dcc5c028014aa70d0975530e6904277143f9e7409a3889b558d1",
+        "reads": "segment_count"
+      }
+    },
+    {
+      "tag": "mod2",
+      "offset": 332,
+      "bytes": "ef ce 08 b8 97 e6 d3 f7 e6 a5 4a 95 67 e4 cd 10 00 00 00 00",
+      "reads_as": "20 bytes",
+      "matches": "the first bytes of the file's dynamic data",
+      "source": {
+        "image": "/system/common/lib/libSceLibcInternal.sprx",
+        "sha256": "f7e625743963dcc5c028014aa70d0975530e6904277143f9e7409a3889b558d1",
+        "reads": "dynamic_data"
+      }
+    },
+    {
+      "tag": "mod3",
+      "offset": 8,
+      "bytes": "6c 69 62 53 63 65 53 79 73 6d 6f 64 75 6c 65 2e 73 70 72 78 00",
+      "reads_as": "\"libSceSysmodule.sprx\"",
+      "matches": "the name of the module's file",
+      "source": {
+        "image": "/system/common/lib/libSceSysmodule.sprx",
+        "sha256": "43c456e00b59b2bd1303023cbcb463f50c0647854b4837468f8fc6c290b55c23",
+        "reads": "file_name"
+      }
+    },
+    {
+      "tag": "mod3",
+      "offset": 272,
+      "bytes": "00 c0 00 00",
+      "reads_as": "0xc000",
+      "matches": "the size in memory of that segment of the file, in whole pages",
+      "source": {
+        "image": "/system/common/lib/libSceSysmodule.sprx",
+        "sha256": "43c456e00b59b2bd1303023cbcb463f50c0647854b4837468f8fc6c290b55c23",
+        "reads": "segment_size[0]"
+      }
+    },
+    {
+      "tag": "mod3",
+      "offset": 288,
+      "bytes": "00 c0 00 00",
+      "reads_as": "0xc000",
+      "matches": "the size in memory of that segment of the file, in whole pages",
+      "source": {
+        "image": "/system/common/lib/libSceSysmodule.sprx",
+        "sha256": "43c456e00b59b2bd1303023cbcb463f50c0647854b4837468f8fc6c290b55c23",
+        "reads": "segment_size[1]"
+      }
+    },
+    {
+      "tag": "mod3",
+      "offset": 304,
+      "bytes": "00 40 00 00",
+      "reads_as": "0x4000",
+      "matches": "the size in memory of that segment of the file, in whole pages",
+      "source": {
+        "image": "/system/common/lib/libSceSysmodule.sprx",
+        "sha256": "43c456e00b59b2bd1303023cbcb463f50c0647854b4837468f8fc6c290b55c23",
+        "reads": "segment_size[2]"
+      }
+    },
+    {
+      "tag": "mod3",
+      "offset": 328,
+      "bytes": "03 00 00 00",
+      "reads_as": "3",
+      "matches": "how many segments the file is loaded in",
+      "source": {
+        "image": "/system/common/lib/libSceSysmodule.sprx",
+        "sha256": "43c456e00b59b2bd1303023cbcb463f50c0647854b4837468f8fc6c290b55c23",
+        "reads": "segment_count"
+      }
+    },
+    {
+      "tag": "mod3",
+      "offset": 332,
+      "bytes": "f7 13 69 9c 49 6f 94 ff 30 ad 7d a9 3d ba 2f 07 00 00 00 00",
+      "reads_as": "20 bytes",
+      "matches": "the first bytes of the file's dynamic data",
+      "source": {
+        "image": "/system/common/lib/libSceSysmodule.sprx",
+        "sha256": "43c456e00b59b2bd1303023cbcb463f50c0647854b4837468f8fc6c290b55c23",
+        "reads": "dynamic_data"
+      }
+    },
+    {
+      "tag": "mod4",
+      "offset": 8,
+      "bytes": "6c 69 62 53 63 65 44 69 73 63 4d 61 70 2e 73 70 72 78 00",
+      "reads_as": "\"libSceDiscMap.sprx\"",
+      "matches": "the name of the module's file",
+      "source": {
+        "image": "/system/common/lib/libSceDiscMap.sprx",
+        "sha256": "17f987abe1c4898a3b071d5981b52fbfe5a2ac816178259ea4e85b9b57f61911",
+        "reads": "file_name"
+      }
+    },
+    {
+      "tag": "mod4",
+      "offset": 272,
+      "bytes": "00 40 00 00",
+      "reads_as": "0x4000",
+      "matches": "the size in memory of that segment of the file, in whole pages",
+      "source": {
+        "image": "/system/common/lib/libSceDiscMap.sprx",
+        "sha256": "17f987abe1c4898a3b071d5981b52fbfe5a2ac816178259ea4e85b9b57f61911",
+        "reads": "segment_size[0]"
+      }
+    },
+    {
+      "tag": "mod4",
+      "offset": 288,
+      "bytes": "00 40 00 00",
+      "reads_as": "0x4000",
+      "matches": "the size in memory of that segment of the file, in whole pages",
+      "source": {
+        "image": "/system/common/lib/libSceDiscMap.sprx",
+        "sha256": "17f987abe1c4898a3b071d5981b52fbfe5a2ac816178259ea4e85b9b57f61911",
+        "reads": "segment_size[1]"
+      }
+    },
+    {
+      "tag": "mod4",
+      "offset": 304,
+      "bytes": "00 40 00 00",
+      "reads_as": "0x4000",
+      "matches": "the size in memory of that segment of the file, in whole pages",
+      "source": {
+        "image": "/system/common/lib/libSceDiscMap.sprx",
+        "sha256": "17f987abe1c4898a3b071d5981b52fbfe5a2ac816178259ea4e85b9b57f61911",
+        "reads": "segment_size[2]"
+      }
+    },
+    {
+      "tag": "mod4",
+      "offset": 328,
+      "bytes": "03 00 00 00",
+      "reads_as": "3",
+      "matches": "how many segments the file is loaded in",
+      "source": {
+        "image": "/system/common/lib/libSceDiscMap.sprx",
+        "sha256": "17f987abe1c4898a3b071d5981b52fbfe5a2ac816178259ea4e85b9b57f61911",
+        "reads": "segment_count"
+      }
+    },
+    {
+      "tag": "mod4",
+      "offset": 332,
+      "bytes": "f1 ed 8b ff 2c 7e 01 44 cb 68 23 a4 7b 2c a5 95 00 00 00 00",
+      "reads_as": "20 bytes",
+      "matches": "the first bytes of the file's dynamic data",
+      "source": {
+        "image": "/system/common/lib/libSceDiscMap.sprx",
+        "sha256": "17f987abe1c4898a3b071d5981b52fbfe5a2ac816178259ea4e85b9b57f61911",
+        "reads": "dynamic_data"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "function": "sceKernelVirtualQuery",
+      "arg": 2,
+      "word": "start",
+      "offset": 0,
+      "bytes": 8
+    },
+    {
+      "function": "sceKernelVirtualQuery",
+      "arg": 2,
+      "word": "start",
+      "plus": "length",
+      "offset": 8,
+      "bytes": 8
+    },
+    {
+      "function": "sceKernelVirtualQuery",
+      "arg": 2,
+      "word": "offset",
+      "offset": 16,
+      "bytes": 8
+    },
+    {
+      "function": "sceKernelVirtualQuery",
+      "arg": 2,
+      "word": "protection",
+      "offset": 24,
+      "bytes": 4
+    },
+    {
+      "function": "sceKernelVirtualQuery",
+      "arg": 2,
+      "word": "memory type",
+      "offset": 28,
+      "bytes": 4
+    },
+    {
+      "function": "sceKernelVirtualQuery",
+      "arg": 2,
+      "word": "name",
+      "offset": 33,
+      "text": true,
+      "except": {
+        "vqflexro": "the line says how long the name is, \"of 31 letters\", and not the name"
+      }
+    },
+    {
+      "function": "sceKernelGetAppInfo",
+      "arg": 1,
+      "word": "the title id",
+      "offset": 16,
+      "text": true
+    }
+  ]
 }
