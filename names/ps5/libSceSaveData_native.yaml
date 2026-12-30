@@ -38,3 +38,19 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x278b4", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x27a3e", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x27a05", "insn": "call convert_request_error", "model": "claude-opus-5-6"}
+- function: "sceSaveDataInitialize3"
+  returns: "int32_t"
+  doc: "Initializes the library: makes the client that sends the requests to the save data server. When the library is initialized already, the function changes nothing and returns 0."
+  params:
+  - {"name": "init_param", "type": "const void *", "doc": "Must be NULL.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x273ef", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x273ef", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x273ef", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x273ef", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x809F0000", "text": "init_param is not NULL."}
+  - {"code": "0x809F000B", "text": "The function cannot read the SDK version of the program, or an error has no conversion."}
+  - {"code": "0x809F0002", "text": "There is not enough memory."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x274ab", "insn": "mov eax, 0x809f000b", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x273ef", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x274ab", "insn": "mov eax, 0x809f000b", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x274a1", "insn": "call convert_error", "model": "claude-opus-5-6"}
