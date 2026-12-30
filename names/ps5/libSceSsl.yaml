@@ -312,10 +312,10 @@ functions:
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x190b", "insn": "mov ecx, 0x8095f003", "model": "claude-opus-5-6"}
 - function: "sceSslSetSslVersion"
   returns: "int32_t"
-  doc: "Sets the highest SSL version for a connection. A new connection has the number 5."
+  doc: "Stores the highest SSL version for a connection. On PS5 the handshake does not use this number: it only limits sceSslSetMinSslVersion. A new connection has the number 5."
   params:
   - {"name": "connection_id", "type": "int32_t", "doc": "Connection id from sceSslCreateSslConnection or sceSslCreateConnection.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x1d0f", "insn": "test edi, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x1d0f", "insn": "test edi, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x1d0f", "insn": "test edi, edi", "model": "claude-opus-5-6"}]}
-  - {"name": "version", "type": "uint32_t", "doc": "2, 3 or 4, and not less than the lowest version. The code does not show which SSL version each number stands for.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x1d1d", "insn": "mov r14d, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x1d1d", "insn": "mov r14d, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x1d1d", "insn": "mov r14d, esi", "model": "claude-opus-5-6"}]}
+  - {"name": "version", "type": "uint32_t", "doc": "2, 3 or 4, and not less than the lowest version.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x1d1d", "insn": "mov r14d, esi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x1d1d", "insn": "mov r14d, esi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x1d1d", "insn": "mov r14d, esi", "model": "claude-opus-5-6"}]}
   arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x1d1d", "insn": "mov r14d, esi", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative error code on failure, also an error of the mutex functions."
   errors:
@@ -323,9 +323,9 @@ functions:
   - {"code": "SCE_SSL_ERROR_INVALID_ID", "text": "connection_id is not the id of a connection."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x1d87", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x1d0f", "insn": "test edi, edi", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x1d87", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x1d0a", "insn": "mov ebx, 0x8095f006", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x1d0f", "insn": "test edi, edi", "model": "claude-opus-5-6"}
 - function: "sceSslSetMinSslVersion"
   returns: "int32_t"
   doc: "Sets the lowest SSL version that a connection accepts. A new connection has the number 3."
