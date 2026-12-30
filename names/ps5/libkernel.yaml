@@ -5546,3 +5546,18 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x27959", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2799f", "insn": "mov eax, 0x8002000e", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2799f", "insn": "mov eax, 0x8002000e", "model": "claude-opus-5-6"}
+- function: "sceKernelCreateUuidV1"
+  returns: "int32_t"
+  doc: "Makes a UUID of version 1 with the FreeBSD function uuidgen. The function stores the first three fields with the high byte first."
+  params:
+  - {"name": "uuid_bytes", "type": "void *", "doc": "Receives the 16 bytes of the UUID.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x278b9", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x278b9", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x278b9", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x278b9", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x80020016", "text": "uuid_bytes is NULL."}
+  - {"code": "0x8002000E", "text": "uuidgen failed."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2791c", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x278b9", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2791c", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x278d8", "insn": "mov eax, 0x8002000e", "model": "claude-opus-5-6"}
