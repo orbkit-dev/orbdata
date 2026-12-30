@@ -293,3 +293,20 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x21ae", "insn": "test edi, edi", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x2227", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x21a9", "insn": "mov eax, 0x8095f006", "model": "claude-opus-5-6"}
+- function: "sceSslGetMemoryPoolStats"
+  returns: "int32_t"
+  doc: "Gets how much memory a context uses."
+  params:
+  - {"name": "context_id", "type": "int32_t", "doc": "Context id from sceSslInit.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x1892", "insn": "test edi, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x1892", "insn": "test edi, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x1892", "insn": "test edi, edi", "model": "claude-opus-5-6"}]}
+  - {"name": "stats", "type": "uint64_t *", "doc": "Receives three 64-bit numbers of bytes from sceLibcMspaceMallocStats: the size of the memory pool at +0x0, the largest number of bytes in use up to now at +0x8 and the number of bytes in use now at +0x10. The function first writes zeros to 32 bytes.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x1884", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x1884", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x1884", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x1892", "insn": "test edi, edi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure, also an error of the mutex functions."
+  errors:
+  - {"code": "SCE_SSL_ERROR_INVALID_VALUE", "text": "stats is NULL."}
+  - {"code": "SCE_SSL_ERROR_INVALID_ID", "text": "context_id is not the id of a context."}
+  - {"code": "SCE_SSL_ERROR_BROKEN", "text": "The memory space is damaged."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x1937", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x1892", "insn": "test edi, edi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x1937", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSsl.sprx", "at": "0x190b", "insn": "mov ecx, 0x8095f003", "model": "claude-opus-5-6"}
