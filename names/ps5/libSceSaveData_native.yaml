@@ -1,0 +1,40 @@
+# Names and types for libSceSaveData_native. WRITTEN BY A PERSON. ⚠ It holds no measurements — those are
+# measured/'s, libSceSaveData_native/ of its platform, and `atlas-cli check` refuses this file the moment it contradicts one.
+schema: "orbatlas-names/1"
+library: "libSceSaveData_native"
+
+functions:
+- function: "sceSaveDataMount3"
+  returns: "int32_t"
+  doc: "Mounts save data. When there is not enough free space, the library keeps the number of blocks that are missing for the event of sceSaveDataGetEventResult; the function sets the number in mount_result to 0."
+  params:
+  - {"name": "mount_param", "type": "const void *", "doc": "Structure of 0x50 bytes: the user id at +0x0, the address of the directory name (32 bytes) at +0x8, the number of blocks as a 64-bit number at +0x10, the number of system blocks as a 64-bit number at +0x18 and the mount mode at +0x20. When the mount mode has a bit of 0x24 set, the number of blocks must be 0x30 or more. The 0x20 bytes at +0x2c must be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x278b4", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x278b4", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x278b4", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}]}
+  - {"name": "mount_result", "type": "void *", "doc": "Receives the result, 0x40 bytes: the mount point at +0x0 and a 32-bit status at +0x1c. The 32-bit value at +0x18 and the bytes from +0x20 to +0x3b must be 0 before the call.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x278b7", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x278b7", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x278b7", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x278b7", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure."
+  errors:
+  - {"code": "0x809F0001", "text": "The library is not initialized."}
+  - {"code": "0x809F0000", "text": "mount_param or mount_result is NULL, or a value in one of them is not valid."}
+  - {"code": "0x809F0002", "text": "There is not enough memory."}
+  - {"code": "0x809F0003", "text": "The save data is mounted already, or the system uses it at the moment."}
+  - {"code": "0x809F0005", "text": "The caller has no permission for the call."}
+  - {"code": "0x809F0006", "text": "The fingerprint does not match."}
+  - {"code": "0x809F0007", "text": "The save data directory exists already."}
+  - {"code": "0x809F0008", "text": "The save data directory does not exist."}
+  - {"code": "0x809F000A", "text": "There is not enough free space."}
+  - {"code": "0x809F000B", "text": "An error of the library or of the server has no conversion."}
+  - {"code": "0x809F000C", "text": "Too much save data is mounted."}
+  - {"code": "0x809F000F", "text": "The save data is broken."}
+  - {"code": "0x809F0011", "text": "The user is not logged in."}
+  - {"code": "0x809F0013", "text": "A backup is in progress."}
+  - {"code": "0x809F0019", "text": "The save data does not have the title id for the transfer."}
+  - {"code": "0x809F001B", "text": "The resource for transactions is busy."}
+  - {"code": "0x809F001C", "text": "The resource for transactions is not valid."}
+  - {"code": "0x809F001D", "text": "There is no free copy-on-write block."}
+  - {"code": "0x809F001F", "text": "The limit for the number of save data is reached."}
+  - {"code": "0x80960002", "text": "The user service is not initialized."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x27a3e", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x278b4", "insn": "test rdi, rdi", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x27a3e", "insn": "mov eax, r15d", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceSaveData.native.sprx", "at": "0x27a05", "insn": "call convert_request_error", "model": "claude-opus-5-6"}
