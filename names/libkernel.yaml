@@ -3292,6 +3292,22 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14899", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14894", "insn": "call pthread_mutex_isowned_np", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14899", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
+- function: "scePthreadSuspend"
+  returns: "int32_t"
+  doc: "Suspends another thread. scePthreadResume lets it run again. The function calls pthread_suspend_np with its argument unchanged. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "thread", "type": "void *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x148e4", "insn": "call pthread_suspend_np", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x148e4", "insn": "call pthread_suspend_np", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x148e4", "insn": "call pthread_suspend_np", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 plus an error number."
+  errors:
+  - {"code": "0x80020003", "text": "The system does not know the thread."}
+  - {"code": "0x8002000B", "text": "thread is the calling thread."}
+  - {"code": "0x80020016", "text": "thread is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x148e9", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x148e4", "insn": "call pthread_suspend_np", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x148e9", "insn": "lea ecx, [rax-0x7ffe0000]", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0xe706", "insn": "mov ebx, eax", "model": "claude-opus-5-6"}
 
 constants:
 - set: "clockid_t"
