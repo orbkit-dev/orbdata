@@ -4110,6 +4110,20 @@ functions:
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14646", "insn": "call pthread_setprio", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14698", "insn": "lea eax, [rcx-0x7ffe0000]", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14665", "insn": "mov edi, 0x16", "model": "claude-opus-5-6"}
+- function: "sceKernelGetCompiledSdkVersion"
+  returns: "int32_t"
+  doc: "Reads the SDK version that the program was built with. The function takes the version from the process parameters, which must have at least 0x14 bytes, the word 0x4942524F at +0x8 and a value that is not 0 at +0xC. The version is at +0x10."
+  params:
+  - {"name": "sdk_version", "type": "uint32_t *", "doc": "Receives the version.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a97e", "insn": "mov [rbx], eax", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a97e", "insn": "mov [rbx], eax", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a97e", "insn": "mov [rbx], eax", "model": "claude-opus-5-6"}]}
+  arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a97e", "insn": "mov [rbx], eax", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success, or 0x80020016."
+  errors:
+  - {"code": "0x80020016", "text": "sdk_version is NULL, or the program has no correct process parameters."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a989", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a978", "insn": "mov eax, [rax+0x10]", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a989", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1a934", "insn": "mov r14d, 0x80020016", "model": "claude-opus-5-6"}
 
 constants:
 - set: "clockid_t"
