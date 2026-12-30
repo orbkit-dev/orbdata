@@ -4633,6 +4633,21 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x197fe", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x197f4", "insn": "mov edi, 4", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x197fe", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+- function: "sceKernelGetCpuUsageProc"
+  returns: "int32_t"
+  doc: "Reads how much a process uses the CPU. The library does not show what the values mean. The function converts an error number to an SCE error code."
+  params:
+  - {"name": "process_id", "type": "int32_t", "doc": "Id of the process.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14f75", "insn": "call get_cpu_usage_by_id_syscall", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14f75", "insn": "call get_cpu_usage_by_id_syscall", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14f75", "insn": "call get_cpu_usage_by_id_syscall", "model": "claude-opus-5-6"}]}
+  - {"name": "usage", "type": "void *", "doc": "Receives 40 bytes: five 64-bit values. sceKernelGetCpuUsageThread stores the same values for a thread.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14f62", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14f62", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14f62", "insn": "test rsi, rsi", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14f75", "insn": "call get_cpu_usage_by_id_syscall", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure: 0x80020000 + the error number."
+  errors:
+  - {"code": "0x8002000E", "text": "usage is NULL."}
+  sources:
+  - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14fa1", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14f75", "insn": "call get_cpu_usage_by_id_syscall", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14fa1", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x14f92", "insn": "mov eax, 0x8002000e", "model": "claude-opus-5-6"}
 
 constants:
 - set: "clockid_t"
