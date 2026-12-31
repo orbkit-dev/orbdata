@@ -1974,7 +1974,7 @@ functions:
   params:
   - {"name": "addr", "type": "uint64_t", "doc": "The address to look for.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2cdd5", "insn": "cmp rcx, r15", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2cdd5", "insn": "cmp rcx, r15", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2cdd5", "insn": "cmp rcx, r15", "model": "claude-opus-5-6"}]}
   - {"name": "flags", "type": "uint32_t", "doc": "Which range of a module to search: 1 for the first range, 2 for the second range. Other values are not valid.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2cdcc", "insn": "test bl, 1", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2cdcc", "insn": "test bl, 1", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2cd1c", "insn": "cmp eax, 2", "model": "claude-opus-5-6"}]}
-  - {"name": "info", "type": "void *", "doc": "Address of a structure of 0x130 bytes that receives the information. Set the first 8 bytes to the size of the structure before the call. The name of the module is at offset 8. The function fills the structure with zeros when flags is invalid, when it finds no module or when the kernel gives no information.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2cd86", "insn": "cmp qword ptr [r14], 0x130", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2cd86", "insn": "cmp qword ptr [r14], 0x130", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2cd86", "insn": "cmp qword ptr [r14], 0x130", "model": "claude-opus-5-6"}]}
+  - {"name": "info", "type": "SceKernelModuleInfoForUnwind *", "doc": "Address of a structure of 0x130 bytes that receives the information. Set the first 8 bytes to the size of the structure before the call. The name of the module is at offset 8. The function fills the structure with zeros when flags is invalid, when it finds no module or when the kernel gives no information.", "sources": [{"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2cd86", "insn": "cmp qword ptr [r14], 0x130", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2cd86", "insn": "cmp qword ptr [r14], 0x130", "model": "claude-opus-5-6"}, {"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2cd86", "insn": "cmp qword ptr [r14], 0x130", "model": "claude-opus-5-6"}]}
   arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2cd7d", "insn": "test r14, r14", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative SCE error code on failure."
   errors:
@@ -4863,6 +4863,14 @@ structures:
   - {"offset": 8, "name": "unmeasured8", "type": "uint8_t[416]", "sources": [{"for": ["name", "type"], "kind": "measurement", "fact": "bytes 8..423 split off where an access begins or ends; no type measured for them"}]}
   sources:
   - {"for": ["structure"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2cba4", "insn": "mov qword ptr [r14], 0x1a8", "model": "claude-opus-5-6"}
+- structure: "SceKernelModuleInfoForUnwind"
+  id: "str_fb0561003446941a6084cef22b8e62687feba427dddbe73f0c369d60fd76a439"
+  measured: "libkernel:RpQJJVKTiFM:arg2"
+  fields:
+  - {"offset": 0, "name": "size", "type": "uint64_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2cd86", "insn": "cmp qword ptr [r14], 0x130", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2cd86", "insn": "cmp qword ptr [r14], 0x130", "model": "claude-opus-5-6"}]}
+  - {"offset": 8, "name": "unmeasured8", "type": "uint8_t[296]", "sources": [{"for": ["name", "type"], "kind": "measurement", "fact": "bytes 8..303 split off where an access begins or ends; no type measured for them"}]}
+  sources:
+  - {"for": ["structure"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2cd86", "insn": "cmp qword ptr [r14], 0x130", "model": "claude-opus-5-6"}
 
 constants:
 - set: "clockid_t"
