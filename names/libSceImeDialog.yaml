@@ -17,16 +17,19 @@ functions:
   - {"for": ["returns_doc"], "kind": "reading", "image": "libSceImeDialog.sprx", "at": "0x2370"}
 - function: "sceImeDialogTerm"
   ready: true
-  returns: "uint32_t"
+  returns: "int32_t"
   doc: "Terminates the current IME dialog session and releases its associated resources."
   params: []
   arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "reading", "image": "libSceImeDialog.sprx", "at": "0x2700"}]}
   returns_doc: "Returns 0 on success, or an SCE error code on failure."
+  errors:
+  - {"code": "0x80bc0107", "text": "No dialog is in use."}
   see_also: ["sceImeDialogGetStatus(3)"]
   sources:
-  - {"for": ["returns"], "kind": "reading", "image": "libSceImeDialog.sprx", "at": "0x2700"}
   - {"for": ["doc"], "kind": "reading", "image": "libSceImeDialog.sprx", "at": "0x2700"}
   - {"for": ["returns_doc"], "kind": "reading", "image": "libSceImeDialog.sprx", "at": "0x2700"}
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x271f", "insn": "test eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x27f3", "insn": "mov r14d, 0x80bc0107", "model": "claude-opus-5-6"}
 - function: "sceImeDialogGetResult"
   returns: "int32_t"
   doc: "Gets the result of the IME dialog. The function asks the IME server for the result and then for the entered text. The text goes to the text buffer that the application gave to sceImeDialogInit. When the connection to the server was lost for good, the function stores 2 in the result and copies the last text that the library knows."
