@@ -44,7 +44,7 @@ functions:
   doc: "Gets the state of a sound port: where its sound goes and how many channels it has. The audio service of the system keeps the output, the volume and the counter in a shared memory. The function finds the number of channels from the format of the port when the format has 1 or 2 channels."
   params:
   - {"name": "handle", "type": "int32_t", "doc": "Handle from sceAudioOutOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2db4", "insn": "mov r12d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2db4", "insn": "mov r12d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2db4", "insn": "mov r12d, edi", "model": "claude-opus-5-6"}]}
-  - {"name": "state", "type": "void *", "doc": "Receives 0x10 bytes: a 16-bit value for the output at +0, the number of channels at +2, a 16-bit volume at +4, a 16-bit counter at +6 and the 64-bit value 0 at +8. The byte at +3 does not change. The value at +4 is 0xffff unless the type of the port is 4.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2de7", "insn": "mov r15, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x3068", "insn": "mov qword ptr [r15+8], 0", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x3068", "insn": "mov qword ptr [r15+8], 0", "model": "claude-opus-5-6"}]}
+  - {"name": "state", "type": "SceAudioOutPortState *", "doc": "Receives 0x10 bytes: a 16-bit value for the output at +0, the number of channels at +2, a 16-bit volume at +4, a 16-bit counter at +6 and the 64-bit value 0 at +8. The byte at +3 does not change. The value at +4 is 0xffff unless the type of the port is 4.", "sources": [{"for": ["name"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x3068", "insn": "mov qword ptr [r15+8], 0", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x3068", "insn": "mov qword ptr [r15+8], 0", "model": "claude-opus-5-6"}, {"for": ["type"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2e58", "insn": "mov [r15], di", "model": "claude-opus-5-6"}]}
   arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2de7", "insn": "mov r15, rsi", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative SCE error code on failure."
   errors:
@@ -245,6 +245,20 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x254b", "insn": "call count_open_ports", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x254b", "insn": "call count_open_ports", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x254b", "insn": "call count_open_ports", "model": "claude-opus-5-6"}
+
+structures:
+- structure: "SceAudioOutPortState"
+  id: "str_1238d919b764c720aaa1a2b4a933b731253b07dcb13d6a03243ea36aadcd7e27"
+  measured: "libSceAudioOut:GrQ9s4IrNaQ:arg1"
+  fields:
+  - {"offset": 0, "name": "output", "type": "uint16_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2e58", "insn": "mov [r15], di", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2e58", "insn": "mov [r15], di", "model": "claude-opus-5-6"}]}
+  - {"offset": 2, "name": "channel_count", "type": "uint8_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2fa2", "insn": "mov [r15+2], dl", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2fa2", "insn": "mov [r15+2], dl", "model": "claude-opus-5-6"}]}
+  - {"offset": 3, "name": "unmeasured3", "type": "uint8_t[1]", "sources": [{"for": ["name", "type"], "kind": "measurement", "fact": "bytes 3..15 split off where an access begins or ends; no type measured for them"}]}
+  - {"offset": 4, "name": "volume", "type": "int16_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2e5c", "insn": "mov word ptr [r15+4], 0xffff", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2e5c", "insn": "mov word ptr [r15+4], 0xffff", "model": "claude-opus-5-6"}]}
+  - {"offset": 6, "name": "counter", "type": "uint16_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x3063", "insn": "mov [r15+6], ax", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x3063", "insn": "mov [r15+6], ax", "model": "claude-opus-5-6"}]}
+  - {"offset": 8, "name": "unmeasured8", "type": "uint8_t[8]", "sources": [{"for": ["name", "type"], "kind": "measurement", "fact": "bytes 8..15 split off where an access begins or ends; no type measured for them"}]}
+  sources:
+  - {"for": ["structure"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2e58", "insn": "mov [r15], di", "model": "claude-opus-5-6"}
 
 constants:
 - set: "SceAudioOutFormat"
