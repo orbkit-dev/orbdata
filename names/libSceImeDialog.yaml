@@ -107,9 +107,9 @@ functions:
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x2908", "insn": "mov eax, 0x80bc0031", "model": "claude-opus-5-6"}
 - function: "sceImeDialogGetPanelPositionAndForm"
   returns: "int32_t"
-  doc: "Gets the position and the form of the panel of the dialog from the IME server. When the server does not answer, the function gives the last values that the library knows. Without option flag 0x4000 of sceImeDialogInit, the function divides the position and the size by 2, rounded down."
+  doc: "Gets the position and the form of the panel of the dialog from the IME server. When the dialog is finished or the server does not answer, the function gives the last values that the library knows. Without option flag 0x4000 of sceImeDialogInit, the function divides the position and the two numbers at +0x14 and +0x18 by 2, rounded down."
   params:
-  - {"name": "form", "type": "SceImeDialogPanelPositionAndForm *", "doc": "Receives the position and the form of the panel, 0x1c bytes: the form at +0, the horizontal and the vertical position at +4 and +8, the horizontal and the vertical alignment at +0xc and +0x10, and the two numbers of the size at +0x14 and +0x18, 32 bits each. The code does not show which number of the size is the width.", "sources": [{"for": ["name"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x2924", "insn": "jmp fn_5350", "model": "claude-opus-5-6"}, {"for": ["type"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x538b", "insn": "mov [r14], eax", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x53b4", "insn": "vmovups [r14+0xc], xmm0", "model": "claude-opus-5-6"}]}
+  - {"name": "form", "type": "SceImeDialogPanelPositionAndForm *", "doc": "Receives the position and the form of the panel, 0x1c bytes: the form at +0, the horizontal and the vertical position as float at +4 and +8, the horizontal and the vertical alignment at +0xc and +0x10, and two more 32-bit numbers at +0x14 and +0x18, which the code does not explain.", "sources": [{"for": ["name"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x2924", "insn": "jmp fn_5350", "model": "claude-opus-5-6"}, {"for": ["type"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x538b", "insn": "mov [r14], eax", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x53b4", "insn": "vmovups [r14+0xc], xmm0", "model": "claude-opus-5-6"}]}
   arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x2910", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative SCE error code on failure, which can also come from the server."
   errors:
@@ -117,9 +117,9 @@ functions:
   - {"code": "SCE_IME_ERROR_INVALID_ADDRESS", "text": "form is NULL."}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x538e", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
-  - {"for": ["doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x538e", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x538e", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["errors"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x292f", "insn": "mov eax, 0x80bc0031", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x538e", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
 - function: "sceImeDialogGetPanelSize"
   returns: "int32_t"
   doc: "Gives the size of the panel of a dialog with the given parameters, without a dialog. The width is 370 for the type 4 and 793 for the other types. The height depends on the type, the option flags 1, 4, 0x40000000 and 0x80000000, and the SDK version of the program. With option flag 0x4000 the function multiplies the size by 2."
