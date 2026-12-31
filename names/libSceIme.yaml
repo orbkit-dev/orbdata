@@ -19,10 +19,39 @@ library: "libSceIme"
 functions:
 - function: "sceImeOpen"
   returns: "int32_t"
+  doc: "Opens the IME, the on-screen keyboard of the system, for text input. The text buffer gives the first text and receives the edited text. The handler gets the events when the program calls sceImeUpdate. Only one IME can be open. Use sceImeClose to close it."
   params:
-  - {"type": "void *", "sources": [{"for": ["type"], "kind": "measurement", "fact": "classes[0]: used as an address; widths[0]: 64 bits"}]}
+  - {"name": "param", "type": "const SceImeParam *", "doc": "Parameters, 0x60 bytes: the user ID at +0, the type 0 to 4 at +4, the allowed languages as 64 bits at +8, the label of the enter key 0 to 3 at +0x10, 0 at +0x14, a 64-bit value at +0x18 whose meaning the code does not show, the option bits at +0x20, the largest text length 1 to 2048 at +0x24, the address of the text buffer at +0x28, x and y of the panel as float at +0x30 and +0x34, the horizontal and vertical alignment 0 to 2 at +0x38 and +0x3c, the address of a work buffer of 0x5000 bytes at +0x40, the argument for the handler at +0x48, the address of the handler at +0x50, and 8 bytes of 0 at +0x58. sceImeParamInit sets the first values.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x689", "insn": "cmp dword ptr [r15+0x14], 0", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x689", "insn": "cmp dword ptr [r15+0x14], 0", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x689", "insn": "cmp dword ptr [r15+0x14], 0", "model": "claude-opus-5-6"}]}
+  - {"name": "extended", "type": "const void *", "doc": "More options, or NULL. The function reads 0x84 bytes; the last 60 must be 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0xc0a", "insn": "cmp dword ptr [rax+0x28], 3", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0xc0a", "insn": "cmp dword ptr [rax+0x28], 3", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0xdef", "insn": "cmp byte ptr [rcx+rax+0x84], 0", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x5d9", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 or more on success. A negative error code on failure. An error of the server comes back unchanged."
+  errors:
+  - {"code": "0x80bc0001", "text": "The IME is already open."}
+  - {"code": "0x80bc0006", "text": "The first text has a character that is not allowed."}
+  - {"code": "0x80bc0010", "text": "The user is not a registered user."}
+  - {"code": "0x80bc0011", "text": "The type is more than 4."}
+  - {"code": "0x80bc0012", "text": "A language bit is not allowed for the SDK version of the program."}
+  - {"code": "0x80bc0013", "text": "The label of the enter key is more than 3."}
+  - {"code": "0x80bc0014", "text": "The value at +0x14 is not 0."}
+  - {"code": "0x80bc0015", "text": "An option bit is not known for the SDK version of the program."}
+  - {"code": "0x80bc0016", "text": "The largest text length is not 1 to 2048."}
+  - {"code": "0x80bc0017", "text": "The address of the text buffer is NULL."}
+  - {"code": "0x80bc0018", "text": "x is outside the allowed range."}
+  - {"code": "0x80bc0019", "text": "y is outside the allowed range."}
+  - {"code": "0x80bc001a", "text": "The horizontal alignment is more than 2."}
+  - {"code": "0x80bc001b", "text": "The vertical alignment is more than 2."}
+  - {"code": "0x80bc001c", "text": "A value in extended is not allowed."}
+  - {"code": "0x80bc0020", "text": "The address of the work buffer is NULL or not a multiple of 4."}
+  - {"code": "0x80bc0022", "text": "The address of the handler is NULL."}
+  - {"code": "0x80bc0030", "text": "Option bits do not go together or do not fit the type, or the text buffer and the work buffer overlap."}
+  - {"code": "0x80bc0031", "text": "param is NULL."}
+  - {"code": "0x80bc0032", "text": "A reserved byte of param is not 0."}
+  - {"code": "0x80bc00ff", "text": "The lock of the mutex of the library failed."}
   sources:
-  - {"for": ["returns"], "kind": "measurement", "fact": "returns: a 32-bit write to eax before the ret (ABI-18); the signedness is a choice", "note": "Measured: floor 1, the argument used as an address, 64 bits wide. The parameter is unnamed and its type is void *: before ABI-52 it was `const SceImeParam *param`, marked unsure, from the function names alone, which is no clean source (decision-18)."}
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x62b", "insn": "mov eax, r14d", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0xd72", "insn": "mov r14d, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0xd6d", "insn": "call sceImeVshOpen", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x5f4", "insn": "mov r14d, 0x80bc00ff", "model": "claude-opus-5-6"}
 - function: "sceImeGetPanelSize"
   returns: "int32_t"
   doc: "Gives the size of the IME panel for the parameters. The IME does not need to be open. The size is 370 x 402 for the type 4 and 793 x 408 for the other types. In a program made with an SDK version before 1.70 the height is 368 for the types 1 and 4, and for a type with the option bit 2 and without the option bits 30 and 31. Both numbers are two times larger with the option bit 0x4000."
