@@ -121,7 +121,7 @@ functions:
   returns: "int32_t"
   doc: "Gets the position and the form of the panel of the dialog from the IME server. When the server does not answer, the function gives the last values that the library knows. Without option flag 0x4000 of sceImeDialogInit, the function divides the position and the size by 2, rounded down."
   params:
-  - {"name": "form", "type": "void *", "doc": "Receives 0x1c bytes: a 32-bit number at +0, the horizontal and the vertical position as float at +4 and +8, two 32-bit numbers at +0xc and +0x10, and two 32-bit numbers at +0x14 and +0x18, which the function divides by 2 like the position.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x1b92", "insn": "jne post_get_form_info", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x1b92", "insn": "jne post_get_form_info", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x1b92", "insn": "jne post_get_form_info", "model": "claude-opus-5-6"}]}
+  - {"name": "form", "type": "SceImeDialogPanelPositionAndForm *", "doc": "Receives the position and the form of the panel, 0x1c bytes: the form at +0, the horizontal and the vertical position at +4 and +8, the horizontal and the vertical alignment at +0xc and +0x10, and the two numbers of the size at +0x14 and +0x18, 32 bits each. The code does not show which number of the size is the width.", "sources": [{"for": ["name"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x1b92", "insn": "jne post_get_form_info", "model": "claude-opus-5-6"}, {"for": ["type"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x4b61", "insn": "mov [rsi], eax", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x4b77", "insn": "mov [rsi+0xc], rax", "model": "claude-opus-5-6"}]}
   arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x1b80", "insn": "mov rsi, rdi", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative SCE error code on failure, which can also come from the server."
   errors:
@@ -213,6 +213,17 @@ structures:
   sources:
   - {"for": ["structure"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x19e4", "insn": "cmp byte ptr [rsi+4], 0", "model": "claude-opus-5-6"}
   - {"for": ["size"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x4311", "insn": "mov qword ptr [rbp-0x1388], 0x10", "model": "claude-opus-5-6"}
+- structure: "SceImeDialogPanelPositionAndForm"
+  id: "str_11046ac505769301c1ac5f69eceecfd69e6f6359420ac4077e66c8616b9c8626"
+  measured: "libSceImeDialog:8jqzzPioYl8:arg0"
+  fields:
+  - {"offset": 0, "name": "form", "type": "uint32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x4b61", "insn": "mov [rsi], eax", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x4b61", "insn": "mov [rsi], eax", "model": "claude-opus-5-6"}]}
+  - {"offset": 4, "name": "position_x", "type": "float", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x4cc7", "insn": "vmovss xmm0, [rcx+4]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x4cc7", "insn": "vmovss xmm0, [rcx+4]", "model": "claude-opus-5-6"}]}
+  - {"offset": 8, "name": "position_y", "type": "float", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x4ce6", "insn": "vmovss xmm0, [rcx+8]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x4ce6", "insn": "vmovss xmm0, [rcx+8]", "model": "claude-opus-5-6"}]}
+  - {"offset": 12, "name": "unmeasured12", "type": "uint8_t[16]", "sources": [{"for": ["name", "type"], "kind": "measurement", "fact": "bytes 12..27 split off where an access begins or ends; no type measured for them"}]}
+  sources:
+  - {"for": ["structure"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x4b61", "insn": "mov [rsi], eax", "model": "claude-opus-5-6"}
+  - {"for": ["size"], "kind": "model-reading", "image": "libSceImeDialog.sprx", "at": "0x4bc6", "insn": "mov qword ptr [rbp-0x40], 0x1c", "model": "claude-opus-5-6"}
 
 constants:
 - set: "SceImeDialogStatus"
