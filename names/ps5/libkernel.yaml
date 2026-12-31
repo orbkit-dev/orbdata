@@ -1371,7 +1371,7 @@ functions:
   returns: "int32_t"
   doc: "Reads the version of the PS4 system software that the console reports, the sysctl value kern.ps4_sdk_version. The function stores the version as text at +0x8 of the buffer (0x1c bytes, in the form 13.600.001) and as a 32-bit number at +0x24. In the number, the bits 24 to 31 are the first part, the bits 12 to 23 the second and the bits 0 to 11 the third, all in hexadecimal digits. The function does not read or write the first 8 bytes, in which most callers store the size 0x28 of the buffer."
   params:
-  - {"name": "version", "type": "void *", "doc": "Receives the version, 0x28 bytes. NULL is allowed; the function then stores nothing.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c5c2", "insn": "mov [rbx+0x24], eax", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c5c2", "insn": "mov [rbx+0x24], eax", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c5c2", "insn": "mov [rbx+0x24], eax", "model": "claude-opus-5-6"}]}
+  - {"name": "version", "type": "SceKernelSystemSwVersion *", "doc": "Receives the version, 0x28 bytes. NULL is allowed; the function then stores nothing.", "sources": [{"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c5c2", "insn": "mov [rbx+0x24], eax", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c5c2", "insn": "mov [rbx+0x24], eax", "model": "claude-opus-5-6"}, {"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c5c2", "insn": "mov [rbx+0x24], eax", "model": "claude-opus-5-6"}]}
   arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c544", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative SCE error code on failure."
   sources:
@@ -5610,6 +5610,16 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2092d", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x20744", "insn": "mov rbx, rdi", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2092d", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+
+structures:
+- structure: "SceKernelSystemSwVersion"
+  id: "str_8eefad8d5b2d9e0ffcccb4eee505a9860154228de6a340a4fa5ebd5110e3f931"
+  measured: "libkernel:Mv1zUObHvXI:arg0"
+  fields:
+  - {"offset": 0, "name": "unmeasured0", "type": "uint8_t[36]", "sources": [{"for": ["name", "type"], "kind": "measurement", "fact": "the measured extent, 40 bytes"}]}
+  - {"offset": 36, "name": "number", "type": "uint32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c5c2", "insn": "mov [rbx+0x24], eax", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c5c2", "insn": "mov [rbx+0x24], eax", "model": "claude-opus-5-6"}]}
+  sources:
+  - {"for": ["structure"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x1c5c2", "insn": "mov [rbx+0x24], eax", "model": "claude-opus-5-6"}
 
 constants:
 - set: "SceKernelMsyncFlags"
