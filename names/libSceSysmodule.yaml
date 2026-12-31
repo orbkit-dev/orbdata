@@ -12,12 +12,12 @@ functions:
   arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSysmodule.sprx", "at": "0x417", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative SCE error code on failure. An error of the kernel, when the load of a module file fails, comes back unchanged, except 0x80020064. For some modules in some processes, the library also checks the parameter block of the loaded module, and unloads the module when the block is wrong."
   errors:
-  - {"code": "0x805A1000", "text": "id is not valid or the process must not load this module, or a module that cannot be loaded at the same time is loaded."}
-  - {"code": "0x805A10FF", "text": "The function cannot lock the mutex of the library, the table entry of the module has no list of modules, or the load count of a module is at its maximum."}
-  - {"code": "0x80020016", "text": "The kernel gave the error 0x80020064 for the load of a module. The function changes this code."}
-  - {"code": "0x80020003", "text": "The library cannot read the parameter block of the loaded module."}
-  - {"code": "0x80020008", "text": "The parameter block of the loaded module is missing or smaller than 0x18 bytes. The kernel can also give this error."}
-  - {"code": "0x80020063", "text": "The SDK version in the parameter block of the loaded module is not correct. The kernel can also give this error."}
+  - {"code": "0x805A1000", "text": "id is not valid or the process must not load this module, or a module that cannot be loaded at the same time is loaded.", "name": "SCE_SYSMODULE_ERROR_INVALID_VALUE", "sources": [{"for": ["name"], "kind": "sony-name", "image": "system/common/lib/Sce.PlayStation.Orbis.dll.sprx", "platform": "ps4", "firmware": "11.00", "value": "0x805A1000", "enum": "Sce.PlayStation.Orbis.Sys.ErrorCode", "model": "claude-opus-5-6"}]}
+  - {"code": "0x805A10FF", "text": "The function cannot lock the mutex of the library, the table entry of the module has no list of modules, or the load count of a module is at its maximum.", "name": "SCE_SYSMODULE_ERROR_FATAL", "sources": [{"for": ["name"], "kind": "sony-name", "image": "system/common/lib/Sce.PlayStation.Orbis.dll.sprx", "platform": "ps4", "firmware": "11.00", "value": "0x805A10FF", "enum": "Sce.PlayStation.Orbis.Sys.ErrorCode", "model": "claude-opus-5-6"}]}
+  - {"code": "0x80020016", "text": "The kernel gave the error 0x80020064 for the load of a module. The function changes this code.", "name": "SCE_KERNEL_ERROR_EINVAL", "sources": [{"for": ["name"], "kind": "sony-name", "image": "system/common/lib/Sce.PlayStation.Orbis.dll.sprx", "platform": "ps4", "firmware": "11.00", "value": "0x80020016", "enum": "Sce.PlayStation.Orbis.Sys.ErrorCode", "model": "claude-opus-5-6"}]}
+  - {"code": "0x80020003", "text": "The library cannot read the parameter block of the loaded module.", "name": "SCE_KERNEL_ERROR_ESRCH", "sources": [{"for": ["name"], "kind": "sony-name", "image": "system/common/lib/Sce.PlayStation.Orbis.dll.sprx", "platform": "ps4", "firmware": "11.00", "value": "0x80020003", "enum": "Sce.PlayStation.Orbis.Sys.ErrorCode", "model": "claude-opus-5-6"}]}
+  - {"code": "0x80020008", "text": "The parameter block of the loaded module is missing or smaller than 0x18 bytes. The kernel can also give this error.", "name": "SCE_KERNEL_ERROR_ENOEXEC", "sources": [{"for": ["name"], "kind": "sony-name", "image": "system/common/lib/Sce.PlayStation.Orbis.dll.sprx", "platform": "ps4", "firmware": "11.00", "value": "0x80020008", "enum": "Sce.PlayStation.Orbis.Sys.ErrorCode", "model": "claude-opus-5-6"}]}
+  - {"code": "0x80020063", "text": "The SDK version in the parameter block of the loaded module is not correct. The kernel can also give this error.", "name": "SCE_KERNEL_ERROR_ESDKVERSION", "sources": [{"for": ["name"], "kind": "sony-name", "image": "system/common/lib/Sce.PlayStation.Orbis.dll.sprx", "platform": "ps4", "firmware": "11.00", "value": "0x80020063", "enum": "Sce.PlayStation.Orbis.Sys.ErrorCode", "model": "claude-opus-5-6"}]}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceSysmodule.sprx", "at": "0x46e", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceSysmodule.sprx", "at": "0x443", "insn": "call load_module_by_id", "model": "claude-opus-5-6"}
@@ -31,9 +31,9 @@ functions:
   arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSysmodule.sprx", "at": "0x52a", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success, also when the module stays loaded. A negative SCE error code on failure. An error of sceKernelStopUnloadModule comes back unchanged."
   errors:
-  - {"code": "0x805A1000", "text": "id is 0 or not in the module table."}
-  - {"code": "0x805A1001", "text": "A module of the list is not loaded."}
-  - {"code": "0x805A10FF", "text": "The function cannot lock the mutex of the library, or the table entry of the module has no list of modules."}
+  - {"code": "0x805A1000", "text": "id is 0 or not in the module table.", "name": "SCE_SYSMODULE_ERROR_INVALID_VALUE", "sources": [{"for": ["name"], "kind": "sony-name", "image": "system/common/lib/Sce.PlayStation.Orbis.dll.sprx", "platform": "ps4", "firmware": "11.00", "value": "0x805A1000", "enum": "Sce.PlayStation.Orbis.Sys.ErrorCode", "model": "claude-opus-5-6"}]}
+  - {"code": "0x805A1001", "text": "A module of the list is not loaded.", "name": "SCE_SYSMODULE_ERROR_UNLOADED", "sources": [{"for": ["name"], "kind": "sony-name", "image": "system/common/lib/Sce.PlayStation.Orbis.dll.sprx", "platform": "ps4", "firmware": "11.00", "value": "0x805A1001", "enum": "Sce.PlayStation.Orbis.Sys.ErrorCode", "model": "claude-opus-5-6"}]}
+  - {"code": "0x805A10FF", "text": "The function cannot lock the mutex of the library, or the table entry of the module has no list of modules.", "name": "SCE_SYSMODULE_ERROR_FATAL", "sources": [{"for": ["name"], "kind": "sony-name", "image": "system/common/lib/Sce.PlayStation.Orbis.dll.sprx", "platform": "ps4", "firmware": "11.00", "value": "0x805A10FF", "enum": "Sce.PlayStation.Orbis.Sys.ErrorCode", "model": "claude-opus-5-6"}]}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceSysmodule.sprx", "at": "0x561", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceSysmodule.sprx", "at": "0x54e", "insn": "call unload_module_by_id", "model": "claude-opus-5-6"}
@@ -47,9 +47,9 @@ functions:
   arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSysmodule.sprx", "at": "0x58a", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
   returns_doc: "0 when the module is loaded. A negative SCE error code when it is not loaded or on failure."
   errors:
-  - {"code": "0x805A1000", "text": "id is 0 or not in the module table."}
-  - {"code": "0x805A1001", "text": "The module is not loaded."}
-  - {"code": "0x805A10FF", "text": "The function cannot lock the mutex of the library."}
+  - {"code": "0x805A1000", "text": "id is 0 or not in the module table.", "name": "SCE_SYSMODULE_ERROR_INVALID_VALUE", "sources": [{"for": ["name"], "kind": "sony-name", "image": "system/common/lib/Sce.PlayStation.Orbis.dll.sprx", "platform": "ps4", "firmware": "11.00", "value": "0x805A1000", "enum": "Sce.PlayStation.Orbis.Sys.ErrorCode", "model": "claude-opus-5-6"}]}
+  - {"code": "0x805A1001", "text": "The module is not loaded.", "name": "SCE_SYSMODULE_ERROR_UNLOADED", "sources": [{"for": ["name"], "kind": "sony-name", "image": "system/common/lib/Sce.PlayStation.Orbis.dll.sprx", "platform": "ps4", "firmware": "11.00", "value": "0x805A1001", "enum": "Sce.PlayStation.Orbis.Sys.ErrorCode", "model": "claude-opus-5-6"}]}
+  - {"code": "0x805A10FF", "text": "The function cannot lock the mutex of the library.", "name": "SCE_SYSMODULE_ERROR_FATAL", "sources": [{"for": ["name"], "kind": "sony-name", "image": "system/common/lib/Sce.PlayStation.Orbis.dll.sprx", "platform": "ps4", "firmware": "11.00", "value": "0x805A10FF", "enum": "Sce.PlayStation.Orbis.Sys.ErrorCode", "model": "claude-opus-5-6"}]}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceSysmodule.sprx", "at": "0x5ba", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceSysmodule.sprx", "at": "0x5a7", "insn": "call get_loaded_module_handle", "model": "claude-opus-5-6"}
@@ -63,11 +63,11 @@ functions:
   arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSysmodule.sprx", "at": "0x5d6", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative SCE error code on failure. An error of the kernel, when the load of a module file fails, comes back unchanged. For some modules in some processes, the library also checks the parameter block of the loaded module, and unloads the module when the block is wrong."
   errors:
-  - {"code": "0x805A1000", "text": "id is not valid or the process must not load this module, or a module that cannot be loaded at the same time is loaded."}
-  - {"code": "0x805A10FF", "text": "The function cannot lock the mutex of the library, the table entry of the module has no list of modules, or the load count of a module is at its maximum."}
-  - {"code": "0x80020003", "text": "The library cannot read the parameter block of the loaded module."}
-  - {"code": "0x80020008", "text": "The parameter block of the loaded module is missing or smaller than 0x18 bytes. The kernel can also give this error."}
-  - {"code": "0x80020063", "text": "The SDK version in the parameter block of the loaded module is not correct. The kernel can also give this error."}
+  - {"code": "0x805A1000", "text": "id is not valid or the process must not load this module, or a module that cannot be loaded at the same time is loaded.", "name": "SCE_SYSMODULE_ERROR_INVALID_VALUE", "sources": [{"for": ["name"], "kind": "sony-name", "image": "system/common/lib/Sce.PlayStation.Orbis.dll.sprx", "platform": "ps4", "firmware": "11.00", "value": "0x805A1000", "enum": "Sce.PlayStation.Orbis.Sys.ErrorCode", "model": "claude-opus-5-6"}]}
+  - {"code": "0x805A10FF", "text": "The function cannot lock the mutex of the library, the table entry of the module has no list of modules, or the load count of a module is at its maximum.", "name": "SCE_SYSMODULE_ERROR_FATAL", "sources": [{"for": ["name"], "kind": "sony-name", "image": "system/common/lib/Sce.PlayStation.Orbis.dll.sprx", "platform": "ps4", "firmware": "11.00", "value": "0x805A10FF", "enum": "Sce.PlayStation.Orbis.Sys.ErrorCode", "model": "claude-opus-5-6"}]}
+  - {"code": "0x80020003", "text": "The library cannot read the parameter block of the loaded module.", "name": "SCE_KERNEL_ERROR_ESRCH", "sources": [{"for": ["name"], "kind": "sony-name", "image": "system/common/lib/Sce.PlayStation.Orbis.dll.sprx", "platform": "ps4", "firmware": "11.00", "value": "0x80020003", "enum": "Sce.PlayStation.Orbis.Sys.ErrorCode", "model": "claude-opus-5-6"}]}
+  - {"code": "0x80020008", "text": "The parameter block of the loaded module is missing or smaller than 0x18 bytes. The kernel can also give this error.", "name": "SCE_KERNEL_ERROR_ENOEXEC", "sources": [{"for": ["name"], "kind": "sony-name", "image": "system/common/lib/Sce.PlayStation.Orbis.dll.sprx", "platform": "ps4", "firmware": "11.00", "value": "0x80020008", "enum": "Sce.PlayStation.Orbis.Sys.ErrorCode", "model": "claude-opus-5-6"}]}
+  - {"code": "0x80020063", "text": "The SDK version in the parameter block of the loaded module is not correct. The kernel can also give this error.", "name": "SCE_KERNEL_ERROR_ESDKVERSION", "sources": [{"for": ["name"], "kind": "sony-name", "image": "system/common/lib/Sce.PlayStation.Orbis.dll.sprx", "platform": "ps4", "firmware": "11.00", "value": "0x80020063", "enum": "Sce.PlayStation.Orbis.Sys.ErrorCode", "model": "claude-opus-5-6"}]}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceSysmodule.sprx", "at": "0x638", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceSysmodule.sprx", "at": "0x625", "insn": "call load_module_by_id", "model": "claude-opus-5-6"}
@@ -81,9 +81,9 @@ functions:
   arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSysmodule.sprx", "at": "0x64e", "insn": "mov ebx, edi", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success, also when the module stays loaded. A negative SCE error code on failure. An error of sceKernelStopUnloadModule comes back unchanged."
   errors:
-  - {"code": "0x805A1000", "text": "The low 31 bits of id are 0, or id is not in the module table."}
-  - {"code": "0x805A1001", "text": "A module of the list is not loaded."}
-  - {"code": "0x805A10FF", "text": "The function cannot lock the mutex of the library, or the table entry of the module has no list of modules."}
+  - {"code": "0x805A1000", "text": "The low 31 bits of id are 0, or id is not in the module table.", "name": "SCE_SYSMODULE_ERROR_INVALID_VALUE", "sources": [{"for": ["name"], "kind": "sony-name", "image": "system/common/lib/Sce.PlayStation.Orbis.dll.sprx", "platform": "ps4", "firmware": "11.00", "value": "0x805A1000", "enum": "Sce.PlayStation.Orbis.Sys.ErrorCode", "model": "claude-opus-5-6"}]}
+  - {"code": "0x805A1001", "text": "A module of the list is not loaded.", "name": "SCE_SYSMODULE_ERROR_UNLOADED", "sources": [{"for": ["name"], "kind": "sony-name", "image": "system/common/lib/Sce.PlayStation.Orbis.dll.sprx", "platform": "ps4", "firmware": "11.00", "value": "0x805A1001", "enum": "Sce.PlayStation.Orbis.Sys.ErrorCode", "model": "claude-opus-5-6"}]}
+  - {"code": "0x805A10FF", "text": "The function cannot lock the mutex of the library, or the table entry of the module has no list of modules.", "name": "SCE_SYSMODULE_ERROR_FATAL", "sources": [{"for": ["name"], "kind": "sony-name", "image": "system/common/lib/Sce.PlayStation.Orbis.dll.sprx", "platform": "ps4", "firmware": "11.00", "value": "0x805A10FF", "enum": "Sce.PlayStation.Orbis.Sys.ErrorCode", "model": "claude-opus-5-6"}]}
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceSysmodule.sprx", "at": "0x6b3", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceSysmodule.sprx", "at": "0x6a0", "insn": "call unload_module_by_id", "model": "claude-opus-5-6"}
