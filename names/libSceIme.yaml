@@ -25,12 +25,22 @@ functions:
   - {"for": ["returns"], "kind": "measurement", "fact": "returns: a 32-bit write to eax before the ret (ABI-18); the signedness is a choice", "note": "Measured: floor 1, the argument used as an address, 64 bits wide. The parameter is unnamed and its type is void *: before ABI-52 it was `const SceImeParam *param`, marked unsure, from the function names alone, which is no clean source (decision-18)."}
 - function: "sceImeGetPanelSize"
   returns: "int32_t"
+  doc: "Gives the size of the IME panel for the parameters. The IME does not need to be open. The size is 370 x 402 for the type 4 and 793 x 408 for the other types. In a program made with an SDK version before 1.70 the height is 368 for the types 1 and 4, and for a type with the option bit 2 and without the option bits 30 and 31. Both numbers are two times larger with the option bit 0x4000."
   params:
-  - {"type": "void *", "sources": [{"for": ["type"], "kind": "measurement", "fact": "classes[0]: used as an address"}]}
-  - {"type": "uint32_t *", "sources": [{"for": ["type"], "kind": "measurement", "fact": "classes[1]: used as an address; 4 bytes written through it"}]}
-  - {"type": "uint32_t *", "sources": [{"for": ["type"], "kind": "measurement", "fact": "classes[2]: used as an address; 4 bytes written through it"}]}
+  - {"name": "param", "type": "const SceImeParam *", "doc": "Parameters for sceImeOpen, 0x60 bytes. The function reads the type at +4 and the option bits at +0x20.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x18d4", "insn": "cmp dword ptr [rdi+4], 4", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x18d4", "insn": "cmp dword ptr [rdi+4], 4", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x18d4", "insn": "cmp dword ptr [rdi+4], 4", "model": "claude-opus-5-6"}]}
+  - {"name": "width", "type": "uint32_t *", "doc": "Receives the width in pixels.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1981", "insn": "mov dword ptr [r15], 0x172", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1981", "insn": "mov dword ptr [r15], 0x172", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1981", "insn": "mov dword ptr [r15], 0x172", "model": "claude-opus-5-6"}]}
+  - {"name": "height", "type": "uint32_t *", "doc": "Receives the height in pixels.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x19c5", "insn": "mov [r14], eax", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x19c5", "insn": "mov [r14], eax", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x19c5", "insn": "mov [r14], eax", "model": "claude-opus-5-6"}]}
+  arity: {"value": 3, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x18c8", "insn": "mov r14, rdx", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure."
+  errors:
+  - {"code": "0x80bc0011", "text": "The type is more than 4."}
+  - {"code": "0x80bc0015", "text": "An option bit is not known for the SDK version of the program."}
+  - {"code": "0x80bc0031", "text": "param, width or height is NULL."}
   sources:
-  - {"for": ["returns"], "kind": "measurement", "fact": "returns: a 32-bit write to eax before the ret (ABI-18); the signedness is a choice", "note": "Measured: floor 3, all three arguments used as addresses, and 4 bytes written through each of the second and third. The 4-byte out-parameters are as narrow as the measurement allows. Unnamed since ABI-52: width and height came from the function's name, not from a clean source."}
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x19c8", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x19c8", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1981", "insn": "mov dword ptr [r15], 0x172", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x18b1", "insn": "mov eax, 0x80bc0031", "model": "claude-opus-5-6"}
 - function: "sceImeClose"
   returns: "int32_t"
   doc: "Closes the IME that sceImeOpen opened."
