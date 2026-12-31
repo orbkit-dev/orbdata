@@ -518,7 +518,7 @@ functions:
   returns: "int32_t"
   doc: "Reads from the save data memory. While the memory is busy, the function waits. The function blocks the suspend of the application during the work. When the block fails with 0x80940025 (SCE_LNC_UTIL_ERROR_AGAIN), it tries again every 5 milliseconds without a limit."
   params:
-  - {"name": "get_param", "type": "void *", "doc": "Structure of 0x40 bytes: the user id at +0, at +8 the address of a structure with the address of the buffer (+0), the size (+8) and the offset (+0x10) or NULL, at +0x10 the address of the parameters (0x530 bytes) or NULL, and at +0x18 the address of the icon structure or NULL. For SDK 6.50 or newer, +0x20 is the number of the slot, 0 to 3.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2c09b", "insn": "call read_memory_slot_request", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2c09b", "insn": "call read_memory_slot_request", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2c09b", "insn": "call read_memory_slot_request", "model": "claude-opus-5-6"}]}
+  - {"name": "get_param", "type": "SceSaveDataMemoryGetParam2 *", "doc": "Structure of 0x40 bytes: the user id at +0, at +8 the address of a structure with the address of the buffer (+0), the size (+8) and the offset (+0x10) or NULL, at +0x10 the address of the parameters (0x530 bytes) or NULL, and at +0x18 the address of the icon structure or NULL. For SDK 6.50 or newer, +0x20 is the number of the slot, 0 to 3.", "sources": [{"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2c09b", "insn": "call read_memory_slot_request", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2c09b", "insn": "call read_memory_slot_request", "model": "claude-opus-5-6"}, {"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x25757", "insn": "mov edi, [rdi]", "model": "claude-opus-5-6"}]}
   arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x2c020", "insn": "push rbp", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative SCE error code on failure. The function converts the errors of the library and of the server."
   errors:
@@ -709,3 +709,11 @@ structures:
   - {"offset": 44, "name": "reserved", "type": "uint8_t[20]", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x5b85", "insn": "cmp byte ptr [rbx+0x2c], 0", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x5b85", "insn": "cmp byte ptr [rbx+0x2c], 0", "model": "claude-opus-5-6"}]}
   sources:
   - {"for": ["structure"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x5aec", "insn": "cmp dword ptr [rdi], 7", "model": "claude-opus-5-6"}
+- structure: "SceSaveDataMemoryGetParam2"
+  id: "str_ea7d5c072c8ed1f5311afdc304e7cb82077d88139521cd314be3231e14586003"
+  measured: "libSceSaveData:QwOO7vegnV8:arg0"
+  fields:
+  - {"offset": 0, "name": "user_id", "type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x25757", "insn": "mov edi, [rdi]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x25757", "insn": "mov edi, [rdi]", "model": "claude-opus-5-6"}]}
+  - {"offset": 4, "name": "unmeasured4", "type": "uint8_t[60]", "sources": [{"for": ["name", "type"], "kind": "measurement", "fact": "bytes 4..63 split off where an access begins or ends; no type measured for them"}]}
+  sources:
+  - {"for": ["structure"], "kind": "model-reading", "image": "libSceSaveData.sprx", "at": "0x25757", "insn": "mov edi, [rdi]", "model": "claude-opus-5-6"}
