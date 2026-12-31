@@ -16,7 +16,7 @@ functions:
   ready: true
   returns: "int"
   params:
-  - {"name": "path", "type": "char *", "sources": [{"for": ["name", "type"], "kind": "freebsd", "commit": "5ed7eb0d97ba4436218e810f61bd059acba984c2", "at": "sys/kern/syscalls.master:366"}]}
+  - {"name": "path", "type": "const char *", "sources": [{"for": ["name"], "kind": "freebsd", "commit": "5ed7eb0d97ba4436218e810f61bd059acba984c2", "at": "sys/kern/syscalls.master:366"}, {"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x163d4", "insn": "call stat", "model": "claude-opus-5-6"}]}
   - {"name": "ub", "type": "struct stat *", "sources": [{"for": ["name"], "kind": "reading", "image": "libkernel.sprx", "at": "0x163d4"}, {"for": ["type"], "kind": "reading", "image": "libkernel.sprx", "at": "0x163d4"}], "note": "name and type proposed from FreeBSD's lib/libc/sys/stat.2:45 at FreeBSD 11 @ 5ed7eb0d97ba (BSD licence), matched by the errno-wrapper template: every argument goes to stat (ABI-43), agreeing with the measurement (decision-15), its `restrict` left out (no C++ keyword; the pointer is passed the same), accepted by a person; name and type proposed from FreeBSD's lib/libc/sys/stat.2:46 at FreeBSD 9 @ 4e26149e5c0c (BSD licence), matched by the errno-wrapper template: every argument goes to stat (ABI-43), agreeing with the measurement (decision-15), accepted by a person"}
   see_also: ["stat(2)"]
   carry:
@@ -61,7 +61,7 @@ functions:
   ready: true
   returns: "int"
   params:
-  - {"name": "path", "type": "char *", "sources": [{"for": ["name", "type"], "kind": "freebsd", "commit": "5ed7eb0d97ba4436218e810f61bd059acba984c2", "at": "sys/kern/syscalls.master:281"}]}
+  - {"name": "path", "type": "const char *", "sources": [{"for": ["name"], "kind": "freebsd", "commit": "5ed7eb0d97ba4436218e810f61bd059acba984c2", "at": "sys/kern/syscalls.master:281"}, {"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x16374", "insn": "call rmdir", "model": "claude-opus-5-6"}]}
   see_also: ["rmdir(2)"]
   carry:
   - {"section": "DESCRIPTION", "paragraphs": ["d7a2cb42"]}
@@ -72,7 +72,7 @@ functions:
   ready: true
   returns: "int"
   params:
-  - {"name": "path", "type": "char *", "sources": [{"for": ["name", "type"], "kind": "freebsd", "commit": "5ed7eb0d97ba4436218e810f61bd059acba984c2", "at": "sys/kern/syscalls.master:78"}]}
+  - {"name": "path", "type": "const char *", "sources": [{"for": ["name"], "kind": "freebsd", "commit": "5ed7eb0d97ba4436218e810f61bd059acba984c2", "at": "sys/kern/syscalls.master:78"}, {"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x159f4", "insn": "call unlink", "model": "claude-opus-5-6"}]}
   see_also: ["unlink(2)"]
   carry:
   - {"section": "DESCRIPTION", "paragraphs": ["eec4537d"]}
@@ -81,8 +81,14 @@ functions:
   - {"for": ["returns"], "kind": "freebsd", "commit": "5ed7eb0d97ba4436218e810f61bd059acba984c2", "at": "sys/kern/syscalls.master:78", "note": "Prototype copied from FreeBSD sys/kern/syscalls.master at 5ed7eb0d97ba, syscall 10: `int unlink(char *path);` Measured (ABI-5): sceKernelUnlink reaches syscall 10 and only it, moves no argument before it, and its floor equals the syscall's arity. ⚠ That is evidence about the shape of the interface, not its behaviour: whether Sony changed what the syscall does behind the same number is not measured."}
 - function: "getargc"
   returns: "int32_t"
+  doc: "Returns the number of arguments that the program got at its start."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2a620", "insn": "mov eax, [0x712a8]", "model": "claude-opus-5-6"}]}
+  returns_doc: "Number of arguments."
   sources:
   - {"for": ["function", "returns"], "kind": "console-run", "run": "2026-09-27-nonsce1", "note": "Named and declared after a console run (ABI-57, decision-19): 2026-09-27-nonsce1 called getargc twice and it answered 2 both times, with the upper half of rax zero; argv[argc] was NULL."}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2a620", "insn": "mov eax, [0x712a8]", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x2a620", "insn": "mov eax, [0x712a8]", "model": "claude-opus-5-6"}
 - function: "sceKernelGetProcessTime"
   ready: true
   returns: "int64_t"

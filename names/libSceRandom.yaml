@@ -6,10 +6,18 @@ library: "libSceRandom"
 functions:
 - function: "sceRandomGetRandomNumber"
   returns: "int32_t"
-  doc: "Generates random number  saves it to buffer of given length.and"
+  doc: "Fills a buffer with random bytes from the kernel. One call gives at most 64 bytes."
   params:
-  - {"name": "buf", "type": "void *", "sources": [{"for": ["name"], "kind": "reading", "image": "libSceRandom.sprx", "at": "0x263"}, {"for": ["type"], "kind": "reading", "image": "libSceRandom.sprx", "at": "0x263"}]}
-  - {"name": "len", "type": "size_t", "sources": [{"for": ["name"], "kind": "reading", "image": "libSceRandom.sprx", "at": "0x263"}, {"for": ["type"], "kind": "reading", "image": "libSceRandom.sprx", "at": "0x263"}]}
+  - {"name": "buf", "type": "void *", "doc": "Buffer for the random bytes. It must not be NULL.", "sources": [{"for": ["name"], "kind": "reading", "image": "libSceRandom.sprx", "at": "0x263"}, {"for": ["type"], "kind": "reading", "image": "libSceRandom.sprx", "at": "0x263"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRandom.sprx", "at": "0x199", "insn": "test r15, r15", "model": "claude-opus-5-6"}]}
+  - {"name": "size", "type": "size_t", "doc": "Number of bytes to write to buf. The maximum is 64.", "sources": [{"for": ["type"], "kind": "reading", "image": "libSceRandom.sprx", "at": "0x263"}, {"for": ["name"], "kind": "model-reading", "image": "libSceRandom.sprx", "at": "0x1c0", "insn": "cmp r14, 0x40", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceRandom.sprx", "at": "0x1c0", "insn": "cmp r14, 0x40", "model": "claude-opus-5-6"}]}
+  arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceRandom.sprx", "at": "0x177", "insn": "mov r14, rsi", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative SCE error code on failure. A program made with an SDK version before 8.00 can also get the result of ioctl, when the read of the random device fails. A program made with an SDK version before 7.00 gets 0x16 in place of 0x817C0016 and 0x13 in place of the other two codes."
+  errors:
+  - {"code": "0x817C0016", "text": "buf is NULL, or size is larger than 64."}
+  - {"code": "0x817C001C", "text": "The random device did not open, because there are too many open files."}
+  - {"code": "0x817C00FF", "text": "The random device did not open for another reason, or the kernel gave no random bytes."}
   sources:
   - {"for": ["returns"], "kind": "reading", "image": "libSceRandom.sprx", "at": "0x2aa"}
-  - {"for": ["doc"], "kind": "reading", "image": "libSceRandom.sprx", "at": "0x2aa"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceRandom.sprx", "at": "0x2aa", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceRandom.sprx", "at": "0x1ff", "insn": "call memcpy", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceRandom.sprx", "at": "0x1e7", "insn": "mov ebx, 0x817c00ff", "model": "claude-opus-5-6"}
