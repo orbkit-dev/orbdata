@@ -79,9 +79,10 @@ stem, because the file on the console adds the deploy minute and date.
 
 - Every run here ran on the owner's own PlayStation 4 (firmware 11.00), with test packages built
   from the owner's own sources. Nothing was taken from anybody else's console.
-- The console's user id is the only identifying value a run sees. It is replaced by `<user>` in every
-  klog, record and measurement (orbatlas decision-14); `ingest-klog` and the data's validator refuse
-  a file that holds one unmasked. No serial number, account id, MAC or IP address is recorded.
+- The console's user id is replaced by `<user>` in every klog, record and measurement (orbatlas
+  decision-14); `ingest-klog` and the data's validator refuse
+  a file that holds one unmasked. No serial number, account id or IP address is recorded. A UUID that the
+  kernel made is recorded as it was.
 - A klog is almost entirely the harness's own output. The few lines the system printed in the same
   window (the shell reporting the active user, the launcher starting the package) are kept only where
   a record leans on them, as short status messages.
