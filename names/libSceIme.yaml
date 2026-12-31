@@ -301,7 +301,7 @@ functions:
   returns: "int32_t"
   doc: "Gets the position and the form of the panel of the open IME."
   params:
-  - {"name": "position_and_form", "type": "void *", "doc": "Structure of 0x1c bytes that receives the information. The form of the panel is a 32-bit value at +0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1b6e", "insn": "call sceImeVshGetPanelPositionAndForm", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1b6e", "insn": "call sceImeVshGetPanelPositionAndForm", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1b6e", "insn": "call sceImeVshGetPanelPositionAndForm", "model": "claude-opus-5-6"}]}
+  - {"name": "position_and_form", "type": "SceImePanelPositionAndForm *", "doc": "Structure of 0x1c bytes that receives the information: the horizontal and the vertical position of the panel as float at +4 and +8. Without the option bit 0x4000 of sceImeOpen, the library divides the position and the two 32-bit numbers at +0x14 and +0x18 by 2, rounded down. The code of the library does not show the other values.", "sources": [{"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1b6e", "insn": "call sceImeVshGetPanelPositionAndForm", "model": "claude-opus-5-6"}, {"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1b6e", "insn": "call sceImeVshGetPanelPositionAndForm", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0xe0d6", "insn": "vmovss [r15+4], xmm1", "model": "claude-opus-5-6"}]}
   arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1b30", "insn": "push rbp", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative error code on failure. An error of the server comes back unchanged."
   errors:
@@ -395,3 +395,14 @@ structures:
   sources:
   - {"for": ["structure"], "kind": "argument-flow", "chain": "the layout is what sceImeParamInit (NID WmYDzdC4EHI, the name verified by its hash) writes through its first argument; the name is the function's, less Init"}
   note: "Measured: 96 bytes written through the first argument of sceImeParamInit, as three 32-byte stores of zero at 0, 64 and 32 — an unrolled clear, so those are accesses and not members — plus one 4-byte non-zero store at 0. Only that store distinguishes itself from the clear, so one field is declared there, named by its offset, and the remaining 92 bytes are uint8_t filler rather than invented fields. Before ABI-52 the field was called `size`, a guess from a common convention with no clean source."
+- structure: "SceImePanelPositionAndForm"
+  id: "str_d47505b3863ccc5d713b557b1c5d9f4d4dbbcb06d69958767e49c851db4bc9bf"
+  measured: "libSceIme:T6FYjZXG93o:arg0"
+  fields:
+  - {"offset": 0, "name": "unmeasured0", "type": "uint8_t[4]", "sources": [{"for": ["name", "type"], "kind": "measurement", "fact": "the number the library hands on with the pointer, 28 bytes"}]}
+  - {"offset": 4, "name": "position_x", "type": "float", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0xe16e", "insn": "vmovss [rsp+0x24], xmm0", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0xe16e", "insn": "vmovss [rsp+0x24], xmm0", "model": "claude-opus-5-6"}]}
+  - {"offset": 8, "name": "position_y", "type": "float", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0xe174", "insn": "vmovss [rsp+0x28], xmm1", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0xe174", "insn": "vmovss [rsp+0x28], xmm1", "model": "claude-opus-5-6"}]}
+  - {"offset": 12, "name": "unmeasured12", "type": "uint8_t[16]", "sources": [{"for": ["name", "type"], "kind": "measurement", "fact": "bytes 12..27 split off where an access begins or ends; no type measured for them"}]}
+  sources:
+  - {"for": ["size"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0xdeda", "insn": "vmovupd xmm1, [0x151d0]", "model": "claude-opus-5-6"}
+  - {"for": ["structure"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0xe16e", "insn": "vmovss [rsp+0x24], xmm0", "model": "claude-opus-5-6"}

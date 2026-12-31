@@ -110,7 +110,7 @@ functions:
   doc: "Gets information about one keyboard."
   params:
   - {"name": "resource_id", "type": "uint32_t", "doc": "Resource ID of the keyboard, from sceImeKeyboardGetResourceId.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x5d06", "insn": "call qword ptr [r10+0x58]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x5d06", "insn": "call qword ptr [r10+0x58]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x5d06", "insn": "call qword ptr [r10+0x58]", "model": "claude-opus-5-6"}]}
-  - {"name": "info", "type": "void *", "doc": "Structure of 0x24 bytes that receives the information. The code of the library shows only one field: a 32-bit type at +8.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x5d06", "insn": "call qword ptr [r10+0x58]", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x5d06", "insn": "call qword ptr [r10+0x58]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x5d06", "insn": "call qword ptr [r10+0x58]", "model": "claude-opus-5-6"}]}
+  - {"name": "info", "type": "SceImeKeyboardInfo *", "doc": "Structure of 0x24 bytes that receives the information. The code of the library shows only one field: a 32-bit type at +8.", "sources": [{"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x5d06", "insn": "call qword ptr [r10+0x58]", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x5d06", "insn": "call qword ptr [r10+0x58]", "model": "claude-opus-5-6"}, {"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x5d3e", "insn": "mov [r14+8], edx", "model": "claude-opus-5-6"}]}
   arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x5c50", "insn": "push rbp", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative error code on failure. An error of the server comes back unchanged."
   errors:
@@ -261,7 +261,7 @@ functions:
   returns: "int32_t"
   doc: "Gets the position and the form of the panel of the open IME."
   params:
-  - {"name": "position_and_form", "type": "void *", "doc": "Structure of 0x1c bytes that receives the information. The form of the panel is a 32-bit value at +0. A form of 7 or more is reported as 1.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1c10", "insn": "call sceImeVshGetPanelPositionAndForm", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1c10", "insn": "call sceImeVshGetPanelPositionAndForm", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1c10", "insn": "call sceImeVshGetPanelPositionAndForm", "model": "claude-opus-5-6"}]}
+  - {"name": "position_and_form", "type": "SceImePanelPositionAndForm *", "doc": "Structure of 0x1c bytes that receives the information: the form of the panel as a 32-bit value at +0, and the horizontal and the vertical position as float at +4 and +8. A form of 7 or more is reported as 1. Without the option bit 0x4000 of sceImeOpen, the library divides the position and the two 32-bit numbers at +0x14 and +0x18 by 2, rounded down.", "sources": [{"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1c10", "insn": "call sceImeVshGetPanelPositionAndForm", "model": "claude-opus-5-6"}, {"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1c2a", "insn": "mov [rbx], edx", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1c31", "insn": "vmovsd [rbx+4], xmm0", "model": "claude-opus-5-6"}]}
   arity: {"value": 1, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1bb0", "insn": "push rbp", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative error code on failure. An error of the server comes back unchanged."
   errors:
@@ -381,3 +381,21 @@ structures:
   - {"offset": 4, "name": "unmeasured4", "type": "uint8_t[92]", "sources": [{"for": ["name", "type"], "kind": "measurement", "fact": "bytes 4..95 split off where an access begins or ends; no type measured for them"}]}
   sources:
   - {"for": ["structure"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x49d", "insn": "vmovups [rdi+0x40], ymm0", "model": "claude-opus-5-6"}
+- structure: "SceImePanelPositionAndForm"
+  id: "str_18d3f5b617e02ededa0d2210775782c93705150115939b7e1681dce57d87dda6"
+  measured: "libSceIme:T6FYjZXG93o:arg0"
+  fields:
+  - {"offset": 0, "name": "form", "type": "uint32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1c2a", "insn": "mov [rbx], edx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1c2a", "insn": "mov [rbx], edx", "model": "claude-opus-5-6"}]}
+  - {"offset": 4, "name": "unmeasured4", "type": "uint8_t[24]", "sources": [{"for": ["name", "type"], "kind": "measurement", "fact": "bytes 4..27 split off where an access begins or ends; no type measured for them"}]}
+  sources:
+  - {"for": ["structure"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1c2a", "insn": "mov [rbx], edx", "model": "claude-opus-5-6"}
+- structure: "SceImeKeyboardInfo"
+  id: "str_5f01d94ad89839af6a5bbfb6b3802f9783f95451cab819015599605cd3761a1a"
+  measured: "libSceIme:VkqLPArfFdc:arg1"
+  fields:
+  - {"offset": 0, "name": "unmeasured0", "type": "uint8_t[8]", "sources": [{"for": ["name", "type"], "kind": "measurement", "fact": "the number the library hands on with the pointer, 36 bytes"}]}
+  - {"offset": 8, "name": "type", "type": "uint32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x5d3e", "insn": "mov [r14+8], edx", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x5d3e", "insn": "mov [r14+8], edx", "model": "claude-opus-5-6"}]}
+  - {"offset": 12, "name": "unmeasured12", "type": "uint8_t[24]", "sources": [{"for": ["name", "type"], "kind": "measurement", "fact": "bytes 12..35 split off where an access begins or ends; no type measured for them"}]}
+  sources:
+  - {"for": ["structure"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x5d3e", "insn": "mov [r14+8], edx", "model": "claude-opus-5-6"}
+  - {"for": ["size"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x5cd1", "insn": "mov qword ptr [rbp-0x68], 0x24", "model": "claude-opus-5-6"}
