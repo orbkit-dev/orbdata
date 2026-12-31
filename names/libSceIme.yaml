@@ -33,8 +33,18 @@ functions:
   - {"for": ["returns"], "kind": "measurement", "fact": "returns: a 32-bit write to eax before the ret (ABI-18); the signedness is a choice", "note": "Measured: floor 3, all three arguments used as addresses, and 4 bytes written through each of the second and third. The 4-byte out-parameters are as narrow as the measurement allows. Unnamed since ABI-52: width and height came from the function's name, not from a clean source."}
 - function: "sceImeClose"
   returns: "int32_t"
+  doc: "Closes the IME that sceImeOpen opened."
+  params: []
+  arity: {"value": 0, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1aa0", "insn": "push rbp", "model": "claude-opus-5-6"}]}
+  returns_doc: "0 on success. A negative error code on failure."
+  errors:
+  - {"code": "0x80bc0002", "text": "The IME is not open."}
+  - {"code": "0x80bc00ff", "text": "The lock of the mutex of the library failed, or the server gave an error."}
   sources:
-  - {"for": ["returns"], "kind": "measurement", "fact": "returns: a 32-bit write to eax before the ret (ABI-18); the signedness is a choice", "note": "⚠ No parameters are named, and that is the point. The run reached the function's two calls without touching an argument register, so measured/libSceIme.json carries no arity for it at all. The generated declaration is sceImeClose(), with unspecified arguments, which claims nothing — never sceImeClose(void), which would claim there are none."}
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1b1c", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1b1c", "insn": "mov eax, ebx", "model": "claude-opus-5-6"}
+  - {"for": ["doc"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1ad2", "insn": "call sceImeVshClose", "model": "claude-opus-5-6"}
+  - {"for": ["errors"], "kind": "model-reading", "image": "libSceIme.sprx", "at": "0x1ab7", "insn": "mov ebx, 0x80bc00ff", "model": "claude-opus-5-6"}
 - function: "sceImeParamInit"
   returns: "void"
   doc: "Sets the first values of the parameters for sceImeOpen: the user ID becomes -1 and all other bytes become 0. The function does nothing when param is NULL."
