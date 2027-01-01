@@ -57,8 +57,8 @@ Open it with orbatlas: `orbatlas <this directory>`, or name it as `project = "<p
 
 ## Correcting it
 
-A wrong name, type or description is corrected here, in `names/`, and not in orbabi. Open an issue or a pull request and say what shows
-it: an instruction, or a run on a console. Never attach a console's binaries, or a log with its identifiers.
+A wrong name, type or description is corrected here, in `names/`, and not in orbabi. Open [an issue in the community repository](https://github.com/orbkit-dev/community/issues),
+or a pull request here, and say what shows it: an instruction, or a run on a console. Never attach a console's binaries, or a log with its identifiers.
 
 ## The repositories
 
