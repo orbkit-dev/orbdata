@@ -645,7 +645,7 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x1f8d", "insn": "ret", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x1f88", "insn": "jmp free", "model": "claude-opus-5-6"}
 - function: "sceUsbdOpenDeviceWithVidPid"
-  returns: "void *"
+  returns: "SceUsbdDeviceHandle *"
   doc: "Opens the first device in the list of devices that has the given vendor and product number. The function does not try later devices when the open fails."
   params:
   - {"name": "vendor_id", "type": "uint16_t", "doc": "Vendor number of the device.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x286", "insn": "jmp fn_2440", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x286", "insn": "jmp fn_2440", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x286", "insn": "jmp fn_2440", "model": "claude-opus-5-6"}]}
@@ -653,9 +653,9 @@ functions:
   arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x286", "insn": "jmp fn_2440", "model": "claude-opus-5-6"}]}
   returns_doc: "Handle of the device. NULL when the library is not initialized, the list of devices cannot be read, no device matches, or the open fails."
   sources:
-  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x286", "insn": "jmp fn_2440", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x24e3", "insn": "jne .L24c0", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x2474", "insn": "test rbx, rbx", "model": "claude-opus-5-6"}
+  - {"for": ["returns"], "kind": "model-reading", "image": "libSceUsbd.sprx", "at": "0x286", "insn": "jmp fn_2440", "model": "claude-opus-5-6"}
 - function: "sceUsbdInit"
   returns: "int32_t"
   doc: "Prepares the library for use. Each call makes a new context, but the library uses the one from the first call until sceUsbdExit; a later call returns 0, and its context is not used or freed. The environment variable LIBUSB_DEBUG sets the level of the debug output."
