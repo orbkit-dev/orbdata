@@ -579,7 +579,7 @@ structures:
   id: "str_adabae259ae3e8c693d05baabd9ddcf8bc7af751ae81d1fbc0eb890ac9d8644b"
   measured: "libScePad:YndgXqQVV7c:arg1"
   fields:
-  - {"offset": 0, "name": "buttons", "type": "uint32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x11b3", "insn": "mov [r10+rbx], edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x11b3", "insn": "mov [r10+rbx], edi", "model": "claude-opus-5-6"}]}
+  - {"offset": 0, "name": "buttons", "type": "ScePadButtons", "sources": [{"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x11b3", "insn": "mov [r10+rbx], edi", "model": "claude-opus-5-6"}, {"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x11b3", "insn": "mov [r10+rbx], edi", "model": "claude-opus-5-6"}]}
   - {"offset": 4, "name": "left_stick_x", "type": "uint8_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x11f2", "insn": "mov [rax+4], cl", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x11f2", "insn": "mov [rax+4], cl", "model": "claude-opus-5-6"}]}
   - {"offset": 5, "name": "left_stick_y", "type": "uint8_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x11fd", "insn": "mov [rax+5], cl", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x11fd", "insn": "mov [rax+5], cl", "model": "claude-opus-5-6"}]}
   - {"offset": 6, "name": "right_stick_x", "type": "uint8_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1208", "insn": "mov [rax+6], cl", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x1208", "insn": "mov [rax+6], cl", "model": "claude-opus-5-6"}]}
@@ -612,3 +612,25 @@ structures:
   - {"offset": 32, "name": "unmeasured32", "type": "uint8_t[16]", "sources": [{"for": ["name", "type"], "kind": "measurement", "fact": "bytes 32..47 split off where an access begins or ends; no type measured for them"}]}
   sources:
   - {"for": ["structure"], "kind": "model-reading", "image": "libScePad.sprx", "at": "0x43d5", "insn": "mov [rbx+0x1c], cx", "model": "claude-opus-5-6"}
+
+constants:
+- set: "ScePadButtons"
+  kind: "flags"
+  values:
+  - {"value": 2, "name": "SCE_PAD_BUTTON_L3", "sources": [{"for": ["value"], "kind": "model-reading", "image": "libScePsm.sprx", "at": "0x2a1f3", "insn": "test cl, 2", "model": "claude-opus-5-6"}]}
+  - {"value": 4, "name": "SCE_PAD_BUTTON_R3", "sources": [{"for": ["value"], "kind": "model-reading", "image": "libScePsm.sprx", "at": "0x2a2e0", "insn": "test cl, 4", "model": "claude-opus-5-6"}]}
+  - {"value": 8, "name": "SCE_PAD_BUTTON_OPTIONS", "sources": [{"for": ["value"], "kind": "model-reading", "image": "libScePsm.sprx", "at": "0x29f19", "insn": "test cl, 8", "model": "claude-opus-5-6"}]}
+  - {"value": 16, "name": "SCE_PAD_BUTTON_UP", "sources": [{"for": ["value"], "kind": "model-reading", "image": "libScePsm.sprx", "at": "0x29f66", "insn": "test cl, 0x10", "model": "claude-opus-5-6"}]}
+  - {"value": 32, "name": "SCE_PAD_BUTTON_RIGHT", "sources": [{"for": ["value"], "kind": "model-reading", "image": "libScePsm.sprx", "at": "0x2a110", "insn": "test cl, 0x20", "model": "claude-opus-5-6"}]}
+  - {"value": 64, "name": "SCE_PAD_BUTTON_DOWN", "sources": [{"for": ["value"], "kind": "model-reading", "image": "libScePsm.sprx", "at": "0x29fa6", "insn": "test cl, 0x40", "model": "claude-opus-5-6"}]}
+  - {"value": 128, "name": "SCE_PAD_BUTTON_LEFT", "sources": [{"for": ["value"], "kind": "model-reading", "image": "libScePsm.sprx", "at": "0x29fe9", "insn": "test cl, cl", "model": "claude-opus-5-6"}]}
+  - {"value": 256, "name": "SCE_PAD_BUTTON_L2", "sources": [{"for": ["value"], "kind": "model-reading", "image": "libScePsm.sprx", "at": "0x2a1a3", "insn": "test ecx, 0x100", "model": "claude-opus-5-6"}]}
+  - {"value": 512, "name": "SCE_PAD_BUTTON_R2", "sources": [{"for": ["value"], "kind": "model-reading", "image": "libScePsm.sprx", "at": "0x2a290", "insn": "test ecx, 0x200", "model": "claude-opus-5-6"}]}
+  - {"value": 1024, "name": "SCE_PAD_BUTTON_L1", "sources": [{"for": ["value"], "kind": "model-reading", "image": "libScePsm.sprx", "at": "0x2a153", "insn": "test ecx, 0x400", "model": "claude-opus-5-6"}]}
+  - {"value": 2048, "name": "SCE_PAD_BUTTON_R1", "sources": [{"for": ["value"], "kind": "model-reading", "image": "libScePsm.sprx", "at": "0x2a240", "insn": "test ecx, 0x800", "model": "claude-opus-5-6"}]}
+  - {"value": 4096, "name": "SCE_PAD_BUTTON_TRIANGLE", "sources": [{"for": ["value"], "kind": "model-reading", "image": "libScePsm.sprx", "at": "0x2a3f8", "insn": "test ecx, 0x1000", "model": "claude-opus-5-6"}]}
+  - {"value": 8192, "name": "SCE_PAD_BUTTON_CIRCLE", "sources": [{"for": ["value"], "kind": "model-reading", "image": "libScePsm.sprx", "at": "0x2a36f", "insn": "test ecx, 0x2000", "model": "claude-opus-5-6"}]}
+  - {"value": 16384, "name": "SCE_PAD_BUTTON_CROSS", "sources": [{"for": ["value"], "kind": "model-reading", "image": "libScePsm.sprx", "at": "0x2a329", "insn": "test ecx, 0x4000", "model": "claude-opus-5-6"}]}
+  - {"value": 32768, "name": "SCE_PAD_BUTTON_SQUARE", "sources": [{"for": ["value"], "kind": "model-reading", "image": "libScePsm.sprx", "at": "0x2a3b5", "insn": "test cx, cx", "model": "claude-opus-5-6"}]}
+  - {"value": 1048576, "name": "SCE_PAD_BUTTON_TOUCH_PAD", "sources": [{"for": ["value"], "kind": "model-reading", "image": "libScePsm.sprx", "at": "0x2a442", "insn": "test ecx, 0x100000", "model": "claude-opus-5-6"}]}
+  base: "uint32_t"
