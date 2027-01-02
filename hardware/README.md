@@ -14,6 +14,10 @@ Each run is two files:
   logged elsewhere. It holds no number the ingest reads; every checkable claim in it is checked
   against the klog.
 
+A run on a PS4 lies here, and a run on a PS5 in `ps5/`; its record says `"platform": "ps5"`, and it
+backs nothing of a PS4's. Its klog has no `<118>` and no time, because a PS5's log puts no tag before a
+program's line.
+
 Since ABI-83 a run recorded by `ps4-abi record` (or `ps4-abi run`, ABI-56) is a directory,
 `hardware/<run>/`, holding `run.klog`, a generated `run.json` (`orbatlas-hw-run-dir/1`) and the experiment's
 source; `docs/hardware-schema.md`, "Recording a run". The experiments themselves are in
@@ -30,6 +34,7 @@ source; `docs/hardware-schema.md`, "Recording a run". The experiments themselves
 | `2026-09-24-orb93b` | ORB-93 @ `17d3958` (**stamped**) | stem `g1smoke-ORBS00007-orb93` | the same build relaunched at 18:11; one stamp for both runs, told apart by line range and appId |
 | `2026-12-29-orb79-kernel` | orbsdk `ps4-kernel-structs` @ `55a8dfd` (**stamped**) | `kernel-structs-ORBS00040-2051-20261229.pkg` | what the kernel writes for `sceKernelVirtualQuery` (72 bytes, over ten kinds of address), `sceKernelGetAppInfo` (72) and `sceKernelGetModuleInfo` ([8, 352), only with the size 0x160). `vqdirgpu` is void: a letter of its name is the second fill. No pooled mapping was made. The calls that are wrong on purpose (a process or module that does not exist, an unmapped address, other sizes) are in the klog as context, not as targets |
 | `2027-01-01-ime-constants` | orbsdk `ime-constants` @ `fcdf452` (**stamped**) | stem `ime-constants` | the numbers of the keyboard's modifiers and lights and of the IME dialog's settings, each beside the key that a person held or what they answered that they saw; the program's own lines without the clock. The keyboard has no right GUI key and right Ctrl was pressed in its place, so that answer is left out |
+| `ps5/2027-01-01-kernel-structs-ps5` | orbsdk `ps4-kernel-structs` @ `8b844b4` (**stamped**) | stem `kernel-structs-ORBS00040` | the same program on a **PS5** at 13.60: `sceKernelVirtualQuery` (72 bytes, over twelve kinds of address, pooled memory among them), `sceKernelGetAppInfo` (88) and `sceKernelGetModuleInfo` ([8, 352), only with the size 0x160). Nothing is void. For committed pooled memory (`vqpool`) the memory type at +0x1c is 0x0f where type 0 was asked for; for the two direct mappings (`vqdir`, `vqdirgpu`) it is the type asked for. It backs PS5's entries alone |
 
 | run (directory) | harness (ps4-abi) | what it gives |
 |---|---|---|
