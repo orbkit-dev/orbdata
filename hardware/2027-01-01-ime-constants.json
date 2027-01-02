@@ -1,0 +1,315 @@
+{
+  "schema": "orbatlas-hw-run/1",
+  "run": "2027-01-01-ime-constants",
+  "log": "2027-01-01-ime-constants.klog",
+  "firmware": "11.00",
+  "title": "ORBS00052",
+  "package": "ime-constants",
+  "harness": {
+    "repository": "orbsdk",
+    "branch": "ime-constants, not merged yet",
+    "commit": "fcdf452",
+    "source": "tests/ime-constants/main.cpp"
+  },
+  "custody": "The program's own lines of the console's klog, as orbsdk keeps them in abi/measure/ime-constants-2027-01-01.klog, byte for byte: 57 lines. The program prints its own stamp. They are cut from the raw capture that raw_capture names, without the time and the klog's tag in front of each line. The package is known by the stem of its name alone. The run ended with \"ime.note      done\". A person at the console held the keys that the program asked for and answered its questions with the controller. Seen once only: both answers about the Caps Lock light, the left edge and the middle of horizontal, all of vertical and enter, the keyboard of digits only, and both ends of the dialog.",
+  "raw_capture": {
+    "file": "ps4-klog-20270101-ime-constants.log",
+    "sha256": "0563c598df888bf1624b3057381c018be7c137440e60fab162d5871f35725268",
+    "lines": [
+      35785,
+      37056
+    ]
+  },
+  "mark": "ime.",
+  "control": {
+    "repeats": [
+      "left-ctrl",
+      "left-shift",
+      "left-alt",
+      "left-gui",
+      "right-ctrl",
+      "right-shift",
+      "right-alt",
+      "h-right"
+    ],
+    "why": "the program asked for each key in two rounds, the second in the opposite order, and showed one setting of the dialog again at the end"
+  },
+  "targets": {},
+  "void": {},
+  "context": [
+    "note",
+    "users"
+  ],
+  "corroboration": [],
+  "values": {
+    "modifiers": {
+      "function": "sceKeyboardReadState",
+      "library": "libSceKeyboard",
+      "module": "/system/common/lib/libSceKeyboard.sprx",
+      "arg": 1,
+      "task": "orb-measure.2",
+      "offset": 28,
+      "bytes": 4,
+      "way": "returned",
+      "word": "modifiers",
+      "lines": {
+        "tag": "keyboard",
+        "begin": [
+          "round 1, ",
+          "round 2, "
+        ]
+      },
+      "person": {
+        "after": "expected",
+        "until": ": modifiers"
+      },
+      "seen": {
+        "LEFT CTRL": {
+          "tag": "left-ctrl",
+          "did": "held left Ctrl when the program asked for it"
+        },
+        "LEFT SHIFT": {
+          "tag": "left-shift",
+          "did": "held left Shift when the program asked for it"
+        },
+        "LEFT ALT": {
+          "tag": "left-alt",
+          "did": "held left Alt when the program asked for it"
+        },
+        "LEFT GUI (Windows, Command)": {
+          "tag": "left-gui",
+          "did": "held the left Windows or Command key when the program asked for it"
+        },
+        "RIGHT CTRL": {
+          "tag": "right-ctrl",
+          "did": "held right Ctrl when the program asked for it"
+        },
+        "RIGHT SHIFT": {
+          "tag": "right-shift",
+          "did": "held right Shift when the program asked for it"
+        },
+        "RIGHT ALT (AltGr)": {
+          "tag": "right-alt",
+          "did": "held right Alt when the program asked for it"
+        },
+        "RIGHT GUI (Windows, Command)": {
+          "tag": "right-gui",
+          "did": "pressed right Ctrl when the program asked for the right Windows or Command key"
+        }
+      },
+      "left_out": {
+        "RIGHT GUI (Windows, Command)": "the keyboard has no right GUI key, and the person pressed right Ctrl in its place, as they said on 2027-01-01"
+      }
+    },
+    "lights": {
+      "function": "sceKeyboardReadState",
+      "library": "libSceKeyboard",
+      "module": "/system/common/lib/libSceKeyboard.sprx",
+      "arg": 1,
+      "task": "orb-measure.2",
+      "offset": 24,
+      "bytes": 4,
+      "way": "returned",
+      "word": "lights",
+      "lines": {
+        "tag": "keyboard",
+        "begin": [
+          "CAPS LOCK, press 1, after, ",
+          "CAPS LOCK, press 2, after, "
+        ]
+      },
+      "person": {
+        "after": "the person says:",
+        "until": ": modifiers"
+      },
+      "seen": {
+        "it is lit": {
+          "tag": "caps-lit",
+          "saw": "the Caps Lock light was on after the key was pressed"
+        },
+        "it is dark": {
+          "tag": "caps-dark",
+          "saw": "the Caps Lock light was off after the key was pressed again"
+        }
+      }
+    },
+    "horizontal": {
+      "function": "sceImeDialogInit",
+      "library": "libSceImeDialog",
+      "module": "/system/common/lib/libSceImeDialog.sprx",
+      "arg": 0,
+      "task": "orb-measure.2",
+      "offset": 56,
+      "bytes": 4,
+      "way": "given",
+      "word": "horizontal",
+      "lines": {
+        "tag": "dialog",
+        "begin": [
+          "horizontal: ",
+          "control, horizontal again: "
+        ]
+      },
+      "person": {
+        "after": "the person says:"
+      },
+      "seen": {
+        "to the RIGHT of the red line": {
+          "tag": "h-left",
+          "saw": "the dialog lay to the right of its position, so the position is its left edge"
+        },
+        "ACROSS the red line, in its middle": {
+          "tag": "h-center",
+          "saw": "the position was in the middle of the dialog"
+        },
+        "to the LEFT of the red line": {
+          "tag": "h-right",
+          "saw": "the dialog lay to the left of its position, so the position is its right edge"
+        }
+      }
+    },
+    "vertical": {
+      "function": "sceImeDialogInit",
+      "library": "libSceImeDialog",
+      "module": "/system/common/lib/libSceImeDialog.sprx",
+      "arg": 0,
+      "task": "orb-measure.2",
+      "offset": 60,
+      "bytes": 4,
+      "way": "given",
+      "word": "vertical",
+      "lines": {
+        "tag": "dialog",
+        "begin": [
+          "vertical: "
+        ]
+      },
+      "person": {
+        "after": "the person says:"
+      },
+      "seen": {
+        "BELOW the yellow line": {
+          "tag": "v-top",
+          "saw": "the dialog lay below its position, so the position is its top edge"
+        },
+        "ACROSS the yellow line, in its middle": {
+          "tag": "v-center",
+          "saw": "the position was in the middle of the dialog"
+        },
+        "ABOVE the yellow line": {
+          "tag": "v-bottom",
+          "saw": "the dialog lay above its position, so the position is its bottom edge"
+        }
+      }
+    },
+    "enter": {
+      "function": "sceImeDialogInit",
+      "library": "libSceImeDialog",
+      "module": "/system/common/lib/libSceImeDialog.sprx",
+      "arg": 0,
+      "task": "orb-measure.2",
+      "offset": 16,
+      "bytes": 4,
+      "way": "given",
+      "word": "enter",
+      "lines": {
+        "tag": "dialog",
+        "begin": [
+          "enter: "
+        ]
+      },
+      "person": {
+        "after": "the person says:"
+      },
+      "seen": {
+        "Done, or OK, or Enter": {
+          "tag": "enter-default",
+          "saw": "the enter key read Done, OK or Enter"
+        },
+        "Send": {
+          "tag": "enter-send",
+          "saw": "the enter key read Send"
+        },
+        "Search": {
+          "tag": "enter-search",
+          "saw": "the enter key read Search"
+        },
+        "Go": {
+          "tag": "enter-go",
+          "saw": "the enter key read Go"
+        }
+      }
+    },
+    "type": {
+      "function": "sceImeDialogInit",
+      "library": "libSceImeDialog",
+      "module": "/system/common/lib/libSceImeDialog.sprx",
+      "arg": 0,
+      "task": "orb-measure.2",
+      "offset": 4,
+      "bytes": 4,
+      "way": "given",
+      "word": "type",
+      "lines": {
+        "tag": "dialog",
+        "begin": [
+          "type: "
+        ]
+      },
+      "person": {
+        "after": "the person says:"
+      },
+      "seen": {
+        "letters, but no accents and no other language": {
+          "tag": "type-letters",
+          "saw": "a keyboard of letters without accents or another language"
+        },
+        "digits only": {
+          "tag": "type-digits",
+          "saw": "a keyboard of digits only"
+        }
+      }
+    },
+    "end": {
+      "function": "sceImeDialogGetResult",
+      "library": "libSceImeDialog",
+      "module": "/system/common/lib/libSceImeDialog.sprx",
+      "arg": 0,
+      "task": "orb-measure.2",
+      "offset": 0,
+      "bytes": 4,
+      "way": "returned",
+      "word": "endstatus",
+      "lines": {
+        "tag": "dialog",
+        "begin": [
+          "end, asked to "
+        ]
+      },
+      "person": {
+        "after": "the person says:"
+      },
+      "seen": {
+        "I confirmed with R2": {
+          "tag": "confirmed",
+          "did": "confirmed the dialog with R2"
+        },
+        "I cancelled with CIRCLE": {
+          "tag": "cancelled",
+          "did": "cancelled the dialog with the circle button"
+        }
+      }
+    }
+  },
+  "unread": {
+    "keyboard": {
+      "no key pressed: ": "the program read this while no key was held, so no key goes with it",
+      "SCROLL LOCK, press ": "the keyboard has no Scroll Lock key, so no answer goes with these",
+      "CAPS LOCK, press 1, before: ": "read before the key was pressed: the person was not asked about the light",
+      "CAPS LOCK, press 2, before: ": "read before the key was pressed: the person was not asked about the light"
+    },
+    "dialog": {
+      "method: ": "the setting that was tried here is the method, which is none of the fields read above: the person saw no difference, and the call refused the second"
+    }
+  }
+}
