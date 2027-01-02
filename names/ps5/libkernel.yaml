@@ -127,8 +127,8 @@ functions:
   returns: "int32_t"
   doc: "Writes the application information of the process pid to the buffer info. The buffer must hold 0x58 bytes. The function reads the system control value 1.14.35.pid, which is below the process values of the kernel."
   params:
-  - {"name": "pid", "type": "int32_t", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x21e3a", "insn": "mov [rbp-0x24], edi", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x21e3a", "insn": "mov [rbp-0x24], edi", "model": "claude-opus-5-5"}]}
-  - {"name": "info", "type": "void *", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x21e02", "insn": "mov rdx, rsi", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x21e02", "insn": "mov rdx, rsi", "model": "claude-opus-5-5"}]}
+  - {"name": "pid", "type": "int32_t", "doc": "Process id. In the run, -1 gave 0x80020003.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x21e3a", "insn": "mov [rbp-0x24], edi", "model": "claude-opus-5-5"}, {"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x21e3a", "insn": "mov [rbp-0x24], edi", "model": "claude-opus-5-5"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x21e02", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "info", "type": "SceKernelAppInfo *", "doc": "Receives the information, 88 bytes. In a console run, the title id of the program was at +0x10 as a text that ends with a zero. The run does not explain the other bytes.", "sources": [{"for": ["name"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x21e02", "insn": "mov rdx, rsi", "model": "claude-opus-5-5"}, {"for": ["type"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x21e02", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x21e02", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative SCE error code on failure."
   sources:
   - {"for": ["returns"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x21e61", "insn": "mov eax, ebx", "model": "claude-opus-5-5"}
@@ -5669,6 +5669,13 @@ structures:
   - {"offset": 65, "name": "unmeasured65", "type": "uint8_t[7]", "sources": [{"for": ["name", "type"], "kind": "measurement", "fact": "bytes 65..71 split off where a field at a known value begins or ends; no type measured for them"}]}
   sources:
   - {"for": ["structure"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x18dd4", "insn": "call virtual_query_syscall", "model": "claude-opus-5-6"}
+- structure: "SceKernelAppInfo"
+  id: "str_9fd8210963913c049ac1d2417343aaca988db1459cdec3d9db46722db0a67232"
+  measured: "libkernel:G-MYv5erXaU:arg1"
+  fields:
+  - {"offset": 0, "name": "unmeasured0", "type": "uint8_t[88]", "sources": [{"for": ["name", "type"], "kind": "measurement", "fact": "the measured extent, 88 bytes"}]}
+  sources:
+  - {"for": ["structure"], "kind": "model-reading", "image": "libkernel.sprx", "at": "0x21e02", "insn": "mov rdx, rsi", "model": "claude-opus-5-6"}
 
 constants:
 - set: "SceKernelMsyncFlags"
