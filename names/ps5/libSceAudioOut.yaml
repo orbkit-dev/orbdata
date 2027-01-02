@@ -126,7 +126,7 @@ functions:
   doc: "Gets the state of a sound port. The value at +4 is 0xffff unless the type of the port is 4. In a PS4 program, the function changes the bits at +0: the bit 1 also sets the bit 2, and for a port of type 2, the bit 4 changes the low three bits to 3."
   params:
   - {"name": "handle", "type": "int32_t", "doc": "Handle from sceAudioOutOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2937", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2937", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x2937", "insn": "mov r14d, edi", "model": "claude-opus-5-6"}]}
-  - {"name": "state", "type": "void *", "doc": "Receives 0x10 bytes: a 16-bit value at +0, a byte at +2, 16-bit values at +4 and +6, and a 64-bit value at +8. The value at +8 is 0 when a byte of the audio out2 state is 0.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x292d", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x292d", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x292d", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  - {"name": "state", "type": "SceAudioOutPortState *", "doc": "Receives 0x10 bytes: a 16-bit value at +0, the number of channels at +2, 16-bit values at +4 and +6, and a 64-bit value at +8. The byte at +3 does not change. In a console run, +2 was 1 for a port with one channel and 2 for a port with two channels, but also 2 for a port with eight channels. The value at +4 was 0xffff for a main port; it is not the volume that sceAudioOutSetVolume sets. The value at +8 is 0 when a byte of the audio out2 state is 0.", "sources": [{"for": ["name"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x292d", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["type"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x292d", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x292d", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
   arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x292d", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative SCE error code on failure. The library changes errors of the audio out2 part with a table, which can also give other codes of the library."
   errors:
@@ -242,6 +242,17 @@ functions:
   - {"for": ["returns"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x32f0", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x32f0", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
   - {"for": ["returns_doc"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x32f0", "insn": "xor eax, eax", "model": "claude-opus-5-6"}
+
+structures:
+- structure: "SceAudioOutPortState"
+  id: "str_1238d919b764c720aaa1a2b4a933b731253b07dcb13d6a03243ea36aadcd7e27"
+  measured: "libSceAudioOut:GrQ9s4IrNaQ:arg1"
+  fields:
+  - {"offset": 0, "name": "unmeasured0", "type": "uint8_t[2]", "sources": [{"for": ["name", "type"], "kind": "measurement", "fact": "the measured extent, 16 bytes"}]}
+  - {"offset": 2, "name": "channel_count", "type": "uint8_t", "sources": [{"for": ["type"], "kind": "model-run", "run": "2027-01-02-orb-measure3-ps5-a3", "model": "claude-opus-5-6", "tag": "main2a"}, {"for": ["name"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x292d", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}]}
+  - {"offset": 3, "name": "unmeasured3", "type": "uint8_t[13]", "sources": [{"for": ["name", "type"], "kind": "measurement", "fact": "bytes 3..15 split off where an access begins or ends; no type measured for them"}]}
+  sources:
+  - {"for": ["structure"], "kind": "model-reading", "image": "libSceAudioOut.sprx", "at": "0x292d", "insn": "mov rbx, rsi", "model": "claude-opus-5-6"}
 
 constants:
 - set: "SceAudioOutPortType"
