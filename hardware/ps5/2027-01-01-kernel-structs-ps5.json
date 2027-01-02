@@ -1,0 +1,562 @@
+{
+  "schema": "orbatlas-hw-run/1",
+  "run": "2027-01-01-kernel-structs-ps5",
+  "log": "2027-01-01-kernel-structs-ps5.klog",
+  "platform": "ps5",
+  "firmware": "13.60",
+  "title": "ORBS00040",
+  "package": "kernel-structs-ORBS00040",
+  "harness": {
+    "repository": "orbsdk",
+    "branch": "ps4-kernel-structs, not merged yet",
+    "commit": "8b844b4",
+    "source": "tests/kernel-structs/main.cpp"
+  },
+  "custody": "The console's log, saved over the network by a recorder that writes each line as text with the host's time. A PS5's log puts no tag before a program's line. The program prints its own stamp. This file is the capture's lines in the stated range that begin with \"sce.\" or \"stamp \" after that time, without the time and otherwise byte for byte. The package's name is the one that the stamp prints. The run ended with \"sce.step      done\". The program is the one of the run 2026-12-29-orb79-kernel on a PS4, at a later commit, with two calls more over pooled memory. Twelve tags stand under context and are no targets, because the program made those calls wrong on purpose, to see what the kernel refuses: a process or module that does not exist, an address with no mapping, and sizes below 0x48 or other than 0x160. The size of the program's fourth segment (+0x140 of mod0) is not among the corroborated values, because the mapping of its address is shorter than the segment.",
+  "raw_capture": {
+    "file": "ps5-klog-20270101-kernel-structs.log",
+    "sha256": "1f25ec3656b11ad09d70cd8bf9221a7b39164990204df46afe58e5447beca7a5",
+    "lines": [
+      57188,
+      57405
+    ]
+  },
+  "control": {
+    "tag": "sigempty",
+    "bytes": 16,
+    "why": "sigset_t is four 32-bit words in FreeBSD sys/_sigset.h"
+  },
+  "targets": {
+    "sigempty": {
+      "function": "sigemptyset",
+      "library": "libkernel",
+      "module": "/system/common/lib/libkernel.sprx",
+      "arg": 0,
+      "method": "two-fills",
+      "call": "sigemptyset(buf)",
+      "task": "atl-107.120"
+    },
+    "appinfo": {
+      "function": "sceKernelGetAppInfo",
+      "library": "libkernel",
+      "module": "/system/common/lib/libkernel.sprx",
+      "arg": 1,
+      "method": "two-fills",
+      "call": "sceKernelGetAppInfo(getpid(), buf)",
+      "task": "atl-107.120"
+    },
+    "vqdir": {
+      "function": "sceKernelVirtualQuery",
+      "library": "libkernel",
+      "module": "/system/common/lib/libkernel.sprx",
+      "arg": 2,
+      "method": "two-fills",
+      "call": "sceKernelVirtualQuery(addr, 0, buf, 1024), over the first direct mapping",
+      "task": "atl-107.120"
+    },
+    "vqdirmid": {
+      "function": "sceKernelVirtualQuery",
+      "library": "libkernel",
+      "module": "/system/common/lib/libkernel.sprx",
+      "arg": 2,
+      "method": "two-fills",
+      "call": "sceKernelVirtualQuery(addr, 0, buf, 1024), over the first direct mapping, at start + 0x4123",
+      "task": "atl-107.120"
+    },
+    "vqdirgpu": {
+      "function": "sceKernelVirtualQuery",
+      "library": "libkernel",
+      "module": "/system/common/lib/libkernel.sprx",
+      "arg": 2,
+      "method": "two-fills",
+      "call": "sceKernelVirtualQuery(addr, 0, buf, 1024), over the second direct mapping",
+      "task": "atl-107.120"
+    },
+    "vqflex": {
+      "function": "sceKernelVirtualQuery",
+      "library": "libkernel",
+      "module": "/system/common/lib/libkernel.sprx",
+      "arg": 2,
+      "method": "two-fills",
+      "call": "sceKernelVirtualQuery(addr, 0, buf, 1024), over a flexible mapping",
+      "task": "atl-107.120"
+    },
+    "vqflexro": {
+      "function": "sceKernelVirtualQuery",
+      "library": "libkernel",
+      "module": "/system/common/lib/libkernel.sprx",
+      "arg": 2,
+      "method": "two-fills",
+      "call": "sceKernelVirtualQuery(addr, 0, buf, 1024), over a read-only flexible mapping",
+      "task": "atl-107.120"
+    },
+    "vqstack": {
+      "function": "sceKernelVirtualQuery",
+      "library": "libkernel",
+      "module": "/system/common/lib/libkernel.sprx",
+      "arg": 2,
+      "method": "two-fills",
+      "call": "sceKernelVirtualQuery(addr, 0, buf, 1024), over an address on the main thread's stack",
+      "task": "atl-107.120"
+    },
+    "vqtext": {
+      "function": "sceKernelVirtualQuery",
+      "library": "libkernel",
+      "module": "/system/common/lib/libkernel.sprx",
+      "arg": 2,
+      "method": "two-fills",
+      "call": "sceKernelVirtualQuery(addr, 0, buf, 1024), over this program's code",
+      "task": "atl-107.120"
+    },
+    "vqdata": {
+      "function": "sceKernelVirtualQuery",
+      "library": "libkernel",
+      "module": "/system/common/lib/libkernel.sprx",
+      "arg": 2,
+      "method": "two-fills",
+      "call": "sceKernelVirtualQuery(addr, 0, buf, 1024), over this program's data",
+      "task": "atl-107.120"
+    },
+    "vqreserv": {
+      "function": "sceKernelVirtualQuery",
+      "library": "libkernel",
+      "module": "/system/common/lib/libkernel.sprx",
+      "arg": 2,
+      "method": "two-fills",
+      "call": "sceKernelVirtualQuery(addr, 0, buf, 1024), over a reserved range",
+      "task": "atl-107.120"
+    },
+    "vqmmap": {
+      "function": "sceKernelVirtualQuery",
+      "library": "libkernel",
+      "module": "/system/common/lib/libkernel.sprx",
+      "arg": 2,
+      "method": "two-fills",
+      "call": "sceKernelVirtualQuery(addr, 0, buf, 1024), over an mmap mapping",
+      "task": "atl-107.120"
+    },
+    "vqnext": {
+      "function": "sceKernelVirtualQuery",
+      "library": "libkernel",
+      "module": "/system/common/lib/libkernel.sprx",
+      "arg": 2,
+      "method": "two-fills",
+      "call": "sceKernelVirtualQuery(addr, 1, buf, 1024), over the mmap mapping after munmap",
+      "task": "atl-107.120"
+    },
+    "vqs48": {
+      "function": "sceKernelVirtualQuery",
+      "library": "libkernel",
+      "module": "/system/common/lib/libkernel.sprx",
+      "arg": 2,
+      "method": "two-fills",
+      "call": "sceKernelVirtualQuery(addr, 0, buf, 0x48), over the first direct mapping",
+      "task": "atl-107.120"
+    },
+    "vqs49": {
+      "function": "sceKernelVirtualQuery",
+      "library": "libkernel",
+      "module": "/system/common/lib/libkernel.sprx",
+      "arg": 2,
+      "method": "two-fills",
+      "call": "sceKernelVirtualQuery(addr, 0, buf, 0x49), over the first direct mapping",
+      "task": "atl-107.120"
+    },
+    "vqs60": {
+      "function": "sceKernelVirtualQuery",
+      "library": "libkernel",
+      "module": "/system/common/lib/libkernel.sprx",
+      "arg": 2,
+      "method": "two-fills",
+      "call": "sceKernelVirtualQuery(addr, 0, buf, 0x60), over the first direct mapping",
+      "task": "atl-107.120"
+    },
+    "mod0": {
+      "function": "sceKernelGetModuleInfo",
+      "library": "libkernel",
+      "module": "/system/common/lib/libkernel.sprx",
+      "arg": 1,
+      "method": "two-fills",
+      "call": "sceKernelGetModuleInfo(0, buf), with the size 0x160 at +0",
+      "task": "atl-107.120",
+      "input": {
+        "offset": 0,
+        "bytes": 8,
+        "why": "the size field, which the program sets before the call and leaves out of the fills",
+        "value": "60 01 00 00 00 00 00 00"
+      }
+    },
+    "mod1": {
+      "function": "sceKernelGetModuleInfo",
+      "library": "libkernel",
+      "module": "/system/common/lib/libkernel.sprx",
+      "arg": 1,
+      "method": "two-fills",
+      "call": "sceKernelGetModuleInfo(21, buf), with the size 0x160 at +0",
+      "task": "atl-107.120",
+      "input": {
+        "offset": 0,
+        "bytes": 8,
+        "why": "the size field, which the program sets before the call and leaves out of the fills",
+        "value": "60 01 00 00 00 00 00 00"
+      }
+    },
+    "vqpoolrs": {
+      "function": "sceKernelVirtualQuery",
+      "library": "libkernel",
+      "module": "/system/common/lib/libkernel.sprx",
+      "arg": 2,
+      "method": "two-fills",
+      "call": "sceKernelVirtualQuery(addr, 0, buf, 1024), over a range reserved for pooled memory",
+      "task": "atl-107.120"
+    },
+    "vqpool": {
+      "function": "sceKernelVirtualQuery",
+      "library": "libkernel",
+      "module": "/system/common/lib/libkernel.sprx",
+      "arg": 2,
+      "method": "two-fills",
+      "call": "sceKernelVirtualQuery(addr, 0, buf, 1024), over pooled memory, committed in that range",
+      "task": "atl-107.120"
+    }
+  },
+  "void": {},
+  "context": [
+    "appbad",
+    "modbad",
+    "modlist",
+    "mods000",
+    "mods158",
+    "mods15f",
+    "mods161",
+    "mods168",
+    "mods1a8",
+    "note",
+    "step",
+    "vqgone",
+    "vqs00",
+    "vqs20",
+    "vqs47"
+  ],
+  "corroboration": [
+    {
+      "tag": "mod0",
+      "offset": 264,
+      "bytes": "00 00 40 00 00 00 00 00",
+      "reads_as": "0x400000",
+      "matches": "where sceKernelVirtualQuery says the mapping of the program's own code begins",
+      "source": {
+        "dump": "vqtext",
+        "offset": 0
+      }
+    },
+    {
+      "tag": "mod0",
+      "offset": 272,
+      "bytes": "00 c0 08 00",
+      "reads_as": "0x8c000",
+      "matches": "how long that mapping is",
+      "source": {
+        "dump": "vqtext",
+        "offset": 8,
+        "minus": 0,
+        "width": 8
+      }
+    },
+    {
+      "tag": "mod0",
+      "offset": 276,
+      "bytes": "04 00 00 00",
+      "reads_as": "0x4",
+      "matches": "the protection of that mapping",
+      "source": {
+        "dump": "vqtext",
+        "offset": 24
+      }
+    },
+    {
+      "tag": "mod0",
+      "offset": 280,
+      "bytes": "00 c0 48 00 00 00 00 00",
+      "reads_as": "0x48c000",
+      "matches": "where sceKernelVirtualQuery says the mapping of that address begins",
+      "source": {
+        "klog_line": 141,
+        "words": "its mapping is"
+      }
+    },
+    {
+      "tag": "mod0",
+      "offset": 288,
+      "bytes": "00 c0 02 00",
+      "reads_as": "0x2c000",
+      "matches": "how long that mapping is",
+      "source": {
+        "klog_line": 141,
+        "words": "to",
+        "minus": "its mapping is"
+      }
+    },
+    {
+      "tag": "mod0",
+      "offset": 292,
+      "bytes": "01 00 00 00",
+      "reads_as": "0x1",
+      "matches": "the protection of that mapping",
+      "source": {
+        "klog_line": 141,
+        "words": "of that answer is"
+      }
+    },
+    {
+      "tag": "mod0",
+      "offset": 296,
+      "bytes": "00 80 4b 00 00 00 00 00",
+      "reads_as": "0x4b8000",
+      "matches": "where sceKernelVirtualQuery says the mapping of that address begins",
+      "source": {
+        "klog_line": 142,
+        "words": "its mapping is"
+      }
+    },
+    {
+      "tag": "mod0",
+      "offset": 304,
+      "bytes": "00 80 00 00",
+      "reads_as": "0x8000",
+      "matches": "how long that mapping is",
+      "source": {
+        "klog_line": 142,
+        "words": "to",
+        "minus": "its mapping is"
+      }
+    },
+    {
+      "tag": "mod0",
+      "offset": 308,
+      "bytes": "01 00 00 00",
+      "reads_as": "0x1",
+      "matches": "the protection of that mapping",
+      "source": {
+        "klog_line": 142,
+        "words": "of that answer is"
+      }
+    },
+    {
+      "tag": "mod0",
+      "offset": 312,
+      "bytes": "00 00 4c 00 00 00 00 00",
+      "reads_as": "0x4c0000",
+      "matches": "where sceKernelVirtualQuery says the mapping of the program's own data begins",
+      "source": {
+        "dump": "vqdata",
+        "offset": 0
+      }
+    },
+    {
+      "tag": "mod0",
+      "offset": 324,
+      "bytes": "03 00 00 00",
+      "reads_as": "0x3",
+      "matches": "the protection of that mapping",
+      "source": {
+        "dump": "vqdata",
+        "offset": 24
+      }
+    },
+    {
+      "tag": "mod1",
+      "offset": 264,
+      "bytes": "00 00 00 80 00 00 00 00",
+      "reads_as": "0x80000000",
+      "matches": "where sceKernelVirtualQuery says the mapping of that address begins",
+      "source": {
+        "klog_line": 159,
+        "words": "its mapping is"
+      }
+    },
+    {
+      "tag": "mod1",
+      "offset": 272,
+      "bytes": "00 40 00 00",
+      "reads_as": "0x4000",
+      "matches": "how long that mapping is",
+      "source": {
+        "klog_line": 159,
+        "words": "to",
+        "minus": "its mapping is"
+      }
+    },
+    {
+      "tag": "mod1",
+      "offset": 276,
+      "bytes": "04 00 00 00",
+      "reads_as": "0x4",
+      "matches": "the protection of that mapping",
+      "source": {
+        "klog_line": 159,
+        "words": "of that answer is"
+      }
+    },
+    {
+      "tag": "mod1",
+      "offset": 280,
+      "bytes": "00 40 00 80 00 00 00 00",
+      "reads_as": "0x80004000",
+      "matches": "where sceKernelVirtualQuery says the mapping of that address begins",
+      "source": {
+        "klog_line": 160,
+        "words": "its mapping is"
+      }
+    },
+    {
+      "tag": "mod1",
+      "offset": 288,
+      "bytes": "00 40 00 00",
+      "reads_as": "0x4000",
+      "matches": "how long that mapping is",
+      "source": {
+        "klog_line": 160,
+        "words": "to",
+        "minus": "its mapping is"
+      }
+    },
+    {
+      "tag": "mod1",
+      "offset": 292,
+      "bytes": "01 00 00 00",
+      "reads_as": "0x1",
+      "matches": "the protection of that mapping",
+      "source": {
+        "klog_line": 160,
+        "words": "of that answer is"
+      }
+    },
+    {
+      "tag": "mod1",
+      "offset": 296,
+      "bytes": "00 80 00 80 00 00 00 00",
+      "reads_as": "0x80008000",
+      "matches": "where sceKernelVirtualQuery says the mapping of that address begins",
+      "source": {
+        "klog_line": 161,
+        "words": "its mapping is"
+      }
+    },
+    {
+      "tag": "mod1",
+      "offset": 304,
+      "bytes": "00 40 00 00",
+      "reads_as": "0x4000",
+      "matches": "how long that mapping is",
+      "source": {
+        "klog_line": 161,
+        "words": "to",
+        "minus": "its mapping is"
+      }
+    },
+    {
+      "tag": "mod1",
+      "offset": 308,
+      "bytes": "01 00 00 00",
+      "reads_as": "0x1",
+      "matches": "the protection of that mapping",
+      "source": {
+        "klog_line": 161,
+        "words": "of that answer is"
+      }
+    },
+    {
+      "tag": "mod1",
+      "offset": 312,
+      "bytes": "00 c0 00 80 00 00 00 00",
+      "reads_as": "0x8000c000",
+      "matches": "where sceKernelVirtualQuery says the mapping of that address begins",
+      "source": {
+        "klog_line": 162,
+        "words": "its mapping is"
+      }
+    },
+    {
+      "tag": "mod1",
+      "offset": 320,
+      "bytes": "00 40 00 00",
+      "reads_as": "0x4000",
+      "matches": "how long that mapping is",
+      "source": {
+        "klog_line": 162,
+        "words": "to",
+        "minus": "its mapping is"
+      }
+    },
+    {
+      "tag": "mod1",
+      "offset": 324,
+      "bytes": "03 00 00 00",
+      "reads_as": "0x3",
+      "matches": "the protection of that mapping",
+      "source": {
+        "klog_line": 162,
+        "words": "of that answer is"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "function": "sceKernelVirtualQuery",
+      "arg": 2,
+      "word": "start",
+      "offset": 0,
+      "bytes": 8
+    },
+    {
+      "function": "sceKernelVirtualQuery",
+      "arg": 2,
+      "word": "start",
+      "plus": "length",
+      "offset": 8,
+      "bytes": 8
+    },
+    {
+      "function": "sceKernelVirtualQuery",
+      "arg": 2,
+      "word": "offset",
+      "offset": 16,
+      "bytes": 8
+    },
+    {
+      "function": "sceKernelVirtualQuery",
+      "arg": 2,
+      "word": "protection",
+      "offset": 24,
+      "bytes": 4
+    },
+    {
+      "function": "sceKernelVirtualQuery",
+      "arg": 2,
+      "word": "memory type",
+      "offset": 28,
+      "bytes": 4,
+      "except": {
+        "vqpool": "the line says the type that the program asked for when it committed the pooled memory, and the call gave 0xf"
+      }
+    },
+    {
+      "function": "sceKernelVirtualQuery",
+      "arg": 2,
+      "word": "name",
+      "offset": 33,
+      "text": true,
+      "except": {
+        "vqflexro": "the line says how long the name is, \"of 31 letters\", and not the name"
+      }
+    },
+    {
+      "function": "sceKernelGetAppInfo",
+      "arg": 1,
+      "word": "the title id",
+      "offset": 16,
+      "text": true
+    }
+  ]
+}
