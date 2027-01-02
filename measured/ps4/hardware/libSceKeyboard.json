@@ -184,6 +184,56 @@
         "title": "ORBS00007"
       },
       "title": "ORBS00007"
+    },
+    "2027-01-01-ime-constants": {
+      "control": {
+        "observed": "left-ctrl: 2 line(s), 0x1; left-shift: 2 line(s), 0x2; left-alt: 2 line(s), 0x4; left-gui: 2 line(s), 0x8; right-ctrl: 2 line(s), 0x10; right-shift: 2 line(s), 0x20; right-alt: 2 line(s), 0x40; h-right: 2 line(s), 0x2",
+        "passed": true,
+        "repeats": [
+          "left-ctrl",
+          "left-shift",
+          "left-alt",
+          "left-gui",
+          "right-ctrl",
+          "right-shift",
+          "right-alt",
+          "h-right"
+        ],
+        "why": "the program asked for each key in two rounds, the second in the opposite order, and showed one setting of the dialog again at the end"
+      },
+      "custody": "The program's own lines of the console's klog, as orbsdk keeps them in abi/measure/ime-constants-2027-01-01.klog, byte for byte: 57 lines. The program prints its own stamp. They are cut from the raw capture that raw_capture names, without the time and the klog's tag in front of each line. The package is known by the stem of its name alone. The run ended with \"ime.note      done\". A person at the console held the keys that the program asked for and answered its questions with the controller. Seen once only: both answers about the Caps Lock light, the left edge and the middle of horizontal, all of vertical and enter, the keyboard of digits only, and both ends of the dialog.",
+      "firmware": "11.00",
+      "harness": {
+        "branch": "ime-constants, not merged yet",
+        "commit": "fcdf452",
+        "repository": "orbsdk",
+        "source": "tests/ime-constants/main.cpp"
+      },
+      "log": "hardware/2027-01-01-ime-constants.klog",
+      "log_sha256": "8cb82c82ecedd1fa8ab5cb2c2b77fdf0eaa9f78330cde5a9012900501d526965",
+      "package": "ime-constants",
+      "raw_capture": {
+        "file": "ps4-klog-20270101-ime-constants.log",
+        "lines": [35785, 37056],
+        "sha256": "0563c598df888bf1624b3057381c018be7c137440e60fab162d5871f35725268"
+      },
+      "record": "hardware/2027-01-01-ime-constants.json",
+      "reference_firmware": "11.00",
+      "stamp": {
+        "commit": "fcdf452",
+        "firmware": "11.008.001",
+        "package": "ime-constants",
+        "rc": "0x00000000",
+        "read_as": {
+          "firmware": "bytes [8, 0x24) read as a NUL-terminated string",
+          "is": "a reading, not a measurement: the offsets are the harness's declaration of the structure, which no run has measured. A directory run's record copies firmware from here",
+          "sw_version": "bytes [0x24, 0x28) read as a little-endian u32",
+          "task": "ABI-90"
+        },
+        "sw_version": "0x11008001",
+        "title": "ORBS00052"
+      },
+      "title": "ORBS00052"
     }
   },
   "schema": "orbatlas-hw/1",
@@ -322,6 +372,246 @@
       },
       "written": [
         [0, 96]
+      ]
+    }
+  },
+  "values": {
+    "libSceKeyboard:6HpE68bzX6M:arg1": {
+      "assumes": "the number is the program's: read from what the call wrote, or set before the call, as its author says. What the number means is the person's: that they did what was asked, or saw what they answered",
+      "from": {
+        "arg": 1,
+        "exported": "1.05-9.00",
+        "function": "sceKeyboardReadState",
+        "function_nid": "6HpE68bzX6M"
+      },
+      "method": "console, a person's part: the program printed the number of one field beside what it asked the person at the console to do, or what the person answered that they saw. Every line the record's words choose is read, and the numbers are compared over every group and run of the field. unread is the lines with the field's word that none of them reads, and why",
+      "observations": [
+        {
+          "bytes": 4,
+          "group": "lights",
+          "heard": "it is dark",
+          "log_lines": [34],
+          "offset": 24,
+          "person": {
+            "saw": "the Caps Lock light was off after the key was pressed again"
+          },
+          "run": "2027-01-01-ime-constants",
+          "tag": "caps-dark",
+          "values": ["0x0"],
+          "way": "returned",
+          "word": "lights"
+        },
+        {
+          "bytes": 4,
+          "group": "lights",
+          "heard": "it is lit",
+          "log_lines": [32],
+          "offset": 24,
+          "person": {
+            "saw": "the Caps Lock light was on after the key was pressed"
+          },
+          "run": "2027-01-01-ime-constants",
+          "tag": "caps-lit",
+          "values": ["0x2"],
+          "way": "returned",
+          "word": "lights"
+        },
+        {
+          "bytes": 4,
+          "group": "modifiers",
+          "heard": "LEFT ALT",
+          "log_lines": [13, 24],
+          "offset": 28,
+          "person": {
+            "did": "held left Alt when the program asked for it"
+          },
+          "run": "2027-01-01-ime-constants",
+          "tag": "left-alt",
+          "values": ["0x4"],
+          "way": "returned",
+          "word": "modifiers"
+        },
+        {
+          "bytes": 4,
+          "group": "modifiers",
+          "heard": "LEFT CTRL",
+          "log_lines": [11, 26],
+          "offset": 28,
+          "person": {
+            "did": "held left Ctrl when the program asked for it"
+          },
+          "run": "2027-01-01-ime-constants",
+          "tag": "left-ctrl",
+          "values": ["0x1"],
+          "way": "returned",
+          "word": "modifiers"
+        },
+        {
+          "bytes": 4,
+          "group": "modifiers",
+          "heard": "LEFT GUI (Windows, Command)",
+          "log_lines": [14, 23],
+          "offset": 28,
+          "person": {
+            "did": "held the left Windows or Command key when the program asked for it"
+          },
+          "run": "2027-01-01-ime-constants",
+          "tag": "left-gui",
+          "values": ["0x8"],
+          "way": "returned",
+          "word": "modifiers"
+        },
+        {
+          "bytes": 4,
+          "group": "modifiers",
+          "heard": "LEFT SHIFT",
+          "log_lines": [12, 25],
+          "offset": 28,
+          "person": {
+            "did": "held left Shift when the program asked for it"
+          },
+          "run": "2027-01-01-ime-constants",
+          "tag": "left-shift",
+          "values": ["0x2"],
+          "way": "returned",
+          "word": "modifiers"
+        },
+        {
+          "bytes": 4,
+          "group": "modifiers",
+          "heard": "RIGHT ALT (AltGr)",
+          "log_lines": [17, 20],
+          "offset": 28,
+          "person": {
+            "did": "held right Alt when the program asked for it"
+          },
+          "run": "2027-01-01-ime-constants",
+          "tag": "right-alt",
+          "values": ["0x40"],
+          "way": "returned",
+          "word": "modifiers"
+        },
+        {
+          "bytes": 4,
+          "group": "modifiers",
+          "heard": "RIGHT CTRL",
+          "log_lines": [15, 22],
+          "offset": 28,
+          "person": {
+            "did": "held right Ctrl when the program asked for it"
+          },
+          "run": "2027-01-01-ime-constants",
+          "tag": "right-ctrl",
+          "values": ["0x10"],
+          "way": "returned",
+          "word": "modifiers"
+        },
+        {
+          "bytes": 4,
+          "group": "modifiers",
+          "heard": "RIGHT GUI (Windows, Command)",
+          "left_out": "the keyboard has no right GUI key, and the person pressed right Ctrl in its place, as they said on 2027-01-01",
+          "log_lines": [18, 19],
+          "offset": 28,
+          "person": {
+            "did": "pressed right Ctrl when the program asked for the right Windows or Command key"
+          },
+          "run": "2027-01-01-ime-constants",
+          "tag": "right-gui",
+          "values": ["0x10"],
+          "way": "returned",
+          "word": "modifiers"
+        },
+        {
+          "bytes": 4,
+          "group": "modifiers",
+          "heard": "RIGHT SHIFT",
+          "log_lines": [16, 21],
+          "offset": 28,
+          "person": {
+            "did": "held right Shift when the program asked for it"
+          },
+          "run": "2027-01-01-ime-constants",
+          "tag": "right-shift",
+          "values": ["0x20"],
+          "way": "returned",
+          "word": "modifiers"
+        }
+      ],
+      "task": "orb-measure.2",
+      "unread": [
+        {
+          "group": "lights",
+          "log_lines": [10],
+          "offset": 24,
+          "run": "2027-01-01-ime-constants",
+          "values": ["0x0"],
+          "why": "the program read this while no key was held, so no key goes with it"
+        },
+        {
+          "group": "lights",
+          "log_lines": [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26],
+          "offset": 24,
+          "run": "2027-01-01-ime-constants",
+          "values": ["0x0"],
+          "why": "read for modifiers"
+        },
+        {
+          "group": "lights",
+          "log_lines": [27, 29],
+          "offset": 24,
+          "run": "2027-01-01-ime-constants",
+          "values": ["0x0"],
+          "why": "the keyboard has no Scroll Lock key, so no answer goes with these"
+        },
+        {
+          "group": "lights",
+          "log_lines": [31],
+          "offset": 24,
+          "run": "2027-01-01-ime-constants",
+          "values": ["0x0"],
+          "why": "read before the key was pressed: the person was not asked about the light"
+        },
+        {
+          "group": "lights",
+          "log_lines": [33],
+          "offset": 24,
+          "run": "2027-01-01-ime-constants",
+          "values": ["0x2"],
+          "why": "read before the key was pressed: the person was not asked about the light"
+        },
+        {
+          "group": "modifiers",
+          "log_lines": [10],
+          "offset": 28,
+          "run": "2027-01-01-ime-constants",
+          "values": ["0x0"],
+          "why": "the program read this while no key was held, so no key goes with it"
+        },
+        {
+          "group": "modifiers",
+          "log_lines": [27, 29],
+          "offset": 28,
+          "run": "2027-01-01-ime-constants",
+          "values": ["0x0"],
+          "why": "the keyboard has no Scroll Lock key, so no answer goes with these"
+        },
+        {
+          "group": "modifiers",
+          "log_lines": [31, 33],
+          "offset": 28,
+          "run": "2027-01-01-ime-constants",
+          "values": ["0x0"],
+          "why": "read before the key was pressed: the person was not asked about the light"
+        },
+        {
+          "group": "modifiers",
+          "log_lines": [32, 34],
+          "offset": 28,
+          "run": "2027-01-01-ime-constants",
+          "values": ["0x0"],
+          "why": "read for lights"
+        }
       ]
     }
   },
