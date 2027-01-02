@@ -326,7 +326,7 @@ functions:
   doc: "Gets the status of the resolution of an open port. The function calls the driver of the port, which writes the status."
   params:
   - {"name": "handle", "type": "int32_t", "doc": "Handle of the port from sceVideoOutOpen.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x12104", "insn": "call acquire_port", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x12104", "insn": "call acquire_port", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x12104", "insn": "call acquire_port", "model": "claude-opus-5-6"}]}
-  - {"name": "status", "type": "void *", "doc": "Receives the status. The driver of the port writes it.", "sources": [{"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x12124", "insn": "mov rsi, r14", "model": "claude-opus-5-6"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x12124", "insn": "mov rsi, r14", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x12124", "insn": "mov rsi, r14", "model": "claude-opus-5-6"}]}
+  - {"name": "status", "type": "SceVideoOutResolutionStatus *", "doc": "Receives the status, 0x30 bytes. The fields come from a console run. +0x00 and +0x04: the width and the height of the video output in pixels, 32 bits each. They are not the size of the buffers: the program had buffers of 1920 x 1080, and the output was 3840 x 2160. +0x08 and +0x0C held the same two numbers, +0x10 held 3 and +0x18 held 60.0 as a float. The run had only one output resolution, and it does not show the meaning of these four values. The other bytes were 0.", "sources": [{"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x12124", "insn": "mov rsi, r14", "model": "claude-opus-5-6"}, {"for": ["type"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x12124", "insn": "mov rsi, r14", "model": "claude-opus-5-6"}, {"for": ["doc"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x12124", "insn": "mov rsi, r14", "model": "claude-opus-5-6"}]}
   arity: {"value": 2, "sources": [{"for": ["arity"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x12124", "insn": "mov rsi, r14", "model": "claude-opus-5-6"}]}
   returns_doc: "0 on success. A negative SCE error code on failure."
   errors:
@@ -758,6 +758,15 @@ structures:
   - {"offset": 60, "name": "unmeasured60", "type": "uint8_t[68]", "sources": [{"for": ["name", "type"], "kind": "measurement", "fact": "bytes 60..127 split off where a field at a known value begins or ends; no type measured for them"}]}
   sources:
   - {"for": ["structure"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x11c24", "insn": "mov rsi, r15", "model": "claude-opus-5-6"}
+- structure: "SceVideoOutResolutionStatus"
+  id: "str_4efd739039af3e29ae5fca378be3b83b2f5d50a38411a556833291495e2e2bba"
+  measured: "libSceVideoOut:6kPnj51T62Y:arg1"
+  fields:
+  - {"offset": 0, "name": "output_width", "type": "uint32_t", "sources": [{"for": ["type"], "kind": "model-run", "run": "2027-01-02-orb-measure3-ps5-a3", "model": "claude-opus-5-6", "tag": "res1080"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x12124", "insn": "mov rsi, r14", "model": "claude-opus-5-6"}]}
+  - {"offset": 4, "name": "output_height", "type": "uint32_t", "sources": [{"for": ["type"], "kind": "model-run", "run": "2027-01-02-orb-measure3-ps5-a3", "model": "claude-opus-5-6", "tag": "res1080"}, {"for": ["name"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x12124", "insn": "mov rsi, r14", "model": "claude-opus-5-6"}]}
+  - {"offset": 8, "name": "unmeasured8", "type": "uint8_t[40]", "sources": [{"for": ["name", "type"], "kind": "measurement", "fact": "bytes 8..47 split off where a field at a known value begins or ends; no type measured for them"}]}
+  sources:
+  - {"for": ["structure"], "kind": "model-reading", "image": "libSceVideoOut.sprx", "at": "0x12124", "insn": "mov rsi, r14", "model": "claude-opus-5-6"}
 
 constants:
 - set: "SceVideoOutBusType"
